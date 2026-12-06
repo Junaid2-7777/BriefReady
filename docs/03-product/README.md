@@ -33,6 +33,17 @@ The checklist's builder deliverables come from supported commitments. The export
 
 ## Ten features promised for the MVP
 
+The organiser lists six suggested capabilities. The table maps those capabilities to Crashout’s numbered commitments below. Feature 10 adds the team’s failure-and-retry behaviour. The judging weights apply to separate round criteria. [Official problem statement](https://docs.google.com/document/d/1eaj1BcBkqxv03VBtTcBCkiPiOsy82leh/edit) · [Round scorecards](../01-event/rounds-and-rules.md)
+
+| Organiser capability | Proposal feature numbers |
+|---|---|
+| Accept one pasted request and keep its wording visible | 1 |
+| Extract stated deliverables, features, constraints, dates and responsibilities | 2 |
+| Label each point and cite the phrase for Confirmed and Unclear items | 3, 4, 5 |
+| Flag vague wording and identify significant missing decisions | 4, 6, 8 |
+| Generate a supported, editable brief and checklist with unresolved fields marked | 7 |
+| Suggest a short, prioritised, copyable list of client questions | 8, 9 |
+
 1. One-paste intake with persistent access to the original during review.
 2. Extraction of explicit deliverables, features, constraints, dates and responsibilities.
 3. Three labelled statuses, each with a symbol that remains meaningful in grayscale.

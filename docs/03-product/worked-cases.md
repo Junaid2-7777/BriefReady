@@ -25,6 +25,8 @@ The open question is **“What should happen immediately after someone presses B
 
 **Change one sentence.** Append “Only staff can confirm a place.” An instant confirmed reservation now contradicts a source-backed constraint. Remove that proposed interpretation. Existing facts about capacity, photos and launch payments continue to come from their original clauses. The addition alone does not specify everything that staff will see or do.
 
+For the paired-input test, the new staff-only rule itself is supported evidence. It can change the after-Book question, its alternatives and the copied output that depends on them. The date still reads **To be confirmed**. Comparing record counts or rendered text for exact equality would miss what this test is designed to establish.
+
 ## A matching phrase inside a hedge
 
 > We haven’t decided whether customers can pay online.

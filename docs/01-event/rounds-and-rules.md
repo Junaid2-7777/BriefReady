@@ -16,7 +16,7 @@
 
 ## Event and dates
 
-A national online event run by HackWithPune and We Code Coders. Registration and Rounds 1 and 2 are free. Teams have one to four members, including solo entrants. A participant belongs to one team. Team members can come from different institutions or cities. All teams receive the same problem. Each round is scored independently out of 100. The group notice describes the wider communities and links their official accounts. [Event page](https://wecodecoders.in/events/codeelitepune)
+A national online event run by HackWithPune and We Code Coders. The site lists undergraduate and postgraduate students across disciplines as eligible. Registration and Rounds 1 and 2 are free. Teams have one to four members, including solo entrants. A participant belongs to one team. Team members can come from different institutions or cities. All teams receive the same problem. Each round is scored independently out of 100. The group notice describes the wider communities and links their official accounts. [Event page](https://wecodecoders.in/events/codeelitepune)
 
 | Date and time, IST | Published event |
 |---|---|
@@ -28,11 +28,15 @@ A national online event run by HackWithPune and We Code Coders. Registration and
 
 More than 1,000 teams start, 500 can advance to Round 2, and 100 qualify for Round 3, which initially offers 50 seats. Becoming a finalist requires selection, reserving a seat and participating. Three teams win. The Round 3 event tab lists a ₹399 **per-team** participation fee for selected teams. A place, payment or certificate for Crashout has not been established. [Event schedule and round tabs](https://wecodecoders.in/events/codeelitepune)
 
+**Invitation and reservation are separate events.** The participation terms describe invitations in rank order, starting with places 1–50, followed by 51–100. Earlier invitees remain eligible while reservations are open and seats remain. The leader ordinarily pays once for the team; valid payments establish booking order and the organiser confirms the reservation. Participants must retain proof of their submission and any applicable Round 3 payment. A team with a valid Round 2 entry keeps its Round 2 certificate if it declines or withdraws from Round 3. A ranked finalist certificate requires a valid final submission. [Participation terms, sections 01, 02 and 05](https://wecodecoders.in/terms)
+
 ## Round 1 — The Plan
 
 Prepare one PDF in the supplied format. It covers the problem, users, proposed solution, complete workflow, intended features, stack and rationale, each participant’s responsibilities, three-round development plan, expected impact, future scope, and complete participant details. The brief also asks for evidence of the problem, data sources or integrations, privacy, security and human oversight. Specify the technically hardest part. Research, discussion and interviews are permitted during planning. Development belongs in the official build windows.
 
 Each member submits the **same team PDF** through their own form entry. Supply the exact team name, all certificate names, leader’s email, Drive PDF link, own role and planned contribution. Set the PDF itself to **Anyone with the link → Viewer** and test it in an incognito window. The notice warns that an inaccessible file invalidates evaluation and certificate eligibility. The incognito test is for the **file**, even when the **form** requires sign-in. For solo team Crashout, Junaid Ahamed is the sole participant responsible for the entry. [Group instructions](organiser-announcements.md)
+
+The first group notice enumerates 12 items and explicitly lists each member’s role and planned contribution as item 12. The later notice enumerates 11 and still requires individual contribution reporting. Crashout’s page 7 roster supplies both the role and the planned work for its sole member. Page 9 maps the 11 later headings to the proposal. [Participant roster](../02-round-1-proposal/BriefReady_Round1_Crashout.md#team) · [Proposal requirement map](../02-round-1-proposal/BriefReady_Round1_Crashout.md#requirement-map)
 
 | Round 1 criterion | Points | What the panel can assess |
 |---|---:|---|
@@ -45,29 +49,29 @@ Each member submits the **same team PDF** through their own form entry. Supply t
 
 ## Round 2 — The Build
 
-The central journey should run on a judge-accessible link. The event FAQ allows a reliable executable if deployment is impossible. Crashout's own proposal commits to a deployed website. Supply the project link, accessible repository, updated project PDF, completed features, architecture and implementation details, and explanations for departures from Round 1. Identify APIs, models, libraries, templates, data and external services. Include user testing or structured feedback when available. Name **three substantive Round 3 improvements** and file the participant’s own role and actual work. Each entrant receives an individual result email and successful entrants receive instructions for the next stage. [Official event page](https://wecodecoders.in/events/codeelitepune) · [Detailed brief](https://docs.google.com/document/d/1eaj1BcBkqxv03VBtTcBCkiPiOsy82leh/edit)
+The central journey should run on a judge-accessible link. The event FAQ allows a reliable executable if deployment is impossible. Crashout's own proposal commits to a deployed website. Supply the project link, accessible repository, updated project PDF, completed features, architecture and implementation details, and explanations for departures from Round 1. Identify APIs, models, libraries, templates, data and external services. Include user testing or structured feedback when available. Name **three substantive Round 3 improvements** and file the participant’s own role and actual work. For Rounds 1 and 2, each team with a valid submission receives its outcome at the registered email address. Qualifying teams receive next-round instructions in that email. Check individual form entries and the team’s result email as separate records. [Official event page](https://wecodecoders.in/events/codeelitepune) · [Participation terms, section 04](https://wecodecoders.in/terms) · [Detailed brief](https://docs.google.com/document/d/1eaj1BcBkqxv03VBtTcBCkiPiOsy82leh/edit)
 
-| Round 2 criterion | Points |
-|---|---:|
-| Core workflow runs end to end | 30 |
-| Technical depth and reliability | 25 |
-| Progress against the plan | 20 |
-| The three improvements you named | 15 |
-| Usability so far | 10 |
-| **Total** | **100** |
+| Round 2 criterion | Points | Evaluation emphasis from the event tab |
+|---|---:|---|
+| Core workflow runs end to end | 30 | A judge can complete the main journey independently on the supplied link. |
+| Technical depth and reliability | 25 | The data flow and AI components work together in ordinary use. |
+| Progress against the plan | 20 | Demonstrate what runs and explain why any change from Round 1 was warranted. |
+| The three improvements you named | 15 | Each Round 3 commitment represents substantial product work. |
+| Usability so far | 10 | A newcomer can navigate the working part of the product. |
+| **Total** | **100** | |
 
 ## Round 3 — The Finish
 
 Hand in the final working link, repository, final product PDF, complete feature list, architecture and implementation summary, completed improvements including the three named in Round 2, testing details, roadmap and individual contribution. Document reliability work, limits, accessibility, privacy, security and responsible design. The repository should tell a new reader how to run the product. The official brief also calls for a concise report or presentation and complete participant details in the required format. [Official event page](https://wecodecoders.in/events/codeelitepune) · [Detailed brief](https://docs.google.com/document/d/1eaj1BcBkqxv03VBtTcBCkiPiOsy82leh/edit)
 
-| Round 3 criterion | Points |
-|---|---:|
-| Completeness of the product | 25 |
-| The three improvements delivered | 20 |
-| Reliability under normal use | 20 |
-| Usability and real-world fit | 20 |
-| Documentation and roadmap | 15 |
-| **Total** | **100** |
+| Round 3 criterion | Points | Evaluation emphasis from the event tab |
+|---|---:|---|
+| Completeness of the product | 25 | Finish the features, test the main journeys and disclose outstanding work. |
+| The three improvements delivered | 20 | Compare delivery with the exact three improvements named in Round 2. |
+| Reliability under normal use | 20 | A judge can try bad input, an empty state and a repeated attempt without the team operating the product. |
+| Usability and real-world fit | 20 | An intended user can use the product independently in the stated setting. |
+| Documentation and roadmap | 15 | Someone else can run the repository and understand the next feasible step. |
+| **Total** | **100** | |
 
 ## Integrity, certificates and rewards
 

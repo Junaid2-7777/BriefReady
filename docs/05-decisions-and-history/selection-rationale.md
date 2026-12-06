@@ -37,6 +37,18 @@ The final review selected ID 02 for its immediate, visible demonstration; ID 01 
 | Blind peer handoff, ID 41 | Another builder can reveal where readers reconstruct different scopes from a draft. | Making an additional reviewer a prerequisite weakens the standalone one-paste workflow. |
 | Bug-report reviewer, ID 97 | Symptoms and proposed fixes are easy to conflate in maintenance requests. | A report that Safari checkout stalls does not establish the cause or require a payment-provider replacement. The review judged this angle too specialised. |
 
+## Runner-up tests retained from the first review
+
+Ideas were reviewed within their four candidate families before the cross-family cutoff. Three ideas received strong preliminary scores and were subsequently grouped under **Overlap**. Their preliminary scores below explain why they received serious consideration. The [final score matrix](100-candidate-ledger.md) is the source for the 20 published ranks.
+
+| Candidate | Preliminary score | Invented request and expected behaviour |
+|---|---:|---|
+| Redesign inventory, ID 53 | 93/100 | “Modernize the shop, keep checkout exactly as it is; subscriptions maybe later.” A redesign inventory can record the existing checkout as a constraint, flag “modernize” for clarification and keep subscriptions outside committed scope. The particular danger is a redesign brief that silently authorises replacing a working checkout. |
+| Branching client interview, ID 33 | 91/100 | “We might take payment; if we do, send receipts.” The freelancer first asks whether the client wants payments. A negative answer removes the dependent receipt questions. A question independent of that choice must still be visible. |
+| Question routing by owner, ID 30 | 89/100 | “Maya will send logos; approval is pending.” The source identifies Maya as the person supplying the logos. It leaves the approver unidentified. The concept is useful for several stakeholders and offers less on a single-person request. |
+
+Two other cuts exposed different limits. **Rework-cost triage (ID 35, Risk)** would order decisions by the cost of undoing them, but the original request might contain no evidence for that estimate. **Discovery assignment versus build assignment (ID 93, Narrow)** correctly treats “assess whether we need an app” as a request for an assessment. The review considered the resulting product valuable for discovery engagements but too specialised for the general demonstration.
+
 ## Boundaries for an implementing agent
 
 The historical search compared 100 stand-alone versions; their union is not the build backlog. Copying questions beats building an outbound messaging integration for this entry. Deterministic quotation checks and visible uncertainty have a stronger connection to the brief than model-confidence percentages. The final proposal keeps a human in control because a matching quote and a fixed set of hedge words cannot prove a semantic interpretation.

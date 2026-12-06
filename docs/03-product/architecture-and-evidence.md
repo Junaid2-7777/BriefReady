@@ -39,6 +39,8 @@ The proposal describes the following information. It supplies no canonical prope
 
 A located quote proves the words exist. The clause can expose qualifiers a shorter span omitted. Neither operation guarantees the assertion is the right interpretation of the client's meaning. Human review, visible evidence, editable records, and adversarial phrasings in the development set address the remaining risk. See [worked cases](worked-cases.md).
 
+**A failed quote lookup is an extraction problem.** Both Confirmed and Unclear items require traceable wording. If the model returns a paraphrase the code cannot locate, that candidate cannot appear as an ordinary source-cited Unclear item. Nor does a failed lookup establish that the client omitted the information. Missing describes a relevant absence in the request. For accepted matches, use the offsets to display the client's original substring, including its casing and punctuation. The proposal leaves recovery for individual failed matches open; the retry path below covers a failed review as a whole. [Proposal evidence rules](../02-round-1-proposal/BriefReady_Round1_Crashout.md#hardest-problem)
+
 ## Privacy and failure behaviour
 
 - Before submission, the interface tells users that an external model service will process their request and recommends removing unnecessary personal details such as phone numbers.

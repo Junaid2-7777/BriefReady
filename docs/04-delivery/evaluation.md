@@ -19,10 +19,12 @@ Write an answer key before judging outputs. Record explicit commitments, importa
 | Explicit requirements missed | Requirements present in the prewritten key but omitted from the output | No more than the baseline |
 | First question is the right one | Whether the first question addresses the uncertainty identified as most consequential in the key | Yes on most requests |
 | No unnecessary questions | A fully specified request used as a control | Zero questions on it |
-| Sensitivity to one phrase | Paired requests differing by one sentence, such as “Only staff can confirm a place” | Only the affected record changes in substance |
+| Sensitivity to one phrase | Paired requests differing by one sentence, such as “Only staff can confirm a place” | The proposal says “Only the affected record changes.” Count the newly stated constraint and its consequences for the affected decision; check unrelated commitments separately. |
 | Gate integrity | Automated inspection across all records in the set | Zero Confirmed records without a located quote |
 
 Count both unsupported promises and explicit requirements missed. An empty checklist can avoid unsupported claims while omitting everything the client did request. Likewise, gate integrity measures quote presence. It cannot certify a correct interpretation of “we haven’t decided whether customers can pay online.”
+
+For the booking pair, the staff-only clause should remove the instant-reservation example. The linked question or export can change in consequence. The 12-place limit, client-supplied photos, launch payment exclusion and unresolved launch date should retain their meaning and status. This comparison implements the proposal's one-phrase target without freezing derived output or inventing a complete staff workflow. [Worked pair](../03-product/worked-cases.md#the-booking-request)
 
 ## What each example exercises
 
