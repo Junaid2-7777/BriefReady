@@ -16,6 +16,8 @@ Use the following register to determine who supports a claim, what the source es
 
 ## Research and evaluation provenance
 
+Page 1 of the archived proposal describes the NaPiRE sample as one representative per company. The paper gives a qualification: the researchers generally invited one person per company, but they selected representatives from separate autonomous units when those units served distinct sectors and application domains within a large company. Use that fuller description when citing the study. Table 9 reports 109 of 228 responses (48%) for incomplete or hidden requirements and 93 of 228 (41%) for communication flaws between the project team and customer. [Survey method, section 3.3](https://arxiv.org/pdf/1611.10288#page=9) · [Results, Table 9](https://arxiv.org/pdf/1611.10288#page=17)
+
 Three types of examples appear in the archive. The “modern website quickly” example comes from the organisers. The class booking and conditional payment examples are team proposal illustrations with expected behaviour. Cases used in the idea tournament are paper challenges for comparing directions. None are observed client requests or recorded user interviews.
 
 The proposal reports no first-party interview or survey results. It schedules development cases, structured feedback where available and a separate held-out comparison. Record future findings with the actual sample size, dates, who wrote the requests, the comparison method, observed outcomes and limits. Distinguish the research article's publication details from the team's own work. The cited preprint is from 2016 and the journal volume is listed as 2017 in the university record.

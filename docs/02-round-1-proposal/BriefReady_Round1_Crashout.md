@@ -153,11 +153,11 @@ If the client adds “Only staff can confirm a place,” build B must disappear.
 
 BriefReady will be a website for freelancers and small teams. A user will paste one project request and get an editable brief, a deliverables checklist and a short list of client questions, with the original message beside them. Our approach has one rule and two consequences.
 
-|  |  |
-| --- | --- |
-| **No receipt, no promise** | A line will be labelled Confirmed only if it carries a verbatim phrase that **our code, not the model,** finds in the pasted message. Otherwise it cannot be shown as Confirmed and stays off the checklist. |
-| **The clause decides** | A found phrase is not yet a commitment. The words around it will be checked: a negation makes an exclusion, a hedge makes the record Unclear, a condition stays attached. |
-| **Ask what changes the work** | Questions will be ranked by the checklist lines their answers would change. For a real fork, BriefReady will show **Two Possible Builds** and one neutral question. A missing fact is asked for directly. A clear request gets its brief with no invented ambiguity. |
+<table>
+  <tr><th scope="row">No receipt, no promise</th><td>A line will be labelled Confirmed only if it carries a verbatim phrase that <strong>our code, not the model,</strong> finds in the pasted message. Otherwise it cannot be shown as Confirmed and stays off the checklist.</td></tr>
+  <tr><th scope="row">The clause decides</th><td>A found phrase is not yet a commitment. The words around it will be checked: a negation makes an exclusion, a hedge makes the record Unclear, a condition stays attached.</td></tr>
+  <tr><th scope="row">Ask what changes the work</th><td>Questions will be ranked by the checklist lines their answers would change. For a real fork, BriefReady will show <strong>Two Possible Builds</strong> and one neutral question. A missing fact is asked for directly. A clear request gets its brief with no invented ambiguity.</td></tr>
+</table>
 
 **Why this is distinctive.** Anyone can test the claim: paste a message and try to get a Confirmed line that the message does not support. A brief from a general assistant offers no such test, because its facts and its guesses look alike.
 
