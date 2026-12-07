@@ -78,6 +78,24 @@ test('vague website qualifiers stay open while the explicitly requested website 
   assert.match(look.decision?.question ?? '', /modern/i);
 });
 
+test('a longer style quote stays open and an explicitly named theme remains source-backed', () => {
+  const vague = 'Build a modern website quickly.';
+  const result = verify(sourceOf(vague), { records: [
+    candidate({ id: 'W', statement: 'Build a modern website.', quote: 'Build a modern website', type: 'deliverable' }),
+    candidate({ id: 'S', statement: 'The website should be modern.', quote: 'modern website', type: 'constraint', field: 'style.modern' }),
+  ] });
+  assert.equal(result.records[0]?.status, 'confirmed');
+  assert.equal(result.records[1]?.status, 'unclear');
+  assert.equal(result.records[1]?.evidence?.quote, 'modern website');
+  assert.match(result.records[1]?.decision?.question ?? '', /modern look/i);
+
+  const named = 'Apply the modern website theme called Harbour.';
+  const review = verify(sourceOf(named), { records: [
+    candidate({ id: 'S', statement: named, quote: 'modern website', type: 'constraint', field: 'style.modern' }),
+  ] });
+  assert.equal(review.records[0]?.status, 'confirmed');
+});
+
 test('a separate location on the approval clause becomes a question alongside the conditional map', () => {
   const map = 'Include a map only if the council approves publication.';
   const guard = 'only if the council approves publication';

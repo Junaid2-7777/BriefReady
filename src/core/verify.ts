@@ -101,6 +101,7 @@ function inferredQuantity(candidate: CandidateRecord, focused: string): string |
 
 const vagueQualifier = /\b(?:modern|stylish|clean|beautiful|professional|user[- ]friendly|soon|quickly|asap|reasonable|simple|better|fast(?:er)?|good|top|enough|various|some)\b/iu;
 const vagueAttribute = /^(?:modern|stylish|clean|beautiful|professional|user[- ]friendly|soon|quickly|asap|as soon as possible|reasonable|simple|better|fast(?:er)?|good|top)[.!]*$/u;
+const vagueStylePhrase = /^(?:(?:a|an|the) )?(?:modern|stylish|clean|beautiful|professional|user[- ]friendly|simple) (?:website|site|page|design|layout|look|style|interface|experience)$/u;
 const approvalCue = /\b(?:approv\w*|consent\w*|authori[sz]\w*|grant\w*|signs? off|permission)\b/iu;
 const openValue = /\b(?:which|whether|when|who|how|what|undefined|unclear|unspecified|to be confirmed|not specified|not decided)\b/iu;
 const planning = /\b(?:versions?|variant|languages?|locali[sz]ation|metric|definition|approval|permission|acceptance|date|scope|workflow|confirmation|pace|quality|style|timing)\b/u;
@@ -206,8 +207,10 @@ export function verifyRecord(source: Source, candidate: CandidateRecord): Checke
     (normalize(guard).replace(/[.!?,;]+$/u, '') === selectedPhrase ||
       (quoteMatches(guard, evidence.quote).length === 1 && approvalCue.test(evidence.quote))));
   if (approval && guard && approvalIsSettled(source, guard)) return null;
+  const styleField = candidate.type === 'quality' || /\b(?:style|look|appearance|visual)\b/iu.test(candidate.field ?? '');
+  const namedDesign = /\b(?:named|called|theme|template)\b/iu.test(focused);
   const vague = (['quality', 'date', 'constraint', 'workflow'] as RecordType[]).includes(candidate.type) &&
-    vagueAttribute.test(selectedPhrase);
+    (vagueAttribute.test(selectedPhrase) || (styleField && !namedDesign && vagueStylePhrase.test(selectedPhrase)));
   const related = overlap(candidate.statement, focused) > 0 || Boolean(candidate.field && overlap(candidate.field, focused));
   if (!related && !(candidate.commitment === 'undecided' && separableDecision(candidate, evidence, focused, guard))) {
     throw new VerificationError('claim-does-not-match-clause');

@@ -132,7 +132,9 @@ function questionFor(candidate: CandidateRecord, field: string, clause: string, 
     return 'What should happen immediately after someone presses Book?';
   }
   if (/^(?:quickly|soon|asap|as soon as possible)$/u.test(normalize(quote))) return 'What is the target delivery deadline?';
-  if (normalize(quote) === 'modern') return 'What should a modern look mean for this project?';
+  if (/^(?:(?:a|an|the) )?modern(?: (?:website|site|page|design|layout|look|style|interface|experience))?$/u.test(normalize(quote))) {
+    return 'What should a modern look mean for this project?';
+  }
   if (/\b(?:approval|permission|prerequisite)\b/u.test(field)) {
     const approval = /\b(?:if|when|once|unless|that)\s+([\p{L}\p{M} ]{2,60}?)\s+approves?\s+([^.,;!?]{1,100})/iu.exec(clause);
     if (approval) return 'Has ' + approval[1].trim() + ' approved ' + approval[2].trim() + '?';
