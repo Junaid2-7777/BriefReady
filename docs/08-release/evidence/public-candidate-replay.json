@@ -1,0 +1,320 @@
+{
+  "run": "development-2026-12-07-f15d581d",
+  "replayRevision": "843099da65fc59ea22428c558c6c52a2f9a5cca3",
+  "scope": "Offline replay of schema-valid candidate batches captured during the live product development sample. No additional inference.",
+  "coreSha256": {
+    "decisions": "97ced036de236498335b1d2de90a3f91b5bad5542e6b0edd98de100df9d868a7",
+    "evidence": "77e41060ac502a665fec3d00ca2fd43ca2a1cc31b4fc6aedae2f71d71ec54386",
+    "meaning": "5bd4ecca70a3c35a8965f65363aefac423e2838b72de5fdec8b3277f45e642ad",
+    "model": "7b4f485418d9472e3d5a1fadb54df16b5fff56a280c8f413de1f2f333d36519b",
+    "projections": "770e4dc72fadf2c4ee84437b89a4961fa2b358895dd36101fab0799e7a650e5b",
+    "verify": "5f634a69a0f9c1fa729582117a70a46e39261b76f1e8a6ef011d6eec9b740936"
+  },
+  "records": [
+    {
+      "caseId": "DEV-01",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 6,
+      "broken": [],
+      "changed": [],
+      "questionOrder": [
+        "What should happen immediately after someone presses Book?",
+        "What is the target launch date?"
+      ]
+    },
+    {
+      "caseId": "DEV-02",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 7,
+      "broken": [],
+      "changed": [],
+      "questionOrder": [
+        "What should customers see after they try to book online?",
+        "What is the target launch date?"
+      ]
+    },
+    {
+      "caseId": "DEV-03",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 1,
+      "broken": [],
+      "changed": [],
+      "questionOrder": [
+        "Will customers be able to pay online?"
+      ]
+    },
+    {
+      "caseId": "DEV-04",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 4,
+      "broken": [],
+      "changed": [
+        {
+          "id": "C1",
+          "before": {
+            "id": "C1",
+            "type": "constraint",
+            "status": "confirmed",
+            "actor": null,
+            "commitment": "required",
+            "phase": null,
+            "statement": "The website should be modern.",
+            "guard": null,
+            "evidence": "modern website",
+            "question": null,
+            "affects": [],
+            "alternativeTitles": []
+          },
+          "after": {
+            "id": "C1",
+            "type": "constraint",
+            "status": "unclear",
+            "actor": null,
+            "commitment": "undecided",
+            "phase": null,
+            "statement": "modern website",
+            "guard": null,
+            "evidence": "modern website",
+            "question": "What should a modern look mean for this project?",
+            "affects": [
+              "D1"
+            ],
+            "alternativeTitles": []
+          }
+        }
+      ],
+      "questionOrder": [
+        "What should a modern look mean for this project?",
+        "What is the target delivery deadline?",
+        "What is the target launch date?"
+      ]
+    },
+    {
+      "caseId": "DEV-05",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 4,
+      "broken": [],
+      "changed": [],
+      "questionOrder": []
+    },
+    {
+      "caseId": "DEV-06",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 4,
+      "broken": [],
+      "changed": [],
+      "questionOrder": [
+        "Has the council approved publication?"
+      ]
+    },
+    {
+      "caseId": "DEV-07",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 3,
+      "broken": [],
+      "changed": [],
+      "questionOrder": []
+    },
+    {
+      "caseId": "DEV-08",
+      "wasOK": false,
+      "firstError": "provider_invalid_output",
+      "replay": "candidate_unavailable"
+    },
+    {
+      "caseId": "DEV-09",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 2,
+      "broken": [],
+      "changed": [],
+      "questionOrder": [
+        "Should guest checkout be included in the pilot?"
+      ]
+    },
+    {
+      "caseId": "DEV-10",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 4,
+      "broken": [],
+      "changed": [],
+      "questionOrder": [
+        "What is the target launch date?",
+        "What should we confirm about confirmation tax estimates?"
+      ]
+    },
+    {
+      "caseId": "DEV-11",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 3,
+      "broken": [],
+      "changed": [],
+      "questionOrder": []
+    },
+    {
+      "caseId": "DEV-12",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 2,
+      "broken": [],
+      "changed": [],
+      "questionOrder": []
+    },
+    {
+      "caseId": "DEV-13",
+      "wasOK": false,
+      "replay": "ok",
+      "inspected": 2,
+      "broken": [],
+      "changed": [
+        {
+          "id": "1",
+          "before": null,
+          "after": {
+            "id": "1",
+            "type": "feature",
+            "status": "confirmed",
+            "actor": null,
+            "commitment": "required",
+            "phase": null,
+            "statement": "Add a “Café” tab.",
+            "guard": null,
+            "evidence": "Add   a “Café” tab.",
+            "question": null,
+            "affects": [],
+            "alternativeTitles": []
+          }
+        },
+        {
+          "id": "2",
+          "before": null,
+          "after": {
+            "id": "2",
+            "type": "exclusion",
+            "status": "confirmed",
+            "actor": null,
+            "commitment": "excluded",
+            "phase": null,
+            "statement": "Leave checkout as it is.",
+            "guard": null,
+            "evidence": "Leave checkout as it is.",
+            "question": null,
+            "affects": [],
+            "alternativeTitles": []
+          }
+        }
+      ],
+      "questionOrder": []
+    },
+    {
+      "caseId": "DEV-14",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 3,
+      "broken": [],
+      "changed": [],
+      "questionOrder": [
+        "Which posters may go to print, and should print-ready files be prepared?"
+      ]
+    },
+    {
+      "caseId": "DEV-15",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 4,
+      "broken": [],
+      "changed": [],
+      "questionOrder": []
+    },
+    {
+      "caseId": "DEV-16",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 3,
+      "broken": [],
+      "changed": [
+        {
+          "id": "R1",
+          "before": {
+            "id": "R1",
+            "type": "responsibility",
+            "status": "confirmed",
+            "actor": null,
+            "commitment": "required",
+            "phase": null,
+            "statement": "Use the product names I send.",
+            "guard": null,
+            "evidence": "Use the product names I send.",
+            "question": null,
+            "affects": [],
+            "alternativeTitles": []
+          },
+          "after": {
+            "id": "R1",
+            "type": "responsibility",
+            "status": "confirmed",
+            "actor": "client",
+            "commitment": "required",
+            "phase": null,
+            "statement": "The client will send the product names to use.",
+            "guard": null,
+            "evidence": "Use the product names I send.",
+            "question": null,
+            "affects": [],
+            "alternativeTitles": []
+          }
+        }
+      ],
+      "questionOrder": [
+        "What should define a product as top?"
+      ]
+    },
+    {
+      "caseId": "DEV-17",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 4,
+      "broken": [],
+      "changed": [],
+      "questionOrder": [
+        "What is the target launch date?"
+      ]
+    },
+    {
+      "caseId": "DEV-18",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 5,
+      "broken": [],
+      "changed": [],
+      "questionOrder": []
+    },
+    {
+      "caseId": "DEV-19",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 4,
+      "broken": [],
+      "changed": [],
+      "questionOrder": []
+    },
+    {
+      "caseId": "DEV-20",
+      "wasOK": true,
+      "replay": "ok",
+      "inspected": 5,
+      "broken": [],
+      "changed": [],
+      "questionOrder": []
+    }
+  ]
+}

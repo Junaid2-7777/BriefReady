@@ -1,0 +1,257 @@
+{
+  "provenance": "Offline replay of fictional requests and hand-constructed candidates",
+  "sha256": {
+    "src/core/evidence.ts": "77e41060ac502a665fec3d00ca2fd43ca2a1cc31b4fc6aedae2f71d71ec54386",
+    "src/core/meaning.ts": "5bd4ecca70a3c35a8965f65363aefac423e2838b72de5fdec8b3277f45e642ad",
+    "src/core/verify.ts": "5f634a69a0f9c1fa729582117a70a46e39261b76f1e8a6ef011d6eec9b740936",
+    "src/core/decisions.ts": "97ced036de236498335b1d2de90a3f91b5bad5542e6b0edd98de100df9d868a7",
+    "src/core/projections.ts": "770e4dc72fadf2c4ee84437b89a4961fa2b358895dd36101fab0799e7a650e5b"
+  },
+  "runs": [
+    {
+      "id": "undecided-payment",
+      "source": {
+        "id": "synthetic-1",
+        "kind": "request",
+        "revision": 1,
+        "text": "Build the booking page. We haven’t decided whether customers can pay online."
+      },
+      "candidates": {
+        "records": [
+          {
+            "type": "deliverable",
+            "context": null,
+            "commitment": "required",
+            "actor": null,
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": null,
+            "reason": "Check the supplied wording for this record.",
+            "question": null,
+            "affects": [],
+            "alternatives": [],
+            "id": "booking-page",
+            "statement": "Build the booking page.",
+            "quote": "Build the booking page."
+          },
+          {
+            "type": "feature",
+            "context": null,
+            "commitment": "required",
+            "actor": "customers",
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": "payment",
+            "reason": "Check the supplied wording for this record.",
+            "question": "Should customers be able to pay online?",
+            "affects": [],
+            "alternatives": [],
+            "id": "payment",
+            "statement": "Let customers pay online.",
+            "quote": "customers can pay online"
+          }
+        ]
+      },
+      "firstDivergence": {
+        "recordId": "payment",
+        "gate": "Enclosing clause and commitment",
+        "quoteOnly": "confirmed",
+        "clauseAware": "unclear",
+        "full": "unclear"
+      },
+      "quoteOnly": {
+        "records": [
+          {
+            "id": "booking-page",
+            "status": "confirmed",
+            "commitment": "required",
+            "evidence": {
+              "sourceId": "synthetic-1",
+              "start": 0,
+              "end": 23,
+              "clauseStart": 0,
+              "clauseEnd": 23,
+              "quote": "Build the booking page.",
+              "reason": "Quote located"
+            },
+            "reason": "Quote located"
+          },
+          {
+            "id": "payment",
+            "status": "confirmed",
+            "commitment": "required",
+            "evidence": {
+              "sourceId": "synthetic-1",
+              "start": 51,
+              "end": 75,
+              "clauseStart": 51,
+              "clauseEnd": 75,
+              "quote": "customers can pay online",
+              "reason": "Quote located"
+            },
+            "reason": "Quote located"
+          }
+        ],
+        "brief": "Project brief\n\nBuilder tasks\n- Build the booking page.\n- Let customers pay online.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Build the booking page.\n- Let customers pay online.",
+        "builderTasks": [
+          {
+            "recordId": "booking-page",
+            "text": "Build the booking page."
+          },
+          {
+            "recordId": "payment",
+            "text": "Let customers pay online."
+          }
+        ],
+        "questions": []
+      },
+      "clauseAware": {
+        "records": [
+          {
+            "id": "booking-page",
+            "status": "confirmed",
+            "commitment": "required",
+            "evidence": {
+              "sourceId": "synthetic-1",
+              "start": 0,
+              "end": 23,
+              "clauseStart": 0,
+              "clauseEnd": 23,
+              "quote": "Build the booking page.",
+              "reason": "Located in the original request with the governing wording."
+            },
+            "reason": "Located in the original request with the governing wording."
+          },
+          {
+            "id": "payment",
+            "status": "unclear",
+            "commitment": "undecided",
+            "evidence": {
+              "sourceId": "synthetic-1",
+              "start": 51,
+              "end": 75,
+              "clauseStart": 24,
+              "clauseEnd": 76,
+              "quote": "customers can pay online",
+              "reason": "The surrounding words leave this decision open."
+            },
+            "reason": "The surrounding words leave this decision open."
+          }
+        ],
+        "brief": "Project brief\n\nBuilder tasks\n- Build the booking page.\n\nTo be confirmed\n- customers can pay online",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Build the booking page.\n\nTo be confirmed\n- customers can pay online",
+        "builderTasks": [
+          {
+            "recordId": "booking-page",
+            "text": "Build the booking page."
+          }
+        ],
+        "questions": []
+      },
+      "full": {
+        "records": [
+          {
+            "id": "booking-page",
+            "status": "confirmed",
+            "commitment": "required",
+            "evidence": {
+              "sourceId": "synthetic-1",
+              "start": 0,
+              "end": 23,
+              "clauseStart": 0,
+              "clauseEnd": 23,
+              "quote": "Build the booking page.",
+              "reason": "Located in the original request with the governing wording."
+            },
+            "reason": "Located in the original request with the governing wording."
+          },
+          {
+            "id": "payment",
+            "status": "unclear",
+            "commitment": "undecided",
+            "evidence": {
+              "sourceId": "synthetic-1",
+              "start": 51,
+              "end": 75,
+              "clauseStart": 24,
+              "clauseEnd": 76,
+              "quote": "customers can pay online",
+              "reason": "The surrounding words leave this decision open."
+            },
+            "reason": "The surrounding words leave this decision open."
+          }
+        ],
+        "brief": "Project brief\n\nBuilder tasks\n- Build the booking page.\n\nTo be confirmed\n- customers can pay online",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Build the booking page.\n\nTo be confirmed\n- customers can pay online",
+        "builderTasks": [
+          {
+            "recordId": "booking-page",
+            "text": "Build the booking page."
+          }
+        ],
+        "questions": [
+          "Will customers be able to pay online?"
+        ]
+      },
+      "assertions": [
+        "Payment is a builder task only in the deliberately weakened quote arm",
+        "All three arms retain the unrelated booking page",
+        "The full checker exposes payment as a question"
+      ]
+    },
+    {
+      "id": "unlocatable-analytics",
+      "source": {
+        "id": "synthetic-2",
+        "kind": "request",
+        "revision": 2,
+        "text": "Build a booking page. Do not collect payment at launch."
+      },
+      "candidates": {
+        "records": [
+          {
+            "type": "deliverable",
+            "context": null,
+            "commitment": "required",
+            "actor": null,
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": null,
+            "reason": "Check the supplied wording for this record.",
+            "question": null,
+            "affects": [],
+            "alternatives": [],
+            "id": "booking-page",
+            "statement": "Build a booking page.",
+            "quote": "Build a booking page."
+          },
+          {
+            "type": "feature",
+            "context": null,
+            "commitment": "required",
+            "actor": null,
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": "analytics",
+            "reason": "Check the supplied wording for this record.",
+            "question": null,
+            "affects": [],
+            "alternatives": [],
+            "id": "analytics",
+            "statement": "Add visitor analytics.",
+            "quote": "visitor analytics"
+          }
+        ]
+      },
+      "fullError": "UNVERIFIED_EXTRACTION",
+      "assertions": [
+        "An unlocatable candidate rejects the entire review"
+      ]
+    }
+  ]
+}

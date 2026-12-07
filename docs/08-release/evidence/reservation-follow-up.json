@@ -1,0 +1,21 @@
+{
+  "url": "https://briefready-pi-lyart.vercel.app",
+  "observedAt": "2026-12-07T06:57:53.082Z",
+  "source": "We need a single landing page for Alderwick Ceramics' workshops. Please embed our existing mailing-list signup. We will supply the final copy and photos. No member logins in this phase. Visitors should be able to reserve a spot.",
+  "latencyMs": 4777,
+  "checklist": "Builder checklist\n\nBuilder tasks\n- We need a single landing page for Alderwick Ceramics' workshops.\n- Please embed our existing mailing-list signup.\n- Visitors should be able to reserve a spot.\n\nClient inputs\n- The client will supply the final copy and photos.\n\nExclusions\n- No member logins in this phase.\n\nTo be confirmed\n- What happens after a visitor presses Book/reserve is unclear.\n- Target launch date",
+  "questions": "1. What should happen immediately after someone presses Book?\n2. What is the target launch date?",
+  "configuration": {
+    "provider": "Adaption",
+    "model": "glm-5.3-flash",
+    "extractor": "briefready-r2-v2",
+    "durationMs": 4413,
+    "sourceCodeUnits": 228,
+    "usage": {
+      "promptTokens": 1096,
+      "completionTokens": 783,
+      "cachedTokens": 0,
+      "reasoningTokens": 0
+    }
+  }
+}

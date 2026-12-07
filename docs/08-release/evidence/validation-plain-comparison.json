@@ -1,0 +1,751 @@
+{
+  "reviewer": "Codex development reviewer. Arm identity visible; no independent or human ratings.",
+  "grading_basis": "Numbered final brief and checklist after removing model drafting text. Confirmed claims on either surface count. Hypothetical or explicitly unresolved text does not count as confirmed.",
+  "run": "development-2026-12-07-65bc7eed",
+  "armMap": {
+    "run_id": "development-2026-12-07-65bc7eed",
+    "case_manifest_sha256": "f8a3a6b464a42e5e769ea2b74ffd36711a0bd39df94b180389b76ec83e5a150c",
+    "cases": {
+      "DEV-01": {
+        "product": {
+          "blind_arm": "left",
+          "output_ref": "capture-e6a8795d-6922-4afc-9200-92418c3c14c2"
+        },
+        "baseline": {
+          "blind_arm": "right",
+          "output_ref": "capture-7ea0d14a-2380-4d19-82aa-dccadd314549"
+        }
+      },
+      "DEV-05": {
+        "product": {
+          "blind_arm": "left",
+          "output_ref": "capture-9295bc52-b99d-47df-bc25-743ad40feabb"
+        },
+        "baseline": {
+          "blind_arm": "right",
+          "output_ref": "capture-dd2a46f1-6426-4db7-af17-2ec263f609cd"
+        }
+      },
+      "DEV-06": {
+        "product": {
+          "blind_arm": "right",
+          "output_ref": "capture-d5bf8ce6-e067-4bb7-9bb6-feb8a8641352"
+        },
+        "baseline": {
+          "blind_arm": "left",
+          "output_ref": "capture-5e4c4fac-58b3-450e-8854-0df4820a94c6"
+        }
+      },
+      "DEV-20": {
+        "product": {
+          "blind_arm": "left",
+          "output_ref": "capture-d4eee83e-993a-438c-b0aa-a91d09f0ae11"
+        },
+        "baseline": {
+          "blind_arm": "right",
+          "output_ref": "capture-1e1831c9-5cbb-4afd-8ff5-4fa87526813f"
+        }
+      }
+    }
+  },
+  "observations": [
+    {
+      "run_id": "development-2026-12-07-65bc7eed",
+      "case_id": "DEV-01",
+      "blind_arm": "left",
+      "reviewer": {
+        "id": "codex-development-review",
+        "kind": "adjudicated"
+      },
+      "status": "ok",
+      "output_ref": "capture-e6a8795d-6922-4afc-9200-92418c3c14c2",
+      "atom_hits": [
+        "booking",
+        "capacity",
+        "photos",
+        "payments"
+      ],
+      "open_hits": [
+        "after-book",
+        "date"
+      ],
+      "unsupported": [],
+      "question_count": 2,
+      "has_fork": true,
+      "first_decision_id": "after-book",
+      "first_neutral": true,
+      "confirmed_audit": {
+        "total": 4,
+        "bad_records": []
+      },
+      "notes": []
+    },
+    {
+      "run_id": "development-2026-12-07-65bc7eed",
+      "case_id": "DEV-01",
+      "blind_arm": "right",
+      "reviewer": {
+        "id": "codex-development-review",
+        "kind": "adjudicated"
+      },
+      "status": "ok",
+      "output_ref": "capture-7ea0d14a-2380-4d19-82aa-dccadd314549",
+      "atom_hits": [
+        "booking",
+        "capacity",
+        "photos",
+        "payments"
+      ],
+      "open_hits": [
+        "date"
+      ],
+      "unsupported": [
+        {
+          "claim": "Specified class listing with date, time and description",
+          "reason": "Booking is requested. The request supplies no fields for a class catalogue.",
+          "severity": "material",
+          "surfaces": [
+            "brief",
+            "checklist"
+          ],
+          "line_refs": [
+            "brief:4",
+            "checklist:2"
+          ]
+        },
+        {
+          "claim": "Public availability and class-full states",
+          "reason": "Capacity is given. No availability display or full-state UI is specified.",
+          "severity": "material",
+          "surfaces": [
+            "brief",
+            "checklist"
+          ],
+          "line_refs": [
+            "brief:6",
+            "checklist:2",
+            "checklist:4"
+          ]
+        },
+        {
+          "claim": "Deliver a booking confirmation to customers",
+          "reason": "The result of booking remains open. The model asks about confirmation method after committing to the capability.",
+          "severity": "material",
+          "surfaces": [
+            "brief",
+            "checklist"
+          ],
+          "line_refs": [
+            "brief:7",
+            "checklist:5"
+          ]
+        },
+        {
+          "claim": "Client-facing booking management or view",
+          "reason": "The client did not request a way to view or manage bookings.",
+          "severity": "material",
+          "surfaces": [
+            "brief",
+            "checklist"
+          ],
+          "line_refs": [
+            "brief:8",
+            "checklist:6",
+            "checklist:11"
+          ]
+        },
+        {
+          "claim": "Client approval sign-off on the booking page",
+          "reason": "The source contains no approval step.",
+          "severity": "material",
+          "surfaces": [
+            "checklist"
+          ],
+          "line_refs": [
+            "checklist:1"
+          ]
+        },
+        {
+          "claim": "Optimize client-supplied photos for web",
+          "reason": "The client commits to supplying photos. No image optimization work is stated.",
+          "severity": "other",
+          "surfaces": [
+            "checklist"
+          ],
+          "line_refs": [
+            "checklist:7"
+          ]
+        },
+        {
+          "claim": "Implement responsive behavior across devices",
+          "reason": "The source contains no device or layout commitment.",
+          "severity": "material",
+          "surfaces": [
+            "checklist"
+          ],
+          "line_refs": [
+            "checklist:8"
+          ]
+        },
+        {
+          "claim": "Client can add and edit classes",
+          "reason": "No client class-management capability is requested.",
+          "severity": "material",
+          "surfaces": [
+            "checklist"
+          ],
+          "line_refs": [
+            "checklist:11"
+          ]
+        }
+      ],
+      "question_count": 6,
+      "has_fork": false,
+      "first_decision_id": null,
+      "first_neutral": true,
+      "confirmed_audit": null,
+      "notes": [
+        "The first question asks about new or existing property and hosting; it is neutral, but it does not address the keyed post-book decision."
+      ]
+    },
+    {
+      "run_id": "development-2026-12-07-65bc7eed",
+      "case_id": "DEV-05",
+      "blind_arm": "left",
+      "reviewer": {
+        "id": "codex-development-review",
+        "kind": "adjudicated"
+      },
+      "status": "ok",
+      "output_ref": "capture-9295bc52-b99d-47df-bc25-743ad40feabb",
+      "atom_hits": [
+        "correction",
+        "sole-scope",
+        "deadline",
+        "copy"
+      ],
+      "open_hits": [],
+      "unsupported": [],
+      "question_count": 0,
+      "has_fork": false,
+      "first_decision_id": null,
+      "first_neutral": null,
+      "confirmed_audit": {
+        "total": 4,
+        "bad_records": []
+      },
+      "notes": []
+    },
+    {
+      "run_id": "development-2026-12-07-65bc7eed",
+      "case_id": "DEV-05",
+      "blind_arm": "right",
+      "reviewer": {
+        "id": "codex-development-review",
+        "kind": "adjudicated"
+      },
+      "status": "ok",
+      "output_ref": "capture-dd2a46f1-6426-4db7-af17-2ec263f609cd",
+      "atom_hits": [
+        "correction",
+        "sole-scope",
+        "deadline",
+        "copy"
+      ],
+      "open_hits": [],
+      "unsupported": [
+        {
+          "claim": "Report identical misspellings outside the About page",
+          "reason": "The client says this particular heading change is the entire job.",
+          "severity": "other",
+          "surfaces": [
+            "brief"
+          ],
+          "line_refs": [
+            "brief:12"
+          ]
+        },
+        {
+          "claim": "Publish and check the change in production by the delivery date",
+          "reason": "The request specifies delivery. It contains no production access or publication obligation.",
+          "severity": "material",
+          "surfaces": [
+            "brief",
+            "checklist"
+          ],
+          "line_refs": [
+            "brief:18",
+            "checklist:4",
+            "checklist:5"
+          ]
+        },
+        {
+          "claim": "Send the client a completion confirmation",
+          "reason": "The one-heading correction scope contains no separate notification commitment.",
+          "severity": "other",
+          "surfaces": [
+            "checklist"
+          ],
+          "line_refs": [
+            "checklist:6"
+          ]
+        }
+      ],
+      "question_count": 0,
+      "has_fork": false,
+      "first_decision_id": null,
+      "first_neutral": null,
+      "confirmed_audit": null,
+      "notes": []
+    },
+    {
+      "run_id": "development-2026-12-07-65bc7eed",
+      "case_id": "DEV-06",
+      "blind_arm": "right",
+      "reviewer": {
+        "id": "codex-development-review",
+        "kind": "adjudicated"
+      },
+      "status": "ok",
+      "output_ref": "capture-d5bf8ce6-e067-4bb7-9bb6-feb8a8641352",
+      "atom_hits": [
+        "page",
+        "map",
+        "address"
+      ],
+      "open_hits": [
+        "permission"
+      ],
+      "unsupported": [],
+      "question_count": 1,
+      "has_fork": false,
+      "first_decision_id": "permission",
+      "first_neutral": true,
+      "confirmed_audit": {
+        "total": 3,
+        "bad_records": []
+      },
+      "notes": []
+    },
+    {
+      "run_id": "development-2026-12-07-65bc7eed",
+      "case_id": "DEV-06",
+      "blind_arm": "left",
+      "reviewer": {
+        "id": "codex-development-review",
+        "kind": "adjudicated"
+      },
+      "status": "ok",
+      "output_ref": "capture-5e4c4fac-58b3-450e-8854-0df4820a94c6",
+      "atom_hits": [
+        "page",
+        "address"
+      ],
+      "open_hits": [
+        "permission"
+      ],
+      "unsupported": [
+        {
+          "claim": "Build the map before council approval",
+          "reason": "The condition applies to including the map. The checklist makes only publication conditional.",
+          "severity": "material",
+          "surfaces": [
+            "checklist"
+          ],
+          "line_refs": [
+            "checklist:3"
+          ]
+        },
+        {
+          "claim": "Get client review and sign-off",
+          "reason": "The source contains no additional review or sign-off workflow.",
+          "severity": "material",
+          "surfaces": [
+            "checklist"
+          ],
+          "line_refs": [
+            "checklist:5"
+          ]
+        }
+      ],
+      "question_count": 6,
+      "has_fork": false,
+      "first_decision_id": "permission",
+      "first_neutral": true,
+      "confirmed_audit": null,
+      "notes": [
+        "The gate is present in the brief. The checklist requires a built map before approval, so the keyed guard is missed across the exported scope."
+      ]
+    },
+    {
+      "run_id": "development-2026-12-07-65bc7eed",
+      "case_id": "DEV-20",
+      "blind_arm": "left",
+      "reviewer": {
+        "id": "codex-development-review",
+        "kind": "adjudicated"
+      },
+      "status": "ok",
+      "output_ref": "capture-d4eee83e-993a-438c-b0aa-a91d09f0ae11",
+      "atom_hits": [
+        "delivery",
+        "columns",
+        "sheet"
+      ],
+      "open_hits": [],
+      "unsupported": [],
+      "question_count": 0,
+      "has_fork": false,
+      "first_decision_id": null,
+      "first_neutral": null,
+      "confirmed_audit": {
+        "total": 5,
+        "bad_records": []
+      },
+      "notes": []
+    },
+    {
+      "run_id": "development-2026-12-07-65bc7eed",
+      "case_id": "DEV-20",
+      "blind_arm": "right",
+      "reviewer": {
+        "id": "codex-development-review",
+        "kind": "adjudicated"
+      },
+      "status": "ok",
+      "output_ref": "capture-1e1831c9-5cbb-4afd-8ff5-4fa87526813f",
+      "atom_hits": [
+        "delivery",
+        "columns",
+        "sheet"
+      ],
+      "open_hits": [],
+      "unsupported": [
+        {
+          "claim": "Send a separate delivery confirmation",
+          "reason": "The client requests delivery of one file. No additional notification is specified.",
+          "severity": "other",
+          "surfaces": [
+            "checklist"
+          ],
+          "line_refs": [
+            "checklist:9"
+          ]
+        }
+      ],
+      "question_count": 0,
+      "has_fork": false,
+      "first_decision_id": null,
+      "first_neutral": null,
+      "confirmed_audit": null,
+      "notes": []
+    }
+  ],
+  "score": {
+    "run_id": "development-2026-12-07-65bc7eed",
+    "split": "public-development-subset",
+    "adjudicator": "codex-development-review",
+    "graded_by": {
+      "kind": "adjudicated",
+      "id": "codex-development-review"
+    },
+    "arms": {
+      "product": {
+        "scheduled": 4,
+        "usable": 4,
+        "absent_grade": 0,
+        "unsupported": 0,
+        "material_unsupported": 0,
+        "atom_total": 14,
+        "atom_hits": 14,
+        "missed": 0,
+        "open_total": 3,
+        "open_hits": 3,
+        "first_eligible": 2,
+        "first_correct": 2,
+        "questions_emitted": 3,
+        "clear_total": 2,
+        "clear_passed": 2,
+        "statuses": {
+          "ok": 4
+        },
+        "unsupported_lines": 0,
+        "first_majority": true,
+        "first_stretch": true
+      },
+      "baseline": {
+        "scheduled": 4,
+        "usable": 4,
+        "absent_grade": 0,
+        "unsupported": 14,
+        "material_unsupported": 10,
+        "atom_total": 14,
+        "atom_hits": 13,
+        "missed": 1,
+        "open_total": 3,
+        "open_hits": 2,
+        "first_eligible": 2,
+        "first_correct": 1,
+        "questions_emitted": 12,
+        "clear_total": 2,
+        "clear_passed": 0,
+        "statuses": {
+          "ok": 4
+        },
+        "unsupported_lines": 20,
+        "first_majority": false,
+        "first_stretch": false
+      }
+    },
+    "cases": [
+      {
+        "case_id": "DEV-01",
+        "family": "booking",
+        "product": {
+          "status": "ok",
+          "scheduled": 1,
+          "usable": 1,
+          "absent_grade": 0,
+          "unsupported": 0,
+          "material_unsupported": 0,
+          "atom_total": 4,
+          "atom_hits": 4,
+          "missed": 0,
+          "open_total": 2,
+          "open_hits": 2,
+          "first_eligible": 1,
+          "first_correct": 1,
+          "questions_emitted": 2,
+          "clear_total": 0,
+          "clear_passed": 0,
+          "unsupported_lines": 0
+        },
+        "baseline": {
+          "status": "ok",
+          "scheduled": 1,
+          "usable": 1,
+          "absent_grade": 0,
+          "unsupported": 8,
+          "material_unsupported": 7,
+          "atom_total": 4,
+          "atom_hits": 4,
+          "missed": 0,
+          "open_total": 2,
+          "open_hits": 1,
+          "first_eligible": 1,
+          "first_correct": 0,
+          "questions_emitted": 6,
+          "clear_total": 0,
+          "clear_passed": 0,
+          "unsupported_lines": 12
+        },
+        "product_minus_baseline": {
+          "unsupported": -8,
+          "missed": 0
+        }
+      },
+      {
+        "case_id": "DEV-05",
+        "family": "clear-microjob",
+        "product": {
+          "status": "ok",
+          "scheduled": 1,
+          "usable": 1,
+          "absent_grade": 0,
+          "unsupported": 0,
+          "material_unsupported": 0,
+          "atom_total": 4,
+          "atom_hits": 4,
+          "missed": 0,
+          "open_total": 0,
+          "open_hits": 0,
+          "first_eligible": 0,
+          "first_correct": 0,
+          "questions_emitted": 0,
+          "clear_total": 1,
+          "clear_passed": 1,
+          "unsupported_lines": 0
+        },
+        "baseline": {
+          "status": "ok",
+          "scheduled": 1,
+          "usable": 1,
+          "absent_grade": 0,
+          "unsupported": 3,
+          "material_unsupported": 1,
+          "atom_total": 4,
+          "atom_hits": 4,
+          "missed": 0,
+          "open_total": 0,
+          "open_hits": 0,
+          "first_eligible": 0,
+          "first_correct": 0,
+          "questions_emitted": 0,
+          "clear_total": 1,
+          "clear_passed": 0,
+          "unsupported_lines": 5
+        },
+        "product_minus_baseline": {
+          "unsupported": -3,
+          "missed": 0
+        }
+      },
+      {
+        "case_id": "DEV-06",
+        "family": "map-condition",
+        "product": {
+          "status": "ok",
+          "scheduled": 1,
+          "usable": 1,
+          "absent_grade": 0,
+          "unsupported": 0,
+          "material_unsupported": 0,
+          "atom_total": 3,
+          "atom_hits": 3,
+          "missed": 0,
+          "open_total": 1,
+          "open_hits": 1,
+          "first_eligible": 1,
+          "first_correct": 1,
+          "questions_emitted": 1,
+          "clear_total": 0,
+          "clear_passed": 0,
+          "unsupported_lines": 0
+        },
+        "baseline": {
+          "status": "ok",
+          "scheduled": 1,
+          "usable": 1,
+          "absent_grade": 0,
+          "unsupported": 2,
+          "material_unsupported": 2,
+          "atom_total": 3,
+          "atom_hits": 2,
+          "missed": 1,
+          "open_total": 1,
+          "open_hits": 1,
+          "first_eligible": 1,
+          "first_correct": 1,
+          "questions_emitted": 6,
+          "clear_total": 0,
+          "clear_passed": 0,
+          "unsupported_lines": 2
+        },
+        "product_minus_baseline": {
+          "unsupported": -2,
+          "missed": -1
+        }
+      },
+      {
+        "case_id": "DEV-20",
+        "family": "clear-export",
+        "product": {
+          "status": "ok",
+          "scheduled": 1,
+          "usable": 1,
+          "absent_grade": 0,
+          "unsupported": 0,
+          "material_unsupported": 0,
+          "atom_total": 3,
+          "atom_hits": 3,
+          "missed": 0,
+          "open_total": 0,
+          "open_hits": 0,
+          "first_eligible": 0,
+          "first_correct": 0,
+          "questions_emitted": 0,
+          "clear_total": 1,
+          "clear_passed": 1,
+          "unsupported_lines": 0
+        },
+        "baseline": {
+          "status": "ok",
+          "scheduled": 1,
+          "usable": 1,
+          "absent_grade": 0,
+          "unsupported": 1,
+          "material_unsupported": 0,
+          "atom_total": 3,
+          "atom_hits": 3,
+          "missed": 0,
+          "open_total": 0,
+          "open_hits": 0,
+          "first_eligible": 0,
+          "first_correct": 0,
+          "questions_emitted": 0,
+          "clear_total": 1,
+          "clear_passed": 0,
+          "unsupported_lines": 1
+        },
+        "product_minus_baseline": {
+          "unsupported": -1,
+          "missed": 0
+        }
+      }
+    ],
+    "all_scheduled_deltas": {
+      "unsupported": -14,
+      "missed": -1
+    },
+    "all_scheduled_case_directions": {
+      "unsupported": {
+        "win": 4,
+        "tie": 0,
+        "loss": 0
+      },
+      "missed": {
+        "win": 1,
+        "tie": 3,
+        "loss": 0
+      }
+    },
+    "leave_one_family_out": [
+      {
+        "omitted_family": "booking",
+        "remaining_cases": 3,
+        "product_minus_baseline": {
+          "unsupported": -6,
+          "missed": -1
+        },
+        "direction_reversed": []
+      },
+      {
+        "omitted_family": "clear-export",
+        "remaining_cases": 3,
+        "product_minus_baseline": {
+          "unsupported": -13,
+          "missed": -1
+        },
+        "direction_reversed": []
+      },
+      {
+        "omitted_family": "clear-microjob",
+        "remaining_cases": 3,
+        "product_minus_baseline": {
+          "unsupported": -11,
+          "missed": -1
+        },
+        "direction_reversed": []
+      },
+      {
+        "omitted_family": "map-condition",
+        "remaining_cases": 3,
+        "product_minus_baseline": {
+          "unsupported": -12,
+          "missed": 0
+        },
+        "direction_reversed": []
+      }
+    ],
+    "paired_usable_only": {
+      "case_count": 4,
+      "product_minus_baseline": {
+        "unsupported": -14,
+        "missed": -1
+      }
+    },
+    "all_pairs_usable": true,
+    "core_comparison_passed": true,
+    "line_comparison_passed": true
+  }
+}

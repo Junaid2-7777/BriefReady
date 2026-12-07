@@ -1,0 +1,132 @@
+{
+  "origin": "organiser example",
+  "url": "https://briefready-pi-lyart.vercel.app",
+  "observedAt": "2026-12-07T06:57:29.090Z",
+  "body": {
+    "review": {
+      "source": {
+        "id": "6236272c-4d24-46c3-996c-314835441381",
+        "text": "Build a modern website quickly.",
+        "revision": 2,
+        "kind": "request"
+      },
+      "records": [
+        {
+          "id": "D1",
+          "type": "deliverable",
+          "statement": "Build a modern website.",
+          "status": "confirmed",
+          "commitment": "required",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "reason": "Located in the original request with the governing wording.",
+          "evidence": {
+            "sourceId": "6236272c-4d24-46c3-996c-314835441381",
+            "start": 0,
+            "end": 22,
+            "clauseStart": 0,
+            "clauseEnd": 31,
+            "quote": "Build a modern website",
+            "reason": "Located in the original request with the governing wording."
+          },
+          "decision": null
+        },
+        {
+          "id": "C1",
+          "type": "constraint",
+          "statement": "modern website",
+          "status": "unclear",
+          "commitment": "undecided",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": "style.modern",
+          "reason": "The surrounding words leave this decision open.",
+          "evidence": {
+            "sourceId": "6236272c-4d24-46c3-996c-314835441381",
+            "start": 8,
+            "end": 22,
+            "clauseStart": 0,
+            "clauseEnd": 31,
+            "quote": "modern website",
+            "reason": "The surrounding words leave this decision open."
+          },
+          "decision": {
+            "question": "What should a modern look mean for this project?",
+            "affects": [
+              "D1"
+            ],
+            "alternatives": [],
+            "excludedAlternatives": []
+          }
+        },
+        {
+          "id": "C2",
+          "type": "constraint",
+          "statement": "quickly",
+          "status": "unclear",
+          "commitment": "undecided",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": "schedule.speed",
+          "reason": "The surrounding words leave this decision open.",
+          "evidence": {
+            "sourceId": "6236272c-4d24-46c3-996c-314835441381",
+            "start": 23,
+            "end": 30,
+            "clauseStart": 0,
+            "clauseEnd": 31,
+            "quote": "quickly",
+            "reason": "The surrounding words leave this decision open."
+          },
+          "decision": {
+            "question": "What is the target delivery deadline?",
+            "affects": [],
+            "alternatives": [],
+            "excludedAlternatives": []
+          }
+        },
+        {
+          "id": "M1",
+          "type": "date",
+          "statement": "Target launch date",
+          "status": "missing",
+          "commitment": "missing",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": "schedule.launch",
+          "reason": "The timing affects the delivery plan.",
+          "evidence": null,
+          "decision": {
+            "question": "What is the target launch date?",
+            "affects": [],
+            "alternatives": [],
+            "excludedAlternatives": []
+          }
+        }
+      ]
+    },
+    "meta": {
+      "provider": "Adaption",
+      "model": "glm-5.3-flash",
+      "extractor": "briefready-r2-v2",
+      "durationMs": 2078,
+      "sourceCodeUnits": 31,
+      "usage": {
+        "promptTokens": 1053,
+        "completionTokens": 335,
+        "cachedTokens": 0,
+        "reasoningTokens": 0
+      }
+    }
+  },
+  "latencyMs": 2406
+}

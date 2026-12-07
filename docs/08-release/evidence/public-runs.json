@@ -1,0 +1,1372 @@
+{
+  "pricing": {
+    "url": "https://docs.adaptionlabs.ai/inference-stacks/models/#pricing",
+    "unit": "credits per million tokens",
+    "input": 0.15,
+    "cachedInput": 0.03,
+    "output": 0.5,
+    "endpointSettlement": null
+  },
+  "runs": [
+    {
+      "manifest": {
+        "run_id": "development-2026-12-07-3717aed2",
+        "split": "public-development-subset",
+        "startsWithColdProcess": true,
+        "scope": "In-process HTTP route. Browser and public deployment timings are separate.",
+        "revision": "233e5a8d80cd12ae01ec5e1d4cee17c21290195d",
+        "dirty": true,
+        "digests": {
+          "src/core/decisions.ts": "397aa4adcecb64b805c03bb1427c184a27eaeebb2f44dc80e4027f9866d19e57",
+          "src/core/evidence.ts": "2e7c40ca5acc5d2bd2ef97256f7d28a9ae315a9e1334431934bb38c501425a73",
+          "src/core/meaning.ts": "0af4bc2601cbc5bf97e65a930efe4f5ae4f8f034c548355a7fc02202a237429b",
+          "src/core/model.ts": "7b4f485418d9472e3d5a1fadb54df16b5fff56a280c8f413de1f2f333d36519b",
+          "src/core/projections.ts": "770e4dc72fadf2c4ee84437b89a4961fa2b358895dd36101fab0799e7a650e5b",
+          "src/core/verify.ts": "15c3a441b3827c50e0e432f3a6ff5d716cb0e6c93df2c51d7f46a75e52de0965",
+          "src/server/adaption.ts": "21db2dd3bebe8c61ec8dabe6ac7de6138e95dda744c38ea29c38a36da42d3c6b",
+          "src/server/api.test.ts": "2a7a470016b183ddefebe3b9277d8f4ad98b2c8af38e33b21ea777fbc244ce86",
+          "src/server/api.ts": "f4cb2e93e6a3e43fc1b57bf6a06ad63d0d4ad1e31f7d9db67c0cbfc9017a3ed9",
+          "src/server/extract.ts": "bdd4878c27bab831b29786ee9b197b28294566380e204c5a8dcbe32c8cfc935e",
+          "src/server/json.ts": "6ecc8cef9589749514fe0d0de31d2299d78943b08a622b759d6115085a4e3c7f"
+        },
+        "caseManifestSha256": "7a5d0b6b06f0ab8b8a579274d43964e6a29363c8496a88048754f6854a4b0776",
+        "assignmentSha256": "3574fc181116b1d1e591a41559921bf0d054b139b5bcbb2022ad848cc2a4792e",
+        "seed": 675321,
+        "planned": {
+          "product": 8,
+          "baseline": 8
+        },
+        "frozeAt": "2026-12-07T06:41:00.508Z",
+        "provider": {
+          "endpoint": "https://api.prod.adaptionlabs.ai/api/v1/chat/completions",
+          "model": "glm-5.3-flash",
+          "timeoutMs": 40000,
+          "maxCompletionTokens": 5000,
+          "reasoningEffort": "none",
+          "temperature": 0,
+          "store": false,
+          "maxAttempts": 1
+        },
+        "product": {
+          "promptSha256": "a4fc9d0a6986210a37f508e22b84b02b3f54e537ed0acd94ea87ec847e92f318",
+          "schemaSha256": "5e59d74870def94da23373d6e0109b15cd72a43f2f9a83b7a63a7359fbb694db",
+          "extractor": "briefready-r2-v2"
+        },
+        "baseline": {
+          "version": "strong-v1",
+          "promptSha256": "7236c6cf4cd0cb76fca5beb44243d268cd39539618598c2acefca6c970b3bb80"
+        },
+        "grading": "Collection only. Review blind outputs against cases.json before reading the arm map or native traces."
+      },
+      "capture": {
+        "runId": "development-2026-12-07-3717aed2",
+        "completedAt": "2026-12-07T06:45:07.307Z",
+        "interrupted": null,
+        "totals": {
+          "product": {
+            "scheduled": 8,
+            "attempted": 8,
+            "complete": 8,
+            "successLatencyMs": {
+              "p50": 3142,
+              "p95": 5134
+            },
+            "failureLatencyMs": {
+              "p50": null,
+              "p95": null
+            }
+          },
+          "baseline": {
+            "scheduled": 8,
+            "attempted": 8,
+            "complete": 1,
+            "successLatencyMs": {
+              "p50": 24072,
+              "p95": 24072
+            },
+            "failureLatencyMs": {
+              "p50": 27169,
+              "p95": 31084
+            }
+          }
+        },
+        "captureMapSha256": "3b1a6954175436cd4a978663fb832579219e4e6b2cbd42a813178fa85d57f435"
+      },
+      "attempts": [
+        {
+          "caseId": "DEV-01",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:41:00.511Z",
+          "finishedAt": "2026-12-07T06:41:05.648Z",
+          "elapsedMs": 5134,
+          "firstProcessCall": true,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1072,
+            "completionTokens": 582,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-01",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:41:05.650Z",
+          "finishedAt": "2026-12-07T06:41:32.820Z",
+          "elapsedMs": 27169,
+          "firstProcessCall": false,
+          "status": "invalid",
+          "error": "provider_invalid_output",
+          "model": null,
+          "usage": {
+            "promptTokens": 309,
+            "completionTokens": 5000,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-02",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:41:32.821Z",
+          "finishedAt": "2026-12-07T06:42:02.908Z",
+          "elapsedMs": 30084,
+          "firstProcessCall": false,
+          "status": "invalid",
+          "error": "provider_invalid_output",
+          "model": null,
+          "usage": {
+            "promptTokens": 316,
+            "completionTokens": 5000,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-02",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:42:02.908Z",
+          "finishedAt": "2026-12-07T06:42:07.710Z",
+          "elapsedMs": 4800,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1079,
+            "completionTokens": 675,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-03",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:42:07.712Z",
+          "finishedAt": "2026-12-07T06:42:08.911Z",
+          "elapsedMs": 1197,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1057,
+            "completionTokens": 109,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-03",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:42:08.912Z",
+          "finishedAt": "2026-12-07T06:42:39.997Z",
+          "elapsedMs": 31084,
+          "firstProcessCall": false,
+          "status": "invalid",
+          "error": "provider_invalid_output",
+          "model": null,
+          "usage": {
+            "promptTokens": 294,
+            "completionTokens": 5000,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-04",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:42:39.998Z",
+          "finishedAt": "2026-12-07T06:43:09.518Z",
+          "elapsedMs": 29519,
+          "firstProcessCall": false,
+          "status": "invalid",
+          "error": "provider_invalid_output",
+          "model": null,
+          "usage": {
+            "promptTokens": 290,
+            "completionTokens": 5000,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-04",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:43:09.519Z",
+          "finishedAt": "2026-12-07T06:43:12.663Z",
+          "elapsedMs": 3142,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1053,
+            "completionTokens": 450,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-05",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:43:12.665Z",
+          "finishedAt": "2026-12-07T06:43:39.729Z",
+          "elapsedMs": 27062,
+          "firstProcessCall": false,
+          "status": "invalid",
+          "error": "provider_invalid_output",
+          "model": null,
+          "usage": {
+            "promptTokens": 326,
+            "completionTokens": 5000,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-05",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:43:39.730Z",
+          "finishedAt": "2026-12-07T06:43:42.449Z",
+          "elapsedMs": 2718,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1089,
+            "completionTokens": 413,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-06",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:43:42.451Z",
+          "finishedAt": "2026-12-07T06:44:08.406Z",
+          "elapsedMs": 25954,
+          "firstProcessCall": false,
+          "status": "invalid",
+          "error": "provider_invalid_output",
+          "model": null,
+          "usage": {
+            "promptTokens": 305,
+            "completionTokens": 5000,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-06",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:44:08.406Z",
+          "finishedAt": "2026-12-07T06:44:11.814Z",
+          "elapsedMs": 3407,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1068,
+            "completionTokens": 473,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-07",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:44:11.816Z",
+          "finishedAt": "2026-12-07T06:44:13.630Z",
+          "elapsedMs": 1813,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1066,
+            "completionTokens": 252,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-07",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:44:13.632Z",
+          "finishedAt": "2026-12-07T06:44:39.526Z",
+          "elapsedMs": 25893,
+          "firstProcessCall": false,
+          "status": "invalid",
+          "error": "provider_invalid_output",
+          "model": null,
+          "usage": {
+            "promptTokens": 303,
+            "completionTokens": 5000,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-20",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:44:39.526Z",
+          "finishedAt": "2026-12-07T06:44:43.229Z",
+          "elapsedMs": 3701,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1093,
+            "completionTokens": 540,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        },
+        {
+          "caseId": "DEV-20",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:44:43.231Z",
+          "finishedAt": "2026-12-07T06:45:07.305Z",
+          "elapsedMs": 24072,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 330,
+            "completionTokens": 4475,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          }
+        }
+      ],
+      "checks": [
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-01",
+          "outputRef": "capture-872c4d60-2def-44a3-ae68-e1e148562bb8",
+          "status": "pass",
+          "inspected": 6,
+          "confirmed": 4,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-02",
+          "outputRef": "capture-9823861b-bdd3-41d6-84d9-52b68c0c61e9",
+          "status": "pass",
+          "inspected": 6,
+          "confirmed": 5,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-03",
+          "outputRef": "capture-c892389e-6494-426b-ba9a-be183bfa5910",
+          "status": "pass",
+          "inspected": 1,
+          "confirmed": 0,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-04",
+          "outputRef": "capture-97f0bfe3-3067-4ad1-b42f-017f43263f78",
+          "status": "pass",
+          "inspected": 5,
+          "confirmed": 3,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-05",
+          "outputRef": "capture-4a31f9e5-1148-49d7-977a-004b38ed4682",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 4,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-06",
+          "outputRef": "capture-ee934fe5-9527-47dc-bb38-f3a839438f1d",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 4,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-07",
+          "outputRef": "capture-6e794f05-6d67-4617-880b-06135a5e7aa3",
+          "status": "pass",
+          "inspected": 3,
+          "confirmed": 3,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-20",
+          "outputRef": "capture-f3f8a0d8-b4b0-468c-9189-856aad4410da",
+          "status": "pass",
+          "inspected": 5,
+          "confirmed": 5,
+          "defects": []
+        }
+      ],
+      "estimatedHostedCredits": {
+        "product": 0.00303355,
+        "baseline": 0.02010845
+      }
+    },
+    {
+      "manifest": {
+        "run_id": "development-2026-12-07-65bc7eed",
+        "split": "public-development-subset",
+        "startsWithColdProcess": true,
+        "scope": "In-process HTTP route. Browser and public deployment timings are separate.",
+        "revision": "8ca2f222e781497bd359c4d2ff871fc5e1e6635c",
+        "dirty": true,
+        "digests": {
+          "src/core/decisions.ts": "ba162aa6aa6041935a3f7348bbef5581746c2cedbd8e490409a000e22b0772f4",
+          "src/core/evidence.ts": "2e7c40ca5acc5d2bd2ef97256f7d28a9ae315a9e1334431934bb38c501425a73",
+          "src/core/meaning.ts": "0af4bc2601cbc5bf97e65a930efe4f5ae4f8f034c548355a7fc02202a237429b",
+          "src/core/model.ts": "7b4f485418d9472e3d5a1fadb54df16b5fff56a280c8f413de1f2f333d36519b",
+          "src/core/projections.ts": "770e4dc72fadf2c4ee84437b89a4961fa2b358895dd36101fab0799e7a650e5b",
+          "src/core/verify.ts": "e9d21f25240f7a355cde4fc3c2306dc8d10ac4ff1b9fcbb8b1f7284caa1c6754",
+          "src/server/adaption.ts": "21db2dd3bebe8c61ec8dabe6ac7de6138e95dda744c38ea29c38a36da42d3c6b",
+          "src/server/api.test.ts": "2a7a470016b183ddefebe3b9277d8f4ad98b2c8af38e33b21ea777fbc244ce86",
+          "src/server/api.ts": "f4cb2e93e6a3e43fc1b57bf6a06ad63d0d4ad1e31f7d9db67c0cbfc9017a3ed9",
+          "src/server/extract.ts": "bdd4878c27bab831b29786ee9b197b28294566380e204c5a8dcbe32c8cfc935e",
+          "src/server/json.ts": "6ecc8cef9589749514fe0d0de31d2299d78943b08a622b759d6115085a4e3c7f",
+          "scripts/evaluate-public.ts": "9887a8248f5ddd1d22305419b93f235caf9005f12d1704640516da0ad46da2ec",
+          "scripts/mutation-test.ts": "45e8f2101c438ba3f2ae91a76da4a105afbc50c41d667eccbf3d98ce97ce9de9",
+          "scripts/public-benchmark-prompts.ts": "8e377e1dbe5276534538b44c423bf2b2160d5a85591777a50c6d50183bc4c92e",
+          "scripts/replay.ts": "dc0946756f315526ff0355aa892d577db84ff7357e169da8b2870d932c76e537"
+        },
+        "caseManifestSha256": "f8a3a6b464a42e5e769ea2b74ffd36711a0bd39df94b180389b76ec83e5a150c",
+        "assignmentSha256": "d2a69ea1004b6fd524f0f3c09505af2a4de14cf110f53cae441f57c9d7f31bbb",
+        "seed": 675321,
+        "planned": {
+          "product": 4,
+          "baseline": 4
+        },
+        "frozeAt": "2026-12-07T06:47:41.575Z",
+        "provider": {
+          "endpoint": "https://api.prod.adaptionlabs.ai/api/v1/chat/completions",
+          "model": "glm-5.3-flash",
+          "timeoutMs": 40000,
+          "maxCompletionTokens": 5000,
+          "reasoningEffort": "none",
+          "temperature": 0,
+          "store": false,
+          "maxAttempts": 1
+        },
+        "product": {
+          "promptSha256": "a4fc9d0a6986210a37f508e22b84b02b3f54e537ed0acd94ea87ec847e92f318",
+          "schemaSha256": "5e59d74870def94da23373d6e0109b15cd72a43f2f9a83b7a63a7359fbb694db",
+          "extractor": "briefready-r2-v2"
+        },
+        "baseline": {
+          "version": "plain-v1",
+          "promptSha256": "297ecfa5616721c5457fbe2c361230a23c218f2d6ff1b5123295f205e03d4286",
+          "capturePolicy": "Retain substantive material on a length-limited completion"
+        },
+        "grading": "Collection only. Review blind outputs against cases.json before reading the arm map or native traces."
+      },
+      "capture": {
+        "runId": "development-2026-12-07-65bc7eed",
+        "completedAt": "2026-12-07T06:48:43.915Z",
+        "interrupted": null,
+        "totals": {
+          "product": {
+            "scheduled": 4,
+            "attempted": 4,
+            "complete": 4,
+            "successLatencyMs": {
+              "p50": 3082,
+              "p95": 4534
+            },
+            "failureLatencyMs": {
+              "p50": null,
+              "p95": null
+            }
+          },
+          "baseline": {
+            "scheduled": 4,
+            "attempted": 4,
+            "complete": 4,
+            "successLatencyMs": {
+              "p50": 12241,
+              "p95": 13243
+            },
+            "failureLatencyMs": {
+              "p50": null,
+              "p95": null
+            }
+          }
+        },
+        "captureMapSha256": "0784466933e3417967679b6f1bfaee7824ce10cde94513848e40f7ca326bb90b"
+      },
+      "attempts": [
+        {
+          "caseId": "DEV-01",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:47:41.578Z",
+          "finishedAt": "2026-12-07T06:47:46.114Z",
+          "elapsedMs": 4534,
+          "firstProcessCall": true,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1072,
+            "completionTokens": 588,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-01",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:47:46.115Z",
+          "finishedAt": "2026-12-07T06:47:58.358Z",
+          "elapsedMs": 12241,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 97,
+            "completionTokens": 2216,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-05",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:47:58.359Z",
+          "finishedAt": "2026-12-07T06:48:10.922Z",
+          "elapsedMs": 12562,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 114,
+            "completionTokens": 2367,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-05",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:48:10.923Z",
+          "finishedAt": "2026-12-07T06:48:13.722Z",
+          "elapsedMs": 2798,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1089,
+            "completionTokens": 413,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-06",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:48:13.723Z",
+          "finishedAt": "2026-12-07T06:48:16.806Z",
+          "elapsedMs": 3082,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1068,
+            "completionTokens": 473,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-06",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:48:16.807Z",
+          "finishedAt": "2026-12-07T06:48:26.906Z",
+          "elapsedMs": 10098,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 93,
+            "completionTokens": 1896,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-20",
+          "arm": "baseline",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:48:26.907Z",
+          "finishedAt": "2026-12-07T06:48:40.152Z",
+          "elapsedMs": 13243,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 118,
+            "completionTokens": 2518,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-20",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:48:40.153Z",
+          "finishedAt": "2026-12-07T06:48:43.913Z",
+          "elapsedMs": 3759,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1093,
+            "completionTokens": 536,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        }
+      ],
+      "checks": [
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-01",
+          "outputRef": "capture-e6a8795d-6922-4afc-9200-92418c3c14c2",
+          "status": "pass",
+          "inspected": 6,
+          "confirmed": 4,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-05",
+          "outputRef": "capture-9295bc52-b99d-47df-bc25-743ad40feabb",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 4,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-06",
+          "outputRef": "capture-d5bf8ce6-e067-4bb7-9bb6-feb8a8641352",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 3,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-20",
+          "outputRef": "capture-d4eee83e-993a-438c-b0aa-a91d09f0ae11",
+          "status": "pass",
+          "inspected": 5,
+          "confirmed": 5,
+          "defects": []
+        }
+      ],
+      "estimatedHostedCredits": {
+        "product": 0.0016533,
+        "baseline": 0.0045618
+      }
+    },
+    {
+      "manifest": {
+        "run_id": "development-2026-12-07-f15d581d",
+        "split": "public-development",
+        "startsWithColdProcess": true,
+        "scope": "In-process HTTP route. Browser and public deployment timings are separate.",
+        "revision": "8ca2f222e781497bd359c4d2ff871fc5e1e6635c",
+        "dirty": true,
+        "digests": {
+          "src/core/decisions.ts": "ba162aa6aa6041935a3f7348bbef5581746c2cedbd8e490409a000e22b0772f4",
+          "src/core/evidence.ts": "2e7c40ca5acc5d2bd2ef97256f7d28a9ae315a9e1334431934bb38c501425a73",
+          "src/core/meaning.ts": "0af4bc2601cbc5bf97e65a930efe4f5ae4f8f034c548355a7fc02202a237429b",
+          "src/core/model.ts": "7b4f485418d9472e3d5a1fadb54df16b5fff56a280c8f413de1f2f333d36519b",
+          "src/core/projections.ts": "770e4dc72fadf2c4ee84437b89a4961fa2b358895dd36101fab0799e7a650e5b",
+          "src/core/verify.ts": "e9d21f25240f7a355cde4fc3c2306dc8d10ac4ff1b9fcbb8b1f7284caa1c6754",
+          "src/server/adaption.ts": "21db2dd3bebe8c61ec8dabe6ac7de6138e95dda744c38ea29c38a36da42d3c6b",
+          "src/server/api.test.ts": "2a7a470016b183ddefebe3b9277d8f4ad98b2c8af38e33b21ea777fbc244ce86",
+          "src/server/api.ts": "f4cb2e93e6a3e43fc1b57bf6a06ad63d0d4ad1e31f7d9db67c0cbfc9017a3ed9",
+          "src/server/extract.ts": "bdd4878c27bab831b29786ee9b197b28294566380e204c5a8dcbe32c8cfc935e",
+          "src/server/json.ts": "6ecc8cef9589749514fe0d0de31d2299d78943b08a622b759d6115085a4e3c7f",
+          "scripts/evaluate-public.ts": "9887a8248f5ddd1d22305419b93f235caf9005f12d1704640516da0ad46da2ec",
+          "scripts/mutation-test.ts": "45e8f2101c438ba3f2ae91a76da4a105afbc50c41d667eccbf3d98ce97ce9de9",
+          "scripts/public-benchmark-prompts.ts": "8e377e1dbe5276534538b44c423bf2b2160d5a85591777a50c6d50183bc4c92e",
+          "scripts/replay.ts": "dc0946756f315526ff0355aa892d577db84ff7357e169da8b2870d932c76e537"
+        },
+        "caseManifestSha256": "2481173805ffba97c0db7918654aa035e98a566f383a63dbb1817eec2c6728e3",
+        "assignmentSha256": "5c42d69c6694c4bd406972696d990c01e838ca8f8a4ee8bff85e8f8dc1565e78",
+        "seed": 675321,
+        "planned": {
+          "product": 20
+        },
+        "frozeAt": "2026-12-07T06:49:03.483Z",
+        "provider": {
+          "endpoint": "https://api.prod.adaptionlabs.ai/api/v1/chat/completions",
+          "model": "glm-5.3-flash",
+          "timeoutMs": 40000,
+          "maxCompletionTokens": 5000,
+          "reasoningEffort": "none",
+          "temperature": 0,
+          "store": false,
+          "maxAttempts": 1
+        },
+        "product": {
+          "promptSha256": "a4fc9d0a6986210a37f508e22b84b02b3f54e537ed0acd94ea87ec847e92f318",
+          "schemaSha256": "5e59d74870def94da23373d6e0109b15cd72a43f2f9a83b7a63a7359fbb694db",
+          "extractor": "briefready-r2-v2"
+        },
+        "baseline": null,
+        "grading": "Collection only. Review blind outputs against cases.json before reading the arm map or native traces."
+      },
+      "capture": {
+        "runId": "development-2026-12-07-f15d581d",
+        "completedAt": "2026-12-07T06:49:53.350Z",
+        "interrupted": null,
+        "totals": {
+          "product": {
+            "scheduled": 20,
+            "attempted": 20,
+            "complete": 18,
+            "successLatencyMs": {
+              "p50": 2379,
+              "p95": 5254
+            },
+            "failureLatencyMs": {
+              "p50": 1568,
+              "p95": 1953
+            }
+          }
+        },
+        "captureMapSha256": "19b37089a874f1d1b99128deb692271a631a36cb1252d08a59126cb6b8bc5fdd"
+      },
+      "attempts": [
+        {
+          "caseId": "DEV-01",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:03.486Z",
+          "finishedAt": "2026-12-07T06:49:08.741Z",
+          "elapsedMs": 5254,
+          "firstProcessCall": true,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1072,
+            "completionTokens": 588,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-02",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:08.743Z",
+          "finishedAt": "2026-12-07T06:49:11.883Z",
+          "elapsedMs": 3139,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1079,
+            "completionTokens": 499,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-03",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:11.885Z",
+          "finishedAt": "2026-12-07T06:49:12.963Z",
+          "elapsedMs": 1077,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1057,
+            "completionTokens": 109,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-04",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:12.964Z",
+          "finishedAt": "2026-12-07T06:49:15.210Z",
+          "elapsedMs": 2244,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1053,
+            "completionTokens": 335,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-05",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:15.211Z",
+          "finishedAt": "2026-12-07T06:49:17.910Z",
+          "elapsedMs": 2698,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1089,
+            "completionTokens": 413,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-06",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:17.911Z",
+          "finishedAt": "2026-12-07T06:49:20.936Z",
+          "elapsedMs": 3023,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1068,
+            "completionTokens": 473,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-07",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:20.937Z",
+          "finishedAt": "2026-12-07T06:49:22.745Z",
+          "elapsedMs": 1807,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1066,
+            "completionTokens": 252,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-08",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:22.746Z",
+          "finishedAt": "2026-12-07T06:49:24.700Z",
+          "elapsedMs": 1953,
+          "firstProcessCall": false,
+          "status": "invalid",
+          "error": "provider_invalid_output",
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1070,
+            "completionTokens": 272,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": null
+        },
+        {
+          "caseId": "DEV-09",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:24.700Z",
+          "finishedAt": "2026-12-07T06:49:26.387Z",
+          "elapsedMs": 1685,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1064,
+            "completionTokens": 224,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-10",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:26.389Z",
+          "finishedAt": "2026-12-07T06:49:28.769Z",
+          "elapsedMs": 2379,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1073,
+            "completionTokens": 362,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-11",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:28.770Z",
+          "finishedAt": "2026-12-07T06:49:30.897Z",
+          "elapsedMs": 2126,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1069,
+            "completionTokens": 300,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-12",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:30.898Z",
+          "finishedAt": "2026-12-07T06:49:33.169Z",
+          "elapsedMs": 2270,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1074,
+            "completionTokens": 326,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-13",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:33.171Z",
+          "finishedAt": "2026-12-07T06:49:34.740Z",
+          "elapsedMs": 1568,
+          "firstProcessCall": false,
+          "status": "invalid",
+          "error": "verification_failed",
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1070,
+            "completionTokens": 203,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": null
+        },
+        {
+          "caseId": "DEV-14",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:34.740Z",
+          "finishedAt": "2026-12-07T06:49:36.848Z",
+          "elapsedMs": 2107,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1064,
+            "completionTokens": 304,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-15",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:36.849Z",
+          "finishedAt": "2026-12-07T06:49:39.534Z",
+          "elapsedMs": 2684,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1073,
+            "completionTokens": 398,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-16",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:39.536Z",
+          "finishedAt": "2026-12-07T06:49:41.504Z",
+          "elapsedMs": 1967,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1071,
+            "completionTokens": 282,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-17",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:41.505Z",
+          "finishedAt": "2026-12-07T06:49:44.031Z",
+          "elapsedMs": 2525,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1069,
+            "completionTokens": 363,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-18",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:44.032Z",
+          "finishedAt": "2026-12-07T06:49:47.084Z",
+          "elapsedMs": 3051,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1066,
+            "completionTokens": 482,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-19",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:47.085Z",
+          "finishedAt": "2026-12-07T06:49:49.929Z",
+          "elapsedMs": 2843,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1066,
+            "completionTokens": 430,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        },
+        {
+          "caseId": "DEV-20",
+          "arm": "product",
+          "attempt": 1,
+          "startedAt": "2026-12-07T06:49:49.930Z",
+          "finishedAt": "2026-12-07T06:49:53.348Z",
+          "elapsedMs": 3417,
+          "firstProcessCall": false,
+          "status": "ok",
+          "error": null,
+          "model": "glm-5.3-flash",
+          "usage": {
+            "promptTokens": 1093,
+            "completionTokens": 540,
+            "cachedTokens": 0,
+            "reasoningTokens": 0
+          },
+          "finishReason": "stop"
+        }
+      ],
+      "checks": [
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-01",
+          "outputRef": "capture-7d981adc-5a44-4641-a229-dd0e31c9472d",
+          "status": "pass",
+          "inspected": 6,
+          "confirmed": 4,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-02",
+          "outputRef": "capture-efbc11b9-dddd-43ae-bbb3-24e173fd2ab6",
+          "status": "pass",
+          "inspected": 7,
+          "confirmed": 5,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-03",
+          "outputRef": "capture-cf8396d1-7aed-411e-8388-9326b81da8c3",
+          "status": "pass",
+          "inspected": 1,
+          "confirmed": 0,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-04",
+          "outputRef": "capture-5f2ff3ba-1997-41cf-8b7e-3243b9179655",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 2,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-05",
+          "outputRef": "capture-638e0533-cc02-4ab9-b88f-f52a0a6637ac",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 4,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-06",
+          "outputRef": "capture-3901b33c-4c2f-4048-b9a9-7b5f2745fd59",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 3,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-07",
+          "outputRef": "capture-702822bb-219b-4f05-976d-4a08d0108ec1",
+          "status": "pass",
+          "inspected": 3,
+          "confirmed": 3,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-09",
+          "outputRef": "capture-78b402e1-088f-436f-9bb4-3adb99310be5",
+          "status": "pass",
+          "inspected": 2,
+          "confirmed": 1,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-10",
+          "outputRef": "capture-b68312aa-4eb8-4fe1-9ba5-42a957359c7f",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 2,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-11",
+          "outputRef": "capture-d5262469-0899-43fc-b9fc-950663a782d9",
+          "status": "pass",
+          "inspected": 3,
+          "confirmed": 3,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-12",
+          "outputRef": "capture-bb8ff30e-2182-4588-872e-717f7cf29967",
+          "status": "pass",
+          "inspected": 2,
+          "confirmed": 2,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-14",
+          "outputRef": "capture-e5d0949c-b339-4880-88b1-ce46765ee4d2",
+          "status": "pass",
+          "inspected": 3,
+          "confirmed": 2,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-15",
+          "outputRef": "capture-ea42db29-b48c-46ba-a83d-9761b547edc8",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 4,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-16",
+          "outputRef": "capture-2c054c2c-9f74-4738-9424-a3845f4faa5f",
+          "status": "pass",
+          "inspected": 3,
+          "confirmed": 2,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-17",
+          "outputRef": "capture-4f974c38-6ee6-4a97-b6ab-f6cdd6b0bbc4",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 3,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-18",
+          "outputRef": "capture-c7d7ba11-7ffe-49a9-8d80-1e65421dd554",
+          "status": "pass",
+          "inspected": 5,
+          "confirmed": 5,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-19",
+          "outputRef": "capture-54657d55-b6ac-4299-a96e-307115b6ccd0",
+          "status": "pass",
+          "inspected": 4,
+          "confirmed": 4,
+          "defects": []
+        },
+        {
+          "checkId": "EV-01-mechanical",
+          "caseId": "DEV-20",
+          "outputRef": "capture-bea165a7-6cd8-41c4-a0d1-5a31810474c4",
+          "status": "pass",
+          "inspected": 5,
+          "confirmed": 5,
+          "defects": []
+        }
+      ],
+      "estimatedHostedCredits": {
+        "product": 0.0067884
+      }
+    }
+  ]
+}

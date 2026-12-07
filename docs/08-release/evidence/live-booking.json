@@ -1,0 +1,404 @@
+{
+  "origin": "synthetic public demonstration",
+  "url": "https://briefready-pi-lyart.vercel.app",
+  "observedAt": "2026-12-07T06:57:26.264Z",
+  "health": {
+    "status": "ready",
+    "provider": "Adaption",
+    "model": "glm-5.3-flash",
+    "configuration": "briefready-r2-v2"
+  },
+  "first": {
+    "body": {
+      "review": {
+        "source": {
+          "id": "a2513aed-93cd-418f-977c-025d583d2be9",
+          "text": "Let customers book a class online. Each class has 12 places. We’ll supply the photos. No payments at launch.",
+          "revision": 2,
+          "kind": "request"
+        },
+        "records": [
+          {
+            "id": "booking",
+            "type": "feature",
+            "statement": "Customers can book a class online.",
+            "status": "confirmed",
+            "commitment": "required",
+            "actor": "customer",
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": null,
+            "reason": "Located in the original request with the governing wording.",
+            "evidence": {
+              "sourceId": "a2513aed-93cd-418f-977c-025d583d2be9",
+              "start": 0,
+              "end": 34,
+              "clauseStart": 0,
+              "clauseEnd": 34,
+              "quote": "Let customers book a class online.",
+              "reason": "Located in the original request with the governing wording."
+            },
+            "decision": null
+          },
+          {
+            "id": "capacity",
+            "type": "constraint",
+            "statement": "Each class has 12 places.",
+            "status": "confirmed",
+            "commitment": "required",
+            "actor": null,
+            "quantity": "12",
+            "phase": null,
+            "guard": null,
+            "field": null,
+            "reason": "Located in the original request with the governing wording.",
+            "evidence": {
+              "sourceId": "a2513aed-93cd-418f-977c-025d583d2be9",
+              "start": 35,
+              "end": 60,
+              "clauseStart": 35,
+              "clauseEnd": 60,
+              "quote": "Each class has 12 places.",
+              "reason": "Located in the original request with the governing wording."
+            },
+            "decision": null
+          },
+          {
+            "id": "photos",
+            "type": "responsibility",
+            "statement": "The client will supply the photos.",
+            "status": "confirmed",
+            "commitment": "required",
+            "actor": "client",
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": null,
+            "reason": "Located in the original request with the governing wording.",
+            "evidence": {
+              "sourceId": "a2513aed-93cd-418f-977c-025d583d2be9",
+              "start": 61,
+              "end": 85,
+              "clauseStart": 61,
+              "clauseEnd": 85,
+              "quote": "We’ll supply the photos.",
+              "reason": "Located in the original request with the governing wording."
+            },
+            "decision": null
+          },
+          {
+            "id": "payments",
+            "type": "exclusion",
+            "statement": "No payments at launch.",
+            "status": "confirmed",
+            "commitment": "excluded",
+            "actor": null,
+            "quantity": null,
+            "phase": "launch",
+            "guard": null,
+            "field": null,
+            "reason": "The request rules this out within the scope shown.",
+            "evidence": {
+              "sourceId": "a2513aed-93cd-418f-977c-025d583d2be9",
+              "start": 86,
+              "end": 108,
+              "clauseStart": 86,
+              "clauseEnd": 108,
+              "quote": "No payments at launch.",
+              "reason": "The request rules this out within the scope shown."
+            },
+            "decision": null
+          },
+          {
+            "id": "post_book",
+            "type": "workflow",
+            "statement": "What happens after a customer presses Book is unclear.",
+            "status": "unclear",
+            "commitment": "undecided",
+            "actor": "customer",
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": "confirmation.workflow",
+            "reason": "The quoted wording leaves the exact scope open.",
+            "evidence": {
+              "sourceId": "a2513aed-93cd-418f-977c-025d583d2be9",
+              "start": 0,
+              "end": 34,
+              "clauseStart": 0,
+              "clauseEnd": 34,
+              "quote": "Let customers book a class online.",
+              "reason": "The quoted wording leaves the exact scope open."
+            },
+            "decision": {
+              "question": "What should happen immediately after someone presses Book?",
+              "affects": [
+                "booking"
+              ],
+              "alternatives": [
+                {
+                  "title": "Instant confirmation",
+                  "description": "The system reserves a place immediately when the customer presses Book.",
+                  "effects": [
+                    {
+                      "field": "confirmation.actor",
+                      "value": "system"
+                    },
+                    {
+                      "field": "confirmation.timing",
+                      "value": "immediate"
+                    }
+                  ]
+                },
+                {
+                  "title": "Staff approval",
+                  "description": "The booking is held pending staff approval before the place is confirmed.",
+                  "effects": [
+                    {
+                      "field": "confirmation.actor",
+                      "value": "staff"
+                    },
+                    {
+                      "field": "confirmation.timing",
+                      "value": "after_approval"
+                    }
+                  ]
+                }
+              ],
+              "excludedAlternatives": []
+            }
+          },
+          {
+            "id": "launch_date",
+            "type": "date",
+            "statement": "Target launch date",
+            "status": "missing",
+            "commitment": "missing",
+            "actor": null,
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": "schedule.launch",
+            "reason": "The timing affects the delivery plan.",
+            "evidence": null,
+            "decision": {
+              "question": "What is the target launch date?",
+              "affects": [],
+              "alternatives": [],
+              "excludedAlternatives": []
+            }
+          }
+        ]
+      },
+      "meta": {
+        "provider": "Adaption",
+        "model": "glm-5.3-flash",
+        "extractor": "briefready-r2-v2",
+        "durationMs": 3488,
+        "sourceCodeUnits": 108,
+        "usage": {
+          "promptTokens": 1072,
+          "completionTokens": 588,
+          "cachedTokens": 0,
+          "reasoningTokens": 0
+        }
+      }
+    },
+    "latencyMs": 3819
+  },
+  "amended": {
+    "body": {
+      "review": {
+        "source": {
+          "id": "98b11243-793f-4713-9232-b9d559f7e9c6",
+          "text": "Let customers book a class online. Each class has 12 places. We’ll supply the photos. No payments at launch. Only staff can confirm a place.",
+          "revision": 5,
+          "kind": "request"
+        },
+        "records": [
+          {
+            "id": "R1",
+            "type": "feature",
+            "statement": "Customers can book a class online.",
+            "status": "confirmed",
+            "commitment": "required",
+            "actor": "customer",
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": null,
+            "reason": "Located in the original request with the governing wording.",
+            "evidence": {
+              "sourceId": "98b11243-793f-4713-9232-b9d559f7e9c6",
+              "start": 0,
+              "end": 34,
+              "clauseStart": 0,
+              "clauseEnd": 34,
+              "quote": "Let customers book a class online.",
+              "reason": "Located in the original request with the governing wording."
+            },
+            "decision": null
+          },
+          {
+            "id": "R2",
+            "type": "constraint",
+            "statement": "Each class has 12 places.",
+            "status": "confirmed",
+            "commitment": "required",
+            "actor": null,
+            "quantity": "12",
+            "phase": null,
+            "guard": null,
+            "field": "capacity.class",
+            "reason": "Located in the original request with the governing wording.",
+            "evidence": {
+              "sourceId": "98b11243-793f-4713-9232-b9d559f7e9c6",
+              "start": 35,
+              "end": 60,
+              "clauseStart": 35,
+              "clauseEnd": 60,
+              "quote": "Each class has 12 places.",
+              "reason": "Located in the original request with the governing wording."
+            },
+            "decision": null
+          },
+          {
+            "id": "R3",
+            "type": "responsibility",
+            "statement": "The client will supply the photos.",
+            "status": "confirmed",
+            "commitment": "required",
+            "actor": "client",
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": null,
+            "reason": "Located in the original request with the governing wording.",
+            "evidence": {
+              "sourceId": "98b11243-793f-4713-9232-b9d559f7e9c6",
+              "start": 61,
+              "end": 85,
+              "clauseStart": 61,
+              "clauseEnd": 85,
+              "quote": "We’ll supply the photos.",
+              "reason": "Located in the original request with the governing wording."
+            },
+            "decision": null
+          },
+          {
+            "id": "R4",
+            "type": "exclusion",
+            "statement": "No payments at launch.",
+            "status": "confirmed",
+            "commitment": "excluded",
+            "actor": null,
+            "quantity": null,
+            "phase": "launch",
+            "guard": null,
+            "field": "payment.online",
+            "reason": "The request rules this out within the scope shown.",
+            "evidence": {
+              "sourceId": "98b11243-793f-4713-9232-b9d559f7e9c6",
+              "start": 86,
+              "end": 108,
+              "clauseStart": 86,
+              "clauseEnd": 108,
+              "quote": "No payments at launch.",
+              "reason": "The request rules this out within the scope shown."
+            },
+            "decision": null
+          },
+          {
+            "id": "R5",
+            "type": "constraint",
+            "statement": "Only staff can confirm a place.",
+            "status": "confirmed",
+            "commitment": "required",
+            "actor": "staff",
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": "confirmation.authority",
+            "reason": "Located in the original request with the governing wording.",
+            "evidence": {
+              "sourceId": "98b11243-793f-4713-9232-b9d559f7e9c6",
+              "start": 109,
+              "end": 140,
+              "clauseStart": 109,
+              "clauseEnd": 140,
+              "quote": "Only staff can confirm a place.",
+              "reason": "Located in the original request with the governing wording."
+            },
+            "decision": null
+          },
+          {
+            "id": "R6",
+            "type": "date",
+            "statement": "Target launch date",
+            "status": "missing",
+            "commitment": "missing",
+            "actor": null,
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": "schedule.launch",
+            "reason": "The timing affects the delivery plan.",
+            "evidence": null,
+            "decision": {
+              "question": "What is the target launch date?",
+              "affects": [],
+              "alternatives": [],
+              "excludedAlternatives": []
+            }
+          },
+          {
+            "id": "booking-feedback",
+            "type": "workflow",
+            "statement": "What customers see after they try to book online",
+            "status": "unclear",
+            "commitment": "undecided",
+            "actor": "customer",
+            "quantity": null,
+            "phase": null,
+            "guard": null,
+            "field": "booking.feedback",
+            "reason": "The quoted wording leaves the exact scope open.",
+            "evidence": {
+              "sourceId": "98b11243-793f-4713-9232-b9d559f7e9c6",
+              "start": 0,
+              "end": 34,
+              "clauseStart": 0,
+              "clauseEnd": 34,
+              "quote": "Let customers book a class online.",
+              "reason": "The quoted wording leaves the exact scope open."
+            },
+            "decision": {
+              "question": "What should customers see after they try to book online?",
+              "affects": [
+                "R1"
+              ],
+              "alternatives": [],
+              "excludedAlternatives": []
+            }
+          }
+        ]
+      },
+      "meta": {
+        "provider": "Adaption",
+        "model": "glm-5.3-flash",
+        "extractor": "briefready-r2-v2",
+        "durationMs": 2897,
+        "sourceCodeUnits": 140,
+        "usage": {
+          "promptTokens": 1079,
+          "completionTokens": 499,
+          "cachedTokens": 0,
+          "reasoningTokens": 0
+        }
+      }
+    },
+    "latencyMs": 3180
+  },
+  "checklist": "Builder checklist\r\n\r\nBuilder tasks\r\n- Customers can book a class online.\r\n\r\nConstraints\r\n- Each class has 12 places.\r\n\r\nClient inputs\r\n- The client will supply the photos.\r\n\r\nExclusions\r\n- No payments at launch.\r\n\r\nTo be confirmed\r\n- What happens after a customer presses Book is unclear.\r\n- Target launch date"
+}

@@ -1,0 +1,100 @@
+{
+  "origin": "synthetic fresh control",
+  "url": "https://briefready-pi-lyart.vercel.app",
+  "observedAt": "2026-12-07T06:57:32.199Z",
+  "body": {
+    "review": {
+      "source": {
+        "id": "6a1aea4a-f7ec-4549-b4c7-df08059ac53b",
+        "text": "Please change “Autum menu” to “Autumn menu” in the specials-page headline by Wednesday. Keep the rest of the page as it is.",
+        "revision": 2,
+        "kind": "request"
+      },
+      "records": [
+        {
+          "id": "R1",
+          "type": "deliverable",
+          "statement": "Change “Autum menu” to “Autumn menu” in the specials-page headline.",
+          "status": "confirmed",
+          "commitment": "required",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "reason": "Located in the original request with the governing wording.",
+          "evidence": {
+            "sourceId": "6a1aea4a-f7ec-4549-b4c7-df08059ac53b",
+            "start": 0,
+            "end": 73,
+            "clauseStart": 0,
+            "clauseEnd": 87,
+            "quote": "Please change “Autum menu” to “Autumn menu” in the specials-page headline",
+            "reason": "Located in the original request with the governing wording."
+          },
+          "decision": null
+        },
+        {
+          "id": "R2",
+          "type": "exclusion",
+          "statement": "Keep the rest of the page as it is.",
+          "status": "confirmed",
+          "commitment": "excluded",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "reason": "The request rules this out within the scope shown.",
+          "evidence": {
+            "sourceId": "6a1aea4a-f7ec-4549-b4c7-df08059ac53b",
+            "start": 88,
+            "end": 123,
+            "clauseStart": 88,
+            "clauseEnd": 123,
+            "quote": "Keep the rest of the page as it is.",
+            "reason": "The request rules this out within the scope shown."
+          },
+          "decision": null
+        },
+        {
+          "id": "R3",
+          "type": "date",
+          "statement": "Please change “Autum menu” to “Autumn menu” in the specials-page headline by Wednesday.",
+          "status": "confirmed",
+          "commitment": "required",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": "schedule.deadline",
+          "reason": "The statement follows the original wording and its qualifications.",
+          "evidence": {
+            "sourceId": "6a1aea4a-f7ec-4549-b4c7-df08059ac53b",
+            "start": 74,
+            "end": 86,
+            "clauseStart": 0,
+            "clauseEnd": 87,
+            "quote": "by Wednesday",
+            "reason": "The statement follows the original wording and its qualifications."
+          },
+          "decision": null
+        }
+      ]
+    },
+    "meta": {
+      "provider": "Adaption",
+      "model": "glm-5.3-flash",
+      "extractor": "briefready-r2-v2",
+      "durationMs": 2389,
+      "sourceCodeUnits": 123,
+      "usage": {
+        "promptTokens": 1078,
+        "completionTokens": 340,
+        "cachedTokens": 0,
+        "reasoningTokens": 0
+      }
+    }
+  },
+  "latencyMs": 2744
+}

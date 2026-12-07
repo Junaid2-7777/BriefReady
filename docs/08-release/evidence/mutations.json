@@ -1,0 +1,52 @@
+{
+  "detected": 8,
+  "attempted": 8,
+  "results": [
+    {
+      "mutation": "Use a quote without its controlling clause",
+      "witness": "surrounding undecided clause",
+      "status": "detected"
+    },
+    {
+      "mutation": "Take the first occurrence of a repeated quote",
+      "witness": "same words in two clauses",
+      "status": "detected"
+    },
+    {
+      "mutation": "Use normalized offsets on the original text",
+      "witness": "normalized evidence still addresses",
+      "status": "detected"
+    },
+    {
+      "mutation": "Drop the condition from projected scope",
+      "witness": "checklist keeps client inputs, launch exclusion and the map prerequisite visible",
+      "status": "detected"
+    },
+    {
+      "mutation": "Turn a launch exclusion into an unrestricted exclusion",
+      "witness": "an exclusion keeps its launch phase",
+      "status": "detected"
+    },
+    {
+      "mutation": "Treat a client obligation as builder work",
+      "witness": "checklist keeps client inputs, launch exclusion and the map prerequisite visible",
+      "status": "detected"
+    },
+    {
+      "mutation": "Keep an alternative contradicted by a project constraint",
+      "witness": "compatible-build filtering responds to staff authority",
+      "status": "detected"
+    },
+    {
+      "mutation": "Reuse original evidence after a stronger edit",
+      "witness": "stronger quantity stays a user note",
+      "status": "detected"
+    }
+  ],
+  "excluded": [
+    {
+      "mutation": "Superseded browser response replaces a later review",
+      "reason": "This runner isolates the offline TypeScript checker and projections. The browser reliability check has its own evidence."
+    }
+  ]
+}
