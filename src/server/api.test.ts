@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 import { test } from 'node:test';
 import type { CandidateRecord, Review } from '../core/model.ts';
 import { AdaptionError, adaptionConfig, completeAdaption } from './adaption.ts';
 import { createApiHandler } from './api.ts';
 import { EXTRACTOR_FORMAT, parseCandidates } from './extract.ts';
+import { productionSecurityHeaders } from './security-headers.ts';
 
 const secret = 'test-only-secret';
 const env = { ADAPTION_API_KEY: secret };
@@ -17,9 +19,11 @@ const candidate: CandidateRecord = {
 };
 const extraction = { candidates: { records: [candidate] }, model: config.model, usage: null };
 
-function request(text: string, revision = 1): Request {
+function request(text: string, revision = 1, additionalHeaders: HeadersInit = {}): Request {
+  const headers = new Headers(additionalHeaders);
+  headers.set('content-type', 'application/json');
   return new Request('https://briefready.example/api/reviews', {
-    method: 'POST', headers: { 'content-type': 'application/json' },
+    method: 'POST', headers,
     body: JSON.stringify({ text, revision }),
   });
 }
@@ -71,6 +75,15 @@ test('Deadline aborts the provider call', async () => {
       return completion({ content: '{}' });
     },
   }), { code: 'timeout' });
+});
+
+test('Provider bodies rejected by the declared length are cancelled', async () => {
+  let cancelled = false;
+  const stream = new ReadableStream({ cancel() { cancelled = true; } });
+  await assert.rejects(completeAdaption([], config, {
+    fetchImpl: async () => new Response(stream, { headers: { 'content-length': '262145' } }),
+  }), { code: 'provider_invalid_output' });
+  assert.equal(cancelled, true);
 });
 
 test('Candidate parser rejects shape errors, extra fields and broken references', () => {
@@ -154,4 +167,103 @@ test('Service bounds simultaneous calls and accepts a new request after failure'
   assert.equal(failed.status, 502);
   assert.equal((await failed.json()).error.retryable, true);
   assert.equal((await api(request(message))).status, 200);
+});
+
+test('Same-origin browser submissions and headerless API clients can review; other browser origins are denied', async () => {
+  let attempts = 0;
+  const api = createApiHandler({ env, extract: async () => { attempts += 1; return extraction; } });
+  assert.equal((await api(request(message, 1, { origin: 'https://briefready.example', 'sec-fetch-site': 'same-origin' }))).status, 200);
+  assert.equal((await api(request(message))).status, 200);
+
+  const deniedOrigins: HeadersInit[] = [
+    { origin: 'https://design.briefready.example' },
+    { 'sec-fetch-site': 'same-site' },
+    { 'sec-fetch-site': 'cross-site' },
+    { origin: 'null' },
+  ];
+  for (const headers of deniedOrigins) {
+    const response = await api(request(message, 1, headers));
+    assert.equal(response.status, 403);
+    assert.equal((await response.json()).error.code, 'cross_site');
+    assert.equal(response.headers.has('access-control-allow-origin'), false);
+  }
+  assert.equal(attempts, 2);
+});
+
+test('Client rate limit is lenient by default, isolates peers and expires a full rolling minute later', async () => {
+  let time = 0;
+  let attempts = 0;
+  const api = createApiHandler({ env, now: () => time, extract: async () => { attempts += 1; return extraction; } });
+  const firstPeer = { address: '192.0.2.4' };
+  for (let start = 0; start < 30; start++) assert.equal((await api(request(message), firstPeer)).status, 200);
+  const limited = await api(request(message, 1, { 'x-vercel-forwarded-for': '192.0.2.18' }), firstPeer);
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers.get('retry-after'), '60');
+  assert.equal((await limited.json()).error.code, 'review_rate_limited');
+  assert.equal((await api(request(message), { address: '192.0.2.18' })).status, 200);
+  time = 59_999;
+  const stillLimited = await api(request(message), firstPeer);
+  assert.equal(stillLimited.status, 429);
+  assert.equal(stillLimited.headers.get('retry-after'), '1');
+  time = 60_000;
+  assert.equal((await api(request(message), firstPeer)).status, 200);
+  assert.equal(attempts, 32);
+});
+
+test('A configurable instance limit bounds accepted peers, including absent identity, without counting invalid bodies', async () => {
+  let time = 0;
+  let attempts = 0;
+  const api = createApiHandler({
+    env: { ...env, BRIEFREADY_MAX_REVIEWS_PER_MINUTE: '2', BRIEFREADY_MAX_REVIEWS_PER_CLIENT_PER_MINUTE: '1' },
+    now: () => time,
+    extract: async () => { attempts += 1; return extraction; },
+  });
+  assert.equal((await api(request('  '))).status, 400);
+  assert.equal((await api(request(message))).status, 200);
+  assert.equal((await api(request(message, 1, { 'x-forwarded-for': '192.0.2.2' }))).status, 429);
+  assert.equal((await api(request(message), { address: '::ffff:192.0.2.8' })).status, 200);
+  const samePeer = await api(request(message), { address: '192.0.2.8' });
+  assert.equal((await samePeer.json()).error.code, 'review_rate_limited');
+  const instanceLimited = await api(request(message), { address: '192.0.2.9' });
+  assert.equal(instanceLimited.status, 429);
+  assert.equal((await instanceLimited.json()).error.code, 'service_busy');
+  assert.equal(instanceLimited.headers.get('retry-after'), '60');
+  assert.equal(attempts, 2);
+  time = 60_000;
+  assert.equal((await api(request(message), { address: '192.0.2.9' })).status, 200);
+});
+
+test('Request body limits reject malformed lengths, unsupported encodings and interrupted reads', async () => {
+  const api = createApiHandler({ env, extract: async () => assert.fail('Invalid input reached inference') });
+  const malformedLength = await api(request(message, 1, { 'content-length': 'erred' }));
+  assert.equal(malformedLength.status, 400);
+  const encoded = await api(request(message, 1, { 'content-encoding': 'gzip' }));
+  assert.equal(encoded.status, 415);
+  assert.equal((await encoded.json()).error.code, 'unsupported_content_encoding');
+
+  const abort = new AbortController();
+  let cancelled = false;
+  const body = new ReadableStream<Uint8Array>({ cancel() { cancelled = true; } });
+  const incoming = new Request('https://briefready.example/api/reviews', {
+    method: 'POST', body, signal: abort.signal, headers: { 'content-type': 'application/json' },
+    ...{ duplex: 'half' },
+  });
+  const pending = api(incoming);
+  abort.abort();
+  const interrupted = await pending;
+  assert.equal(interrupted.status, 408);
+  assert.equal((await interrupted.json()).error.code, 'cancelled');
+  assert.equal(cancelled, true);
+});
+
+test('Vercel headers and JSON replies match the shared production security policy', async () => {
+  const hosted = JSON.parse(await readFile(new URL('../../vercel.json', import.meta.url), 'utf8')) as {
+    headers: { source: string; headers: { key: string; value: string }[] }[];
+  };
+  const declared = hosted.headers.find(({ source }) => source === '/(.*)')?.headers;
+  assert.ok(declared);
+  assert.deepEqual(Object.fromEntries(declared.map(({ key, value }) => [key, value])), productionSecurityHeaders);
+  const api = createApiHandler({ env });
+  const result = await api(new Request('https://briefready.example/api/health'));
+  for (const [key, value] of Object.entries(productionSecurityHeaders)) assert.equal(result.headers.get(key), value);
 });

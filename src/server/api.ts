@@ -1,12 +1,15 @@
 import { randomUUID } from 'node:crypto';
-import { MAX_SOURCE_LENGTH, type ReviewError, type Source } from '../core/model.ts';
+import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
 import { VerificationError, verify } from '../core/verify.ts';
-import { AdaptionError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
-import { EXTRACTOR_VERSION, extractAdaption } from './extract.ts';
+import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
+import { EXTRACTOR_VERSION, extractAdaption, type RepairReason } from './extract.ts';
 import { BodyTooLargeError, readJson } from './json.ts';
+import { createReviewLimiter } from './rate-limit.ts';
+import { productionSecurityHeaders } from './security-headers.ts';
 
 const MAX_REQUEST_BYTES = MAX_SOURCE_LENGTH * 6 + 1_024;
-const WINDOW_MS = 60_000;
+const REQUEST_CEILING_MS = 55_000;
+const MIN_REPAIR_BUDGET_MS = 10_000;
 
 interface ReviewMetadata {
   provider: 'Adaption';
@@ -15,14 +18,16 @@ interface ReviewMetadata {
   durationMs: number;
   sourceCodeUnits: number;
   usage: AdaptionUsage | null;
+  attempts: number;
+  firstFailure?: RepairReason;
 }
 
 function json(body: object, status = 200, headers?: Record<string, string>): Response {
   return Response.json(body, {
     status,
     headers: {
+      ...productionSecurityHeaders,
       'Cache-Control': 'no-store',
-      'X-Content-Type-Options': 'nosniff',
       ...headers,
     },
   });
@@ -42,21 +47,63 @@ function wrongMethod(method: 'GET' | 'POST'): Response {
   return failure(405, { code: 'method_not_allowed', message: `Use ${method} for this endpoint.`, retryable: false }, { Allow: method });
 }
 
+function browserOriginAllowed(request: Request, origin: string): boolean {
+  const fetchSite = request.headers.get('sec-fetch-site');
+  const browserOrigin = request.headers.get('origin');
+  return fetchSite !== 'cross-site' && fetchSite !== 'same-site' && (browserOrigin === null || browserOrigin === origin);
+}
+
+function limitReached(scope: 'client' | 'instance', retryAfter: number): Response {
+  const error = scope === 'client'
+    ? { code: 'review_rate_limited', message: 'Too many reviews were started on this connection. Your request is ready to retry.', retryable: true }
+    : { code: 'service_busy', message: 'BriefReady is reviewing several requests. Wait a moment and try again.', retryable: true };
+  return failure(429, error, { 'Retry-After': String(retryAfter) });
+}
+
+function recoverableReason(error: unknown): RepairReason | undefined {
+  if (error instanceof VerificationError) return 'verification_failed';
+  if (error instanceof ExtractionShapeError) return 'provider_invalid_output';
+  return undefined;
+}
+
+function combinedUsage(a: AdaptionUsage | null, b: AdaptionUsage | null): AdaptionUsage | null {
+  if (!a || !b) return null;
+  const promptTokens = a.promptTokens + b.promptTokens;
+  const completionTokens = a.completionTokens + b.completionTokens;
+  if (!Number.isSafeInteger(promptTokens) || !Number.isSafeInteger(completionTokens)) return null;
+  return {
+    promptTokens, completionTokens,
+    cachedTokens: a.cachedTokens === null || b.cachedTokens === null ? null : a.cachedTokens + b.cachedTokens,
+    reasoningTokens: a.reasoningTokens === null || b.reasoningTokens === null ? null : a.reasoningTokens + b.reasoningTokens,
+  };
+}
+
+interface RequestPeer {
+  // This is provided by a hosting adapter, never by a public request header or JSON property.
+  address?: string;
+}
+
 export function createApiHandler({
   env = process.env,
   extract = extractAdaption,
+  now = () => performance.now(),
+  allowRepair = true,
 }: {
   env?: Record<string, string | undefined>;
   extract?: typeof extractAdaption;
-} = {}): (request: Request) => Promise<Response> {
+  now?: () => number;
+  allowRepair?: boolean;
+} = {}): (request: Request, peer?: RequestPeer) => Promise<Response> {
   const config = adaptionConfig(env);
-  const maxConcurrent = boundedInteger(env.BRIEFREADY_MAX_CONCURRENT_REVIEWS, 3, 1, 12);
-  const startsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_MINUTE, 30, 1, 240);
-  const recentStarts: number[] = [];
+  const maxConcurrent = boundedInteger(env.BRIEFREADY_MAX_CONCURRENT_REVIEWS, 8, 1, 24);
+  const startsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_MINUTE, 180, 1, 600);
+  const clientStartsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_CLIENT_PER_MINUTE, 30, 1, 240);
+  const bodyTimeoutMs = boundedInteger(env.BRIEFREADY_BODY_TIMEOUT_MS, 10_000, 1_000, 30_000);
+  const reserve = createReviewLimiter(startsPerMinute, clientStartsPerMinute);
   let active = 0;
 
-  return async function api(request) {
-    const { pathname } = new URL(request.url);
+  return async function api(request, peer) {
+    const { pathname, origin } = new URL(request.url);
     if (pathname === '/api/health') {
       if (request.method !== 'GET') return wrongMethod('GET');
       return json({
@@ -70,18 +117,31 @@ export function createApiHandler({
       return failure(404, { code: 'not_found', message: 'This API endpoint does not exist.', retryable: false });
     }
     if (request.method !== 'POST') return wrongMethod('POST');
-    if (request.headers.get('sec-fetch-site') === 'cross-site') {
+    if (!browserOriginAllowed(request, origin)) {
       return failure(403, { code: 'cross_site', message: 'Open BriefReady to review the request.', retryable: false });
     }
     const contentType = request.headers.get('content-type')?.split(';', 1)[0]?.trim().toLowerCase();
     if (contentType !== 'application/json') {
       return failure(415, { code: 'unsupported_media_type', message: 'Send the request as JSON.', retryable: false });
     }
+    const contentEncoding = request.headers.get('content-encoding')?.trim().toLowerCase();
+    if (contentEncoding && contentEncoding !== 'identity') {
+      return failure(415, { code: 'unsupported_content_encoding', message: 'Send the request as uncompressed JSON.', retryable: false });
+    }
 
+    const requestStartedAt = now();
+    const bodyDeadline = AbortSignal.timeout(bodyTimeoutMs);
     let body: unknown;
     try {
-      body = await readJson(request, MAX_REQUEST_BYTES);
+      body = await readJson(request, MAX_REQUEST_BYTES, AbortSignal.any([request.signal, bodyDeadline]));
     } catch (error) {
+      if (request.signal.aborted) {
+        const interrupted = new AdaptionError('cancelled');
+        return failure(interrupted.status, { code: interrupted.code, message: interrupted.message, retryable: true });
+      }
+      if (bodyDeadline.aborted) {
+        return failure(408, { code: 'request_body_timeout', message: 'The request took too long to upload. Try again with the same request.', retryable: true });
+      }
       if (error instanceof BodyTooLargeError) return tooLarge();
       return failure(400, { code: 'invalid_request', message: 'The review request was incomplete or unreadable.', retryable: false });
     }
@@ -95,36 +155,68 @@ export function createApiHandler({
       return failure(error.status, { code: error.code, message: error.message, retryable: true });
     }
 
-    const now = performance.now();
-    while (recentStarts[0] !== undefined && now - recentStarts[0] >= WINDOW_MS) recentStarts.shift();
-    if (active >= maxConcurrent || recentStarts.length >= startsPerMinute) {
-      const retryAfter = recentStarts.length >= startsPerMinute
-        ? Math.ceil((WINDOW_MS - (now - recentStarts[0]!)) / 1_000)
-        : 5;
-      return failure(429, {
-        code: 'service_busy', message: 'BriefReady is reviewing several requests. Wait a moment and try again.', retryable: true,
-      }, { 'Retry-After': String(retryAfter) });
-    }
+    if (active >= maxConcurrent) return limitReached('instance', 5);
+    const startedAt = now();
+    const limit = reserve(peer ?? {}, startedAt);
+    if (limit) return limitReached(limit.scope, limit.retryAfter);
 
-    recentStarts.push(now);
     active += 1;
     const source: Source = { id: randomUUID(), text: body.text, revision: body.revision, kind: 'request' };
+    const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
+    const modelDeadline = AbortSignal.timeout(Math.max(0, Math.ceil(deadlineAt - now())));
+    const signal = AbortSignal.any([request.signal, modelDeadline]);
     let usage: AdaptionUsage | null = null;
     let model = config.model;
+    let attempts = 0;
+    let firstFailure: RepairReason | undefined;
     const metadata = (): ReviewMetadata => ({
       provider: 'Adaption', model, extractor: EXTRACTOR_VERSION,
-      durationMs: Math.round(performance.now() - now), sourceCodeUnits: source.text.length, usage,
+      durationMs: Math.round(now() - startedAt), sourceCodeUnits: source.text.length, usage, attempts,
+      ...(firstFailure ? { firstFailure } : {}),
     });
+    const deadlineError = () => request.signal.aborted ? new AdaptionError('cancelled')
+      : modelDeadline.aborted || now() >= deadlineAt ? new AdaptionError('timeout') : null;
+    const requireAvailableTime = () => {
+      const error = deadlineError();
+      if (error) throw error;
+    };
+    const recordUsage = (value: AdaptionUsage | null) => { usage = attempts === 1 ? value : combinedUsage(usage, value); };
+
+    async function attempt(repairReason?: RepairReason): Promise<Review> {
+      requireAvailableTime();
+      attempts += 1;
+      if (repairReason) firstFailure = repairReason;
+      let extracted: Awaited<ReturnType<typeof extractAdaption>>;
+      try {
+        extracted = await extract(source.text, config, { signal, ...(repairReason && { repairReason }) });
+      } catch (error) {
+        if (error instanceof AdaptionError) recordUsage(error.usage);
+        throw error;
+      }
+      model = extracted.model;
+      recordUsage(extracted.usage);
+      requireAvailableTime();
+      const review = verify(source, extracted.candidates);
+      requireAvailableTime();
+      return review;
+    }
 
     try {
-      const extracted = await extract(source.text, config, { signal: request.signal });
-      ({ usage, model } = extracted);
-      const review = verify(source, extracted.candidates);
+      let review: Review;
+      try {
+        review = await attempt();
+      } catch (error) {
+        const reason = recoverableReason(error);
+        const retryAt = now();
+        if (!allowRepair || !reason || signal.aborted || deadlineAt - retryAt < MIN_REPAIR_BUDGET_MS || reserve(null, retryAt)) throw error;
+        review = await attempt(reason);
+      }
       return json({ review, meta: metadata() });
-    } catch (error) {
+    } catch (caught) {
+      const error = deadlineError() ?? caught;
       if (error instanceof AdaptionError) {
-        usage = error.usage;
-        return failure(error.status, { code: error.code, message: error.message, retryable: true }, undefined, metadata());
+        const headers = error.status === 429 ? { 'Retry-After': '5' } : undefined;
+        return failure(error.status, { code: error.code, message: error.message, retryable: true }, headers, metadata());
       }
       if (error instanceof VerificationError) {
         return failure(422, {

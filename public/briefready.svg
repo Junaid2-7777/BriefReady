@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#d6f477"/><path d="M12 11h12l4 4v14H12zM24 11v5h4m-12 6 3 3 5-6" fill="none" stroke="#192420" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">BriefReady app icon</title>
+  <rect width="64" height="64" rx="14" fill="#3846D9"/>
+  <path d="M12 8H31.7L50.5 18.85V26.45L42.9 30.85L55 37.85V45.45L36.75 56H12Z M22.5 18.5V27.15H31.62L39.13 22.81L31.66 18.5Z M22.5 36.8V45.5H34.07L41.61 41.15L34.06 36.8Z" fill="#D9F779" fill-rule="evenodd" transform="translate(5.4 7.7) scale(.76)"/>
+</svg>

@@ -16,6 +16,8 @@ type Attempt = {
   error: string | null;
   model: string | null;
   usage: AdaptionUsage | null;
+  inferenceAttempts?: number;
+  firstFailure?: string;
   finishReason: 'stop' | 'length' | null;
   surfaces?: Surfaces;
   native?: Review | string;
@@ -63,14 +65,16 @@ async function main() {
     run: { type: 'boolean', default: false },
     help: { type: 'boolean', default: false },
     baseline: { type: 'string', default: 'strong' },
+    repair: { type: 'boolean', default: false },
     case: { type: 'string', multiple: true, default: [] },
     seed: { type: 'string', default: '675321' },
   } });
   if (values.help) {
-    console.log('npm run eval:public -- [--run] [--baseline none|plain|strong] [--case DEV-01 ...] [--seed NUMBER]\nWithout --run, print the schedule without contacting Adaption. Repeat --case to select a subset. Live captures go in .evaluation/.');
+    console.log('npm run eval:public -- [--run] [--baseline none|plain|strong] [--repair] [--case DEV-01 ...] [--seed NUMBER]\nWithout --run, print the schedule without contacting Adaption. Use --repair with --baseline none to measure deployed recovery behavior. Paired comparisons use one provider attempt per arm. Live captures go in .evaluation/.');
     return;
   }
   if (!['none', 'plain', 'strong'].includes(values.baseline)) throw new TypeError('Use --baseline none, plain, or strong.');
+  if (values.repair && values.baseline !== 'none') throw new TypeError('Use --repair with --baseline none. Paired comparisons record one provider attempt per arm.');
   const baseline = values.baseline === 'plain' ? plainBaseline : strongBaseline;
   const selectedArms: Arm[] = values.baseline === 'none' ? ['product'] : arms;
   const seed = Number(values.seed);
@@ -102,7 +106,9 @@ async function main() {
       baseline: values.baseline,
       cases: cases.map(({ id, family }) => ({ id, family })),
       plannedCalls: cases.length * selectedArms.length,
-      execution: 'local HTTP handler and same-model baseline, one at a time, zero retries',
+      maxInferenceCalls: cases.length * (values.repair ? 2 : selectedArms.length),
+      execution: values.repair ? 'local HTTP handler, one request at a time, one eligible internal repair'
+        : 'local HTTP handler and same-model baseline, one at a time, zero retries',
       live: false,
     }).trimEnd());
     return;
@@ -117,7 +123,7 @@ async function main() {
   if (!apiKey) throw new Error('ADAPTION_API_KEY is unavailable to the evaluation runner.');
 
   let capturedCandidates: CandidateBatch | undefined;
-  const handleApi = createApiHandler({ extract: async (...parameters) => {
+  const handleApi = createApiHandler({ allowRepair: values.repair, extract: async (...parameters) => {
     const extracted = await extractAdaption(...parameters);
     capturedCandidates = extracted.candidates;
     return extracted;
@@ -131,13 +137,16 @@ async function main() {
       body: JSON.stringify({ text: source, revision }),
       signal: AbortSignal.timeout(safeConfig.timeoutMs + 250),
     }));
-    const body = await response.json() as { review?: Review; error?: ReviewError; meta?: { model?: string; usage?: AdaptionUsage } };
+    const body = await response.json() as { review?: Review; error?: ReviewError; meta?: {
+      model?: string; usage?: AdaptionUsage; attempts?: number; firstFailure?: string;
+    } };
+    const trace = { model: body.meta?.model ?? null, inferenceAttempts: body.meta?.attempts, firstFailure: body.meta?.firstFailure };
     if (!response.ok || !body.review) return { ...errorAttempt(body.error?.code ?? `http_${response.status}`, body.meta?.usage),
-      model: body.meta?.model ?? null, candidates: capturedCandidates };
+      ...trace, candidates: capturedCandidates };
     const review = body.review;
     const { lines, questions } = derive(review, {});
     const view = (surface: 'brief' | 'checklist') => outputGroups(lines, surface).flatMap(({ category, lines }) => lines.map(({ text }) => `[${category}] ${text}`));
-    return { status: 'ok', error: null, model: body.meta?.model ?? null, usage: body.meta?.usage ?? null, finishReason: 'stop', native: review, candidates: capturedCandidates,
+    return { status: 'ok', error: null, ...trace, usage: body.meta?.usage ?? null, finishReason: 'stop', native: review, candidates: capturedCandidates,
       surfaces: { brief: view('brief'), checklist: view('checklist'), questions: questions.map(({ text }) => text) } };
   }
 
@@ -204,7 +213,8 @@ async function main() {
     planned: Object.fromEntries(selectedArms.map(arm => [arm, cases.length])),
     frozeAt: new Date().toISOString(),
     provider: { endpoint: ADAPTION_CHAT_ENDPOINT, ...safeConfig, temperature: 0, store: false, maxAttempts: 1 },
-    product: { promptSha256: sha256(EXTRACTOR_PROMPT), schemaSha256: sha256(stableJson(EXTRACTOR_FORMAT)), extractor: EXTRACTOR_VERSION },
+    product: { promptSha256: sha256(EXTRACTOR_PROMPT), schemaSha256: sha256(stableJson(EXTRACTOR_FORMAT)),
+      extractor: EXTRACTOR_VERSION, maxAttempts: values.repair ? 2 : 1 },
     baseline: values.baseline === 'none' ? null : { version: `${values.baseline}-v1`, promptSha256: sha256(baseline), capturePolicy: 'Retain substantive material on a length-limited completion' },
     grading: 'Collection only. Review blind outputs against cases.json before reading the arm map or native traces.',
   };
@@ -217,7 +227,7 @@ async function main() {
   ]);
   console.log(`Live public-development run: ${runId}`);
 
-  const attempts: { arm: Arm; status: Attempt['status']; elapsedMs: number; error: string | null }[] = [];
+  const attempts: { arm: Arm; status: Attempt['status']; elapsedMs: number; inferenceAttempts?: number }[] = [];
   let interrupted: string | null = null;
   let busy = 0;
   for (const [index, { item, ordered }] of schedule.entries()) {
@@ -250,8 +260,9 @@ async function main() {
           inspected: applicable.length, confirmed: applicable.filter(record => record.status === 'confirmed').length, defects };
         await appendFile(resolve(directory, 'checks.private.jsonl'), `${JSON.stringify(check)}\n`);
       }
-      attempts.push({ arm, status: detail.status, elapsedMs, error: detail.error });
-      console.log(`${item.id} ${arm} ${detail.status} ${elapsedMs}ms${detail.error ? ` ${detail.error}` : ''}`);
+      attempts.push({ arm, status: detail.status, elapsedMs, inferenceAttempts: detail.inferenceAttempts });
+      const repair = detail.inferenceAttempts === 2 ? ` after repair (${detail.firstFailure})` : '';
+      console.log(`${item.id} ${arm} ${detail.status} ${elapsedMs}ms${detail.error ? ` ${detail.error}` : ''}${repair}`);
       busy = detail.error === 'provider_busy' ? busy + 1 : 0;
       if (busy >= 2 || detail.error === 'provider_quota' || detail.error === 'not_configured') {
         interrupted = detail.error;
@@ -266,6 +277,10 @@ async function main() {
     const ok = times('ok');
     const failures = times('failed');
     return [arm, { scheduled: cases.length, attempted: rows.length, complete: ok.length,
+      ...(arm === 'product' && {
+        completeOnFirstInference: rows.filter(row => row.status === 'ok' && row.inferenceAttempts === 1).length,
+        repaired: rows.filter(row => row.status === 'ok' && row.inferenceAttempts === 2).length,
+      }),
       successLatencyMs: { p50: percentile(ok, .50), p95: percentile(ok, .95) },
       failureLatencyMs: { p50: percentile(failures, .50), p95: percentile(failures, .95) } }];
   }));

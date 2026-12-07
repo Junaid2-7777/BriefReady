@@ -48,7 +48,7 @@ flowchart LR
     H[Attributed edits] --> G
 ```
 
-The React view submits one immutable revision to `POST /api/reviews`. The Node service requests a strict structured response from Adaption, validates shape and references locally, then passes candidates to the deterministic checker. The checker resolves exact source spans, restores the governing clause and checks how the source limits the claim. UTF-16 offsets refer to the original submitted string. Unusable evidence can reject the whole review and enable retry. The browser derives and copies all outputs from the checked review and its attributed edits.
+The React view submits one immutable revision to `POST /api/reviews`. The Node service requests a strict structured response from Adaption, validates shape and references locally, then passes candidates to the deterministic checker. The checker resolves exact source spans, restores the governing clause and checks how the source limits the claim. UTF-16 offsets refer to the original submitted string. For eligible extraction or verification failures, the service can make one fresh attempt within the same deadline. The browser derives and copies all outputs from the checked review and its attributed edits.
 
 The deployment uses Vite, React and Node on Vercel. The qualified runtime uses Adaption `glm-5.3-flash` with explicit reasoning effort `none`. [Runtime API](src/server/api.ts) · [Verification](src/core/verify.ts) · [Exports and edits](src/core/projections.ts) · [Original build contract](docs/07-execution/build-contract.md)
 
@@ -56,12 +56,16 @@ The deployment uses Vite, React and Node on Vercel. The qualified runtime uses A
 
 The app sends the submitted text to Adaption AI for analysis and requests `store: false`. BriefReady uses no database, login, or browser storage for reviews. Refreshing the page clears the working review. The app’s request handling returns bounded operational metadata and keeps input and model response bodies out of its own logs. Review only text you are authorised to share with the processors. [Provider API](https://docs.adaptionlabs.ai/api/resources/chat/subresources/completions/methods/create)
 
-BriefReady can miss explicit work when the extractor omits it, and the language checks cover a bounded set of patterns. Complex or contradictory requests may produce an open record or a retry. Verify scope against the original before quoting. Typed API failures keep the message editable. The public endpoint limits request size and starts per warm process.
+BriefReady can miss explicit work when the extractor omits it, and the language checks cover a bounded set of patterns. Complex or contradictory requests may produce an open record or a retry. Verify scope against the original before quoting. Errors keep the input editable. When an app or edge limit is reached, the page keeps the request and shows when the retry becomes available.
+
+The review endpoint accepts same-origin browser submissions and headerless JSON clients. It checks request media types, bounds the streamed body and stops slow uploads. The app defaults to 30 accepted reviews per minute per client address within a warm instance, 180 inference starts per minute per warm instance, and 8 concurrent reviews. Vercel separately limits `POST /api/reviews` to 120 requests per minute per IP in each edge region. These controls permit ordinary use and shared demo connections. Addresses can be shared, and instance counters are ephemeral. Local overrides are listed in [.env.example](.env.example).
 
 ## Delivery and evidence
 
 - [Round 2 release notes](docs/08-release/README.md)
 - [Offline and public development evaluation](docs/08-release/evidence/evaluation.md)
+- [App polish and hardening audit](docs/09-app-audit/README.md)
+- [Canva brand guide and downloadable logos](branding/README.md)
 - [Round 3 declarations and submission procedure](docs/07-execution/event-playbook.md)
 
 Licensed under the [MIT License](LICENSE). See the release notes for dependency, tool and evidence disclosures.

@@ -1,6 +1,6 @@
-import { buildDecision, canonicalField, confirmationSettled, fieldFor, launchMilestoneGap, missingLabel, missingMatters, reservationMethodGap, staffApprovalFeedback } from './decisions.ts';
-import { enclosingSpan, narrowClause, normalize, quoteMatches, sentences } from './evidence.ts';
-import { actorInClause, canonicalActor, canonicalPhase, guardOf, looksLikeIllustration, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
+import { buildDecision, canonicalField, confirmationSettled, fieldFor, languageAllocationGap, launchMilestoneGap, missingLabel, missingMatters, referenceMaterialGap, reservationMethodGap, staffApprovalFeedback } from './decisions.ts';
+import { enclosingSpan, indexEvidence, narrowClause, normalize, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
+import { actorInClause, canonicalPhase, clauseParts, guardOf, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
 import type { CandidateBatch, CandidateRecord, CheckedRecord, Commitment, Evidence, RecordStatus, RecordType, Review, Source } from './model.ts';
 
 export class VerificationError extends Error {
@@ -12,26 +12,29 @@ export class VerificationError extends Error {
   }
 }
 
-function compareWithRole(candidate: CandidateRecord, clause: string) {
-  const actor = actorInClause(clause);
-  const sourcePhase = phaseOf(clause);
-  return (candidate.actor !== null && actor !== null && canonicalActor(candidate.actor) === actor ? 3 : 0) +
-    (candidate.phase !== null && sourcePhase !== null && canonicalPhase(candidate.phase) === canonicalPhase(sourcePhase) ? 2 : 0);
+function compareWithRole(proposedActor: string | null, proposedPhase: string | null, clause: string) {
+  const source = mainClause(clause);
+  const actor = actorInClause(source);
+  const sourcePhase = phaseOf(source);
+  return (actor !== null && actor === proposedActor ? 3 : 0) +
+    (proposedPhase !== null && sourcePhase !== null && canonicalPhase(proposedPhase) === canonicalPhase(sourcePhase) ? 2 : 0);
 }
 
-function locate(source: Source, candidate: CandidateRecord): { evidence: Evidence; focused: string; wide: string } {
-  let matches = quoteMatches(source.text, candidate.quote ?? '');
+function locate(source: Source, candidate: CandidateRecord, index: ReturnType<typeof indexEvidence>): { evidence: Evidence; focused: string; wide: string } {
+  let matches = index.find(candidate.quote ?? '');
   if (matches.length === 0) throw new VerificationError('quote-not-found');
 
-  const contexts = candidate.context ? quoteMatches(source.text, candidate.context) : [];
+  const contexts = candidate.context ? index.find(candidate.context) : [];
   if (matches.length > 64 && contexts.length === 1) {
     const window = contexts[0];
     matches = matches.filter((quote) => window.start <= quote.start && quote.end <= window.end);
   }
   if (matches.length === 0 || matches.length > 64) throw new VerificationError('quote-occurrence-ambiguous');
-  const passages = sentences(source.text);
+  const proposed = mainClause(candidate.statement);
+  const proposedActor = actorInClause(proposed);
+  const proposedPhase = phaseOf(proposed);
   const candidates = matches.map((quote) => {
-    const sentence = enclosingSpan(source.text, quote, passages);
+    const sentence = enclosingSpan(source.text, quote, index.passages);
     const context = contexts.find((span) => span.start <= quote.start && quote.end <= span.end);
     const scoped = narrowClause(source.text, sentence, quote);
     const focused = source.text.slice(scoped.start, scoped.end);
@@ -40,8 +43,7 @@ function locate(source: Source, candidate: CandidateRecord): { evidence: Evidenc
       end: Math.max(sentence.end, context.end),
     } : sentence;
     const exact = source.text.slice(quote.start, quote.end);
-    const exactCase = exact === candidate.quote ? 1 : 0;
-    const score = (context ? 10 : 0) + compareWithRole(candidate, focused) + exactCase;
+    const score = (context ? 10 : 0) + compareWithRole(proposedActor, proposedPhase, focused);
     return { quote, governing, exact, focused, score };
   });
   candidates.sort((a, b) => b.score - a.score);
@@ -63,7 +65,7 @@ function inferredPhase(candidate: CandidateRecord, focused: string, wide: string
   const phase = phaseOf(focused);
   if (phase) return canonicalPhase(phase);
   if (!candidate.phase) return null;
-  const literal = quoteMatches(focused, candidate.phase);
+  const literal = quoteMatches(withoutQuotedContent(focused), candidate.phase);
   if (literal.length === 1) return focused.slice(literal[0].start, literal[0].end);
 
   const linked = phaseOf(wide);
@@ -72,13 +74,6 @@ function inferredPhase(candidate: CandidateRecord, focused: string, wide: string
     new RegExp('\\b(?:keep|retain|leave|continue)\\s+(?:the\\s+)?' + focusedActor + '\\b', 'iu').test(wide)) {
     return canonicalPhase(candidate.phase);
   }
-  return null;
-}
-
-function inferredActor(candidate: CandidateRecord, focused: string): string | null {
-  const actor = actorInClause(focused);
-  if (actor) return actor;
-  if (candidate.actor && quoteMatches(focused, candidate.actor).length === 1) return canonicalActor(candidate.actor);
   return null;
 }
 
@@ -112,7 +107,7 @@ function separableDecision(candidate: CandidateRecord, evidence: Evidence, focus
   if (guard && overlap(evidence.quote, guard) > 0 && /\b(?:approval|permission|prerequisite|condition|council|consent)\b/u.test(field)) return true;
   return vagueQualifier.test(evidence.quote) ||
     (/\b(?:allocation|languages?|locali[sz]ation|versions?|variants?)\b/u.test(field) &&
-      Boolean(candidate.question) && /\b(?:english|marathi|spanish|french|hindi|arabic)\b.+\b(?:and|or)\b.+\b(?:english|marathi|spanish|french|hindi|arabic)\b/iu.test(evidence.quote)) ||
+      Boolean(candidate.question) && mentionedLanguages(evidence.quote).length >= 2) ||
     (planning.test(field) && Boolean(candidate.question) && openValue.test(candidate.statement) &&
       /\b(?:english|marathi|both languages|campaign|top|reference|goal|similar to)\b/iu.test(evidence.quote));
 }
@@ -177,7 +172,7 @@ function statementFor(candidate: CandidateRecord, commitment: Commitment, focuse
     !normalize(focused).split(/\s+/u).includes(word));
   const sourcePhase = phase ? canonicalPhase(phase) : null;
   const keepsPhase = sourcePhase === null || normalize(proposed).includes(sourcePhase);
-  const explicitActor = actorInClause(proposed) ??
+  const explicitActor = actorInClause(mainClause(proposed)) ??
     (/^(?:the )?(?:client|we|i)\b/iu.test(proposed) ? 'client' : /^(?:the )?(?:builder|designer|developer|you)\b/iu.test(proposed) ? 'builder' : null);
   const compatibleActor = explicitActor === null || explicitActor === actor;
   const keepsGuard = guard === null || normalize(proposed).includes(normalize(guard));
@@ -193,12 +188,16 @@ function statementFor(candidate: CandidateRecord, commitment: Commitment, focuse
 }
 
 export function verifyRecord(source: Source, candidate: CandidateRecord): CheckedRecord | null {
+  return verifyIndexedRecord(source, candidate, indexEvidence(source.text));
+}
+
+function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: ReturnType<typeof indexEvidence>): CheckedRecord | null {
   if (candidate.commitment === 'missing') return null;
 
-  const { evidence, focused, wide } = locate(source, candidate);
-  const actor = inferredActor(candidate, focused);
-  const phase = inferredPhase(candidate, focused, wide);
-  const guard = guardOf(focused);
+  const { evidence, focused, wide } = locate(source, candidate, index);
+  const { main, guard } = clauseParts(focused);
+  const actor = actorInClause(main);
+  const phase = inferredPhase(candidate, main, wide);
   const signal = modality(focused);
   const selectedPhrase = normalize(evidence.quote).replace(/[.!?,;]+$/u, '');
   const approval = Boolean(guard && approvalCue.test(guard) && signal === 'conditional' &&
@@ -257,7 +256,37 @@ function fingerprint(record: CheckedRecord) {
       record.phase ? canonicalPhase(record.phase) : '', normalize(record.guard ?? '')].join(':');
 }
 
+function collapseRepeatedConstraints(records: CheckedRecord[], candidateIds: Map<string, string>): CheckedRecord[] {
+  // A task can already say its whole constraint verbatim. Keep independent constraints and proofs.
+  const taskByProof = new Map<string, string>();
+  const sameProof = (record: CheckedRecord) => JSON.stringify([
+    normalize(record.statement).replace(/[.!?]+$/u, ''), record.commitment, record.actor, record.phase, record.guard,
+    record.evidence?.sourceId, record.evidence?.clauseStart, record.evidence?.clauseEnd,
+  ]);
+  for (const record of records) {
+    if (record.status === 'confirmed' && record.evidence && (record.type === 'deliverable' || record.type === 'feature')) {
+      taskByProof.set(sameProof(record), record.id);
+    }
+  }
+
+  const removed = new Map<string, string>();
+  const retained = records.filter((record) => {
+    if (record.status !== 'confirmed' || record.type !== 'constraint' || !record.evidence) return true;
+    const task = taskByProof.get(sameProof(record));
+    if (!task) return true;
+    removed.set(record.id, task);
+    return false;
+  });
+  if (removed.size === 0) return records;
+  for (const [candidate, checked] of candidateIds) {
+    const task = removed.get(checked);
+    if (task) candidateIds.set(candidate, task);
+  }
+  return retained;
+}
+
 export function verify(source: Source, candidates: CandidateBatch): Review {
+  const index = indexEvidence(source.text);
   const duplicateIds = new Set<string>();
   const seen = new Map<string, string>();
   const candidateIds = new Map<string, string>();
@@ -280,7 +309,7 @@ export function verify(source: Source, candidates: CandidateBatch): Review {
     if (duplicateIds.has(candidate.id)) throw new VerificationError('duplicate-candidate-id');
     duplicateIds.add(candidate.id);
     candidateById.set(candidate.id, candidate);
-    const record = verifyRecord(source, candidate);
+    const record = verifyIndexedRecord(source, candidate, index);
     if (record && !(record.status === 'unclear' && fieldFor(candidate) === 'confirmation' && confirmationSettled(source, record.phase))) add(record);
   }
   for (const candidate of candidates.records) {
@@ -288,12 +317,27 @@ export function verify(source: Source, candidates: CandidateBatch): Review {
   }
   const inferredDecision = staffApprovalFeedback(source, records, duplicateIds) ?? reservationMethodGap(source, records, duplicateIds);
   if (inferredDecision) {
-    const checked = verifyRecord(source, inferredDecision);
+    const checked = verifyIndexedRecord(source, inferredDecision, index);
     if (checked) {
       candidateById.set(inferredDecision.id, inferredDecision);
       duplicateIds.add(inferredDecision.id);
       add(checked);
     }
+  }
+  const languageAllocation = languageAllocationGap(source, records, duplicateIds);
+  if (languageAllocation) {
+    const checked = verifyIndexedRecord(source, languageAllocation, index);
+    if (checked) {
+      candidateById.set(languageAllocation.id, languageAllocation);
+      duplicateIds.add(languageAllocation.id);
+      add(checked);
+    }
+  }
+  const referenceMaterial = referenceMaterialGap(source, records, duplicateIds);
+  if (referenceMaterial) {
+    candidateById.set(referenceMaterial.id, referenceMaterial);
+    duplicateIds.add(referenceMaterial.id);
+    add(gap(referenceMaterial));
   }
   const schedule = launchMilestoneGap(source.text, records, duplicateIds);
   if (schedule) {
@@ -302,12 +346,13 @@ export function verify(source: Source, candidates: CandidateBatch): Review {
   }
   if (records.length === 0) throw new VerificationError('no-checkable-records');
 
+  const retained = collapseRepeatedConstraints(records, candidateIds);
   return {
     source,
-    records: records.map((record) => {
+    records: retained.map((record) => {
       const candidate = candidateById.get(record.id);
       if (!candidate || (record.status !== 'unclear' && record.status !== 'missing')) return record;
-      return { ...record, decision: buildDecision(candidate, record, source, records, candidateIds) };
+      return { ...record, decision: buildDecision(candidate, record, source, retained, candidateIds) };
     }),
   };
 }

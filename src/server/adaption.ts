@@ -75,6 +75,13 @@ export class AdaptionError extends Error {
   }
 }
 
+export class ExtractionShapeError extends AdaptionError {
+  constructor(usage: AdaptionUsage | null = null) {
+    super('provider_invalid_output', usage);
+    this.name = 'ExtractionShapeError';
+  }
+}
+
 export function boundedInteger(value: string | undefined, fallback: number, min: number, max: number): number {
   if (value === undefined || !/^\d+$/.test(value)) return fallback;
   const parsed = Number(value);
@@ -157,8 +164,9 @@ export async function completeAdaption(
       throw upstreamError(response.status);
     }
     try {
-      payload = await readJson(response, MAX_RESPONSE_BYTES);
+      payload = await readJson(response, MAX_RESPONSE_BYTES, combined);
     } catch {
+      void response.body?.cancel().catch(() => undefined);
       throw new AdaptionError('provider_invalid_output');
     }
   } catch (error) {
@@ -173,11 +181,18 @@ export async function completeAdaption(
     throw new AdaptionError('provider_invalid_output', usage);
   }
   const choice: unknown = payload.choices[0];
-  if (!isObject(choice) || choice.finish_reason !== 'stop' || !isObject(choice.message)) {
+  if (!isObject(choice) || !isObject(choice.message)) {
     throw new AdaptionError('provider_invalid_output', usage);
   }
-  const { content, refusal, tool_calls } = choice.message;
-  if (typeof content !== 'string' || !content.trim() || refusal || (Array.isArray(tool_calls) && tool_calls.length)) {
+  const { content, refusal, tool_calls, function_call } = choice.message;
+  if (refusal || function_call || (Array.isArray(tool_calls) && tool_calls.length)) {
+    throw new AdaptionError('provider_invalid_output', usage);
+  }
+  const hasContent = typeof content === 'string' && content.trim().length > 0;
+  if (format && (choice.finish_reason === 'length' || (choice.finish_reason === 'stop' && !hasContent))) {
+    throw new ExtractionShapeError(usage);
+  }
+  if (choice.finish_reason !== 'stop' || !hasContent) {
     throw new AdaptionError('provider_invalid_output', usage);
   }
   return {

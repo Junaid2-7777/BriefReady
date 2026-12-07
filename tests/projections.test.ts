@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { CandidateRecord } from '../src/core/model.ts';
-import { derive, serializeOutput, serializeQuestions } from '../src/core/projections.ts';
+import { assessEdit, derive, serializeOutput, serializeQuestions } from '../src/core/projections.ts';
 import { verify } from '../src/core/verify.ts';
 import { candidate, sourceOf } from './fixtures/candidates.ts';
 
@@ -61,4 +61,33 @@ test('holding a checked record moves it out of commitments until source status i
   assert(questions.some(question => question.record.id === 'pages'));
   assert.equal(review.source.text.slice(original.evidence.start, original.evidence.end), pageWork);
   assert(derive(review, {}).lines.some(line => line.recordId === 'pages' && line.category === 'Builder tasks'));
+});
+
+test('quantity-only edit removes an entire old cap and preserves the underlying job', () => {
+  const statement = 'Build no more than 12 catalogue pages.';
+  const review = verify(sourceOf(statement), { records: [candidate({
+    id: 'pages', type: 'deliverable', statement, quote: statement, quantity: 'no more than 12 catalogue pages',
+  })] });
+  const { lines } = derive(review, { pages: { recordId: 'pages', sourceRevision: 1, text: 'Build no more than 20 catalogue pages.' } });
+  assert.equal(lines.find(line => line.category === 'Builder tasks')?.text, 'Build catalogue pages.');
+  assert(lines.some(line => line.category === 'To be confirmed'));
+  assert(!/\b(?:12|20)\b/u.test(serializeOutput(lines, 'checklist')));
+});
+
+test('a change to verbatim replacement copy never inherits its original evidence', () => {
+  const statement = 'Replace the label with “Spring  Sale”.';
+  const review = verify(sourceOf(statement), { records: [candidate({ id: 'label', type: 'deliverable', statement, quote: statement })] });
+  const edit = { recordId: 'label', sourceRevision: 1, text: 'Replace the label with “Spring Sale”.' };
+  const { lines } = derive(review, { label: edit });
+  assert.equal(assessEdit(review.records[0], edit, 1).state, 'note');
+  assert.deepEqual(lines.map(line => line.category), ['User notes', 'To be confirmed']);
+  assert.equal(assessEdit(review.records[0], { ...edit, recordId: 'other' }, 1).state, 'original');
+});
+
+test('multi-line working notes stay indented below their own output category', () => {
+  const review = reviewOf();
+  const edit = { recordId: 'pages', sourceRevision: 1, text: 'Ask about handoff\nReview translations separately' };
+  const { lines } = derive(review, { pages: edit });
+  assert.match(serializeOutput(lines, 'brief'), /User notes\n- Ask about handoff\n  Review translations separately/u);
+  assert.doesNotMatch(serializeOutput(lines, 'checklist'), /Review translations/u);
 });

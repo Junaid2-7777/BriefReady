@@ -1,6 +1,6 @@
 import { commitments, recordTypes, type CandidateBatch } from '../core/model.ts';
 import {
-  AdaptionError,
+  ExtractionShapeError,
   completeAdaption,
   isObject,
   type AdaptionConfig,
@@ -10,6 +10,10 @@ import {
 } from './adaption.ts';
 
 export const EXTRACTOR_VERSION = 'briefready-r2-v2';
+
+export type RepairReason = 'verification_failed' | 'provider_invalid_output';
+
+const REPAIR_INSTRUCTION = 'Start a fresh, compact extraction from the clientRequest below. Copy exact source text, including original spelling, spaces and punctuation. Use the full supporting sentence for context when phrases repeat, and preserve any qualifier. Retain separately supported explicit work, ownership and constraints. Omit a proposed item if it has no reliable source or clear, consequential reason to ask. Return only complete valid schema output with valid record references.';
 
 type JsonSchema =
   | { type: 'string' | ['string', 'null']; minLength?: number; maxLength?: number; enum?: readonly string[] }
@@ -112,15 +116,18 @@ export function parseCandidates(raw: string): CandidateBatch {
 export async function extractAdaption(
   sourceText: string,
   config: AdaptionConfig,
-  options: Omit<CompletionOptions, 'format'> = {},
+  { repairReason, ...options }: Omit<CompletionOptions, 'format'> & { repairReason?: RepairReason } = {},
 ): Promise<Pick<Completion, 'model' | 'usage'> & { candidates: CandidateBatch }> {
+  const instruction = repairReason
+    ? `${EXTRACTOR_PROMPT}\n\nAutomated check result: ${repairReason}. ${REPAIR_INSTRUCTION}`
+    : EXTRACTOR_PROMPT;
   const { content, model, usage } = await completeAdaption([
-    { role: 'system', content: EXTRACTOR_PROMPT },
+    { role: 'system', content: instruction },
     { role: 'user', content: JSON.stringify({ clientRequest: sourceText }) },
   ], config, { ...options, format: EXTRACTOR_FORMAT });
   try {
     return { candidates: parseCandidates(content), model, usage };
   } catch {
-    throw new AdaptionError('provider_invalid_output', usage);
+    throw new ExtractionShapeError(usage);
   }
 }

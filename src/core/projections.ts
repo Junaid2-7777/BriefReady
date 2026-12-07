@@ -1,4 +1,5 @@
 import type { CheckedRecord, Review } from './model.ts';
+import { normalize, quotedWording, withoutQuotedContent } from './evidence.ts';
 
 export const categories = [
   'Builder tasks', 'Constraints', 'Client inputs', 'Exclusions',
@@ -28,9 +29,10 @@ export interface RankedQuestion {
 }
 
 function comparableWording(text: string) {
-  // Preserve word order, punctuation inside the statement, and case-sensitive details.
-  return text.trim().replace(/^please\s+/i, '').replace(/[.!]$/, '').replace(/\s+/g, ' ')
+  // The surrounding sentence can change formatting, while quoted copy must remain exact.
+  const wording = text.trim().replace(/^please\s+/i, '').replace(/[.!]$/, '').replace(/\s+/g, ' ')
     .replace(/^([A-Z])(?=[a-z])/, (first) => first.toLowerCase());
+  return [wording, ...quotedWording(text)].join('\0');
 }
 
 function categoryOf(record: CheckedRecord): Category {
@@ -46,7 +48,7 @@ function categoryOf(record: CheckedRecord): Category {
 function withGuard(record: CheckedRecord, text: string) {
   if (!record.guard) return text;
   const guard = record.guard.trim();
-  return text.toLowerCase().includes(guard.toLowerCase()) ? text : `${text.replace(/\.$/, '')} | Condition: ${guard}`;
+  return normalize(text).includes(normalize(guard)) ? text : `${text.replace(/\.$/, '')} | Condition: ${guard}`;
 }
 
 function withoutQuantity(record: CheckedRecord): string | null {
@@ -55,14 +57,20 @@ function withoutQuantity(record: CheckedRecord): string | null {
   const number = quantity.match(/\b\d[\d,.]*\b/)?.[0];
   if (!number) return null;
   const escaped = number.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const mention = new RegExp(`\\b(?:(?:up to|at most|at least|exactly|a maximum of|a minimum of)\\s+)?${escaped}\\b(?:\\s+to\\s+\\d+)?`, 'i');
-  const base = record.statement.replace(mention, '').replace(/\s{2,}/g, ' ').replace(/\s+([.!?,;])/g, '$1');
-  if (base === record.statement || !/\b\p{L}{3,}\b/u.test(base) || /[\d]/.test(base)) return null;
+  const mention = new RegExp(`\\b(?:(?:up to|at most|at least|exactly|no (?:more|less|fewer) than|a maximum of|a minimum of|a total of)\\s+)?${escaped}\\b\\s+(?=\\p{L})`, 'iu');
+  const match = mention.exec(withoutQuotedContent(record.statement));
+  if (!match) return null;
+  const before = record.statement.slice(0, match.index);
+  const after = record.statement.slice(match.index + match[0].length);
+  if (/(?:[$€£₹]|\b(?:at|by|on|in|within|to|than|between|from))\s*$/iu.test(before) ||
+    /^(?:to|am|pm|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/iu.test(after)) return null;
+  const base = before + after;
+  if (!/\b\p{L}{3,}\b/u.test(base) || /[\d]/.test(base)) return null;
   return base;
 }
 
 export function assessEdit(record: CheckedRecord, edit: Edit | undefined, revision: number) {
-  if (!edit || edit.sourceRevision !== revision) return { text: record.statement, state: 'original' } as const;
+  if (!edit || edit.recordId !== record.id || edit.sourceRevision !== revision) return { text: record.statement, state: 'original' } as const;
   return {
     text: edit.text,
     state: edit.status === 'unclear' ? 'held'
@@ -138,12 +146,17 @@ export function outputGroups(lines: OutputLine[], view: 'brief' | 'checklist') {
   });
 }
 
+function listItem(prefix: string, text: string): string {
+  // Indent every continuation so working notes and source text keep their assigned category.
+  return prefix + text.replace(/\r\n|[\r\n\u2028\u2029]/gu, '\n' + ' '.repeat(prefix.length));
+}
+
 export function serializeOutput(lines: OutputLine[], view: 'brief' | 'checklist') {
-  const groups = outputGroups(lines, view).map(({ category, lines }) => [category, ...lines.map((line) => `- ${line.text}`)].join('\n'));
+  const groups = outputGroups(lines, view).map(({ category, lines }) => [category, ...lines.map((line) => listItem('- ', line.text))].join('\n'));
   const heading = view === 'brief' ? 'Project brief' : 'Builder checklist';
   return [heading, ...(groups.length ? groups : ['No source-backed scope yet.'])].join('\n\n');
 }
 
 export function serializeQuestions(questions: RankedQuestion[]) {
-  return questions.map(({ text }, index) => `${index + 1}. ${text}`).join('\n');
+  return questions.map(({ text }, index) => listItem(`${index + 1}. `, text)).join('\n');
 }

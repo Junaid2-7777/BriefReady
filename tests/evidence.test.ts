@@ -47,6 +47,25 @@ test('normalized evidence still addresses the original UTF-16 source across whit
   assert.equal(source.text.slice(record.evidence.start, record.evidence.end), record.evidence.quote);
 });
 
+test('canonically equivalent accent forms keep the original visible quote and offsets', () => {
+  const source = sourceOf('📎 Update the label to “Cafe\u0301”.');
+  const record = verify(source, { records: [candidate({
+    id: 'label', statement: 'Update the label to “Café”.', quote: 'Update the label to "Café"', type: 'deliverable',
+  })] }).records[0];
+  assert.equal(record.status, 'confirmed');
+  assert(record.evidence);
+  assert.equal(record.evidence.start, source.text.indexOf('Update'));
+  assert.equal(record.evidence.quote, 'Update the label to “Cafe\u0301”');
+  assert.equal(source.text.slice(record.evidence.start, record.evidence.end), record.evidence.quote);
+});
+
+test('model role metadata cannot resolve a quote repeated in clauses with different commitments', () => {
+  const source = sourceOf('Staff can export reports. We haven’t decided whether clients can export reports.');
+  assert.throws(() => verify(source, { records: [candidate({
+    id: 'export', statement: 'Export reports.', quote: 'export reports', actor: 'staff',
+  })] }), (error: unknown) => error instanceof VerificationError && error.message === 'quote-occurrence-ambiguous');
+});
+
 test('required map keeps a prerequisite in the next clause', () => {
   const source = sourceOf('Include a map on the venue page. Only if the council approves publication.');
   const review = verify(source, { records: [candidate({

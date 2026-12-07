@@ -18,8 +18,9 @@
     "eval:public": "node --env-file-if-exists=.env scripts/evaluate-public.ts"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/newsreader": "^5.3.1",
     "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

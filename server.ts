@@ -1,39 +1,104 @@
 import { createServer } from 'node:http';
+import type { IncomingMessage } from 'node:http';
 import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { realpath, stat } from 'node:fs/promises';
+import { isIP, SocketAddress } from 'node:net';
 import { extname, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import type { ReadableStream as NodeReadableStream } from 'node:stream/web';
 import { handleApi } from './src/server/api.ts';
+import { productionSecurityHeaders } from './src/server/security-headers.ts';
 
 const dev = process.argv.includes('--dev');
 const port = Number(process.env.PORT || (dev ? 5173 : 4173));
 const host = process.env.BRIEFREADY_HOST || '127.0.0.1';
-const output = resolve('dist');
+const displayHost = isIP(host) === 6 ? `[${host}]` : host;
+const fallbackHost = `${displayHost}:${port}`;
+const output = dev ? null : await realpath('dist').catch(() => null);
 const contentTypes: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png',
+  '.ico': 'image/vnd.microsoft.icon', '.webmanifest': 'application/manifest+json',
 };
 
-const app = createServer(async (incoming, outgoing) => {
+function isLoopbackHost(hostname: string): boolean {
+  const local = hostname.toLowerCase().replace(/^\[|\]$/gu, '');
+  const version = isIP(local);
+  if (version === 4) return local.startsWith('127.');
+  if (version === 6) {
+    const canonical = new SocketAddress({ address: local, family: 'ipv6' }).address;
+    return canonical === '::1' || canonical.startsWith('::ffff:127.');
+  }
+  return local === 'localhost' || local.endsWith('.localhost');
+}
+
+const localListener = isLoopbackHost(host);
+
+function requestUrl(incoming: IncomingMessage): URL | null {
+  const target = incoming.url;
+  const authority = incoming.headers.host ?? fallbackHost;
+  if (!target?.startsWith('/') || target.startsWith('//') || /[\\#]/u.test(target) || /[\/\\?#@\s]/u.test(authority)) return null;
   try {
-    const url = new URL(incoming.url ?? '/', `http://${host}:${port}`);
+    const url = new URL(target, `http://${authority}`);
+    return localListener && !isLoopbackHost(url.hostname) ? null : url;
+  } catch {
+    return null;
+  }
+}
+
+function requestBody(incoming: IncomingMessage): ReadableStream<Uint8Array> {
+  // Cancelling a Web stream backed directly by IncomingMessage destroys the socket.
+  // Keep it writable long enough to deliver a typed body error to the client.
+  const chunks = incoming.iterator({ destroyOnReturn: false });
+  let cancelled = false;
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const chunk = await chunks.next();
+        if (cancelled) return;
+        if (chunk.done) controller.close();
+        else controller.enqueue(chunk.value as Uint8Array);
+      } catch (error) {
+        if (!cancelled) controller.error(error);
+      }
+    },
+    cancel() {
+      cancelled = true;
+      void chunks.return?.().catch(() => undefined);
+    },
+  });
+}
+
+const app = createServer({ headersTimeout: 15_000, requestTimeout: 45_000 }, async (incoming, outgoing) => {
+  if (!dev) for (const [name, value] of Object.entries(productionSecurityHeaders)) outgoing.setHeader(name, value);
+  try {
+    const url = requestUrl(incoming);
+    if (!url) {
+      outgoing.writeHead(400, { Connection: 'close' }).end('Invalid request');
+      return;
+    }
     const method = incoming.method ?? 'GET';
     if (url.pathname.startsWith('/api/')) {
+      if (method === 'TRACE' || method === 'TRACK' || method === 'CONNECT') {
+        outgoing.writeHead(405, { Allow: url.pathname === '/api/reviews' ? 'POST' : 'GET', Connection: 'close' }).end();
+        return;
+      }
       const abort = new AbortController();
       outgoing.on('close', () => abort.abort());
       const hasBody = method !== 'GET' && method !== 'HEAD';
       const request = new Request(url, {
         method,
-        headers: new Headers(Object.entries(incoming.headers).flatMap(([name, value]) =>
+        headers: new Headers(Object.entries(incoming.headers).flatMap<[string, string]>(([name, value]) =>
           value === undefined ? [] : [[name, Array.isArray(value) ? value.join(', ') : value]])),
         signal: abort.signal,
-        ...(hasBody && { body: Readable.toWeb(incoming) as ReadableStream, duplex: 'half' }),
+        ...(hasBody && { body: requestBody(incoming), duplex: 'half' }),
       });
-      const result = await handleApi(request);
+      const result = await handleApi(request, { address: incoming.socket.remoteAddress });
       if (outgoing.destroyed) return;
-      outgoing.writeHead(result.status, Object.fromEntries(result.headers));
+      const headers = Object.fromEntries(result.headers);
+      if (hasBody && !incoming.complete) headers.connection = 'close';
+      outgoing.writeHead(result.status, headers);
       if (result.body) Readable.fromWeb(result.body as unknown as NodeReadableStream<Uint8Array>).pipe(outgoing);
       else outgoing.end();
       return;
@@ -48,8 +113,16 @@ const app = createServer(async (incoming, outgoing) => {
       return;
     }
 
-    const file = resolve(output, `.${decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname)}`);
-    if (!file.startsWith(output + sep) || !(await stat(file).catch(() => null))?.isFile()) {
+    let pathname: string;
+    try {
+      pathname = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+    } catch {
+      outgoing.writeHead(400).end('Invalid request');
+      return;
+    }
+    const candidate = output && resolve(output, `.${pathname}`);
+    const file = candidate && output && candidate.startsWith(output + sep) ? await realpath(candidate).catch(() => null) : null;
+    if (!output || !file || !file.startsWith(output + sep) || !(await stat(file).catch(() => null))?.isFile()) {
       outgoing.writeHead(404).end('Page not found');
       return;
     }
@@ -70,4 +143,8 @@ const devServer = dev ? await (await import('vite')).createServer({
   appType: 'spa',
 }) : null;
 
-app.listen(port, host, () => process.stdout.write(`BriefReady at http://${host}:${port}\n`));
+app.listen(port, host, () => {
+  const address = app.address();
+  const boundPort = typeof address === 'object' && address !== null ? address.port : port;
+  process.stdout.write(`BriefReady at http://${displayHost}:${boundPort}\n`);
+});

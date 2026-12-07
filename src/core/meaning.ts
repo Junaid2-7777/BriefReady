@@ -1,4 +1,4 @@
-import { normalize } from './evidence.ts';
+import { normalize, withoutQuotedContent } from './evidence.ts';
 
 const actorAliases: Record<string, string> = {
   'i': 'client', 'we': 'client', 'our': 'client', 'the client': 'client', 'client': 'client',
@@ -14,7 +14,7 @@ export function canonicalActor(value: string): string {
 }
 
 export function actorInClause(clause: string): string | null {
-  const text = normalize(clause);
+  const text = normalize(withoutQuotedContent(clause));
   if (/\b(?:only\s+)?staff\s+(?:to|will|can|must|should|may|confirm\w*|approve\w*|send\w*|publish\w*|provide\w*|handle\w*)\b/u.test(text) ||
     /\b(?:confirmed|approved|sent|published|provided|handled) by (?:the )?staff\b/u.test(text)) return 'staff';
   if (/\b(?:the )?system\s+(?:to|will|can|must|should|may|confirms?|approves?|sends?|publish\w*|provides?)\b/u.test(text) ||
@@ -37,14 +37,14 @@ const actionPatterns: [string, RegExp][] = [
 ];
 
 export function actionOf(value: string): string | null {
-  const clause = normalize(value);
+  const clause = normalize(withoutQuotedContent(value));
   return actionPatterns.find(([, pattern]) => pattern.test(clause))?.[0] ?? null;
 }
 
 const relativePhases = /\b(?:pre[- ]launch|post[- ]launch|after (?:the )?launch|at launch|for launch|on launch|in (?:the )?launch|out of (?:the )?launch|launch only|for (?:the )?(?:first|initial|wider|public) release|(?:first|initial|wider|public) release|for this release|this release|during (?:the )?pilot|for (?:the )?pilot|in (?:the )?pilot|after (?:the )?pilot|at (?:the )?pilot|pilot only|wider launch|general availability|phase (?:one|two|three|1|2|3)|v[1-9])\b/gu;
 
 export function phaseOf(value: string): string | null {
-  return normalize(value).match(relativePhases)?.[0] ?? null;
+  return normalize(withoutQuotedContent(value)).match(relativePhases)?.[0] ?? null;
 }
 
 export function canonicalPhase(value: string): string {
@@ -54,31 +54,42 @@ export function canonicalPhase(value: string): string {
 
 const uncertainty = /\b(?:(?:haven't|hasn't|have not|has not|never) (?:yet )?(?:decided|specified|chosen|settled|confirmed|determined|agreed)|(?:have|has) yet to (?:decide|specify|choose|settle|confirm|determine|agree)|(?:still |currently )?(?:discussing|debating|considering|figuring out) (?:if|whether|how|when|which)|(?:not sure|not certain|uncertain|don't know|do not know|need to (?:know|decide|confirm)) (?:if|whether|how|when|which|what|who)|(?:undecided|unresolved|tbd|not yet (?:known|decided|agreed)|to be (?:confirmed|determined|decided|agreed)|to follow|up in the air|jury (?:is|'s) still out|still (?:open|unknown|unclear)|remains (?:open|unknown|unclear)|maybe|perhaps|possibly|potentially|tentatively|might|could discuss|can discuss|may go|may want|would like to (?:consider|explore)))\b/u;
 const sourceQuestion = /\?[\s"'”’)]*$/u;
+const directWorkRequest = /^(?:could|can|would|will) you\s+(?:please\s+)?(?:be able to\s+)?(?:add|build|create|design|deliver|draft|enable|include|install|make|publish|replace|send|set up|ship|supply|translate|update|write)\b/u;
 const hypothetical = /\b(?:for example|for instance|as an example|such as)\b/u;
-const historic = /^(?:historically\b|previously\b|an example\b|example:|(?:in )?(?:our|the|we used an?) (?:old|previous|original)\b|at (?:our|the) (?:last|previous) (?:launch|release|event)\b)|\b(?:currently|at present|right now)\b.*\b(?:have|use[sd]?|run|show[sn]?)\b/u;
+const historic = /^(?:historically\b|previously\b|an example\b|example:|(?:in )?(?:our|the|we used an?) (?:old|previous|original)\b|at (?:our|the) (?:last|previous) (?:launch|release|event)\b|(?:our|the) (?:existing|current) [^,.;!?]{1,65}?\s+(?:has|used|uses|had|runs|ran|shows|showed|supports|offers)\b)|\b(?:currently|at present|right now)\b.*\b(?:have|use[sd]?|run|show[sn]?)\b/u;
+const optional = /^(?:please )?consider\s+(?:whether|if|how|when|which|add\w*|allow\w*|us(?:e|ing)|let\w*|includ\w*|build\w*|offer\w*)\b|\b(?:is|are|would be) optional\b/u;
 const exclusion = /\b(?:no (?!later than|more than|fewer than|less than|sooner than|earlier than|longer than|other than|matter)|(?:must|should|do|will|can) not (?!only|yet|have decided|include more than)|(?:don't|won't|can't) (?!know|include more than|have [^ ]+ yet|have decided)|cannot|exclude|excluding|omit|skip|rule out|out of (?:scope|(?:the )?(?:pilot|launch|release))|out of (?:the )?launch|leave (?:[^,.;!?]{1,90}) out|(?:leave|keep) [^,.;!?]{1,90} (?:unchanged|as is|as it is)|without|except for|only outside)\b/u;
 const conditionMarker = /\b(?:but only (?:if|once|when|after)|only (?:if|once|when|after)|as long as|unless|provided that|depending on|subject to|if|once|when|until|on condition that)\b/u;
+export function clauseParts(raw: string): { main: string; guard: string | null } {
+  const match = conditionMarker.exec(normalize(withoutQuotedContent(raw)));
+  if (!match) return { main: raw, guard: null };
+  const rawMarker = new RegExp('\\b' + match[0].replace(/\s+/gu, '\\s+') + '\\b', 'iu').exec(withoutQuotedContent(raw));
+  if (!rawMarker) return { main: raw, guard: null };
+  const before = raw.slice(0, rawMarker.index).trim();
+  const tail = raw.slice(rawMarker.index).trimEnd().replace(/[.;!?]+$/u, '');
+  if (before) return { main: before, guard: tail.trim() || null };
 
-function withoutQuotedContent(value: string): string {
-  return value.replace(/"[^"\r\n]*"|“[^”\r\n]*”|(?<![\p{L}\p{N}])['‘][^'’\r\n]+['’](?![\p{L}\p{N}])/gu,
-    (quotation) => ' '.repeat(quotation.length));
+  const separator = /,\s+/u.exec(withoutQuotedContent(tail));
+  if (!separator) return { main: '', guard: tail.trim() || null };
+  return { main: tail.slice(separator.index + separator[0].length), guard: tail.slice(0, separator.index).trim() };
 }
 
 export function guardOf(raw: string): string | null {
-  const match = conditionMarker.exec(withoutQuotedContent(normalize(raw)));
-  if (!match) return null;
-  const rawMarker = new RegExp('\\b' + match[0].replace(/\s+/gu, '\\s+') + '\\b', 'iu').exec(withoutQuotedContent(raw));
-  if (!rawMarker) return null;
-  const tail = raw.slice(rawMarker.index).trim().replace(/[.;!?]+$/u, '');
-  const withoutMainClause = rawMarker.index === 0 ? tail.split(/,\s+/u, 1)[0] : tail;
-  return withoutMainClause.trim() || null;
+  return clauseParts(raw).guard;
+}
+
+export function mainClause(raw: string): string {
+  return clauseParts(raw).main;
 }
 
 export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' | 'context' | null {
-  const clause = withoutQuotedContent(normalize(raw)).trim();
+  const clause = normalize(withoutQuotedContent(raw));
   if (historic.test(clause) || /^(?:as a |for )?(?:reference|example|inspiration)\b|^(?:for example|for instance|such as)\b|^e\.g\./u.test(clause)) return 'context';
-  if (uncertainty.test(clause) || sourceQuestion.test(clause)) return 'undecided';
-  if (guardOf(raw)) return 'conditional';
+  const { main, guard } = clauseParts(raw);
+  const directive = guard ? normalize(withoutQuotedContent(main)) : clause;
+  const politeCommand = directWorkRequest.test(directive) && !/\b(?:or|versus)\b/u.test(directive);
+  if (uncertainty.test(directive) || optional.test(directive) || (sourceQuestion.test(clause) && !politeCommand)) return 'undecided';
+  if (guard) return 'conditional';
   const exclusionMatch = exclusion.exec(clause);
   if (exclusionMatch) {
     const prefix = clause.slice(0, exclusionMatch.index);
@@ -98,6 +109,13 @@ const numbers: Record<string, string> = {
   sixteen: '16', seventeen: '17', eighteen: '18', nineteen: '19', twenty: '20', thirty: '30',
   forty: '40', fifty: '50', sixty: '60', seventy: '70', eighty: '80', ninety: '90',
 };
+
+const languageNames = /\b(?:arabic|bengali|chinese|dutch|english|french|german|gujarati|hindi|italian|japanese|kannada|korean|malayalam|mandarin|marathi|portuguese|punjabi|spanish|tamil|telugu|urdu)\b/gu;
+
+/** Distinct named languages that actually appear in the project's wording. */
+export function mentionedLanguages(value: string): string[] {
+  return [...new Set(normalize(value).match(languageNames) ?? [])];
+}
 
 export function numericValues(value: string): Set<string> {
   const pattern = /\d+(?:[.,]\d+)*(?:%|st\b|nd\b|rd\b|th\b)?|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/gu;

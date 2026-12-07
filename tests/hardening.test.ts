@@ -69,6 +69,34 @@ test('a specified customer outcome prevents a second booking question', () => {
   assert(review.records.find((record) => record.id === 'notice')?.guard);
 });
 
+test('booking examples and their affected tasks use the checked phase rather than a model-only phase', () => {
+  const booking = 'At launch, let customers book a class online.';
+  const authority = 'Staff must confirm reservations at launch.';
+  const later = 'For the wider launch, let visitors see their booking history.';
+  const records = [
+    candidate({ id: 'booking', statement: booking, quote: booking, phase: 'launch' }),
+    candidate({ id: 'authority', statement: authority, quote: authority, type: 'constraint', phase: 'launch' }),
+    candidate({ id: 'history', statement: later, quote: later, phase: 'wider launch' }),
+    candidate({ id: 'workflow', statement: 'How customers book is unclear.', quote: 'book a class online', context: booking,
+      phase: 'wider launch', commitment: 'undecided', type: 'workflow', field: 'confirmation.workflow', affects: ['booking', 'history'],
+      alternatives: [
+        { title: 'Staff review', description: 'Staff review the reservation before confirming.', effects: [
+          { field: 'confirmation.actor', value: 'staff' }, { field: 'confirmation.timing', value: 'after_approval' },
+        ] },
+        { title: 'Instant confirmation', description: 'The system immediately confirms each reservation.', effects: [
+          { field: 'confirmation.actor', value: 'system' }, { field: 'confirmation.timing', value: 'immediate' },
+          { field: 'confirmation.phase', value: 'wider launch' },
+        ] },
+      ] }),
+  ];
+  const review = verify(sourceOf([booking, authority, later].join(' ')), { records });
+  const decision = review.records.find((record) => record.id === 'workflow');
+  assert.equal(decision?.phase, 'launch');
+  assert.deepEqual(decision.decision?.affects, ['booking']);
+  assert.deepEqual(decision.decision?.alternatives, []);
+  assert.equal(decision.decision?.excludedAlternatives[0]?.evidence?.quote, authority);
+});
+
 test('an explicit request to leave checkout unchanged is a valid exclusion of changes', () => {
   const source = '🌿 Spring update\r\nAdd   a “Café” tab.\r\nLeave checkout as it is.';
   const review = verify(sourceOf(source), { records: [
@@ -81,4 +109,112 @@ test('an explicit request to leave checkout unchanged is a valid exclusion of ch
   assert(checkout.evidence);
   assert.equal(source.slice(checkout.evidence.start, checkout.evidence.end), 'Leave checkout as it is.');
   assert(review.records.some((record) => record.id === 'tab' && record.status === 'confirmed'));
+});
+
+test('an approver in the condition does not replace the party providing the work', () => {
+  for (const source of [
+    'We will provide the images only if staff approve the design.',
+    'If staff approve, we will provide the images.',
+  ]) {
+    const record = read(source, {
+      statement: 'The client will provide the images if staff approve.', quote: 'provide the images',
+      type: 'responsibility', commitment: 'conditional', actor: 'staff',
+    });
+    assert.equal(record.actor, 'client');
+    assert.equal(record.type, 'responsibility');
+    assert.match(record.guard ?? '', /staff approve/u);
+  }
+});
+
+test('quoted replacement copy does not supply acting parties or phase metadata', () => {
+  const heading = 'Replace the heading with “At launch, staff must approve every booking.”';
+  const result = read(heading, { statement: heading, quote: 'Replace the heading', type: 'deliverable', actor: 'staff', phase: 'launch' });
+  assert.equal(result.status, 'confirmed');
+  assert.equal(result.actor, null);
+  assert.equal(result.phase, null);
+  assert.equal(result.statement, heading);
+});
+
+test('existing behavior and explicitly optional work stay outside committed work', () => {
+  const source = 'Our existing store has guest checkout. Please consider letting guests export receipts. Add order tracking to the site.';
+  const review = verify(sourceOf(source), { records: [
+    candidate({ id: 'checkout', statement: 'Add guest checkout.', quote: 'has guest checkout' }),
+    candidate({ id: 'receipt', statement: 'Let guests export receipts.', quote: 'letting guests export receipts' }),
+    candidate({ id: 'tracking', statement: 'Add order tracking to the site.', quote: 'Add order tracking to the site' }),
+  ] });
+  assert.deepEqual(review.records.map(({ status }) => status), ['context', 'unclear', 'confirmed']);
+});
+
+test('polite work requests remain commitments and genuine questions remain open', () => {
+  const request = 'Could you please add the venue map by Friday?';
+  assert.equal(read(request, { statement: request, quote: 'add the venue map by Friday' }).commitment, 'required');
+  const conditional = 'If the council approves, could you add the venue map?';
+  const checked = read(conditional, { statement: conditional, quote: 'add the venue map' });
+  assert.equal(checked.commitment, 'conditional');
+  assert.equal(checked.guard, 'If the council approves');
+
+  const unresolved = 'Can visitors see the map before registration?';
+  assert.equal(read(unresolved, { statement: unresolved, quote: 'see the map' }).status, 'unclear');
+  const either = 'Could you make two or three posters?';
+  assert.equal(read(either, { statement: either, quote: 'make two or three posters' }).status, 'unclear');
+});
+
+test('punctuation inside literal replacement copy keeps the deadline in its actual clause', () => {
+  const source = 'Replace the button with “Need help? Call us.” today. Use our existing logo.';
+  const record = read(source, { statement: 'Replace the button with “Need help? Call us.” today.', quote: 'Replace the button', type: 'deliverable' });
+  assert(record.evidence);
+  assert.equal(source.slice(record.evidence.clauseStart, record.evidence.clauseEnd), 'Replace the button with “Need help? Call us.” today.');
+  assert.match(record.statement, /today/u);
+  assert.equal(record.status, 'confirmed');
+});
+
+test('quotes containing a condition do not move where the actual condition is read', () => {
+  const source = 'If staff approve the wording “Legal, only if staff approve”, we will supply the final copy.';
+  const record = read(source, { statement: source, quote: 'we will supply the final copy', type: 'responsibility' });
+  assert.equal(record.commitment, 'conditional');
+  assert.equal(record.actor, 'client');
+  assert.equal(record.guard, 'If staff approve the wording “Legal, only if staff approve”');
+});
+
+test('an absent referenced layout yields a question without inventing its contents', () => {
+  const page = 'Create one landing page using the layout from the attachment.';
+  const candidates = { records: [candidate({ id: 'page', type: 'deliverable', statement: page, quote: page })] };
+  const incomplete = verify(sourceOf(`${page} I will supply the copy.`), candidates);
+  const gap = incomplete.records.find((record) => record.field === 'reference.material');
+  assert.equal(gap?.status, 'missing');
+  assert.equal(gap.evidence, null);
+  assert.deepEqual(gap.decision?.affects, ['page']);
+  assert.equal(incomplete.records[0].statement, page);
+
+  const supplied = verify(sourceOf(`${page} I have provided the layout.`), candidates);
+  assert.equal(supplied.records.some((record) => record.field === 'reference.material'), false);
+});
+
+test('identical task and constraint text from the same clause are shown once', () => {
+  const page = 'Create one landing page using the layout from the attachment.';
+  const logo = 'Use the existing logo.';
+  const results = verify(sourceOf(`${page} ${logo}`), { records: [
+    candidate({ id: 'attachment', statement: page, quote: 'the layout from the attachment', type: 'constraint', field: 'reference.material' }),
+    candidate({ id: 'page', statement: page, quote: page, type: 'deliverable' }),
+    candidate({ id: 'logo', statement: logo, quote: logo, type: 'constraint', field: 'logo' }),
+  ] });
+  assert.deepEqual(results.records.map(record => record.id), ['page', 'logo', 'referenced-material']);
+  assert.deepEqual(results.records[2].decision?.affects, ['page']);
+});
+
+test('a shared two-language quantity stays fixed while the variant allocation remains open', () => {
+  const posters = 'Design three posters for our English and Marathi campaign.';
+  const analyze = (statement: string, following: string) => verify(sourceOf(`${statement} ${following}`), { records: [
+    candidate({ id: 'posters', type: 'deliverable', statement, quote: statement, quantity: 'three posters' }),
+  ] });
+  const open = analyze(posters, 'Some may go to print.');
+  const decision = open.records.find((record) => record.field === 'language.allocation');
+  assert.equal(open.records[0].quantity, 'three posters');
+  assert.equal(decision?.status, 'unclear');
+  assert.equal(decision.evidence?.quote, posters);
+  assert.deepEqual(decision.decision?.affects, ['posters']);
+
+  assert.equal(analyze(posters, 'Make one in English and two in Marathi.').records.length, 1);
+  assert.equal(analyze('Design three bilingual posters for our English and Marathi campaign.', '').records.length, 1);
+  assert.equal(analyze('Design three posters for our English and French Bulldog event.', '').records.length, 1);
 });

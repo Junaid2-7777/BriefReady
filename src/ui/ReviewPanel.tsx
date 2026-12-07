@@ -1,5 +1,5 @@
 import { ArrowDownLeft, ArrowUpRight, Check, ChevronDown, CircleHelp, ClipboardCopy, FileText, ListChecks, PencilLine, RotateCcw, ScanText } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { CheckedRecord, Evidence, Review } from '../core/model.ts';
 import { assessEdit, derive, outputGroups, serializeOutput, serializeQuestions } from '../core/projections.ts';
@@ -38,7 +38,8 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
   const [edits, setEdits] = useState<Record<string, Edit>>({});
   const [editing, setEditing] = useState<{ id: string; text: string; hold: boolean } | null>(null);
   const [lastJump, setLastJump] = useState(0);
-  const { lines, questions } = derive(review, edits);
+  const { lines, questions } = useMemo(() => derive(review, edits), [review, edits]);
+  const recordById = useMemo(() => new Map(review.records.map((record) => [record.id, record])), [review]);
   const tabs = useRef<HTMLButtonElement[]>([]);
 
   if (requestedRecord && lastJump !== requestedRecord.nonce) {
@@ -60,6 +61,7 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
   }
 
   const first = questions[0];
+  const groups = view === 'brief' || view === 'checklist' ? outputGroups(lines, view) : [];
   const onCopy = view === 'brief' || view === 'checklist'
     ? () => copy(serializeOutput(lines, view), view === 'brief' ? 'Project brief' : 'Builder checklist')
     : () => copy(serializeQuestions(questions), 'All questions');
@@ -77,7 +79,7 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
     </div>
     <div className="review-body" id="review-view" role="tabpanel" aria-labelledby={`tab-${view}`} tabIndex={0}>
       {view === 'scope' && <>
-        {first && <QuestionCard primary item={first} copy={copy} onEvidence={onEvidence} />}
+        {first && <QuestionCard primary scopeLead item={first} copy={copy} onEvidence={onEvidence} />}
         <div className="subheading">
           <h3>Scope records</h3><span>{review.records.length} {review.records.length === 1 ? 'record' : 'records'}</span>
         </div>
@@ -138,16 +140,16 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
             Copy {view === 'brief' ? 'brief' : 'checklist'}
           </button>
         </div>
-        {outputGroups(lines, view).map(({ category, lines: items }) => <section className="export-group" key={category}>
+        {groups.map(({ category, lines: items }) => <section className="export-group" key={category}>
           <h4>{category}</h4>
           <ul>{items.map((line, index) => <li key={`${line.recordId}-${index}`}>{line.text}
             {line.provenance === 'edited-source' && <span className="export-edited">Edited</span>}
-            {line.provenance !== 'user' && review.records.find(({ id }) => id === line.recordId)?.evidence &&
+            {line.provenance !== 'user' && recordById.get(line.recordId)?.evidence &&
               <button className="icon-button line-evidence" type="button" aria-label={`View source for ${line.text}`}
                 onClick={() => onEvidence(line.recordId)}><ArrowUpRight size={14} aria-hidden="true" /></button>}
           </li>)}</ul>
         </section>)}
-        {outputGroups(lines, view).length === 0 && <p className="quiet">No source-backed scope yet.</p>}
+        {groups.length === 0 && <p className="quiet">No source-backed scope yet.</p>}
       </>}
       {view === 'questions' && <>
         <div className="subheading export-heading"><h3>Client questions</h3>{questions.length > 0 &&
@@ -161,15 +163,16 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
   </>;
 }
 
-function QuestionCard({ primary, item, copy, onEvidence }: {
-  primary: boolean; item: RankedQuestion;
+function QuestionCard({ primary, scopeLead, item, copy, onEvidence }: {
+  primary: boolean; scopeLead?: boolean; item: RankedQuestion;
   copy: PanelProps['copy']; onEvidence: PanelProps['onEvidence'];
 }) {
   const { record, text, affected } = item;
   const decision = record.decision;
+  const Heading = scopeLead ? 'h3' : 'h4';
   return <section className={`question${primary ? ' first-question' : ''}`}>
     {primary && <span className="question-label"><CircleHelp size={15} aria-hidden="true" /> Ask first</span>}
-    <div className="question-main"><h4>{text}</h4>
+    <div className="question-main"><Heading className="question-heading">{text}</Heading>
       <button className="icon-button copy-question" type="button" aria-label={`Copy question: ${text}`} title="Copy question"
         onClick={() => copy(text, 'Question')}><ClipboardCopy size={17} aria-hidden="true" /></button>
     </div>

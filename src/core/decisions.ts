@@ -1,5 +1,5 @@
-import { enclosingSpan, normalize, narrowClause, quoteMatches, sentences } from './evidence.ts';
-import { actionOf, actorInClause, canonicalActor, canonicalPhase, modality, overlap, phaseOf, terms } from './meaning.ts';
+import { enclosingSpan, normalize, narrowClause, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
+import { actionOf, actorInClause, canonicalActor, canonicalPhase, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
 import type { Alternative, CandidateRecord, CheckedRecord, Decision, Evidence, Source } from './model.ts';
 
 const microjob = /\b(?:the entire job|the whole job|the complete specification|specification is complete|nothing else is needed|only change is|no other changes|no other work)\b/u;
@@ -64,7 +64,7 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
   const text = normalize(source);
   const confirmed = records.filter((record) => record.status === 'confirmed');
   if (!candidate.question || !candidate.field || records.some((record) => record.field !== null && canonicalField(record.field) === field &&
-    (record.status === 'unclear' || record.status === 'confirmed') && !field.endsWith('date'))) return false;
+    (record.status === 'unclear' || (record.status === 'confirmed' && field !== 'reference material')) && !field.endsWith('date'))) return false;
 
   if (/\b(?:date|deadline)\b/u.test(field)) {
     if (settledDate(source, field) || records.some((record) => record.field !== null && canonicalField(record.field) === field &&
@@ -123,6 +123,61 @@ export function launchMilestoneGap(source: string, records: CheckedRecord[], use
   return missingMatters(candidate, source, records) ? candidate : null;
 }
 
+export function referenceMaterialGap(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {
+  if (records.some((record) => (record.status === 'missing' || record.status === 'unclear') &&
+    canonicalField(record.field ?? record.statement) === 'reference material')) return null;
+  const referenceUse = /\b(?:using|based on|follow(?:ing)?|according to|use)\s+[^.,;!?]{0,55}\b(?:attachment|attached (?:layout|mockup|file|sheet|brief)|referenced (?:layout|mockup|file|sheet|brief))\b/iu;
+  const tasks = records.filter((record) => record.status === 'confirmed' && record.evidence !== null &&
+    (record.type === 'feature' || record.type === 'deliverable') && referenceUse.test(withoutQuotedContent(record.statement)));
+  if (tasks.length === 0) return null;
+
+  let id = 'referenced-material';
+  while (usedIds.has(id)) id += '_';
+  const candidate: CandidateRecord = {
+    id, type: 'constraint', statement: 'Referenced layout or material', quote: null, context: null, commitment: 'missing',
+    actor: null, quantity: null, phase: null, guard: null, field: 'reference.material',
+    reason: 'The requested work depends on a reference whose details are missing from the message.',
+    question: 'Could you share the referenced material or describe the details it specifies?',
+    affects: tasks.map((task) => task.id), alternatives: [],
+  };
+  return missingMatters(candidate, source.text, records) ? candidate : null;
+}
+
+export function languageAllocationGap(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {
+  if (records.some((record) => record.status === 'unclear' && /\b(?:language\w*|translation|locali[sz]ation|versions|variants)\b/iu.test(record.field ?? ''))) return null;
+  const sourceText = normalize(source.text);
+  if (microjob.test(sourceText) || /\b(?:bilingual|multilingual|per language|for each language|in both languages on each)\b/u.test(sourceText)) return null;
+
+  const count = '(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty)';
+  const deliverable = '(?:posters?|flyers?|cards?|pages?|signs?|brochures?|labels?|documents?|versions?|files?)';
+  const countedDeliverable = new RegExp(`\\b${count}\\s+${deliverable}\\b`, 'u');
+  const task = records.find((record) => record.status === 'confirmed' && record.evidence !== null &&
+    (record.type === 'feature' || record.type === 'deliverable') && countedDeliverable.test(normalize(record.statement)) &&
+    mentionedLanguages(source.text.slice(record.evidence.clauseStart, record.evidence.clauseEnd)).length === 2);
+  if (!task?.evidence) return null;
+
+  const clause = source.text.slice(task.evidence.clauseStart, task.evidence.clauseEnd);
+  const languages = mentionedLanguages(clause);
+  const [first, second] = languages;
+  const pair = `(?:${first}\\s+(?:and|or|&)\\s+${second}|${second}\\s+(?:and|or|&)\\s+${first})`;
+  const languageUse = new RegExp(`\\b(?:in\\s+${pair}\\b|${pair}\\s+(?:languages?|translations?|versions?|copy|campaign)\\b)`, 'u');
+  if (!languageUse.test(normalize(withoutQuotedContent(clause)))) return null;
+  const explicitlyAllocated = languages.every((language) => {
+    const assignment = new RegExp(`\\b(?:${count}\\s+(?:${deliverable}\\s+)?(?:in\\s+|for\\s+)?${language}|${language}\\s*[:=]\\s*${count})\\b`, 'u');
+    return assignment.test(sourceText);
+  });
+  if (explicitlyAllocated || quoteMatches(source.text, clause).length !== 1 || numericValues(clause).size !== 1) return null;
+
+  let id = 'language-allocation';
+  while (usedIds.has(id)) id += '_';
+  return {
+    id, type: 'quality', statement: 'How the requested quantity is counted across the languages is unspecified.',
+    quote: clause, context: clause, commitment: 'undecided', actor: null, quantity: null, phase: task.phase, guard: null,
+    field: 'language.allocation', reason: 'The request names a quantity and two languages without specifying how they fit together.',
+    question: 'How should the requested quantity be counted across the languages?', affects: [task.id], alternatives: [],
+  };
+}
+
 function readableField(value: string): string {
   return value.replace(/[._-]+/gu, ' ').replace(/[?!.,;:"'“”‘’]+$/gu, '').trim();
 }
@@ -171,7 +226,7 @@ function matchingConstraint(source: Source, records: CheckedRecord[], effect: { 
     const limit = phaseOf(clause);
     if (limit && phase && canonicalPhase(limit) !== canonicalPhase(phase)) continue;
 
-    const actor = actorInClause(clause);
+    const actor = actorInClause(mainClause(clause));
     const actorConflict = dimension === 'actor' && actor !== null && canonicalActor(value) !== actor &&
       /\bonly\b|^(?:the )?(?:staff|system) (?:must|will|shall)\b/u.test(normalized) && modality(clause) !== 'excluded';
     const timingConflict = scope === 'confirmation' && dimension === 'timing' && /^(?:immediate|instant|automatic|right away)$/u.test(value) &&
@@ -272,16 +327,17 @@ const standardEffects: Record<string, readonly string[]> = {
   'payment.state': ['true', 'false', 'yes', 'no', 'on', 'off', 'disabled', 'enabled', 'included', 'excluded'],
 };
 
-function scopedEffect(effect: { field: string; value: string }, field: string, source: Source): boolean {
+function scopedEffect(effect: { field: string; value: string }, field: string, source: Source, phase: string | null): boolean {
   if (field === 'confirmation' || field === 'payment') {
     const key = effect.field.replace(/^payments\./u, 'payment.');
     return key.startsWith(field + '.') &&
-      (key.endsWith('.phase') ? quoteMatches(source.text, effect.value).length > 0 : standardEffects[key]?.includes(normalize(effect.value)) === true);
+      (key.endsWith('.phase') ? phase !== null && canonicalPhase(phase) === canonicalPhase(effect.value) && quoteMatches(source.text, effect.value).length > 0
+        : standardEffects[key]?.includes(normalize(effect.value)) === true);
   }
   return overlap(effect.field, field) > 0 && quoteMatches(source.text, effect.value).length > 0;
 }
 
-function compatibleAlternatives(candidate: CandidateRecord, field: string, source: Source, records: CheckedRecord[]) {
+function compatibleAlternatives(candidate: CandidateRecord, field: string, source: Source, records: CheckedRecord[], phase: string | null) {
   const distinct = new Set<string>();
   const alternatives: Alternative[] = [];
   const excludedAlternatives: Decision['excludedAlternatives'] = [];
@@ -290,7 +346,6 @@ function compatibleAlternatives(candidate: CandidateRecord, field: string, sourc
     const encoding = alternative.effects.map(({ field: key, value }) => normalize(key) + '=' + normalize(value)).sort().join('&');
     if (distinct.has(encoding)) continue;
     distinct.add(encoding);
-    const phase = alternative.effects.find((effect) => effect.field.endsWith('.phase'))?.value ?? candidate.phase;
     const explicit = alternative.effects.map((effect) => matchingConstraint(source, records, effect, phase)).find(Boolean);
     const description = normalize(alternative.title + ' ' + alternative.description);
     const implied = field === 'confirmation' && /\b(?:confirmed? (?:immediately|instantly|automatically)|instant (?:reservation|confirmation)|immediately (?:reserv|confirm)\w*|you(?:'re| are) booked)\b/u.test(description) ?
@@ -304,7 +359,7 @@ function compatibleAlternatives(candidate: CandidateRecord, field: string, sourc
     const scoped = alternative.effects.every((effect) => {
       if (effectFields.has(effect.field)) return false;
       effectFields.add(effect.field);
-      return scopedEffect(effect, field, source);
+      return scopedEffect(effect, field, source, phase);
     });
     if (scoped && terms(alternative.description).size > 0) alternatives.push(alternative);
   }
@@ -317,7 +372,8 @@ export function buildDecision(
 ): Decision {
   const field = record.field === null ? fieldFor(candidate) : canonicalField(record.field);
   const clause = record.evidence ? source.text.slice(record.evidence.clauseStart, record.evidence.clauseEnd) : '';
-  const tasks = records.filter((item) => item.status === 'confirmed' && (item.type === 'deliverable' || item.type === 'feature'));
+  const tasks = records.filter((item) => item.status === 'confirmed' && (item.type === 'deliverable' || item.type === 'feature') &&
+    (!record.phase || !item.phase || canonicalPhase(record.phase) === canonicalPhase(item.phase)));
   const affects = new Set(candidate.affects.map((id) => candidateIds.get(id) ?? id)
     .filter((id) => tasks.some((task) => task.id === id)));
   if (field === 'confirmation') {
@@ -329,5 +385,5 @@ export function buildDecision(
       (overlap(task.statement, clause || field) >= 2 || tasks.length === 1)).forEach((task) => affects.add(task.id));
   }
 
-  return { question: questionFor(candidate, field, clause, record.evidence?.quote ?? ''), affects: [...affects], ...compatibleAlternatives(candidate, field, source, records) };
+  return { question: questionFor(candidate, field, clause, record.evidence?.quote ?? ''), affects: [...affects], ...compatibleAlternatives(candidate, field, source, records, record.phase) };
 }

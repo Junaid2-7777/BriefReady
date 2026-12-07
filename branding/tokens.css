@@ -1,0 +1,13 @@
+:root {
+  --br-ink: #151b2d;
+  --br-signal-blue: #3846d9;
+  --br-citation-lime: #d9f779;
+  --br-paper: #f6f4ed;
+  --br-wash: #dee3ff;
+  --br-secondary: #505971;
+  --br-rule: #dadce5;
+
+  --br-font-interface: 'Manrope', system-ui, sans-serif;
+  --br-font-editorial: 'Newsreader', Georgia, serif;
+  --br-font-evidence: 'IBM Plex Mono', monospace;
+}
