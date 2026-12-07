@@ -235,6 +235,7 @@ test('rejects a native drop that would cut off scope and accepts a short text dr
 });
 
 test('restores a working draft after switching between examples', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
   let reviewRequests = 0;
   await page.route(reviewRoute, (route) => {
     reviewRequests += 1;
@@ -254,6 +255,19 @@ test('restores a working draft after switching between examples', async ({ page 
   await expect(input).toHaveValue(longDraft);
   await expect(input).toBeFocused();
   await expect(restore).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Class booking' }).click();
+  await restore.scrollIntoViewIfNeeded();
+  const restoreBox = await restore.boundingBox();
+  const reviewBox = await page.getByRole('button', { name: 'Review request' }).boundingBox();
+  expect(restoreBox).not.toBeNull();
+  expect(reviewBox).not.toBeNull();
+  expect(restoreBox!.y).toBeGreaterThan(reviewBox!.y + reviewBox!.height);
+  const x = restoreBox!.x + restoreBox!.width / 2;
+  const y = restoreBox!.y + restoreBox!.height / 2;
+  await page.mouse.click(x, y);
+  await page.mouse.click(x, y);
+  await expect(input).toHaveValue(longDraft);
   expect(reviewRequests).toBe(0);
 });
 

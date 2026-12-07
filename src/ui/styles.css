@@ -115,6 +115,7 @@ h1, h2, h3, h4, h5, p, blockquote, figure { margin: 0; }
 .button.dark:disabled { color: var(--muted); background: var(--tint); }
 .processor { display: flex; align-items: flex-start; gap: 7px; margin-top: 11px; color: var(--muted); font-size: .73rem; line-height: 1.55; }
 .processor svg { flex: 0 0 auto; margin-top: 2px; }
+.intake-footer + .text-button { margin-top: 5px; }
 
 .empty-review { display: grid; justify-items: center; align-content: center; min-height: 370px; gap: 19px; padding: 28px 18px; background: var(--muted-surface); }
 .workbench-draft .output-panel { display: flex; flex-direction: column; align-self: stretch; }

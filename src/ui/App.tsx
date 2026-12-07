@@ -115,7 +115,7 @@ export function App() {
     if (previousDraft === null) return;
     changeDraft(previousDraft);
     setPreviousDraft(null);
-    textarea.current?.focus();
+    textarea.current?.focus({ preventScroll: true });
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -308,9 +308,6 @@ export function App() {
             <div className="examples"><span>Try an example</span><div className="example-list">
               {examples.map((example) => <button className="example" type="button" key={example.name}
                 onClick={() => loadExample(example.text)}>{example.name}<ArrowUpLeft size={12} aria-hidden="true" /></button>)}
-              {previousDraft !== null && <button className="text-button" type="button" onClick={restorePreviousDraft}>
-                <RotateCcw size={13} aria-hidden="true" /> Restore previous draft
-              </button>}
             </div></div>
             <div className="intake-footer">
               <button className="button primary analyze" type="submit" aria-keyshortcuts="Control+Enter Meta+Enter" disabled={!text.trim() || phase === 'submitting' || retrySeconds > 0 || (phase === 'failed' && error?.retryable === false)}>
@@ -321,6 +318,9 @@ export function App() {
               </button>
               {phase === 'submitting' && <button className="button outlined" type="button" ref={cancelButton} onClick={editSource}>Cancel</button>}
             </div>
+            {previousDraft !== null && <button className="text-button" type="button" onClick={restorePreviousDraft}>
+              <RotateCcw size={13} aria-hidden="true" /> Restore previous draft
+            </button>}
           </form>}
         </section>
 
