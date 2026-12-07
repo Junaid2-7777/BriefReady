@@ -11,6 +11,11 @@ const websiteGoal = /\b(?:purpose|goal|objective|main aim)\s*(?:is|will be|shoul
 const websiteAudience = /\b(?:audience|intended visitors)\s*(?:is|are|will be|:)\s*|\b(?:web ?site|site)\s+for\s+(?:our\s+)?(?:[\p{L}-]+\s+){0,3}(?:customers|visitors|members|students|parents|staff|clients|patients|guests|tenants|subscribers|carers|managers)\b/iu;
 const inlineDeadline = new RegExp('\\b(?:by|due|no later than)\\s+' + dateValue.source, 'giu');
 const inlineReviewDate = new RegExp('\\bfor\\s+' + dateValue.source, 'giu');
+const shortWebsiteProject = new RegExp([
+  String.raw`^(?:(?:please )?(?:build|create|design|develop|make)(?: me| us)?|(?:(?:our|my)(?: +[\p{L}\p{M}-]+){1,3}|i|we) (?:needs?|wants?))`,
+  String.raw` (?:a|an) (?:new )?(?:(?:good|great|nice|decent|modern|stylish|clean|beautiful|professional|simple|polished|[\p{L}\p{M}-]+'s) )?web ?site`,
+  '(?: (?:by|before) ' + dateValue.source + ')?[.!]*$',
+].join(''), 'iu');
 const reviewMilestone = /\b(?:proof|review|draft|wireframe|mockup)\b/iu;
 export const vagueDeadline = /\b(quickly|as soon as possible|asap|soon)[.!]?\s*$/iu;
 
@@ -119,7 +124,8 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
     const wholeSite = confirmed.some((record) => {
       if (record.type !== 'deliverable' || !record.evidence) return false;
       const clause = normalize(withoutQuotedContent(source.slice(record.evidence.clauseStart, record.evidence.clauseEnd)));
-      return websiteProject.test(clause) || websiteProjectNote.test(clause);
+      return websiteProject.test(clause) || websiteProjectNote.test(clause) ||
+        (field === WEBSITE_PURPOSE && shortWebsiteProject.test(clause));
     });
     if (!wholeSite) return false;
   }
@@ -128,7 +134,9 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
     const filled = field === 'website audience' ? websiteAudience : websiteGoal;
     return !sentences(source).some(({ start, end }) => {
       const clause = source.slice(start, end);
-      return modality(clause) === null && filled.test(normalize(withoutQuotedContent(clause)));
+      const visibleClause = normalize(withoutQuotedContent(clause));
+      const intendedOutcome = field === WEBSITE_PURPOSE && /\bso (?:that )?(?:the|our|my) (?:web ?site|site) (?:can|will|should) (?!be ready\b|be live\b|go live\b|launch\b)\p{L}/u.test(visibleClause);
+      return modality(clause) === null && (filled.test(visibleClause) || intendedOutcome);
     });
   }
   if (field === 'reference material') {
@@ -147,6 +155,31 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
     confirmed.some((record) => record.type === 'deliverable' && record.field !== null &&
       overlap(record.field, field) > 0 && (/\b(?:quantity|owner|location|length|size|format|metric|criterion|contact|address)\b/u.test(field)))) &&
     confirmed.some((record) => record.type === 'deliverable' || record.type === 'feature');
+}
+
+export function shortWebsitePurposeGap(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {
+  const [request, ...qualifiers] = sentences(source.text);
+  if (!request || !shortWebsiteProject.test(normalize(withoutQuotedContent(source.text.slice(request.start, request.end)))) ||
+    records.some((record) => canonicalField(record.field ?? record.statement) === WEBSITE_PURPOSE &&
+      (record.status === 'missing' || record.status === 'unclear'))) return null;
+
+  const confirmed = records.filter((record) => record.status === 'confirmed');
+  const task = confirmed.find(({ evidence, type, commitment }) => evidence && type === 'deliverable' && commitment === 'required' &&
+    request.start <= evidence.start && evidence.end <= request.end);
+  // Any other sentence must be accounted for before inferring that the purpose is open.
+  if (!task || qualifiers.some(({ start, end }) => !confirmed.some(({ evidence, type }) =>
+    evidence && (type === 'responsibility' || type === 'date') && evidence.start <= start &&
+    (end <= evidence.end || /^[.!?\s]*$/u.test(source.text.slice(evidence.end, end)))))) return null;
+
+  let id = 'website-purpose';
+  while (usedIds.has(id)) id += '_';
+  const candidate: CandidateRecord = {
+    id, type: 'constraint', statement: 'Website goal', quote: null, context: null, commitment: 'missing',
+    actor: null, quantity: null, phase: null, guard: null, field: WEBSITE_PURPOSE,
+    reason: 'The goal determines which pages and visitor actions belong in scope.',
+    question: 'What should the website help visitors do?', affects: [task.id], alternatives: [],
+  };
+  return missingMatters(candidate, source.text, records) ? candidate : null;
 }
 
 export function approvalTerms(guard: string): { approver: string; action: string } | null {

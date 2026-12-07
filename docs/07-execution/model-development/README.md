@@ -2,9 +2,27 @@
 
 [7 December intake results](intake-results.md) records the live model trials, the local browser verification and the cases that drove the verifier changes.
 
+[Trained extractor comparison](trained-extractor.md) records the AutoScientist run and the gate for replacing the live extractor.
+
 [The training seed](training-seed.json) contains 20 authored synthetic requests across five families. Each target is a candidate batch in the production extractor's schema. The examples cover broad creative requests, fixed edits, conditions and exclusions, responsibility switches, and literal text the extractor should treat as data. The seed contains no client submissions or competition evaluation inputs.
 
 [The intake evaluation set](intake-evaluation.json) contains 12 synthetic requests across six separate families, including three fully specified controls and one paired launch-date change. It covers sparse website requests, stated goals, existing-site changes, ownership, and distinct draft and release requirements. The requests and keys are visible to developers. Keep this split out of training, augmentation, and prompt examples. Obtain independently authored fresh cases before claiming generalization. [Evaluation protocol](../benchmark-protocol.md)
+
+## Expanded corpus
+
+The expanded export combines the original 20 examples, 248 authored requests under ten words, 768 variants from 128 known-answer scenarios, and 320 variants from 64 interface, accessibility and handover scenarios. The generated variants change the requested behaviour, precise wording, responsibility, or another known requirement. Record the scenario count alongside the row count when measuring a trained model. [Short training cases](expansion/short-training.json) · [Structured scenarios](../../../scripts/structured-intake-cases.ts) · [Interface and handover scenarios](../../../scripts/advanced-intake-cases.ts)
+
+The 86 short challenge requests include 14 authored pairs and use separate scenario stems and family IDs. The exporter reserves those requests along with the existing intake and public development cases. It screens exact normalized text and common close wording across the splits, withholding siblings of a matched training stem. Semantic overlap beyond these checks is possible. The challenge set is visible development data. [Short challenges](expansion/short-challenge.json)
+
+```powershell
+npm run train:corpus -- --out .evaluation/briefready-corpus-v1/training.jsonl --manifest .evaluation/briefready-corpus-v1/manifest.json
+```
+
+The JSONL has only `prompt` and `completion` columns. The manifest records the exact file hash, extractor version, per-family row counts, scenario stems, and reserved splits. The exporter runs whole-review verification. It also checks each new sourced label's record type and UTF-16 evidence range. Private Adaption Invent runs contribute candidate requests for future labelling and are outside this export.
+
+The v1 export contains 1,356 examples across 31 families and 445 recorded stem groups. It has 3,082 candidate records and 257 requests under ten words. All 1,356 authored candidate batches completed offline whole-review verification. Adaption's private raw import reported 1,356 rows, and all 1,356 downloaded prompt and completion pairs matched the local export exactly. These checks measure dataset integrity. Measure model quality with fresh inference and independently reviewed expectations. [Adaption raw dataset import](https://docs.adaptionlabs.ai/autoscientist/run-on-non-adapted-data)
+
+On 7 December 2026, four private Adaption Invent batches returned 1,024 fictional prompts for conditional workflows, narrow edits and exact copy, launch boundaries and ownership, and ambiguous website outcomes. Screening retained 1,021 unlabelled prompts after removing two contact-shaped or identifier-shaped inputs and one near duplicate. All 2,463 inputs across the training, challenge and screened Invent exports had distinct normalized text. The generated pool has repeated patterns and requires separate target labelling. Four requests were quoted at 104 native credits, with itemized settlement unavailable. [Adaption Invent generation](https://docs.adaptionlabs.ai/adaptive-data/invent-a-dataset)
 
 ## Validate and export
 

@@ -1,0 +1,2677 @@
+{
+  "origin": "synthetic",
+  "cases": [
+    {
+      "id": "SHORT-TRAIN-001",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-001",
+      "variant": "independent",
+      "source": "We’d like a clean new site soon.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a new website.","quote":"We’d like a clean new site soon.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “clean” means for the design is unspecified.","quote":"clean","context":"We’d like a clean new site soon.","field":"website.style","question":"What should the design look and feel like?","reason":"The requested quality needs a definition.","affects":["work"]},
+        {"id":"pace","type":"date","commitment":"undecided","statement":"The precise delivery deadline is unspecified.","quote":"soon","context":"We’d like a clean new site soon.","field":"schedule.delivery","question":"What is the target delivery deadline?","reason":"The request gives urgency without a fixed date.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-002",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-002",
+      "variant": "independent",
+      "source": "Our club needs a website.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website.","quote":"Our club needs a website.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-003",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-003",
+      "variant": "independent",
+      "source": "We need a decent site before June.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website before June.","quote":"We need a decent site before June.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “decent” means for the design is unspecified.","quote":"decent","context":"We need a decent site before June.","field":"website.quality","question":"What would a “decent” design look like to you?","reason":"The requested quality needs a definition.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]},
+        {"id":"deadline","type":"date","commitment":"required","statement":"Deliver before June.","quote":"before June","context":"We need a decent site before June.","field":"schedule.delivery","reason":"June marks the stated delivery boundary."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-004",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-004",
+      "variant": "independent",
+      "source": "Build me a simple site, please.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website.","quote":"Build me a simple site, please.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “simple” means for the design is unspecified.","quote":"simple","context":"Build me a simple site, please.","field":"website.quality","question":"What would a “simple” design look like to you?","reason":"The requested quality needs a definition.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-005",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-005",
+      "variant": "independent",
+      "source": "A new website for our pottery studio.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for the pottery studio.","quote":"A new website for our pottery studio.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-006",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-006",
+      "variant": "independent",
+      "source": "Please develop a professional web site.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Develop a website.","quote":"Please develop a professional web site.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “professional” means for the design is unspecified.","quote":"professional","context":"Please develop a professional web site.","field":"website.style","question":"What should the design look and feel like?","reason":"The requested quality needs a definition.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-007",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-007",
+      "variant": "independent",
+      "source": "I’d like a stylish homepage.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a homepage.","quote":"I’d like a stylish homepage.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “stylish” means for the design is unspecified.","quote":"stylish","context":"I’d like a stylish homepage.","field":"homepage.style","question":"What should the design look and feel like?","reason":"The requested quality needs a definition.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-008",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-008",
+      "variant": "independent",
+      "source": "Website for a small community choir.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for a community choir.","quote":"Website for a small community choir.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-009",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-009",
+      "variant": "independent",
+      "source": "Can you design a polished site for us?",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a website.","quote":"Can you design a polished site for us?","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “polished” means for the design is unspecified.","quote":"polished","context":"Can you design a polished site for us?","field":"website.style","question":"What should the design look and feel like?","reason":"The requested quality needs a definition.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-010",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-010",
+      "variant": "independent",
+      "source": "We want a website for our fencing club.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for the fencing club.","quote":"We want a website for our fencing club.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-011",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-011",
+      "variant": "independent",
+      "source": "Could you create our first website quickly?",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create the client’s first website.","quote":"Could you create our first website quickly?","reason":"The client directly requests this deliverable."},
+        {"id":"pace","type":"date","commitment":"undecided","statement":"The precise delivery deadline is unspecified.","quote":"quickly","context":"Could you create our first website quickly?","field":"schedule.delivery","question":"What is the target delivery deadline?","reason":"The request gives urgency without a fixed date.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-012",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-012",
+      "variant": "independent",
+      "source": "Need a beautiful website for the orchid nursery.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for the orchid nursery.","quote":"Need a beautiful website for the orchid nursery.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “beautiful” means for the design is unspecified.","quote":"beautiful","context":"Need a beautiful website for the orchid nursery.","field":"website.style","question":"What should the design look and feel like?","reason":"The requested quality needs a definition.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-013",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-013",
+      "variant": "independent",
+      "source": "New clean website for our weekend market.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a new website for the weekend market.","quote":"New clean website for our weekend market.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “clean” means for the design is unspecified.","quote":"clean","context":"New clean website for our weekend market.","field":"website.style","question":"What should the design look and feel like?","reason":"The requested quality needs a definition.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-014",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-014",
+      "variant": "independent",
+      "source": "Design us a modern website ASAP.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a website.","quote":"Design us a modern website ASAP.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “modern” means for the design is unspecified.","quote":"modern","context":"Design us a modern website ASAP.","field":"website.style","question":"What should the design look and feel like?","reason":"The requested quality needs a definition.","affects":["work"]},
+        {"id":"pace","type":"date","commitment":"undecided","statement":"The precise delivery deadline is unspecified.","quote":"ASAP","context":"Design us a modern website ASAP.","field":"schedule.delivery","question":"What is the target delivery deadline?","reason":"The request gives urgency without a fixed date.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-015",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-015",
+      "variant": "independent",
+      "source": "Short notice. Need a simple web site soon.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website.","quote":"Need a simple web site soon.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “simple” means for the design is unspecified.","quote":"simple","context":"Need a simple web site soon.","field":"website.quality","question":"What would a “simple” design look like to you?","reason":"The requested quality needs a definition.","affects":["work"]},
+        {"id":"pace","type":"date","commitment":"undecided","statement":"The precise delivery deadline is unspecified.","quote":"soon","context":"Need a simple web site soon.","field":"schedule.delivery","question":"What is the target delivery deadline?","reason":"The request gives urgency without a fixed date.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-016",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-016",
+      "variant": "independent",
+      "source": "Can you make our studio a website?",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for the studio.","quote":"Can you make our studio a website?","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-017",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-017",
+      "variant": "independent",
+      "source": "Create a new website for the puppet troupe.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a new website for the puppet troupe.","quote":"Create a new website for the puppet troupe.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-018",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-018",
+      "variant": "independent",
+      "source": "We need a site for our loom workshop.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for the loom workshop.","quote":"We need a site for our loom workshop.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-019",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-019",
+      "variant": "independent",
+      "source": "Bring our ceramic club online with a website.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for the ceramic club.","quote":"Bring our ceramic club online with a website.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-020",
+      "family": "short-training-website-discovery",
+      "stem": "SHORT-TRAIN-020",
+      "variant": "independent",
+      "source": "Make us a high-quality site, please.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website.","quote":"Make us a high-quality site, please.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “high-quality” means for the design is unspecified.","quote":"high-quality","context":"Make us a high-quality site, please.","field":"website.quality","question":"What would a “high-quality” design look like to you?","reason":"The requested quality needs a definition.","affects":["work"]},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]},
+        {"id":"pages","type":"constraint","commitment":"missing","field":"pages","statement":"Pages and page count","question":"Which pages should the website include?","reason":"The page list determines the size of the build.","affects":["work"]},
+        {"id":"content","type":"responsibility","commitment":"missing","field":"content.owner","statement":"Website content owner","question":"Who will supply the website content?","reason":"Content supply can change who does the work.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-021",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-021",
+      "variant": "independent",
+      "source": "Build a site where renters can report leaks.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a site where renters can report leaks.","quote":"Build a site where renters can report leaks.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-022",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-022",
+      "variant": "independent",
+      "source": "Create a website to explain our ferry fares.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a website to explain our ferry fares.","quote":"Create a website to explain our ferry fares.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-023",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-023",
+      "variant": "independent",
+      "source": "Make a site for volunteers to claim shifts.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a site for volunteers to claim shifts.","quote":"Make a site for volunteers to claim shifts.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-024",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-024",
+      "variant": "independent",
+      "source": "We need a website for comparing repair quotes.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"We need a website for comparing repair quotes.","quote":"We need a website for comparing repair quotes.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-025",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-025",
+      "variant": "independent",
+      "source": "Develop a site showing current farmers’ market stalls.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Develop a site showing current farmers’ market stalls.","quote":"Develop a site showing current farmers’ market stalls.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-026",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-026",
+      "variant": "independent",
+      "source": "I want a website to collect reunion RSVPs.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"I want a website to collect reunion RSVPs.","quote":"I want a website to collect reunion RSVPs.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-027",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-027",
+      "variant": "independent",
+      "source": "Design a website where trainees find safety handouts.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a website where trainees find safety handouts.","quote":"Design a website where trainees find safety handouts.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-028",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-028",
+      "variant": "independent",
+      "source": "Make a site to share the allotment rota.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a site to share the allotment rota.","quote":"Make a site to share the allotment rota.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-029",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-029",
+      "variant": "independent",
+      "source": "Create a website listing public pottery kiln times.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a website listing public pottery kiln times.","quote":"Create a website listing public pottery kiln times.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-030",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-030",
+      "variant": "independent",
+      "source": "Need a site where singers find rehearsal tracks.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Need a site where singers find rehearsal tracks.","quote":"Need a site where singers find rehearsal tracks.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-031",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-031",
+      "variant": "independent",
+      "source": "Build a website so customers can request fittings.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website so customers can request fittings.","quote":"Build a website so customers can request fittings.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-032",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-032",
+      "variant": "independent",
+      "source": "Launch a website where neighbors offer spare seeds.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Launch a website where neighbors offer spare seeds.","quote":"Launch a website where neighbors offer spare seeds.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-033",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-033",
+      "variant": "independent",
+      "source": "Design a website displaying museum object labels.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a website displaying museum object labels.","quote":"Design a website displaying museum object labels.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-034",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-034",
+      "variant": "independent",
+      "source": "Build a website for parents to reserve costumes.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for parents to reserve costumes.","quote":"Build a website for parents to reserve costumes.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-035",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-035",
+      "variant": "independent",
+      "source": "Create a site that shows trail water stops.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a site that shows trail water stops.","quote":"Create a site that shows trail water stops.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-036",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-036",
+      "variant": "independent",
+      "source": "Make a site to explain the bursary rules.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a site to explain the bursary rules.","quote":"Make a site to explain the bursary rules.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-037",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-037",
+      "variant": "independent",
+      "source": "Design a website for submitting festival costume entries.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a website for submitting festival costume entries.","quote":"Design a website for submitting festival costume entries.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-038",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-038",
+      "variant": "independent",
+      "source": "Build an archive site preserving oral histories.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build an archive site preserving oral histories.","quote":"Build an archive site preserving oral histories.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-039",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-039",
+      "variant": "independent",
+      "source": "Develop a site to browse recovered bicycles.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Develop a site to browse recovered bicycles.","quote":"Develop a site to browse recovered bicycles.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-040",
+      "family": "short-training-explicit-website-objective",
+      "stem": "SHORT-TRAIN-040",
+      "variant": "independent",
+      "source": "Need a website where graduates compare studio rentals.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Need a website where graduates compare studio rentals.","quote":"Need a website where graduates compare studio rentals.","reason":"The client names the website and the outcome it should support.","field":"website.purpose"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-041",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-041",
+      "variant": "independent",
+      "source": "Build a website for weekend ceramics instructors.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for weekend ceramics instructors.","quote":"Build a website for weekend ceramics instructors.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-042",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-042",
+      "variant": "independent",
+      "source": "We want a site for first-time allotment tenants.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"We want a site for first-time allotment tenants.","quote":"We want a site for first-time allotment tenants.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-043",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-043",
+      "variant": "independent",
+      "source": "Design a website for volunteer projectionists.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a website for volunteer projectionists.","quote":"Design a website for volunteer projectionists.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-044",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-044",
+      "variant": "independent",
+      "source": "Create a website for regional bicycle couriers.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a website for regional bicycle couriers.","quote":"Create a website for regional bicycle couriers.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-045",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-045",
+      "variant": "independent",
+      "source": "New website for overnight bakery apprentices.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"New website for overnight bakery apprentices.","quote":"New website for overnight bakery apprentices.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-046",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-046",
+      "variant": "independent",
+      "source": "Make a website for retired landscape gardeners.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a website for retired landscape gardeners.","quote":"Make a website for retired landscape gardeners.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-047",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-047",
+      "variant": "independent",
+      "source": "Need a site for food-hall stall operators.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Need a site for food-hall stall operators.","quote":"Need a site for food-hall stall operators.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-048",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-048",
+      "variant": "independent",
+      "source": "Develop a site for visiting printmakers.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Develop a site for visiting printmakers.","quote":"Develop a site for visiting printmakers.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-049",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-049",
+      "variant": "independent",
+      "source": "Design a site for first-year conservatory students.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a site for first-year conservatory students.","quote":"Design a site for first-year conservatory students.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-050",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-050",
+      "variant": "independent",
+      "source": "Create a website for visiting bird ringers.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a website for visiting bird ringers.","quote":"Create a website for visiting bird ringers.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-051",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-051",
+      "variant": "independent",
+      "source": "Build a website for part-time library assistants.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for part-time library assistants.","quote":"Build a website for part-time library assistants.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-052",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-052",
+      "variant": "independent",
+      "source": "Design a site for novice beekeepers.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a site for novice beekeepers.","quote":"Design a site for novice beekeepers.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-053",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-053",
+      "variant": "independent",
+      "source": "We need a website for emergency roster coordinators.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"We need a website for emergency roster coordinators.","quote":"We need a website for emergency roster coordinators.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-054",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-054",
+      "variant": "independent",
+      "source": "Create a site for substitute concert ushers.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a site for substitute concert ushers.","quote":"Create a site for substitute concert ushers.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-055",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-055",
+      "variant": "independent",
+      "source": "Make a website for junior glassblowing apprentices.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a website for junior glassblowing apprentices.","quote":"Make a website for junior glassblowing apprentices.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-056",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-056",
+      "variant": "independent",
+      "source": "A website for independent costume conservators, please.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"A website for independent costume conservators, please.","quote":"A website for independent costume conservators, please.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-057",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-057",
+      "variant": "independent",
+      "source": "Design a website for new rowing volunteers.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a website for new rowing volunteers.","quote":"Design a website for new rowing volunteers.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-058",
+      "family": "short-training-specified-website-audience",
+      "stem": "SHORT-TRAIN-058",
+      "variant": "independent",
+      "source": "We want a site for incoming tram drivers.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"We want a site for incoming tram drivers.","quote":"We want a site for incoming tram drivers.","reason":"The target visitors are explicit.","field":"website.audience"},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-059",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-059",
+      "variant": "independent",
+      "source": "Build a violinist’s site. I will provide recordings.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a violinist’s site.","quote":"Build a violinist’s site.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"responsibility","commitment":"required","statement":"I will provide recordings.","quote":"I will provide recordings.","actor":"client","field":"content.owner","reason":"The wording assigns this input to the client."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-060",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-060",
+      "variant": "independent",
+      "source": "Create a chess club site. We’ll supply photos.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a chess club site.","quote":"Create a chess club site.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"responsibility","commitment":"required","statement":"We’ll supply photos.","quote":"We’ll supply photos.","actor":"client","field":"content.owner","reason":"The wording assigns this input to the client."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-061",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-061",
+      "variant": "independent",
+      "source": "New site. We will upload the menus.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"New site.","quote":"New site.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"responsibility","commitment":"required","statement":"We will upload the menus.","quote":"We will upload the menus.","actor":"client","field":"content.owner","reason":"The wording assigns this input to the client."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-062",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-062",
+      "variant": "independent",
+      "source": "Build a canal tour website. I’ll send copy.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a canal tour website.","quote":"Build a canal tour website.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"responsibility","commitment":"required","statement":"I’ll send copy.","quote":"I’ll send copy.","actor":"client","field":"content.owner","reason":"The wording assigns this input to the client."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-063",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-063",
+      "variant": "independent",
+      "source": "Make a tailor’s site. You’ll provide biographies.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a tailor’s site.","quote":"Make a tailor’s site.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"deliverable","commitment":"required","statement":"You’ll provide biographies.","quote":"You’ll provide biographies.","actor":"builder","field":"content.owner","reason":"The wording assigns this input to the builder."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-064",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-064",
+      "variant": "independent",
+      "source": "Create a florist’s website. You’ll supply images.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a florist’s website.","quote":"Create a florist’s website.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"deliverable","commitment":"required","statement":"You’ll supply images.","quote":"You’ll supply images.","actor":"builder","field":"content.owner","reason":"The wording assigns this input to the builder."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-065",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-065",
+      "variant": "independent",
+      "source": "Need a seed catalogue site. I sent descriptions.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Need a seed catalogue site.","quote":"Need a seed catalogue site.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"responsibility","commitment":"required","statement":"I sent descriptions.","quote":"I sent descriptions.","actor":"client","field":"content.owner","reason":"The wording assigns this input to the client."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-066",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-066",
+      "variant": "independent",
+      "source": "Design a salon site. We supplied the artwork.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a salon site.","quote":"Design a salon site.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"responsibility","commitment":"required","statement":"We supplied the artwork.","quote":"We supplied the artwork.","actor":"client","field":"content.owner","reason":"The wording assigns this input to the client."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-067",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-067",
+      "variant": "independent",
+      "source": "Develop a lettings website. We’ll share floor plans.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Develop a lettings website.","quote":"Develop a lettings website.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"responsibility","commitment":"required","statement":"We’ll share floor plans.","quote":"We’ll share floor plans.","actor":"client","field":"content.owner","reason":"The wording assigns this input to the client."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-068",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-068",
+      "variant": "independent",
+      "source": "Make a bowling league site. I’ll upload logos.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a bowling league site.","quote":"Make a bowling league site.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"responsibility","commitment":"required","statement":"I’ll upload logos.","quote":"I’ll upload logos.","actor":"client","field":"content.owner","reason":"The wording assigns this input to the client."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-069",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-069",
+      "variant": "independent",
+      "source": "Build a cinema website. You will supply posters.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a cinema website.","quote":"Build a cinema website.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"deliverable","commitment":"required","statement":"You will supply posters.","quote":"You will supply posters.","actor":"builder","field":"content.owner","reason":"The wording assigns this input to the builder."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-070",
+      "family": "short-training-website-with-content-handoff",
+      "stem": "SHORT-TRAIN-070",
+      "variant": "independent",
+      "source": "New site for carpenters. We already supplied diagrams.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"New site for carpenters.","quote":"New site for carpenters.","reason":"The client directly requests this deliverable."},
+        {"id":"input","type":"responsibility","commitment":"required","statement":"We already supplied diagrams.","quote":"We already supplied diagrams.","actor":"client","field":"content.owner","reason":"The wording assigns this input to the client."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-071",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-071",
+      "variant": "independent",
+      "source": "Draw a clean storefront map by Monday.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Draw a storefront map by Monday.","quote":"Draw a clean storefront map by Monday.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “clean” means for the storefront map is unspecified.","quote":"clean","context":"Draw a clean storefront map by Monday.","field":"design.quality","question":"What would make the storefront map feel “clean” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]},
+        {"id":"deadline","type":"date","commitment":"required","statement":"Due Monday.","quote":"by Monday","context":"Draw a clean storefront map by Monday.","field":"schedule.delivery","reason":"The client explicitly states a delivery date."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-072",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-072",
+      "variant": "independent",
+      "source": "Write a polished donor letter by Thursday.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Write a donor letter by Thursday.","quote":"Write a polished donor letter by Thursday.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “polished” means for the donor letter is unspecified.","quote":"polished","context":"Write a polished donor letter by Thursday.","field":"design.quality","question":"What would make the donor letter feel “polished” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]},
+        {"id":"deadline","type":"date","commitment":"required","statement":"Due Thursday.","quote":"by Thursday","context":"Write a polished donor letter by Thursday.","field":"schedule.delivery","reason":"The client explicitly states a delivery date."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-073",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-073",
+      "variant": "independent",
+      "source": "Design a stylish festival badge by tomorrow.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a festival badge by tomorrow.","quote":"Design a stylish festival badge by tomorrow.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “stylish” means for the festival badge is unspecified.","quote":"stylish","context":"Design a stylish festival badge by tomorrow.","field":"design.quality","question":"What would make the festival badge feel “stylish” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]},
+        {"id":"deadline","type":"date","commitment":"required","statement":"Due tomorrow.","quote":"by tomorrow","context":"Design a stylish festival badge by tomorrow.","field":"schedule.delivery","reason":"The client explicitly states a delivery date."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-074",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-074",
+      "variant": "independent",
+      "source": "Draft a professional invoice template by Friday.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Draft an invoice template by Friday.","quote":"Draft a professional invoice template by Friday.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “professional” means for the invoice template is unspecified.","quote":"professional","context":"Draft a professional invoice template by Friday.","field":"design.quality","question":"What would make the invoice template feel “professional” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]},
+        {"id":"deadline","type":"date","commitment":"required","statement":"Due Friday.","quote":"by Friday","context":"Draft a professional invoice template by Friday.","field":"schedule.delivery","reason":"The client explicitly states a delivery date."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-075",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-075",
+      "variant": "independent",
+      "source": "Make a simple kiosk guide by Wednesday.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a kiosk guide by Wednesday.","quote":"Make a simple kiosk guide by Wednesday.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “simple” means for the kiosk guide is unspecified.","quote":"simple","context":"Make a simple kiosk guide by Wednesday.","field":"design.quality","question":"What would make the kiosk guide feel “simple” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]},
+        {"id":"deadline","type":"date","commitment":"required","statement":"Due Wednesday.","quote":"by Wednesday","context":"Make a simple kiosk guide by Wednesday.","field":"schedule.delivery","reason":"The client explicitly states a delivery date."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-076",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-076",
+      "variant": "independent",
+      "source": "Design a modern elevator directory by Saturday.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design an elevator directory by Saturday.","quote":"Design a modern elevator directory by Saturday.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “modern” means for the elevator directory is unspecified.","quote":"modern","context":"Design a modern elevator directory by Saturday.","field":"design.quality","question":"What would make the elevator directory feel “modern” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]},
+        {"id":"deadline","type":"date","commitment":"required","statement":"Due Saturday.","quote":"by Saturday","context":"Design a modern elevator directory by Saturday.","field":"schedule.delivery","reason":"The client explicitly states a delivery date."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-077",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-077",
+      "variant": "independent",
+      "source": "Need a decent product illustration by Tuesday.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a product illustration by Tuesday.","quote":"Need a decent product illustration by Tuesday.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “decent” means for the product illustration is unspecified.","quote":"decent","context":"Need a decent product illustration by Tuesday.","field":"design.quality","question":"What would make the product illustration feel “decent” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]},
+        {"id":"deadline","type":"date","commitment":"required","statement":"Due Tuesday.","quote":"by Tuesday","context":"Need a decent product illustration by Tuesday.","field":"schedule.delivery","reason":"The client explicitly states a delivery date."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-078",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-078",
+      "variant": "independent",
+      "source": "A beautiful cover for the gardening handbook.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a cover for the gardening handbook.","quote":"A beautiful cover for the gardening handbook.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “beautiful” means for the handbook cover is unspecified.","quote":"beautiful","context":"A beautiful cover for the gardening handbook.","field":"design.quality","question":"What would make the handbook cover feel “beautiful” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-079",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-079",
+      "variant": "independent",
+      "source": "Design a clean membership certificate.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a membership certificate.","quote":"Design a clean membership certificate.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “clean” means for the membership certificate is unspecified.","quote":"clean","context":"Design a clean membership certificate.","field":"design.quality","question":"What would make the membership certificate feel “clean” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-080",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-080",
+      "variant": "independent",
+      "source": "Make a modern ferry timetable poster.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a ferry timetable poster.","quote":"Make a modern ferry timetable poster.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “modern” means for the timetable poster is unspecified.","quote":"modern","context":"Make a modern ferry timetable poster.","field":"design.quality","question":"What would make the timetable poster feel “modern” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-081",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-081",
+      "variant": "independent",
+      "source": "Create a polished case-study PDF.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a case-study PDF.","quote":"Create a polished case-study PDF.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “polished” means for the case-study PDF is unspecified.","quote":"polished","context":"Create a polished case-study PDF.","field":"design.quality","question":"What would make the case-study PDF feel “polished” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-082",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-082",
+      "variant": "independent",
+      "source": "Write a good onboarding script.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Write an onboarding script.","quote":"Write a good onboarding script.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “good” means for the onboarding script is unspecified.","quote":"good","context":"Write a good onboarding script.","field":"design.quality","question":"What would make the onboarding script feel “good” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-083",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-083",
+      "variant": "independent",
+      "source": "Make a simple self-checkout instruction card.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a self-checkout instruction card.","quote":"Make a simple self-checkout instruction card.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “simple” means for the instruction card is unspecified.","quote":"simple","context":"Make a simple self-checkout instruction card.","field":"design.quality","question":"What would make the instruction card feel “simple” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-084",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-084",
+      "variant": "independent",
+      "source": "Show me a professional sponsor brochure draft.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Draft a sponsor brochure.","quote":"Show me a professional sponsor brochure draft.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “professional” means for the sponsor brochure draft is unspecified.","quote":"professional","context":"Show me a professional sponsor brochure draft.","field":"design.quality","question":"What would make the sponsor brochure draft feel “professional” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-085",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-085",
+      "variant": "independent",
+      "source": "Draw a stylish community badge.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Draw a community badge.","quote":"Draw a stylish community badge.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “stylish” means for the community badge is unspecified.","quote":"stylish","context":"Draw a stylish community badge.","field":"design.quality","question":"What would make the community badge feel “stylish” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-086",
+      "family": "short-training-subjective-deliverable-qualities",
+      "stem": "SHORT-TRAIN-086",
+      "variant": "independent",
+      "source": "Design a clean insert for theatre tickets.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design an insert for theatre tickets.","quote":"Design a clean insert for theatre tickets.","reason":"The client directly requests this deliverable."},
+        {"id":"quality","type":"quality","commitment":"undecided","statement":"What “clean” means for the ticket insert is unspecified.","quote":"clean","context":"Design a clean insert for theatre tickets.","field":"design.quality","question":"What would make the ticket insert feel “clean” to you?","reason":"The descriptor leaves acceptance open.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-087",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-087",
+      "variant": "independent",
+      "source": "Provide up to three ribbon layouts.",
+      "records": [
+        {"id":"quantity","type":"deliverable","commitment":"required","statement":"Provide up to three ribbon layouts.","quote":"Provide up to three ribbon layouts.","quantity":"up to three ribbon layouts","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-088",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-088",
+      "variant": "independent",
+      "source": "Export exactly two transparent cutouts.",
+      "records": [
+        {"id":"quantity","type":"deliverable","commitment":"required","statement":"Export exactly two transparent cutouts.","quote":"Export exactly two transparent cutouts.","quantity":"exactly two transparent cutouts","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-089",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-089",
+      "variant": "independent",
+      "source": "Each workshop has 18 lockers.",
+      "records": [
+        {"id":"quantity","type":"constraint","commitment":"required","statement":"Each workshop has 18 lockers.","quote":"Each workshop has 18 lockers.","quantity":"18 lockers","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-090",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-090",
+      "variant": "independent",
+      "source": "Retain at least six progress snapshots.",
+      "records": [
+        {"id":"quantity","type":"constraint","commitment":"required","statement":"Retain at least six progress snapshots.","quote":"Retain at least six progress snapshots.","quantity":"at least six progress snapshots","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-091",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-091",
+      "variant": "independent",
+      "source": "Print no more than twelve window decals.",
+      "records": [
+        {"id":"quantity","type":"deliverable","commitment":"required","statement":"Print no more than twelve window decals.","quote":"Print no more than twelve window decals.","quantity":"no more than twelve window decals","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-092",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-092",
+      "variant": "independent",
+      "source": "A maximum of 8 slides per talk.",
+      "records": [
+        {"id":"quantity","type":"constraint","commitment":"required","statement":"A maximum of 8 slides per talk.","quote":"A maximum of 8 slides per talk.","quantity":"A maximum of 8 slides","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-093",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-093",
+      "variant": "independent",
+      "source": "Require at least two objection reasons per rejection.",
+      "records": [
+        {"id":"quantity","type":"constraint","commitment":"required","statement":"Require at least two objection reasons per rejection.","quote":"Require at least two objection reasons per rejection.","quantity":"at least two objection reasons","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-094",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-094",
+      "variant": "independent",
+      "source": "Each issue has one caption line.",
+      "records": [
+        {"id":"quantity","type":"constraint","commitment":"required","statement":"Each issue has one caption line.","quote":"Each issue has one caption line.","quantity":"one caption line","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-095",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-095",
+      "variant": "independent",
+      "source": "Make five grayscale coloring sheets.",
+      "records": [
+        {"id":"quantity","type":"deliverable","commitment":"required","statement":"Make five grayscale coloring sheets.","quote":"Make five grayscale coloring sheets.","quantity":"five grayscale coloring sheets","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-096",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-096",
+      "variant": "independent",
+      "source": "Reserve a minimum of four wheelchair places.",
+      "records": [
+        {"id":"quantity","type":"constraint","commitment":"required","statement":"Reserve a minimum of four wheelchair places.","quote":"Reserve a minimum of four wheelchair places.","quantity":"a minimum of four wheelchair places","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-097",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-097",
+      "variant": "independent",
+      "source": "Export 24 square thumbnails as WebP.",
+      "records": [
+        {"id":"quantity","type":"deliverable","commitment":"required","statement":"Export 24 square thumbnails as WebP.","quote":"Export 24 square thumbnails as WebP.","quantity":"24 square thumbnails","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-098",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-098",
+      "variant": "independent",
+      "source": "Write a 75-word festival introduction.",
+      "records": [
+        {"id":"quantity","type":"deliverable","commitment":"required","statement":"Write a 75-word festival introduction.","quote":"Write a 75-word festival introduction.","quantity":"75-word festival introduction","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-099",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-099",
+      "variant": "independent",
+      "source": "Build a kiosk with three language buttons.",
+      "records": [
+        {"id":"quantity","type":"deliverable","commitment":"required","statement":"Build a kiosk with three language buttons.","quote":"Build a kiosk with three language buttons.","quantity":"three language buttons","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-100",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-100",
+      "variant": "independent",
+      "source": "Print two double-sided catalogue cards.",
+      "records": [
+        {"id":"quantity","type":"deliverable","commitment":"required","statement":"Print two double-sided catalogue cards.","quote":"Print two double-sided catalogue cards.","quantity":"two double-sided catalogue cards","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-101",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-101",
+      "variant": "independent",
+      "source": "Allow one guest per registration.",
+      "records": [
+        {"id":"quantity","type":"constraint","commitment":"required","statement":"Allow one guest per registration.","quote":"Allow one guest per registration.","quantity":"one guest per registration","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-102",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-102",
+      "variant": "independent",
+      "source": "Hold no fewer than twenty tour places.",
+      "records": [
+        {"id":"quantity","type":"constraint","commitment":"required","statement":"Hold no fewer than twenty tour places.","quote":"Hold no fewer than twenty tour places.","quantity":"no fewer than twenty tour places","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-103",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-103",
+      "variant": "independent",
+      "source": "Show at most 16 tiles per column.",
+      "records": [
+        {"id":"quantity","type":"constraint","commitment":"required","statement":"Show at most 16 tiles per column.","quote":"Show at most 16 tiles per column.","quantity":"at most 16 tiles per column","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-104",
+      "family": "short-training-explicit-count-and-cap",
+      "stem": "SHORT-TRAIN-104",
+      "variant": "independent",
+      "source": "Deliver one A3 scorecard in PDF.",
+      "records": [
+        {"id":"quantity","type":"deliverable","commitment":"required","statement":"Deliver one A3 scorecard in PDF.","quote":"Deliver one A3 scorecard in PDF.","quantity":"one A3 scorecard","reason":"The quantity, unit and any cap are stated directly."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-105",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-105",
+      "variant": "independent",
+      "source": "Replace “Open Weekends” with “Open Saturdays”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Replace “Open Weekends” with “Open Saturdays”.","quote":"Replace “Open Weekends” with “Open Saturdays”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-106",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-106",
+      "variant": "independent",
+      "source": "Change the receipt heading to “VAT Receipt”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Change the receipt heading to “VAT Receipt”.","quote":"Change the receipt heading to “VAT Receipt”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-107",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-107",
+      "variant": "independent",
+      "source": "Rename the volunteer menu “Shift List”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Rename the volunteer menu “Shift List”.","quote":"Rename the volunteer menu “Shift List”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-108",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-108",
+      "variant": "independent",
+      "source": "Replace “Talks” with “Lectures” in navigation.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Replace “Talks” with “Lectures” in navigation.","quote":"Replace “Talks” with “Lectures” in navigation.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-109",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-109",
+      "variant": "independent",
+      "source": "Change our help link to “Get support”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Change our help link to “Get support”.","quote":"Change our help link to “Get support”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-110",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-110",
+      "variant": "independent",
+      "source": "Fix “Reciept” to “Receipt” on invoices.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Fix “Reciept” to “Receipt” on invoices.","quote":"Fix “Reciept” to “Receipt” on invoices.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-111",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-111",
+      "variant": "independent",
+      "source": "Rename “Guest Notes” as “Visitor Notes”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Rename “Guest Notes” as “Visitor Notes”.","quote":"Rename “Guest Notes” as “Visitor Notes”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-112",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-112",
+      "variant": "independent",
+      "source": "Set the kiosk greeting to “Please wait”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Set the kiosk greeting to “Please wait”.","quote":"Set the kiosk greeting to “Please wait”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-113",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-113",
+      "variant": "independent",
+      "source": "Update “Hire gear” to “Borrow gear”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Update “Hire gear” to “Borrow gear”.","quote":"Update “Hire gear” to “Borrow gear”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-114",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-114",
+      "variant": "independent",
+      "source": "Use “View transcript” as the video link.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Use “View transcript” as the video link.","quote":"Use “View transcript” as the video link.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-115",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-115",
+      "variant": "independent",
+      "source": "Put “Collection Desk” above the entrance icon.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Put “Collection Desk” above the entrance icon.","quote":"Put “Collection Desk” above the entrance icon.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-116",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-116",
+      "variant": "independent",
+      "source": "Add the exact subheading “Access Window”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Add the exact subheading “Access Window”.","quote":"Add the exact subheading “Access Window”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-117",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-117",
+      "variant": "independent",
+      "source": "Replace “Buses” with “Shuttles” in the menu.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Replace “Buses” with “Shuttles” in the menu.","quote":"Replace “Buses” with “Shuttles” in the menu.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-118",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-118",
+      "variant": "independent",
+      "source": "Change the courier status “Sent” to “Dispatched”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Change the courier status “Sent” to “Dispatched”.","quote":"Change the courier status “Sent” to “Dispatched”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-119",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-119",
+      "variant": "independent",
+      "source": "Set label text to “Pick-up only”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Set label text to “Pick-up only”.","quote":"Set label text to “Pick-up only”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-120",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-120",
+      "variant": "independent",
+      "source": "Replace sidebar copy “Soon” with “Spring opening”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Replace sidebar copy “Soon” with “Spring opening”.","quote":"Replace sidebar copy “Soon” with “Spring opening”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-121",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-121",
+      "variant": "independent",
+      "source": "Write “No appointment needed” under drop-in hours.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Write “No appointment needed” under drop-in hours.","quote":"Write “No appointment needed” under drop-in hours.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-122",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-122",
+      "variant": "independent",
+      "source": "Retitle the booking section “Ask for an appointment”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Retitle the booking section “Ask for an appointment”.","quote":"Retitle the booking section “Ask for an appointment”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-123",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-123",
+      "variant": "independent",
+      "source": "Replace the badge caption “Patron” with “Supporter”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Replace the badge caption “Patron” with “Supporter”.","quote":"Replace the badge caption “Patron” with “Supporter”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-124",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-124",
+      "variant": "independent",
+      "source": "Set the form confirmation to “We received it”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Set the form confirmation to “We received it”.","quote":"Set the form confirmation to “We received it”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-125",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-125",
+      "variant": "independent",
+      "source": "Use “No cash” as the sign headline.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Use “No cash” as the sign headline.","quote":"Use “No cash” as the sign headline.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-126",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-126",
+      "variant": "independent",
+      "source": "Put “Skip this prompt” on the cancel button.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Put “Skip this prompt” on the cancel button.","quote":"Put “Skip this prompt” on the cancel button.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-127",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-127",
+      "variant": "independent",
+      "source": "Update the warning text to “Do not enter”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Update the warning text to “Do not enter”.","quote":"Update the warning text to “Do not enter”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-128",
+      "family": "short-training-exact-interface-copy",
+      "stem": "SHORT-TRAIN-128",
+      "variant": "independent",
+      "source": "Rename the map layer “Lower Terrace”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Rename the map layer “Lower Terrace”.","quote":"Rename the map layer “Lower Terrace”.","reason":"The exact replacement or added wording defines this small edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-129",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-129",
+      "variant": "independent",
+      "source": "Update the address map. That is the entire job.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Update the address map.","quote":"Update the address map.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"constraint","commitment":"required","statement":"That is the entire job.","quote":"That is the entire job.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-130",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-130",
+      "variant": "independent",
+      "source": "Crop the masthead to 1200px. Nothing else is needed.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Crop the masthead to 1200px.","quote":"Crop the masthead to 1200px.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"constraint","commitment":"required","statement":"Nothing else is needed.","quote":"Nothing else is needed.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-131",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-131",
+      "variant": "independent",
+      "source": "Add the staff lounge pin. No other work.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Add the staff lounge pin.","quote":"Add the staff lounge pin.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"exclusion","commitment":"excluded","statement":"No other work.","quote":"No other work.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-132",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-132",
+      "variant": "independent",
+      "source": "Export the blue monogram. This is the whole job.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Export the blue monogram.","quote":"Export the blue monogram.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"constraint","commitment":"required","statement":"This is the whole job.","quote":"This is the whole job.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-133",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-133",
+      "variant": "independent",
+      "source": "Swap the footer badge. That is the only change.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Swap the footer badge.","quote":"Swap the footer badge.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"constraint","commitment":"required","statement":"That is the only change.","quote":"That is the only change.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-134",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-134",
+      "variant": "independent",
+      "source": "Reorder the opening-hours list. Keep the intro unchanged.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Reorder the opening-hours list.","quote":"Reorder the opening-hours list.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"exclusion","commitment":"excluded","statement":"Keep the intro unchanged.","quote":"Keep the intro unchanged.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-135",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-135",
+      "variant": "independent",
+      "source": "Remove the outdated snow banner. Nothing else is required.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Remove the outdated snow banner.","quote":"Remove the outdated snow banner.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"constraint","commitment":"required","statement":"Nothing else is required.","quote":"Nothing else is required.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-136",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-136",
+      "variant": "independent",
+      "source": "Recolor the mail icon teal. No other changes.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Recolor the mail icon teal.","quote":"Recolor the mail icon teal.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"exclusion","commitment":"excluded","statement":"No other changes.","quote":"No other changes.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-137",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-137",
+      "variant": "independent",
+      "source": "Update vendors. Keep the venue map as is.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Update vendors.","quote":"Update vendors.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"exclusion","commitment":"excluded","statement":"Keep the venue map as is.","quote":"Keep the venue map as is.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-138",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-138",
+      "variant": "independent",
+      "source": "Set the footer year to 2027. No redesign.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Set the footer year to 2027.","quote":"Set the footer year to 2027.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"exclusion","commitment":"excluded","statement":"No redesign.","quote":"No redesign.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-139",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-139",
+      "variant": "independent",
+      "source": "Correct the menu’s spacing. Keep the labels unchanged.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Correct the menu’s spacing.","quote":"Correct the menu’s spacing.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"exclusion","commitment":"excluded","statement":"Keep the labels unchanged.","quote":"Keep the labels unchanged.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-140",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-140",
+      "variant": "independent",
+      "source": "Align the date in the header. No other changes.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Align the date in the header.","quote":"Align the date in the header.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"exclusion","commitment":"excluded","statement":"No other changes.","quote":"No other changes.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-141",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-141",
+      "variant": "independent",
+      "source": "Set sign size to A2. Nothing else is needed.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Set sign size to A2.","quote":"Set sign size to A2.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"constraint","commitment":"required","statement":"Nothing else is needed.","quote":"Nothing else is needed.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-142",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-142",
+      "variant": "independent",
+      "source": "Shrink the parking icon. Keep its colors as is.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Shrink the parking icon.","quote":"Shrink the parking icon.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"exclusion","commitment":"excluded","statement":"Keep its colors as is.","quote":"Keep its colors as is.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-143",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-143",
+      "variant": "independent",
+      "source": "Remove the obsolete desk extension. No other work.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Remove the obsolete desk extension.","quote":"Remove the obsolete desk extension.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"exclusion","commitment":"excluded","statement":"No other work.","quote":"No other work.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-144",
+      "family": "short-training-scoped-edit-declarations",
+      "stem": "SHORT-TRAIN-144",
+      "variant": "independent",
+      "source": "Update window numbers. Keep the opening times unchanged.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Update window numbers.","quote":"Update window numbers.","reason":"The client directly requests this deliverable."},
+        {"id":"boundary","type":"exclusion","commitment":"excluded","statement":"Keep the opening times unchanged.","quote":"Keep the opening times unchanged.","reason":"The closing clause explicitly bounds the requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-145",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-145",
+      "variant": "independent",
+      "source": "No kiosk animation during the pilot.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"No kiosk animation during the pilot.","quote":"No kiosk animation during the pilot.","phase":"pilot","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-146",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-146",
+      "variant": "independent",
+      "source": "Exclude voucher codes from this release.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Exclude voucher codes from this release.","quote":"Exclude voucher codes from this release.","phase":"release","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-147",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-147",
+      "variant": "independent",
+      "source": "Do not include a printed catalogue.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Do not include a printed catalogue.","quote":"Do not include a printed catalogue.","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-148",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-148",
+      "variant": "independent",
+      "source": "Omit sponsor badges for the pilot.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Omit sponsor badges for the pilot.","quote":"Omit sponsor badges for the pilot.","phase":"pilot","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-149",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-149",
+      "variant": "independent",
+      "source": "No automated calls at launch.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"No automated calls at launch.","quote":"No automated calls at launch.","phase":"launch","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-150",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-150",
+      "variant": "independent",
+      "source": "No editable profile pictures in phase one.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"No editable profile pictures in phase one.","quote":"No editable profile pictures in phase one.","phase":"phase one","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-151",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-151",
+      "variant": "independent",
+      "source": "Leave gift wrapping out of the launch.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Leave gift wrapping out of the launch.","quote":"Leave gift wrapping out of the launch.","phase":"launch","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-152",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-152",
+      "variant": "independent",
+      "source": "Skip the raffle widget for launch.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Skip the raffle widget for launch.","quote":"Skip the raffle widget for launch.","phase":"launch","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-153",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-153",
+      "variant": "independent",
+      "source": "No signup fees in the pilot.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"No signup fees in the pilot.","quote":"No signup fees in the pilot.","phase":"pilot","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-154",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-154",
+      "variant": "independent",
+      "source": "Exclude late fees at launch.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Exclude late fees at launch.","quote":"Exclude late fees at launch.","phase":"launch","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-155",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-155",
+      "variant": "independent",
+      "source": "Do not show private studio addresses.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Do not show private studio addresses.","quote":"Do not show private studio addresses.","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-156",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-156",
+      "variant": "independent",
+      "source": "No live countdown for the first release.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"No live countdown for the first release.","quote":"No live countdown for the first release.","phase":"first release","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-157",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-157",
+      "variant": "independent",
+      "source": "Omit external tracking in v2.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Omit external tracking in v2.","quote":"Omit external tracking in v2.","phase":"v2","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-158",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-158",
+      "variant": "independent",
+      "source": "No delivery scheduling in phase three.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"No delivery scheduling in phase three.","quote":"No delivery scheduling in phase three.","phase":"phase three","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-159",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-159",
+      "variant": "independent",
+      "source": "Keep the passenger log unchanged.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Keep the passenger log unchanged.","quote":"Keep the passenger log unchanged.","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-160",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-160",
+      "variant": "independent",
+      "source": "Exclude public comments during the pilot.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Exclude public comments during the pilot.","quote":"Exclude public comments during the pilot.","phase":"pilot","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-161",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-161",
+      "variant": "independent",
+      "source": "No animated transitions in this release.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"No animated transitions in this release.","quote":"No animated transitions in this release.","phase":"release","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-162",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-162",
+      "variant": "independent",
+      "source": "No video background or rotating logo.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"No video background or rotating logo.","quote":"No video background or rotating logo.","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-163",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-163",
+      "variant": "independent",
+      "source": "Leave the dues calculator out for launch.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Leave the dues calculator out for launch.","quote":"Leave the dues calculator out for launch.","phase":"launch","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-164",
+      "family": "short-training-explicit-exclusions",
+      "stem": "SHORT-TRAIN-164",
+      "variant": "independent",
+      "source": "Omit downloadable charts for general availability.",
+      "records": [
+        {"id":"exclusion","type":"exclusion","commitment":"excluded","statement":"Omit downloadable charts for general availability.","quote":"Omit downloadable charts for general availability.","phase":"general availability","reason":"The client expressly rules this out in the stated scope."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-165",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-165",
+      "variant": "independent",
+      "source": "Proof due Thursday; final delivery due 4 May.",
+      "records": [
+        {"id":"review","type":"date","commitment":"required","statement":"Proof due Thursday","quote":"Proof due Thursday","field":"schedule.review","reason":"The first date applies to review or proof."},
+        {"id":"final","type":"date","commitment":"required","statement":"final delivery due 4 May.","quote":"final delivery due 4 May.","field":"schedule.delivery","reason":"The second date applies to final delivery."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-166",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-166",
+      "variant": "independent",
+      "source": "Launch the membership site on 14 June.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Launch the membership site on 14 June.","quote":"Launch the membership site on 14 June.","reason":"The client specifies a distinct item to produce, deliver or publish."},
+        {"id":"milestone","type":"date","commitment":"required","statement":"Launch the membership site on 14 June.","quote":"Launch the membership site on 14 June.","field":"schedule.launch","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-167",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-167",
+      "variant": "independent",
+      "source": "Return the inspection mockup before Friday.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Return the inspection mockup before Friday.","quote":"Return the inspection mockup before Friday.","reason":"The client specifies a distinct item to produce, deliver or publish."},
+        {"id":"milestone","type":"date","commitment":"required","statement":"Return the inspection mockup before Friday.","quote":"Return the inspection mockup before Friday.","field":"schedule.review","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-168",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-168",
+      "variant": "independent",
+      "source": "Deliver the final steward handbook by 9 March.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Deliver the final steward handbook by 9 March.","quote":"Deliver the final steward handbook by 9 March.","reason":"The client specifies a distinct item to produce, deliver or publish."},
+        {"id":"milestone","type":"date","commitment":"required","statement":"Deliver the final steward handbook by 9 March.","quote":"Deliver the final steward handbook by 9 March.","field":"schedule.delivery","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-169",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-169",
+      "variant": "independent",
+      "source": "Draft due Wednesday at 5 pm.",
+      "records": [
+        {"id":"milestone","type":"date","commitment":"required","statement":"Draft due Wednesday at 5 pm.","quote":"Draft due Wednesday at 5 pm.","field":"schedule.review","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-170",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-170",
+      "variant": "independent",
+      "source": "Publish the ferry micro-site next Friday.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Publish the ferry micro-site next Friday.","quote":"Publish the ferry micro-site next Friday.","reason":"The client specifies a distinct item to produce, deliver or publish."},
+        {"id":"milestone","type":"date","commitment":"required","statement":"Publish the ferry micro-site next Friday.","quote":"Publish the ferry micro-site next Friday.","field":"schedule.launch","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-171",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-171",
+      "variant": "independent",
+      "source": "The first proof is due Monday.",
+      "records": [
+        {"id":"milestone","type":"date","commitment":"required","statement":"The first proof is due Monday.","quote":"The first proof is due Monday.","field":"schedule.review","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-172",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-172",
+      "variant": "independent",
+      "source": "Deliver the tax guide by 12 January.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Deliver the tax guide by 12 January.","quote":"Deliver the tax guide by 12 January.","reason":"The client specifies a distinct item to produce, deliver or publish."},
+        {"id":"milestone","type":"date","commitment":"required","statement":"Deliver the tax guide by 12 January.","quote":"Deliver the tax guide by 12 January.","field":"schedule.delivery","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-173",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-173",
+      "variant": "independent",
+      "source": "V2 goes live in Q3.",
+      "records": [
+        {"id":"milestone","type":"date","commitment":"required","statement":"V2 goes live in Q3.","quote":"V2 goes live in Q3.","field":"schedule.launch","phase":"v2","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-174",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-174",
+      "variant": "independent",
+      "source": "Go live on 20 April at noon.",
+      "records": [
+        {"id":"milestone","type":"date","commitment":"required","statement":"Go live on 20 April at noon.","quote":"Go live on 20 April at noon.","field":"schedule.launch","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-175",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-175",
+      "variant": "independent",
+      "source": "Show the sample panels during the pilot.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Show the sample panels during the pilot.","quote":"Show the sample panels during the pilot.","reason":"The request specifies work at a named phase.","phase":"pilot"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-176",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-176",
+      "variant": "independent",
+      "source": "Deliver the finished exhibit panels by Friday.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Deliver the finished exhibit panels by Friday.","quote":"Deliver the finished exhibit panels by Friday.","reason":"The client specifies a distinct item to produce, deliver or publish."},
+        {"id":"milestone","type":"date","commitment":"required","statement":"Deliver the finished exhibit panels by Friday.","quote":"Deliver the finished exhibit panels by Friday.","field":"schedule.delivery","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-177",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-177",
+      "variant": "independent",
+      "source": "Hand over the print-ready map tomorrow.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Hand over the print-ready map tomorrow.","quote":"Hand over the print-ready map tomorrow.","reason":"The client specifies a distinct item to produce, deliver or publish."},
+        {"id":"milestone","type":"date","commitment":"required","statement":"Hand over the print-ready map tomorrow.","quote":"Hand over the print-ready map tomorrow.","field":"schedule.delivery","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-178",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-178",
+      "variant": "independent",
+      "source": "Wireframe due Monday; final files due Wednesday.",
+      "records": [
+        {"id":"review","type":"date","commitment":"required","statement":"Wireframe due Monday","quote":"Wireframe due Monday","field":"schedule.review","reason":"The first date applies to review or proof."},
+        {"id":"final","type":"date","commitment":"required","statement":"final files due Wednesday.","quote":"final files due Wednesday.","field":"schedule.delivery","reason":"The second date applies to final delivery."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-179",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-179",
+      "variant": "independent",
+      "source": "Review the accessibility mockup by 7 February.",
+      "records": [
+        {"id":"milestone","type":"date","commitment":"required","statement":"Review the accessibility mockup by 7 February.","quote":"Review the accessibility mockup by 7 February.","field":"schedule.review","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-180",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-180",
+      "variant": "independent",
+      "source": "For phase two, enable staff exports.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"For phase two, enable staff exports.","quote":"For phase two, enable staff exports.","reason":"The request specifies work at a named phase.","phase":"phase two"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-181",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-181",
+      "variant": "independent",
+      "source": "Proof due Tuesday. Final date to follow.",
+      "records": [
+        {"id":"review","type":"date","commitment":"required","statement":"Proof due Tuesday.","quote":"Proof due Tuesday.","field":"schedule.review","reason":"The proof deadline is explicitly stated."},
+        {"id":"final","type":"date","commitment":"undecided","statement":"Final date to follow.","quote":"Final date to follow.","field":"schedule.delivery","reason":"The final deadline remains open.","question":"What is the final delivery deadline?"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-182",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-182",
+      "variant": "independent",
+      "source": "The preview link is due next Thursday.",
+      "records": [
+        {"id":"milestone","type":"date","commitment":"required","statement":"The preview link is due next Thursday.","quote":"The preview link is due next Thursday.","field":"schedule.review","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-183",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-183",
+      "variant": "independent",
+      "source": "Send final caption copy no later than Tuesday.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Send final caption copy no later than Tuesday.","quote":"Send final caption copy no later than Tuesday.","reason":"The client specifies a distinct item to produce, deliver or publish."},
+        {"id":"milestone","type":"date","commitment":"required","statement":"Send final caption copy no later than Tuesday.","quote":"Send final caption copy no later than Tuesday.","field":"schedule.delivery","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-184",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-184",
+      "variant": "independent",
+      "source": "Launch on 11 March only after staff briefings.",
+      "records": [
+        {"id":"milestone","type":"date","commitment":"conditional","statement":"Launch on 11 March only after staff briefings.","quote":"Launch on 11 March only after staff briefings.","field":"schedule.launch","guard":"only after staff briefings","reason":"The client states a distinct project milestone."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-185",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-185",
+      "variant": "independent",
+      "source": "Review meeting on Monday; delivery on Thursday.",
+      "records": [
+        {"id":"review","type":"date","commitment":"required","statement":"Review meeting on Monday","quote":"Review meeting on Monday","field":"schedule.review","reason":"The first date applies to review or proof."},
+        {"id":"final","type":"date","commitment":"required","statement":"delivery on Thursday.","quote":"delivery on Thursday.","field":"schedule.delivery","reason":"The second date applies to final delivery."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-186",
+      "family": "short-training-schedule-roles-and-phases",
+      "stem": "SHORT-TRAIN-186",
+      "variant": "independent",
+      "source": "Add the new timetable for the first release.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Add the new timetable for the first release.","quote":"Add the new timetable for the first release.","reason":"The request specifies work at a named phase.","phase":"first release"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-187",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-187",
+      "variant": "independent",
+      "source": "Create the sponsor panel. We’ll provide vector logos.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create the sponsor panel.","quote":"Create the sponsor panel.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"We’ll provide vector logos.","quote":"We’ll provide vector logos.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-188",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-188",
+      "variant": "independent",
+      "source": "Make a rehearsal reel. I will supply recordings.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a rehearsal reel.","quote":"Make a rehearsal reel.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"I will supply recordings.","quote":"I will supply recordings.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-189",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-189",
+      "variant": "independent",
+      "source": "Cut the radio spot. We’ll share the voiceover.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Cut the radio spot.","quote":"Cut the radio spot.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"We’ll share the voiceover.","quote":"We’ll share the voiceover.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-190",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-190",
+      "variant": "independent",
+      "source": "Draft the gallery labels. I sent the descriptions.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Draft the gallery labels.","quote":"Draft the gallery labels.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"I sent the descriptions.","quote":"I sent the descriptions.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-191",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-191",
+      "variant": "independent",
+      "source": "Edit the staff directory. We will upload headshots.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Edit the staff directory.","quote":"Edit the staff directory.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"We will upload headshots.","quote":"We will upload headshots.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-192",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-192",
+      "variant": "independent",
+      "source": "Create a herb index. I’ll provide plant photos.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a herb index.","quote":"Create a herb index.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"I’ll provide plant photos.","quote":"I’ll provide plant photos.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-193",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-193",
+      "variant": "independent",
+      "source": "Prepare the room cards. You will supply icons.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Prepare the room cards.","quote":"Prepare the room cards.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"deliverable","commitment":"required","statement":"You will supply icons.","quote":"You will supply icons.","actor":"builder","reason":"The builder is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-194",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-194",
+      "variant": "independent",
+      "source": "Make the entry signage. You’ll provide the illustrations.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make the entry signage.","quote":"Make the entry signage.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"deliverable","commitment":"required","statement":"You’ll provide the illustrations.","quote":"You’ll provide the illustrations.","actor":"builder","reason":"The builder is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-195",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-195",
+      "variant": "independent",
+      "source": "Design the bottle label. You can choose the typeface.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design the bottle label.","quote":"Design the bottle label.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"constraint","commitment":"required","statement":"You can choose the typeface.","quote":"You can choose the typeface.","actor":"builder","reason":"The builder is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-196",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-196",
+      "variant": "independent",
+      "source": "Revise the visitor map. We shared the floor plan.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Revise the visitor map.","quote":"Revise the visitor map.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"We shared the floor plan.","quote":"We shared the floor plan.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-197",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-197",
+      "variant": "independent",
+      "source": "Create a makers’ flyer. I will send colors.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a makers’ flyer.","quote":"Create a makers’ flyer.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"I will send colors.","quote":"I will send colors.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-198",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-198",
+      "variant": "independent",
+      "source": "Make a donation booklet. We supplied the text.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a donation booklet.","quote":"Make a donation booklet.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"We supplied the text.","quote":"We supplied the text.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-199",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-199",
+      "variant": "independent",
+      "source": "Deliver the festival postcard. I uploaded the pattern.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Deliver the festival postcard.","quote":"Deliver the festival postcard.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"I uploaded the pattern.","quote":"I uploaded the pattern.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-200",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-200",
+      "variant": "independent",
+      "source": "Prepare the menu. You will upload the photographs.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Prepare the menu.","quote":"Prepare the menu.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"You will upload the photographs.","quote":"You will upload the photographs.","actor":"builder","reason":"The builder is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-201",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-201",
+      "variant": "independent",
+      "source": "Draw table diagrams. We will give you measurements.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Draw table diagrams.","quote":"Draw table diagrams.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"We will give you measurements.","quote":"We will give you measurements.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-202",
+      "family": "short-training-inputs-and-design-delegation",
+      "stem": "SHORT-TRAIN-202",
+      "variant": "independent",
+      "source": "Prepare the raffle board. I will submit the names.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Prepare the raffle board.","quote":"Prepare the raffle board.","reason":"The client directly requests this deliverable."},
+        {"id":"handoff","type":"responsibility","commitment":"required","statement":"I will submit the names.","quote":"I will submit the names.","actor":"client","reason":"The client is assigned this input or choice."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-203",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-203",
+      "variant": "independent",
+      "source": "Publish the leaflet only if the editor approves.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Publish the leaflet only if the editor approves.","quote":"Publish the leaflet only if the editor approves.","reason":"The stated condition gates the requested work.","guard":"only if the editor approves"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-204",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-204",
+      "variant": "independent",
+      "source": "Embed the video once consent arrives.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Embed the video once consent arrives.","quote":"Embed the video once consent arrives.","reason":"The stated condition gates the requested work.","guard":"once consent arrives"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-205",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-205",
+      "variant": "independent",
+      "source": "Show supplier rates unless pricing changes.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Show supplier rates unless pricing changes.","quote":"Show supplier rates unless pricing changes.","reason":"The stated condition gates the requested work.","guard":"unless pricing changes"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-206",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-206",
+      "variant": "independent",
+      "source": "Print banners only after the venue signs off.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Print banners only after the venue signs off.","quote":"Print banners only after the venue signs off.","reason":"The stated condition gates the requested work.","guard":"only after the venue signs off"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-207",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-207",
+      "variant": "independent",
+      "source": "Enable signup only if capacity is confirmed.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Enable signup only if capacity is confirmed.","quote":"Enable signup only if capacity is confirmed.","reason":"The stated condition gates the requested work.","guard":"only if capacity is confirmed"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-208",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-208",
+      "variant": "independent",
+      "source": "If the client approves, ship the badges.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"If the client approves, ship the badges.","quote":"If the client approves, ship the badges.","reason":"The stated condition gates the requested work.","guard":"If the client approves"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-209",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-209",
+      "variant": "independent",
+      "source": "Send reminders when members opt in.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Send reminders when members opt in.","quote":"Send reminders when members opt in.","reason":"The stated condition gates the requested work.","guard":"when members opt in"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-210",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-210",
+      "variant": "independent",
+      "source": "Allow previews as long as the album stays private.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Allow previews as long as the album stays private.","quote":"Allow previews as long as the album stays private.","reason":"The stated condition gates the requested work.","guard":"as long as the album stays private"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-211",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-211",
+      "variant": "independent",
+      "source": "Share photos only after parents grant consent.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Share photos only after parents grant consent.","quote":"Share photos only after parents grant consent.","reason":"The stated condition gates the requested work.","guard":"only after parents grant consent"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-212",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-212",
+      "variant": "independent",
+      "source": "Open registration once the agenda is published.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Open registration once the agenda is published.","quote":"Open registration once the agenda is published.","reason":"The stated condition gates the requested work.","guard":"once the agenda is published"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-213",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-213",
+      "variant": "independent",
+      "source": "Show stock alerts only if inventory drops below 12.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Show stock alerts only if inventory drops below 12.","quote":"Show stock alerts only if inventory drops below 12.","reason":"The stated condition gates the requested work.","guard":"only if inventory drops below 12"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-214",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-214",
+      "variant": "independent",
+      "source": "Publish captions provided that transcript rights are cleared.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Publish captions provided that transcript rights are cleared.","quote":"Publish captions provided that transcript rights are cleared.","reason":"The stated condition gates the requested work.","guard":"provided that transcript rights are cleared"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-215",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-215",
+      "variant": "independent",
+      "source": "Release the spreadsheet only when totals reconcile.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Release the spreadsheet only when totals reconcile.","quote":"Release the spreadsheet only when totals reconcile.","reason":"The stated condition gates the requested work.","guard":"only when totals reconcile"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-216",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-216",
+      "variant": "independent",
+      "source": "If the curator approves, display the donor names.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"If the curator approves, display the donor names.","quote":"If the curator approves, display the donor names.","reason":"The stated condition gates the requested work.","guard":"If the curator approves"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-217",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-217",
+      "variant": "independent",
+      "source": "Embed the floorplan subject to venue consent.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Embed the floorplan subject to venue consent.","quote":"Embed the floorplan subject to venue consent.","reason":"The stated condition gates the requested work.","guard":"subject to venue consent"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-218",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-218",
+      "variant": "independent",
+      "source": "Publish opening hours once the rota is approved.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Publish opening hours once the rota is approved.","quote":"Publish opening hours once the rota is approved.","reason":"The stated condition gates the requested work.","guard":"once the rota is approved"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-219",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-219",
+      "variant": "independent",
+      "source": "If testing succeeds, push the kiosk update.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"If testing succeeds, push the kiosk update.","quote":"If testing succeeds, push the kiosk update.","reason":"The stated condition gates the requested work.","guard":"If testing succeeds"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-220",
+      "family": "short-training-conditional-work",
+      "stem": "SHORT-TRAIN-220",
+      "variant": "independent",
+      "source": "Retain visitor badges until the event ends.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"conditional","statement":"Retain visitor badges until the event ends.","quote":"Retain visitor badges until the event ends.","reason":"The stated condition gates the requested work.","guard":"until the event ends"}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-221",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-221",
+      "variant": "independent",
+      "source": "Maybe add a volunteer forum.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Maybe add a volunteer forum.","quote":"Maybe add a volunteer forum.","field":"forum.scope","question":"Should volunteers have a forum?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-222",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-222",
+      "variant": "independent",
+      "source": "We haven’t decided whether to sell printed maps.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"We haven’t decided whether to sell printed maps.","quote":"We haven’t decided whether to sell printed maps.","field":"map.sales","question":"Will printed maps be available for sale?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-223",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-223",
+      "variant": "independent",
+      "source": "We need to decide if reminders should repeat.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"We need to decide if reminders should repeat.","quote":"We need to decide if reminders should repeat.","field":"reminder.frequency","question":"How should reminders repeat, if at all?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-224",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-224",
+      "variant": "independent",
+      "source": "Not sure who should approve badge photos.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Not sure who should approve badge photos.","quote":"Not sure who should approve badge photos.","field":"photo.approver","question":"Who should approve badge photos?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-225",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-225",
+      "variant": "independent",
+      "source": "Still debating whether visitors can request catalogues.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Still debating whether visitors can request catalogues.","quote":"Still debating whether visitors can request catalogues.","field":"catalogue.requests","question":"Will visitors be able to request catalogues?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-226",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-226",
+      "variant": "independent",
+      "source": "Don’t know if the kiosk should show forecasts.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Don’t know if the kiosk should show forecasts.","quote":"Don’t know if the kiosk should show forecasts.","field":"forecast.scope","question":"Should the kiosk show forecasts?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-227",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-227",
+      "variant": "independent",
+      "source": "Staff might send dispatch notifications.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Staff might send dispatch notifications.","quote":"Staff might send dispatch notifications.","field":"notifications.dispatch","question":"Should staff send dispatch notifications?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-228",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-228",
+      "variant": "independent",
+      "source": "We’re considering whether to show queue length.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"We’re considering whether to show queue length.","quote":"We’re considering whether to show queue length.","field":"queue.visibility","question":"Should the product show queue length?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-229",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-229",
+      "variant": "independent",
+      "source": "An audio guide is optional.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"An audio guide is optional.","quote":"An audio guide is optional.","field":"audio.scope","question":"Should an audio guide be in scope?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-230",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-230",
+      "variant": "independent",
+      "source": "Unsure which colour the badge should use?",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Unsure which colour the badge should use?","quote":"Unsure which colour the badge should use?","field":"badge.colour","question":"Which colour should the badge be?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-231",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-231",
+      "variant": "independent",
+      "source": "Delivery window remains open.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Delivery window remains open.","quote":"Delivery window remains open.","field":"schedule.delivery","question":"What delivery window should we plan for?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-232",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-232",
+      "variant": "independent",
+      "source": "We haven’t chosen who will upload the roster.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"We haven’t chosen who will upload the roster.","quote":"We haven’t chosen who will upload the roster.","field":"roster.owner","question":"Who will upload the roster?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-233",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-233",
+      "variant": "independent",
+      "source": "Maybe include seat selection in phase two.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Maybe include seat selection in phase two.","quote":"Maybe include seat selection in phase two.","field":"seating.scope","question":"Should seat selection be included in phase two?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-234",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-234",
+      "variant": "independent",
+      "source": "To be confirmed whether guests need passes.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"To be confirmed whether guests need passes.","quote":"To be confirmed whether guests need passes.","field":"pass.requirement","question":"Will guests need passes?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-235",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-235",
+      "variant": "independent",
+      "source": "We’re still discussing when to publish.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"We’re still discussing when to publish.","quote":"We’re still discussing when to publish.","field":"schedule.release","question":"When should publication happen?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-236",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-236",
+      "variant": "independent",
+      "source": "Considering whether to embed a guestbook.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Considering whether to embed a guestbook.","quote":"Considering whether to embed a guestbook.","field":"guestbook.scope","question":"Should the site include a guestbook?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-237",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-237",
+      "variant": "independent",
+      "source": "Could discuss which rooms need booking.",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Could discuss which rooms need booking.","quote":"Could discuss which rooms need booking.","field":"booking.rooms","question":"Which rooms should be bookable?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-238",
+      "family": "short-training-hedged-or-open-scope",
+      "stem": "SHORT-TRAIN-238",
+      "variant": "independent",
+      "source": "Can customers bookmark recipes?",
+      "records": [
+        {"id":"decision","type":"workflow","commitment":"undecided","statement":"Can customers bookmark recipes?","quote":"Can customers bookmark recipes?","field":"recipe.bookmarks","question":"Should customers be able to bookmark recipes?","reason":"The wording leaves this choice unresolved."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-239",
+      "family": "short-training-past-or-current-state",
+      "stem": "SHORT-TRAIN-239",
+      "variant": "independent",
+      "source": "Previously we used pin codes. Enable passkeys.",
+      "records": [
+        {"id":"previous","type":"context","commitment":"context","statement":"Previously we used pin codes.","quote":"Previously we used pin codes.","reason":"The clause describes an existing or former state."},
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Enable passkeys.","quote":"Enable passkeys.","reason":"The second clause names the actual requested change."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-240",
+      "family": "short-training-past-or-current-state",
+      "stem": "SHORT-TRAIN-240",
+      "variant": "independent",
+      "source": "Currently we use paper slips. Create QR passes.",
+      "records": [
+        {"id":"previous","type":"context","commitment":"context","statement":"Currently we use paper slips.","quote":"Currently we use paper slips.","reason":"The clause describes an existing or former state."},
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create QR passes.","quote":"Create QR passes.","reason":"The second clause names the actual requested change."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-241",
+      "family": "short-training-past-or-current-state",
+      "stem": "SHORT-TRAIN-241",
+      "variant": "independent",
+      "source": "Our previous website had forums. Build a directory.",
+      "records": [
+        {"id":"previous","type":"context","commitment":"context","statement":"Our previous website had forums.","quote":"Our previous website had forums.","reason":"The clause describes an existing or former state."},
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a directory.","quote":"Build a directory.","reason":"The second clause names the actual requested change."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-242",
+      "family": "short-training-past-or-current-state",
+      "stem": "SHORT-TRAIN-242",
+      "variant": "independent",
+      "source": "Historically members telephoned. Enable email requests.",
+      "records": [
+        {"id":"previous","type":"context","commitment":"context","statement":"Historically members telephoned.","quote":"Historically members telephoned.","reason":"The clause describes an existing or former state."},
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Enable email requests.","quote":"Enable email requests.","reason":"The second clause names the actual requested change."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-243",
+      "family": "short-training-past-or-current-state",
+      "stem": "SHORT-TRAIN-243",
+      "variant": "independent",
+      "source": "The current kiosk shows prices. Add step-free directions.",
+      "records": [
+        {"id":"previous","type":"context","commitment":"context","statement":"The current kiosk shows prices.","quote":"The current kiosk shows prices.","reason":"The clause describes an existing or former state."},
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Add step-free directions.","quote":"Add step-free directions.","reason":"The second clause names the actual requested change."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-244",
+      "family": "short-training-past-or-current-state",
+      "stem": "SHORT-TRAIN-244",
+      "variant": "independent",
+      "source": "Previously the leaflet used foil. Print matte covers.",
+      "records": [
+        {"id":"previous","type":"context","commitment":"context","statement":"Previously the leaflet used foil.","quote":"Previously the leaflet used foil.","reason":"The clause describes an existing or former state."},
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Print matte covers.","quote":"Print matte covers.","reason":"The second clause names the actual requested change."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-245",
+      "family": "short-training-past-or-current-state",
+      "stem": "SHORT-TRAIN-245",
+      "variant": "independent",
+      "source": "The old map had street codes. Add route names.",
+      "records": [
+        {"id":"previous","type":"context","commitment":"context","statement":"The old map had street codes.","quote":"The old map had street codes.","reason":"The clause describes an existing or former state."},
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Add route names.","quote":"Add route names.","reason":"The second clause names the actual requested change."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-246",
+      "family": "short-training-past-or-current-state",
+      "stem": "SHORT-TRAIN-246",
+      "variant": "independent",
+      "source": "Previously receipts were paper. Send email receipts.",
+      "records": [
+        {"id":"previous","type":"context","commitment":"context","statement":"Previously receipts were paper.","quote":"Previously receipts were paper.","reason":"The clause describes an existing or former state."},
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Send email receipts.","quote":"Send email receipts.","reason":"The second clause names the actual requested change."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-247",
+      "family": "short-training-past-or-current-state",
+      "stem": "SHORT-TRAIN-247",
+      "variant": "independent",
+      "source": "Historically staff used spreadsheets. Build an attendance log.",
+      "records": [
+        {"id":"previous","type":"context","commitment":"context","statement":"Historically staff used spreadsheets.","quote":"Historically staff used spreadsheets.","reason":"The clause describes an existing or former state."},
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build an attendance log.","quote":"Build an attendance log.","reason":"The second clause names the actual requested change."}
+      ]
+    },
+    {
+      "id": "SHORT-TRAIN-248",
+      "family": "short-training-past-or-current-state",
+      "stem": "SHORT-TRAIN-248",
+      "variant": "independent",
+      "source": "Our existing menu shows prices. Add allergen icons.",
+      "records": [
+        {"id":"previous","type":"context","commitment":"context","statement":"Our existing menu shows prices.","quote":"Our existing menu shows prices.","reason":"The clause describes an existing or former state."},
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Add allergen icons.","quote":"Add allergen icons.","reason":"The second clause names the actual requested change."}
+      ]
+    }
+  ]
+}

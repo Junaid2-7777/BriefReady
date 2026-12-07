@@ -16,7 +16,8 @@
     "test:mutations": "node scripts/mutation-test.ts",
     "test:replay": "node scripts/replay.ts",
     "eval:public": "node --env-file-if-exists=.env scripts/evaluate-public.ts",
-    "train:seed": "node scripts/export-adaption-seed.ts"
+    "train:seed": "node scripts/export-adaption-seed.ts",
+    "train:corpus": "node scripts/export-adaption-seed.ts --expanded"
   },
   "dependencies": {
     "@fontsource-variable/geist-mono": "^5.3.1",

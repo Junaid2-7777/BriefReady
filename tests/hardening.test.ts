@@ -382,3 +382,30 @@ test('a shared two-language quantity stays fixed while the variant allocation re
   assert.equal(analyze('Design three bilingual posters for our English and Marathi campaign.', '').records.length, 1);
   assert.equal(analyze('Design three posters for our English and French Bulldog event.', '').records.length, 1);
 });
+
+test('short explicit website requests recover a missing goal without changing the checked task', () => {
+  for (const wording of ['Our theatre needs a website.', 'We want a new website by Tuesday.', 'Build a tailor’s website.']) {
+    const task = candidate({ id: 'site', type: 'deliverable', statement: wording, quote: wording });
+    const review = verify(sourceOf(wording), { records: [task] });
+    assert(review.records.some(({ id, evidence }) => id === 'site' && evidence?.quote === wording));
+    const [first, ...remaining] = derive(review, {}).questions;
+    assert.equal(first.text, 'What should the website help visitors do?');
+    assert.equal(first.record.evidence, null);
+    assert.equal(first.affected[0]?.id, 'site');
+    assert.equal(remaining.length, 0);
+  }
+});
+
+test('website goal recovery respects a stated goal and does not infer a website from a physical site', () => {
+  for (const wording of ['Our construction crew needs a site.', 'Our group needs a website to collect fees.']) {
+    const task = candidate({ id: 'work', type: 'deliverable', statement: wording, quote: wording });
+    assert.equal(derive(verify(sourceOf(wording), { records: [task] }), {}).questions.length, 0);
+  }
+  const task = 'Our club needs a website.';
+  const purpose = 'We will supply the content so the site can promote the event.';
+  const review = verify(sourceOf(task + ' ' + purpose), { records: [
+    candidate({ id: 'work', type: 'deliverable', statement: task, quote: task }),
+    candidate({ id: 'input', type: 'responsibility', actor: 'client', statement: purpose, quote: purpose }),
+  ] });
+  assert.equal(derive(review, {}).questions.length, 0);
+});

@@ -1,7 +1,7 @@
 import {
   approvalTerms, buildDecision, canonicalField, confirmationSettled, fieldFor, inlineDateLabel, isCalendarDate, languageAllocationGap,
   launchMilestoneGap, missingLabel, missingMatters, referenceMaterialGap, reservationMethodGap, scheduleField, settledDate,
-  staffApprovalFeedback, vagueDeadline,
+  shortWebsitePurposeGap, staffApprovalFeedback, vagueDeadline,
 } from './decisions.ts';
 import { enclosingSpan, indexEvidence, narrowClause, normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
 import { actorInClause, canonicalPhase, clauseParts, guardOf, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
@@ -486,6 +486,12 @@ export function verify(source: Source, candidates: CandidateBatch): Review {
     candidateById.set(referenceMaterial.id, referenceMaterial);
     duplicateIds.add(referenceMaterial.id);
     add(gap(referenceMaterial));
+  }
+  const websitePurpose = shortWebsitePurposeGap(source, records, duplicateIds);
+  if (websitePurpose) {
+    candidateById.set(websitePurpose.id, websitePurpose);
+    duplicateIds.add(websitePurpose.id);
+    add(gap(websitePurpose));
   }
   const schedule = launchMilestoneGap(source.text, records, duplicateIds);
   if (schedule) {

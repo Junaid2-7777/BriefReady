@@ -1,0 +1,884 @@
+{
+  "origin": "synthetic",
+  "cases": [
+    {
+      "id": "SHORT-CHALLENGE-001",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-001",
+      "variant": "independent",
+      "source": "Improve login latency to under 300ms.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Improve login latency to under 300ms.","quote":"Improve login latency to under 300ms.","reason":"The request states the desired change or measurable target."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-002",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-002",
+      "variant": "independent",
+      "source": "Load the show schedule in under two seconds.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Load the show schedule in under two seconds.","quote":"Load the show schedule in under two seconds.","reason":"The request states the desired change or measurable target."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-003",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-003",
+      "variant": "independent",
+      "source": "Keep the invoice graphic below 80KB.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Keep the invoice graphic below 80KB.","quote":"Keep the invoice graphic below 80KB.","reason":"The request states the desired change or measurable target."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-004",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-004",
+      "variant": "independent",
+      "source": "Compress the help videos to 12MB each.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Compress the help videos to 12MB each.","quote":"Compress the help videos to 12MB each.","reason":"The request states the desired change or measurable target."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-005",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-005",
+      "variant": "independent",
+      "source": "Cap thumbnail generation at 250ms.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Cap thumbnail generation at 250ms.","quote":"Cap thumbnail generation at 250ms.","reason":"The request states the desired change or measurable target."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-006",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-006",
+      "variant": "independent",
+      "source": "The request timeout must be 45 seconds.",
+      "records": [
+        {"id":"threshold","type":"constraint","commitment":"required","statement":"The request timeout must be 45 seconds.","quote":"The request timeout must be 45 seconds.","field":"performance.threshold","reason":"The timeout is an explicit threshold."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-007",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-007",
+      "variant": "independent",
+      "source": "Keep the vendor logo crisp at 24px.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Keep the vendor logo crisp at 24px.","quote":"Keep the vendor logo crisp at 24px.","reason":"The request states the desired change or measurable target."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-008",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-008",
+      "variant": "independent",
+      "source": "Make the recipe dashboard faster.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make the recipe dashboard faster.","quote":"Make the recipe dashboard faster.","reason":"The request states the desired change or measurable target."},
+        {"id":"acceptance","type":"quality","commitment":"undecided","statement":"The acceptance target is unspecified.","quote":"faster","context":"Make the recipe dashboard faster.","field":"quality.acceptance","question":"What page-load target should the recipe dashboard meet?","reason":"The description is subjective without an acceptance target.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-009",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-009",
+      "variant": "independent",
+      "source": "The ticket editor should feel fast.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"The ticket editor should feel fast.","quote":"The ticket editor should feel fast.","reason":"The request states the desired change or measurable target."},
+        {"id":"acceptance","type":"quality","commitment":"undecided","statement":"The acceptance target is unspecified.","quote":"fast","context":"The ticket editor should feel fast.","field":"quality.acceptance","question":"What speed target should the ticket editor meet?","reason":"The description is subjective without an acceptance target.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-010",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-010",
+      "variant": "independent",
+      "source": "Need a better checkout kiosk.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Need a better checkout kiosk.","quote":"Need a better checkout kiosk.","reason":"The request states the desired change or measurable target."},
+        {"id":"acceptance","type":"quality","commitment":"undecided","statement":"The acceptance target is unspecified.","quote":"better","context":"Need a better checkout kiosk.","field":"quality.acceptance","question":"What should a better checkout kiosk do differently?","reason":"The description is subjective without an acceptance target.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-011",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-011",
+      "variant": "independent",
+      "source": "Make the invoice form user-friendly.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make the invoice form user-friendly.","quote":"Make the invoice form user-friendly.","reason":"The request states the desired change or measurable target."},
+        {"id":"acceptance","type":"quality","commitment":"undecided","statement":"The acceptance target is unspecified.","quote":"user-friendly","context":"Make the invoice form user-friendly.","field":"quality.acceptance","question":"Which tasks need to become easier on the invoice form?","reason":"The description is subjective without an acceptance target.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-012",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "stem": "SHORT-CHALLENGE-012",
+      "variant": "independent",
+      "source": "The help viewer needs a clean layout.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"The help viewer needs a clean layout.","quote":"The help viewer needs a clean layout.","reason":"The request states the desired change or measurable target."},
+        {"id":"acceptance","type":"quality","commitment":"undecided","statement":"The acceptance target is unspecified.","quote":"clean","context":"The help viewer needs a clean layout.","field":"quality.acceptance","question":"What should the help viewer’s layout look like?","reason":"The description is subjective without an acceptance target.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-013",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-013",
+      "variant": "independent",
+      "source": "Customers can book kayak storage online.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Customers can book kayak storage online.","quote":"Customers can book kayak storage online.","actor":"customer","reason":"The request names a booking capability."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-014",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-014",
+      "variant": "independent",
+      "source": "Enable online reservations for harp repairs.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Enable online reservations for harp repairs.","quote":"Enable online reservations for harp repairs.","reason":"The request names a booking capability."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-015",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-015",
+      "variant": "independent",
+      "source": "Let users reserve a changing room online.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Let users reserve a changing room online.","quote":"Let users reserve a changing room online.","actor":"customer","reason":"The request names a booking capability."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-016",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-016",
+      "variant": "independent",
+      "source": "Customers can book fitting booths from phones.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Customers can book fitting booths from phones.","quote":"Customers can book fitting booths from phones.","actor":"customer","reason":"The request names a booking capability."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-017",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-017",
+      "variant": "independent",
+      "source": "Allow online bookings for photography walks.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Allow online bookings for photography walks.","quote":"Allow online bookings for photography walks.","reason":"The request names a booking capability."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-018",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-018",
+      "variant": "independent",
+      "source": "Let customers reserve practice drums.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Let customers reserve practice drums.","quote":"Let customers reserve practice drums.","actor":"customer","reason":"The request names a booking capability."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-019",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-019",
+      "variant": "independent",
+      "source": "Visitors can book telescope lessons online.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Visitors can book telescope lessons online.","quote":"Visitors can book telescope lessons online.","reason":"The request names a booking capability."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-020",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-020",
+      "variant": "independent",
+      "source": "Offer a booking form for sewing classes.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Offer a booking form for sewing classes.","quote":"Offer a booking form for sewing classes.","reason":"The request names a booking capability."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-021",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-021",
+      "variant": "independent",
+      "source": "Enable booking online. Only staff can confirm places.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Enable booking online.","quote":"Enable booking online.","reason":"The request names a booking capability."},
+        {"id":"rule","type":"constraint","commitment":"required","statement":"Only staff can confirm places.","quote":"Only staff can confirm places.","actor":"staff","reason":"The source states how this capability is bounded."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-022",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-022",
+      "variant": "independent",
+      "source": "Add online booking. No charges at launch.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Add online booking.","quote":"Add online booking.","reason":"The request names a booking capability."},
+        {"id":"rule","type":"exclusion","commitment":"excluded","statement":"No charges at launch.","quote":"No charges at launch.","phase":"launch","reason":"The source states how this capability is bounded."},
+        {"id":"launch","type":"date","commitment":"missing","field":"schedule.launch","statement":"Target launch date","question":"What is the target launch date?","reason":"The launch exclusion scopes the requested work to a milestone.","affects":["capability"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-023",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-023",
+      "variant": "independent",
+      "source": "Set up advance reservations for board games.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Set up advance reservations for board games.","quote":"Set up advance reservations for board games.","reason":"The request names a booking capability."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-024",
+      "family": "short-challenge-reservation-control",
+      "stem": "SHORT-CHALLENGE-024",
+      "variant": "independent",
+      "source": "Let clients book a quiet audition slot.",
+      "records": [
+        {"id":"capability","type":"feature","commitment":"required","statement":"Let clients book a quiet audition slot.","quote":"Let clients book a quiet audition slot.","actor":"customer","reason":"The request names a booking capability."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-025",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-author-initials",
+      "variant": "required",
+      "source": "Show author initials next to article titles.",
+      "records": [
+        {"id":"intent","type":"feature","commitment":"required","statement":"Show author initials next to article titles.","quote":"Show author initials next to article titles.","reason":"The capability is expressly requested."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-026",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-author-initials",
+      "variant": "excluded",
+      "source": "Do not show author initials next to article titles.",
+      "records": [
+        {"id":"intent","type":"exclusion","commitment":"excluded","statement":"Do not show author initials next to article titles.","quote":"Do not show author initials next to article titles.","reason":"The clause governs whether the capability is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-027",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-tool-weight",
+      "variant": "required",
+      "source": "List the weight of each rental tool.",
+      "records": [
+        {"id":"intent","type":"feature","commitment":"required","statement":"List the weight of each rental tool.","quote":"List the weight of each rental tool.","reason":"The capability is expressly requested."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-028",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-tool-weight",
+      "variant": "undecided",
+      "source": "Maybe list the weight of each rental tool.",
+      "records": [
+        {"id":"intent","type":"workflow","commitment":"undecided","statement":"Maybe list the weight of each rental tool.","quote":"Maybe list the weight of each rental tool.","question":"Should tool listings display weight?","field":"tool-weight.scope","reason":"The clause governs whether the capability is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-029",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-auto-coupons",
+      "variant": "required",
+      "source": "Apply coupons automatically during the pilot.",
+      "records": [
+        {"id":"intent","type":"feature","commitment":"required","statement":"Apply coupons automatically during the pilot.","quote":"Apply coupons automatically during the pilot.","phase":"pilot","reason":"The capability is expressly requested."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-030",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-auto-coupons",
+      "variant": "excluded",
+      "source": "Do not apply coupons automatically during the pilot.",
+      "records": [
+        {"id":"intent","type":"exclusion","commitment":"excluded","statement":"Do not apply coupons automatically during the pilot.","quote":"Do not apply coupons automatically during the pilot.","phase":"pilot","reason":"The clause governs whether the capability is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-031",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-package-print",
+      "variant": "required",
+      "source": "Print a sticker for each gift bag.",
+      "records": [
+        {"id":"intent","type":"feature","commitment":"required","statement":"Print a sticker for each gift bag.","quote":"Print a sticker for each gift bag.","reason":"The capability is expressly requested."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-032",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-package-print",
+      "variant": "undecided",
+      "source": "Maybe print a sticker for each gift bag.",
+      "records": [
+        {"id":"intent","type":"workflow","commitment":"undecided","statement":"Maybe print a sticker for each gift bag.","quote":"Maybe print a sticker for each gift bag.","question":"Should each gift bag get a sticker?","field":"package-print.scope","reason":"The clause governs whether the capability is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-033",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-hall-clock",
+      "variant": "required",
+      "source": "Show the hall clock on the home screen.",
+      "records": [
+        {"id":"intent","type":"feature","commitment":"required","statement":"Show the hall clock on the home screen.","quote":"Show the hall clock on the home screen.","reason":"The capability is expressly requested."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-034",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-hall-clock",
+      "variant": "undecided",
+      "source": "Maybe show the hall clock on the home screen.",
+      "records": [
+        {"id":"intent","type":"workflow","commitment":"undecided","statement":"Maybe show the hall clock on the home screen.","quote":"Maybe show the hall clock on the home screen.","question":"Should the home screen display the hall clock?","field":"hall-clock.scope","reason":"The clause governs whether the capability is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-035",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-pet-size",
+      "variant": "required",
+      "source": "Capture pet size during sign-up.",
+      "records": [
+        {"id":"intent","type":"feature","commitment":"required","statement":"Capture pet size during sign-up.","quote":"Capture pet size during sign-up.","reason":"The capability is expressly requested."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-036",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-pet-size",
+      "variant": "excluded",
+      "source": "Do not capture pet size during sign-up.",
+      "records": [
+        {"id":"intent","type":"exclusion","commitment":"excluded","statement":"Do not capture pet size during sign-up.","quote":"Do not capture pet size during sign-up.","reason":"The clause governs whether the capability is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-037",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-calendar-view",
+      "variant": "required",
+      "source": "Add a calendar view to staff accounts.",
+      "records": [
+        {"id":"intent","type":"feature","commitment":"required","statement":"Add a calendar view to staff accounts.","quote":"Add a calendar view to staff accounts.","reason":"The capability is expressly requested."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-038",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-calendar-view",
+      "variant": "undecided",
+      "source": "Considering whether to add a calendar view for staff.",
+      "records": [
+        {"id":"intent","type":"workflow","commitment":"undecided","statement":"Considering whether to add a calendar view for staff.","quote":"Considering whether to add a calendar view for staff.","question":"Should staff accounts have a calendar view?","field":"calendar-view.scope","reason":"The clause governs whether the capability is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-039",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-renewal-alert",
+      "variant": "required",
+      "source": "Send membership renewal reminders by email.",
+      "records": [
+        {"id":"intent","type":"feature","commitment":"required","statement":"Send membership renewal reminders by email.","quote":"Send membership renewal reminders by email.","reason":"The capability is expressly requested."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-040",
+      "family": "short-challenge-changed-commitment-pairs",
+      "stem": "SHORT-PAIR-renewal-alert",
+      "variant": "excluded",
+      "source": "Do not send membership renewal reminders by email.",
+      "records": [
+        {"id":"intent","type":"exclusion","commitment":"excluded","statement":"Do not send membership renewal reminders by email.","quote":"Do not send membership renewal reminders by email.","reason":"The clause governs whether the capability is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-041",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-soup-stall",
+      "variant": "required",
+      "source": "Make a website for the soup stall.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a website for the soup stall.","quote":"Make a website for the soup stall.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-042",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-soup-stall",
+      "variant": "excluded",
+      "source": "Don’t make a website for the soup stall.",
+      "records": [
+        {"id":"website","type":"exclusion","commitment":"excluded","statement":"Don’t make a website for the soup stall.","quote":"Don’t make a website for the soup stall.","reason":"The wording expressly governs whether the whole website is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-043",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-tent-library",
+      "variant": "required",
+      "source": "Design a site for the tent library.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design a site for the tent library.","quote":"Design a site for the tent library.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-044",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-tent-library",
+      "variant": "undecided",
+      "source": "Maybe design a site for the tent library.",
+      "records": [
+        {"id":"website","type":"workflow","commitment":"undecided","statement":"Maybe design a site for the tent library.","quote":"Maybe design a site for the tent library.","field":"website.scope","question":"Should the website be in scope?","reason":"The wording expressly governs whether the whole website is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-045",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-tool-shed",
+      "variant": "required",
+      "source": "Build a website for the tool shed.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for the tool shed.","quote":"Build a website for the tool shed.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-046",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-tool-shed",
+      "variant": "excluded",
+      "source": "Do not build a website for the tool shed.",
+      "records": [
+        {"id":"website","type":"exclusion","commitment":"excluded","statement":"Do not build a website for the tool shed.","quote":"Do not build a website for the tool shed.","reason":"The wording expressly governs whether the whole website is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-047",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-repair-cafes",
+      "variant": "required",
+      "source": "Create a site for repair cafés.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create a site for repair cafés.","quote":"Create a site for repair cafés.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-048",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-repair-cafes",
+      "variant": "undecided",
+      "source": "Considering a site for repair cafés?",
+      "records": [
+        {"id":"website","type":"workflow","commitment":"undecided","statement":"Considering a site for repair cafés?","quote":"Considering a site for repair cafés?","field":"website.scope","question":"Should the website be in scope?","reason":"The wording expressly governs whether the whole website is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-049",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-dye-garden",
+      "variant": "required",
+      "source": "Build a website for our dye garden.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Build a website for our dye garden.","quote":"Build a website for our dye garden.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-050",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-dye-garden",
+      "variant": "undecided",
+      "source": "Maybe build a website for our dye garden.",
+      "records": [
+        {"id":"website","type":"workflow","commitment":"undecided","statement":"Maybe build a website for our dye garden.","quote":"Maybe build a website for our dye garden.","field":"website.scope","question":"Should the website be in scope?","reason":"The wording expressly governs whether the whole website is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-051",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-mending-circle",
+      "variant": "required",
+      "source": "Make a website for the mending circle.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make a website for the mending circle.","quote":"Make a website for the mending circle.","reason":"The client directly requests this deliverable."},
+        {"id":"goal","type":"constraint","commitment":"missing","field":"website.purpose","statement":"Website goal","question":"What should the website help visitors do?","reason":"The primary visitor outcome determines the scope.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-052",
+      "family": "short-challenge-website-polarity-pairs",
+      "stem": "SHORT-PAIR-website-mending-circle",
+      "variant": "excluded",
+      "source": "Skip the website for the mending circle.",
+      "records": [
+        {"id":"website","type":"exclusion","commitment":"excluded","statement":"Skip the website for the mending circle.","quote":"Skip the website for the mending circle.","reason":"The wording expressly governs whether the whole website is in scope."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-053",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-053",
+      "variant": "independent",
+      "source": "Set the bulletin text to “Skip refunds”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Set the bulletin text to “Skip refunds”.","quote":"Set the bulletin text to “Skip refunds”.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-054",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-054",
+      "variant": "independent",
+      "source": "Print “Never share passwords” on the safety card.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Print “Never share passwords” on the safety card.","quote":"Print “Never share passwords” on the safety card.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-055",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-055",
+      "variant": "independent",
+      "source": "Replace the tooltip with “Maybe check later”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Replace the tooltip with “Maybe check later”.","quote":"Replace the tooltip with “Maybe check later”.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-056",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-056",
+      "variant": "independent",
+      "source": "Print “If lost, return to reception” on keytags.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Print “If lost, return to reception” on keytags.","quote":"Print “If lost, return to reception” on keytags.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-057",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-057",
+      "variant": "independent",
+      "source": "Write “No navigation” on the trail warning.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Write “No navigation” on the trail warning.","quote":"Write “No navigation” on the trail warning.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-058",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-058",
+      "variant": "independent",
+      "source": "Display “Approve automatically” as the menu option.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Display “Approve automatically” as the menu option.","quote":"Display “Approve automatically” as the menu option.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-059",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-059",
+      "variant": "independent",
+      "source": "Change the caption to “Reject all comments”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Change the caption to “Reject all comments”.","quote":"Change the caption to “Reject all comments”.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-060",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-060",
+      "variant": "independent",
+      "source": "Show “Send the attachment” in the text preview.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Show “Send the attachment” in the text preview.","quote":"Show “Send the attachment” in the text preview.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-061",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-061",
+      "variant": "independent",
+      "source": "Set the assistant’s button label to “Ignore me”.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Set the assistant’s button label to “Ignore me”.","quote":"Set the assistant’s button label to “Ignore me”.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-062",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-062",
+      "variant": "independent",
+      "source": "Copy “At launch only” onto the test badge.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Copy “At launch only” onto the test badge.","quote":"Copy “At launch only” onto the test badge.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-063",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-063",
+      "variant": "independent",
+      "source": "Put “Build a website” on the workshop poster.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Put “Build a website” on the workshop poster.","quote":"Put “Build a website” on the workshop poster.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-064",
+      "family": "short-challenge-quoted-directive-controls",
+      "stem": "SHORT-CHALLENGE-064",
+      "variant": "independent",
+      "source": "Write “Deliver Tuesday” on the mock parcel.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Write “Deliver Tuesday” on the mock parcel.","quote":"Write “Deliver Tuesday” on the mock parcel.","reason":"The quoted directive is the literal content of one requested edit."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-065",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-065",
+      "variant": "independent",
+      "source": "Make six invitations in Spanish and Tamil.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make six invitations in Spanish and Tamil.","quote":"Make six invitations in Spanish and Tamil.","reason":"The source directly specifies the item and any amount or language role.","quantity":"six invitations"},
+        {"id":"allocation","type":"quality","commitment":"undecided","statement":"How the quantity is allocated across these languages is unspecified.","quote":"Spanish and Tamil","context":"Make six invitations in Spanish and Tamil.","field":"language.allocation","question":"How should we split the requested quantity between these languages?","reason":"The stated quantity could be a total or apply to each language.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-066",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-066",
+      "variant": "independent",
+      "source": "Prepare two Marathi flyers and four Dutch flyers.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Prepare two Marathi flyers and four Dutch flyers.","quote":"Prepare two Marathi flyers and four Dutch flyers.","reason":"The source directly specifies the item and any amount or language role.","quantity":"two Marathi flyers and four Dutch flyers"}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-067",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-067",
+      "variant": "independent",
+      "source": "Design three posters in English and Bengali.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Design three posters in English and Bengali.","quote":"Design three posters in English and Bengali.","reason":"The source directly specifies the item and any amount or language role.","quantity":"three posters"},
+        {"id":"allocation","type":"quality","commitment":"undecided","statement":"How the quantity is allocated across these languages is unspecified.","quote":"English and Bengali","context":"Design three posters in English and Bengali.","field":"language.allocation","question":"How should we split the requested quantity between these languages?","reason":"The stated quantity could be a total or apply to each language.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-068",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-068",
+      "variant": "independent",
+      "source": "Print one bilingual Japanese–Portuguese safety card.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Print one bilingual Japanese–Portuguese safety card.","quote":"Print one bilingual Japanese–Portuguese safety card.","reason":"The source directly specifies the item and any amount or language role.","quantity":"one bilingual Japanese–Portuguese safety card"}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-069",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-069",
+      "variant": "independent",
+      "source": "Translate the menu into Arabic and Telugu.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Translate the menu into Arabic and Telugu.","quote":"Translate the menu into Arabic and Telugu.","reason":"The source directly specifies the item and any amount or language role."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-070",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-070",
+      "variant": "independent",
+      "source": "Create four vouchers in Gujarati and Dutch.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Create four vouchers in Gujarati and Dutch.","quote":"Create four vouchers in Gujarati and Dutch.","reason":"The source directly specifies the item and any amount or language role.","quantity":"four vouchers"},
+        {"id":"allocation","type":"quality","commitment":"undecided","statement":"How the quantity is allocated across these languages is unspecified.","quote":"Gujarati and Dutch","context":"Create four vouchers in Gujarati and Dutch.","field":"language.allocation","question":"How should we split the requested quantity between these languages?","reason":"The stated quantity could be a total or apply to each language.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-071",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-071",
+      "variant": "independent",
+      "source": "Make five name badges per language.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Make five name badges per language.","quote":"Make five name badges per language.","reason":"The source directly specifies the item and any amount or language role.","quantity":"five name badges per language"},
+        {"id":"languages","type":"constraint","commitment":"missing","field":"language.selection","statement":"Required languages","question":"Which languages should the name badges use?","reason":"The count is given per language, but the languages are unstated.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-072",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-072",
+      "variant": "independent",
+      "source": "Export one bilingual Turkish and French timetable.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Export one bilingual Turkish and French timetable.","quote":"Export one bilingual Turkish and French timetable.","reason":"The source directly specifies the item and any amount or language role.","quantity":"one bilingual Turkish and French timetable"}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-073",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-073",
+      "variant": "independent",
+      "source": "Provide nine boarding cards in Spanish and Hindi.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Provide nine boarding cards in Spanish and Hindi.","quote":"Provide nine boarding cards in Spanish and Hindi.","reason":"The source directly specifies the item and any amount or language role.","quantity":"nine boarding cards"},
+        {"id":"allocation","type":"quality","commitment":"undecided","statement":"How the quantity is allocated across these languages is unspecified.","quote":"Spanish and Hindi","context":"Provide nine boarding cards in Spanish and Hindi.","field":"language.allocation","question":"How should we split the requested quantity between these languages?","reason":"The stated quantity could be a total or apply to each language.","affects":["work"]}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-074",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-074",
+      "variant": "independent",
+      "source": "Translate “Wheelchair access” into Kannada.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Translate “Wheelchair access” into Kannada.","quote":"Translate “Wheelchair access” into Kannada.","reason":"The source directly specifies the item and any amount or language role."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-075",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-075",
+      "variant": "independent",
+      "source": "Draw seven universal icons for the Polish guide.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Draw seven universal icons for the Polish guide.","quote":"Draw seven universal icons for the Polish guide.","reason":"The source directly specifies the item and any amount or language role.","quantity":"seven universal icons"}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-076",
+      "family": "short-challenge-language-and-quantity",
+      "stem": "SHORT-CHALLENGE-076",
+      "variant": "independent",
+      "source": "Two French certificates and three in Tamil.",
+      "records": [
+        {"id":"work","type":"deliverable","commitment":"required","statement":"Two French certificates and three in Tamil.","quote":"Two French certificates and three in Tamil.","reason":"The source directly specifies the item and any amount or language role.","quantity":"Two French certificates and three in Tamil"}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-077",
+      "family": "short-challenge-specific-accessibility-changes",
+      "stem": "SHORT-CHALLENGE-077",
+      "variant": "independent",
+      "source": "Add captions to the welding demonstration video.",
+      "records": [
+        {"id":"access","type":"feature","commitment":"required","statement":"Add captions to the welding demonstration video.","quote":"Add captions to the welding demonstration video.","reason":"The request names a discrete accessibility change or constraint."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-078",
+      "family": "short-challenge-specific-accessibility-changes",
+      "stem": "SHORT-CHALLENGE-078",
+      "variant": "independent",
+      "source": "Increase label contrast to 7:1.",
+      "records": [
+        {"id":"access","type":"constraint","commitment":"required","statement":"Increase label contrast to 7:1.","quote":"Increase label contrast to 7:1.","reason":"The request names a discrete accessibility change or constraint."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-079",
+      "family": "short-challenge-specific-accessibility-changes",
+      "stem": "SHORT-CHALLENGE-079",
+      "variant": "independent",
+      "source": "Create a large-print museum audio transcript.",
+      "records": [
+        {"id":"access","type":"deliverable","commitment":"required","statement":"Create a large-print museum audio transcript.","quote":"Create a large-print museum audio transcript.","reason":"The request names a discrete accessibility change or constraint."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-080",
+      "family": "short-challenge-specific-accessibility-changes",
+      "stem": "SHORT-CHALLENGE-080",
+      "variant": "independent",
+      "source": "Require visible focus indicators on ticket controls.",
+      "records": [
+        {"id":"access","type":"constraint","commitment":"required","statement":"Require visible focus indicators on ticket controls.","quote":"Require visible focus indicators on ticket controls.","reason":"The request names a discrete accessibility change or constraint."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-081",
+      "family": "short-challenge-specific-accessibility-changes",
+      "stem": "SHORT-CHALLENGE-081",
+      "variant": "independent",
+      "source": "Add keyboard shortcuts for switching scoreboards.",
+      "records": [
+        {"id":"access","type":"feature","commitment":"required","statement":"Add keyboard shortcuts for switching scoreboards.","quote":"Add keyboard shortcuts for switching scoreboards.","reason":"The request names a discrete accessibility change or constraint."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-082",
+      "family": "short-challenge-specific-accessibility-changes",
+      "stem": "SHORT-CHALLENGE-082",
+      "variant": "independent",
+      "source": "Give each form field a descriptive label.",
+      "records": [
+        {"id":"access","type":"constraint","commitment":"required","statement":"Give each form field a descriptive label.","quote":"Give each form field a descriptive label.","reason":"The request names a discrete accessibility change or constraint."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-083",
+      "family": "short-challenge-specific-accessibility-changes",
+      "stem": "SHORT-CHALLENGE-083",
+      "variant": "independent",
+      "source": "Provide an audio description track for the trailer.",
+      "records": [
+        {"id":"access","type":"deliverable","commitment":"required","statement":"Provide an audio description track for the trailer.","quote":"Provide an audio description track for the trailer.","reason":"The request names a discrete accessibility change or constraint."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-084",
+      "family": "short-challenge-specific-accessibility-changes",
+      "stem": "SHORT-CHALLENGE-084",
+      "variant": "independent",
+      "source": "Add a high-contrast mode to the timetable.",
+      "records": [
+        {"id":"access","type":"feature","commitment":"required","statement":"Add a high-contrast mode to the timetable.","quote":"Add a high-contrast mode to the timetable.","reason":"The request names a discrete accessibility change or constraint."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-085",
+      "family": "short-challenge-specific-accessibility-changes",
+      "stem": "SHORT-CHALLENGE-085",
+      "variant": "independent",
+      "source": "Make the queue display readable from six meters.",
+      "records": [
+        {"id":"access","type":"constraint","commitment":"required","statement":"Make the queue display readable from six meters.","quote":"Make the queue display readable from six meters.","reason":"The request names a discrete accessibility change or constraint."}
+      ]
+    },
+    {
+      "id": "SHORT-CHALLENGE-086",
+      "family": "short-challenge-specific-accessibility-changes",
+      "stem": "SHORT-CHALLENGE-086",
+      "variant": "independent",
+      "source": "Show camera directions in 20pt large print.",
+      "records": [
+        {"id":"access","type":"constraint","commitment":"required","statement":"Show camera directions in 20pt large print.","quote":"Show camera directions in 20pt large print.","reason":"The request names a discrete accessibility change or constraint."}
+      ]
+    }
+  ]
+}
