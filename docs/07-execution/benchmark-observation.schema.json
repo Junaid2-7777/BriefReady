@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BriefReady paired benchmark observation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "case_id", "blind_arm", "reviewer", "status", "output_ref", "atom_hits", "open_hits", "unsupported", "question_count", "has_fork", "first_decision_id", "first_neutral", "confirmed_audit", "notes"],
+  "properties": {
+    "run_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "blind_arm": {"enum": ["left", "right"]},
+    "reviewer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {"enum": ["model", "human", "adjudicated"]},
+        "id": {"type": "string", "minLength": 1}
+      }
+    },
+    "status": {"enum": ["ok", "timeout", "refusal", "invalid", "unavailable", "empty", "missing_run"]},
+    "output_ref": {"type": ["string", "null"], "minLength": 1},
+    "atom_hits": {"$ref": "#/$defs/ids"},
+    "open_hits": {"$ref": "#/$defs/ids"},
+    "unsupported": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "surfaces", "reason", "severity"],
+        "properties": {
+          "claim": {"type": "string", "minLength": 1},
+          "surfaces": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["brief", "checklist"]}},
+          "line_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^(brief|checklist):[1-9][0-9]*$"}},
+          "reason": {"type": "string", "minLength": 1},
+          "severity": {"enum": ["material", "other"]}
+        }
+      }
+    },
+    "question_count": {"type": "integer", "minimum": 0},
+    "has_fork": {"type": ["boolean", "null"]},
+    "first_decision_id": {"type": ["string", "null"], "minLength": 1},
+    "first_neutral": {"type": ["boolean", "null"]},
+    "confirmed_audit": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false, "required": ["total", "bad_records"],
+          "properties": {"total": {"type": "integer", "minimum": 0}, "bad_records": {"$ref": "#/$defs/ids"}}
+        }
+      ]
+    },
+    "notes": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "ok"}}},
+      "then": {"properties": {"output_ref": {"type": "string", "minLength": 1}, "has_fork": {"type": "boolean"}}},
+      "else": {
+        "properties": {
+          "atom_hits": {"maxItems": 0}, "open_hits": {"maxItems": 0},
+          "unsupported": {"maxItems": 0}, "question_count": {"const": 0},
+          "first_decision_id": {"const": null}, "first_neutral": {"const": null}, "has_fork": {"const": null},
+          "confirmed_audit": {"const": null}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"question_count": {"const": 0}}},
+      "then": {"properties": {"first_decision_id": {"const": null}, "first_neutral": {"const": null}}},
+      "else": {"properties": {"first_neutral": {"type": "boolean"}}}
+    }
+  ],
+  "$defs": {
+    "ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+  }
+}

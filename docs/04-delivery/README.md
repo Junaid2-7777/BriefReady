@@ -1,6 +1,6 @@
 # Delivery plan, ownership and handoff
 
-**Status as of the Round 1 proposal.** Junaid Ahamed prepared a solo plan for Team Crashout. This document describes planned work. The archive by itself does not establish event submission, qualification, a deployed product, completed user feedback, or delivery of a milestone. The organiser's stated build windows govern actual development. See pages 7–9 of the [proposal](../02-round-1-proposal/BriefReady_Round1_Crashout.md), the [event instructions](https://wecodecoders.in/events/codeelitepune), and the [archive index](../README.md).
+**Proposal and current stage.** Junaid Ahamed prepared the solo delivery plan for Team Crashout. On 6 December 2026 the organiser confirmed the team’s Round 2 selection. The build and evaluation milestones below remain plans until backed by implementation and run evidence. The stage email supplies current filing instructions. [Verified selection notice](../01-event/rounds-and-rules.md#verified-round-2-selection-notice) · [Round 1 proposal](../02-round-1-proposal/BriefReady_Round1_Crashout.md) · [Archive index](../README.md)
 
 ## Roster and responsibilities
 
@@ -29,7 +29,7 @@ These are planned responsibilities for one participant. Each actual submission s
 
 ## Round 2 — The build
 
-**72 hours, 7 December at 10:00 to 10 December at 10:00 IST.** The core outcome is a deployed, usable one-paste review with a judge-accessible repository. The following work blocks and completion criteria come from proposal page 7. They allocate the complete 72-hour window.
+**72 hours, 7 December at 10:00 to 10 December at 10:00 IST.** The core outcome is a deployed, usable one-paste review with a repository and PDF that open while the judge is signed out. The following work blocks and completion criteria come from proposal page 7. They allocate the complete 72-hour window.
 
 | Elapsed hours | Planned work | Completion criterion |
 | --- | --- | --- |
@@ -40,13 +40,13 @@ These are planned responsibilities for one participant. Each actual submission s
 | 56–68 | Use the integration buffer, seek feedback from outside users where available, prepare the README, architecture note and disclosures. | A person unfamiliar with the product can complete the normal flow. |
 | 68–72 | Freeze the build, check the link in a clean browser and submit the round materials. | Judges can open the product link and repository. |
 
-**Exit condition.** A judge opens the deployed website, pastes an unfamiliar request, and obtains an editable, source-linked brief and client questions. The handoff includes the deployed link, judge-accessible repository, architecture note and technical decisions, all APIs, models, libraries and significant tools used, and a truthful individual contribution statement. Include testing or structured user feedback where available and the three substantive improvements proposed for Round 3. Keep the actual development history within the official build windows and disclose reused components and AI assistance.
+**Exit condition.** A judge opens the deployed website while signed out, pastes an unfamiliar request and obtains an editable, source-linked brief and client questions without assistance. The handoff includes the working link, publicly readable repository, architecture note and technical decisions, all APIs, models, libraries and significant tools used, and a truthful individual contribution statement. Include testing or structured user feedback where available and the three substantive improvements proposed for Round 3. Keep the actual development history within the official build windows and disclose reused components and AI assistance.
 
-The event's Round 2 tab also requests an updated project PDF, the completed feature list and an explanation of changes from the original proposal. Include those items with the technical handoff. [Round-specific submissions and scoring](../01-event/rounds-and-rules.md)
+The event and selection notice require an updated project PDF, completed features and an explanation of changes from the original proposal. Verify every submitted link from a signed-out session. Junaid obtains the form from the official group, then files the single team entry before 10 December at 10:00 IST. [Round-specific submissions and scoring](../01-event/rounds-and-rules.md#verified-round-2-selection-notice)
 
 ## Round 3 — The finish
 
-**72 hours, 13 December at 23:59 to 16 December at 23:59 IST.** The three items below were proposed on page 8 for declaration at the end of Round 2. The selection notice and a completed Round 2 declaration are separate evidence. The final round measures delivery against the improvements actually named.
+**72 hours, 13 December at 23:59 to 16 December at 23:59 IST.** Round 3 admission remains conditional on selection and an organiser-confirmed seat. The three items below were proposed on page 8 for declaration at the end of Round 2. The final round measures delivery against the improvements actually named in the filed Round 2 packet.
 
 | Proposed improvement | Observable acceptance test |
 | --- | --- |

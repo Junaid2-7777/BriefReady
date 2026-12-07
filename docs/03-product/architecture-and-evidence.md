@@ -13,7 +13,7 @@
 
 The browser sends a pasted request to the backend. Across the external-provider boundary, the backend sends the request text and the application's schema. It receives untrusted typed records. After the checks, it returns reviewed data with original-text offsets to the browser. The application derives all user-facing outputs from the same reviewed records to keep the brief, checklist and questions consistent.
 
-**Later resource update.** Junaid reported an available OpenAI API key and subsequently US$2,750 in Adaption AI credits. The nine-page proposal names OpenAI. Adaption is a possible substitute at the model-call boundary. Account coverage, exact model support and behaviour with the real schema still require verification. A change of provider would also affect disclosure, the external-processing notice, and the API reference in future materials. See the [archive index](../README.md) for the resource register.
+**Later resource update.** Junaid reported an available OpenAI API key and initially US$2,750 in Adaption AI credits. The execution brief uses US$2,700 as its planning envelope. The nine-page proposal names OpenAI. Adaption is a possible substitute at the model-call boundary. Account coverage, exact model support and behaviour with the real schema still require verification. A change of provider would also affect disclosure, the external-processing notice, and the API reference in future materials. [Provider record](../06-sources-and-resources/providers.md) · [Credit and model experiments](../07-execution/adaption-experiments.md)
 
 ## Proposed review record
 

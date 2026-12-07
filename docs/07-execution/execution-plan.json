@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "as_of": "2026-12-07",
+  "team": "Crashout",
+  "accountable_participant": "Junaid Ahamed",
+  "timezone": "Asia/Kolkata",
+  "rounds": {
+    "R2": {
+      "opens": "2026-12-07T10:00:00+05:30",
+      "closes": "2026-12-10T10:00:00+05:30",
+      "entry_evidence": "Organiser communication confirming Crashout advanced and giving this round's instructions.",
+      "verified_entry_ref": "../06-sources-and-resources/sources-and-evidence.md#r2-selection-notice",
+      "rubric": {"workflow": 30, "technical_reliability": 25, "progress": 20, "declared_improvements": 15, "usability": 10},
+      "release_task": "R2-08"
+    },
+    "R3": {
+      "opens": "2026-12-13T23:59:00+05:30",
+      "closes": "2026-12-16T23:59:00+05:30",
+      "entry_evidence": "Selection and organiser confirmation of the team's seat, with the applicable final-round instructions.",
+      "rubric": {"completeness": 25, "delivered_improvements": 20, "reliability": 20, "usability_fit": 20, "documentation_roadmap": 15},
+      "release_task": "R3-07"
+    }
+  },
+  "tasks": [
+    {
+      "id": "R2-01", "title": "Deploy a real vertical slice", "hours": [0, 8], "focus_hours": 3, "lane": "product", "needs": [],
+      "criteria": ["workflow", "technical_reliability"], "read": ["build-contract.md", "adaption-experiments.md"],
+      "execute": ["Capture the starting revision and actual build clock. Define the provider-independent proposal and reviewed-record contracts.", "Run the eligibility and schema smoke from the provider playbook. Deploy the React intake and Node route with the server-side credential. Exercise it from a clean browser."],
+      "accept": ["An arbitrary fresh message crosses the real service boundary and returns schema-validated candidates at the deployed URL. Until R2-03 qualifies the evidence checker, display candidates as a provisional extraction with confirmation and commitment export disabled.", "A failed call preserves the paste. Browser source and network traffic contain no provider secret."],
+      "evidence": ["Deployment URL and revision", "Redacted endpoint/model and smoke result", "Build-start and deployment times"],
+      "recover": "If the provider is blocked, use the fallback path in the provider playbook. While access is pending in H0–8, build the quote locator, its normalised-offset tests and clause fixtures from R2-03 immediately against the shared schema. Exercise local wiring with a labelled fixture. Keep this live deployment gate open until a real model works."
+    },
+    {
+      "id": "R2-02", "title": "Prepare independent evaluation custody", "hours": [0, 40], "focus_hours": 1, "lane": "evaluation", "needs": [],
+      "criteria": ["technical_reliability", "usability"], "read": ["benchmark-protocol.md"],
+      "execute": ["Assign a custodian separate from prompt and feature tuning. Give them the sampling recipe and blank key format. Keep raw requests, keys and later arm identities outside the builder's context.", "Register both prompts or their freeze procedure, adjudication rules, availability of outside reviewers, origin labels and intended count."],
+      "accept": ["A custodian can produce the comparison and give the builder a versioned receipt without revealing cases, or a dated entry records the unavailable inputs and the narrower study that can actually run."],
+      "evidence": ["Private split receipt or availability record", "Evaluator and reviewer role labels"],
+      "recover": "Use independently authored synthetic cases with explicit provenance if available. If separation is impossible, classify the exercise as development and carry the limitation into R2-06."
+    },
+    {
+      "id": "R2-03", "title": "Make confirmation and evidence inspectable", "hours": [8, 24], "focus_hours": 6, "lane": "product", "needs": [],
+      "criteria": ["technical_reliability", "workflow", "progress"], "read": ["build-contract.md", "engineering-lab.md", "benchmark-cases.json"],
+      "execute": ["Implement original-offset mapping, clause recovery, actor/action/phase checks and the consistency pass against the shared contract. A local extractor fixture is sufficient to start when R2-01 is awaiting provider access. Render the original wording on selection.", "Run the hedged payment, repeated-phrase and conditional cases. Save one trace through all four checks. Start the deterministic mutation and replay work in the engineering lab."],
+      "accept": ["A sourced record selects the correct original occurrence including its qualifying clause. An unresolvable lookup cannot become a cited record.", "The hedged payment stays unresolved. A launch exclusion and a client responsibility each keep their own export category."],
+      "evidence": ["Passing evidence fixtures with failing-case count", "One replayable synthetic trace at the release revision"],
+      "recover": "Resolve uncertain matches conservatively. Prefer a visible review failure or a grounded unresolved record when appropriate. Fix lost explicit obligations with clause coverage checks."
+    },
+    {
+      "id": "R2-04", "title": "Finish the workflow a judge will use", "hours": [24, 40], "focus_hours": 6, "lane": "product", "needs": ["R2-03"],
+      "criteria": ["workflow", "progress", "usability"], "read": ["build-contract.md", "event-playbook.md"],
+      "execute": ["Derive the brief, checklist and questions from the checked records. Show a neutral first question and at most one valid pair of possible builds. Implement attributed edits and all four copy actions.", "Exercise keyboard and narrow-screen use. Edit a supported quantity, examine the copied text, then re-review an amended source message and confirm edits stay with their source version."],
+      "accept": ["The original booking case yields four Confirmed, one Unclear, one Missing and two questions. The staff clause removes instant confirmation without changing unrelated meanings.", "An unfamiliar request reaches all four copy controls. A clear microjob yields zero invented questions. Edits cannot borrow obsolete evidence."],
+      "evidence": ["Clean-browser walkthrough at the deployment revision", "Plain-text snapshots before and after edit", "Ten-feature progress ledger"],
+      "recover": "Simplify layout and render alternatives as text. Prioritise the complete paste-to-copy path including retry and visible provenance."
+    },
+    {
+      "id": "R2-05", "title": "Qualify and freeze a release candidate", "hours": [40, 56], "focus_hours": 5, "lane": "product", "needs": ["R2-01", "R2-04"],
+      "criteria": ["technical_reliability", "workflow", "usability"], "read": ["benchmark-protocol.md", "adaption-experiments.md", "engineering-lab.md"],
+      "execute": ["Run the public development matrix, metamorphic checks, failure injections and side-by-side model experiments. Diagnose the first failure by layer. Compare the repaired candidate against the previous build across all families.", "Record the exact model, prompts, schema, validator, timeouts and revision. Freeze both product and baseline before the sealed comparison."],
+      "accept": ["Core evidence, export, isolation and failure checks pass on the release candidate. The call and failure counts, latency sample and unresolved defects are recorded.", "One pinned configuration runs on the judge URL. Compute-heavy experiments have separate run IDs and cannot silently replace it."],
+      "evidence": ["Development scorecard and defect log", "Pinned config and commit", "Paired provider decision and usage record"],
+      "recover": "Roll back the failing layer to the last passing revision, replay the regression and record the tradeoff. Cut additional searches first."
+    },
+    {
+      "id": "R2-06", "title": "Measure comparative performance", "hours": [56, 68], "focus_hours": 2, "lane": "evaluation", "needs": ["R2-02", "R2-05"],
+      "criteria": ["technical_reliability", "usability"], "read": ["benchmark-protocol.md"],
+      "execute": ["Run the frozen same-model comparison on the protected split and preserve all attempts. Score blind to arm identity, then publish the paired result and counts by provenance.", "Record any uncompleted comparisons, ties, adverse cases and reviewer disagreements. Distinguish independent use observations from model ratings."],
+      "accept": ["A claims table tells the release agent exactly which statements the observed data support. A missing sample, failed comparison or baseline win receives a truthful entry."],
+      "evidence": ["Run manifest or explicit unavailable result", "Paired counts with denominators and case-family caveats"],
+      "recover": "Do not tune on a revealed holdout. Report it as consumed, make a release decision on operational risk and reserve fresh cases for a future comparison."
+    },
+    {
+      "id": "R2-07", "title": "Rehearse, package and declare three improvements", "hours": [56, 68], "focus_hours": 4, "lane": "release", "needs": ["R2-04"],
+      "criteria": ["declared_improvements", "progress", "workflow", "usability"], "read": ["event-playbook.md", "build-contract.md"],
+      "execute": ["Rehearse the unaided judge path and produce the updated PDF, feature/deviation ledger, architecture, provider and AI disclosures, contribution and run instructions.", "Declare conflict handling, cross-ambiguity ranking and targeted replies with a before-state, fixture and observable success condition for each. Record the exact submitted wording for R3."],
+      "accept": ["The packet and a clean-browser preview are ready for final revision binding. Each declaration represents work beyond the working R2 baseline."],
+      "evidence": ["Draft packet index", "Three exact declarations", "Clean-browser rehearsal and outstanding checks"],
+      "recover": "Prefer a brief complete packet with explicit limitations. Use the actual release outputs and the most recent evaluation available."
+    },
+    {
+      "id": "R2-08", "title": "Freeze, verify access and file Round 2", "hours": [68, 72], "focus_hours": 1.5, "lane": "release", "needs": ["R2-05", "R2-07"],
+      "criteria": ["workflow", "technical_reliability", "progress", "declared_improvements", "usability"], "read": ["event-playbook.md"],
+      "execute": ["Pin the final revision. Bind the actual comparative result or limitation into the PDF and repository. Verify each submitted link in a signed-out browser, including the live app, source revision, PDF and any linked evidence.", "Junaid files one team entry using the Round 2 form posted in the official group. Keep the seven requested items together. Retain the timestamped receipt or confirmation privately."],
+      "accept": ["The submitted links resolve to the tested work, the three commitments have been preserved, and the participant has evidence of filing in the window."],
+      "evidence": ["Release revision and checked links", "Private filing receipt with timestamp"],
+      "recover": "Enter release mode even if a research task remains open. Use the last working signed-out build. If filing status is uncertain, check confirmation before attempting another entry. Follow any later official update."
+    },
+    {
+      "id": "R3-01", "title": "Reproduce the exact Round 2 baseline", "hours": [0, 6], "focus_hours": 2, "lane": "product", "needs": [],
+      "criteria": ["delivered_improvements", "documentation_roadmap"], "read": ["event-playbook.md", "engineering-lab.md"],
+      "execute": ["Retrieve the actual R2 release, submitted declaration and limitations. Reproduce its existing behaviour on the three declaration fixtures. Set aside fresh final evaluation cases.", "Update this schedule if the filed commitments differ from the proposed three. Preserve the submitted R2 version."],
+      "accept": ["Each improvement has a before trace, a matching declaration and a test that distinguishes the intended R3 behaviour."],
+      "evidence": ["R2 submission reference and build identifier", "Three before traces and final fixture identities"],
+      "recover": "Reconstruct from the filed packet and immutable revision. Mark missing evidence. Reconcile any discrepancy before attributing a result to a declaration."
+    },
+    {
+      "id": "R3-02", "title": "Preserve both sides of a stakeholder conflict", "hours": [6, 20], "focus_hours": 5, "lane": "product", "needs": ["R3-01"],
+      "criteria": ["delivered_improvements", "reliability", "completeness"], "read": ["build-contract.md", "engineering-lab.md", "benchmark-protocol.md"],
+      "execute": ["Group candidate claims by decision or action, object and overlapping phase. Compare actor, quantity and polarity as potentially conflicting values. Render both source passages, distinguishing the speaker from the person authorised to act.", "Compare a later preference, an explicit correction and compatible phase-specific statements. Export the unresolved decision and its neutral question."],
+      "accept": ["The later speaker's preference cannot overwrite the earlier requirement. Both quotes open in context. Compatible phases keep their supported facts."],
+      "evidence": ["Before/after conflict trace", "Control and affected export diff"],
+      "recover": "Limit automatic resolution to explicit source authority. When authority is unclear, show the quoted disagreement and request direction."
+    },
+    {
+      "id": "R3-03", "title": "Rank several open decisions by affected work", "hours": [20, 32], "focus_hours": 4, "lane": "product", "needs": ["R3-01"],
+      "criteria": ["delivered_improvements", "usability_fit", "completeness"], "read": ["build-contract.md", "benchmark-protocol.md"],
+      "execute": ["Build on the R2 direct affected-line count. Compute distinct downstream deliverables, respect dependency order and expose which work a question would unlock.", "Compare a booking mechanism with a cosmetic choice, then supply a request where the cosmetic decision genuinely blocks more work. Check stable ties and remove duplicate question effects."],
+      "accept": ["The order matches prewritten impact keys in both directions and a judge can see why. The screen and copied question list have the same order."],
+      "evidence": ["Paired rank traces against R2", "Affected record IDs and copy snapshot"],
+      "recover": "Use explicit validated edges and stable source-order tie breaks. Display uncertainty when impact ties. Avoid invented cost or urgency scores."
+    },
+    {
+      "id": "R3-04", "title": "Apply one reply to one decision with provenance", "hours": [32, 46], "focus_hours": 5, "lane": "product", "needs": ["R3-02", "R3-03"],
+      "criteria": ["delivered_improvements", "usability_fit", "reliability"], "read": ["build-contract.md", "engineering-lab.md", "benchmark-protocol.md"],
+      "execute": ["Let the user select an open decision and paste the reply. Validate it against that decision and the existing evidence. Retain the original and reply as distinct sources in memory.", "Show affected records and update derived exports. Exercise an ambiguous reply, conflicting reply and repeat of the same reply."],
+      "accept": ["A decisive reply closes its target with a locatable reply span. A vague reply remains open. Unrelated open decisions survive; duplicate application creates no extra work."],
+      "evidence": ["One-target before/after trace", "Unrelated-record assertions and provenance snapshot"],
+      "recover": "Require explicit target selection and leave ambiguous resolutions for user review. Keep the ordinary manual edit available."
+    },
+    {
+      "id": "R3-05", "title": "Verify the integrated final build", "hours": [46, 58], "focus_hours": 4, "lane": "evaluation", "needs": ["R3-04"],
+      "criteria": ["completeness", "delivered_improvements", "reliability", "usability_fit"], "read": ["benchmark-protocol.md", "engineering-lab.md", "adaption-experiments.md"],
+      "execute": ["Replay the R2 core and the three R3 deltas together. Exercise fresh independent cases when available. Measure retry behaviour, narrow-screen access and throughput using the final deployed configuration.", "Reproduce each claimed improvement against the archived R2 build. Record changed, unchanged and what still fails."],
+      "accept": ["Every declared improvement has a scoped verdict and evidence for a real before/after. The inherited one-paste workflow still passes. The final report identifies any gaps and the exact sample."],
+      "evidence": ["Full regression run with version identifiers", "Three comparative results", "Latency and failure distribution"],
+      "recover": "Reduce optional work and repair the broken core path first. Pin the last passing integrated revision and record any unfulfilled commitment."
+    },
+    {
+      "id": "R3-06", "title": "Prepare the final judge packet", "hours": [58, 68], "focus_hours": 4, "lane": "release", "needs": ["R3-05"],
+      "criteria": ["documentation_roadmap", "usability_fit", "delivered_improvements", "completeness"], "read": ["event-playbook.md"],
+      "execute": ["Give an independent evaluator the link and an unfamiliar task. Collect the actual evidence of use. Practise the short reveal and the deeper technical challenge.", "Build the final PDF/report, tested run instructions, full feature and improvement list, limitations, contribution, privacy, accessibility and feasible post-event roadmap."],
+      "accept": ["One index connects each final rubric row to product behaviour, a repeatable check and a dated artifact. Final links and instructions have been exercised in a clean environment."],
+      "evidence": ["Final packet candidate and clean-run log", "Reviewer provenance and feedback or declared absence"],
+      "recover": "Shorten narration, keep runnable checks and evidence. Identify untested accessibility or real-user conditions precisely."
+    },
+    {
+      "id": "R3-07", "title": "Verify the release and file the final entry", "hours": [68, 72], "focus_hours": 1.5, "lane": "release", "needs": ["R3-06"],
+      "criteria": ["completeness", "delivered_improvements", "reliability", "usability_fit", "documentation_roadmap"], "read": ["event-playbook.md"],
+      "execute": ["Repeat the clean-link matrix and fresh-input smoke on the frozen deployment. Check identifiers in the product, repository, report and participant entry.", "Hand off for authorised filing before the cut-off and retain the actual receipt and release identifiers."],
+      "accept": ["The final packet refers to the tested version and the actual filing has a timestamped receipt."],
+      "evidence": ["Immutable release record", "Verified links and private receipt"],
+      "recover": "Restore the last usable build if necessary. File the strongest truthful packet the applicable instructions allow and record the real status."
+    }
+  ]
+}
