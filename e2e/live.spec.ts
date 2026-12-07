@@ -32,7 +32,7 @@ test('signed-out booking comparison preserves the original clauses and rules out
   const health = await request.get('/api/health');
   expect(health.ok()).toBeTruthy();
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto('/');
+  await page.goto('/app');
   await page.evaluate(() => document.fonts.ready);
   await takeScreenshot(page, 'desktop-intake.png');
   await page.getByRole('button', { name: 'Class booking' }).click();
@@ -76,7 +76,7 @@ test('signed-out booking comparison preserves the original clauses and rules out
 });
 
 test('signed-out vague website keeps the site but opens the two quoted qualifiers', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/app');
   await page.getByRole('button', { name: 'Website refresh' }).click();
   const result = await generate(page);
   const records = result.body.review.records;
@@ -91,7 +91,7 @@ test('signed-out vague website keeps the site but opens the two quoted qualifier
 });
 
 test('signed-out fresh microjob returns a usable brief and zero questions', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/app');
   const source = 'Please change “Autum menu” to “Autumn menu” in the specials-page headline by Wednesday. Keep the rest of the page as it is.';
   await page.getByRole('textbox', { name: 'Paste your client’s message' }).fill(source);
   const result = await generate(page);

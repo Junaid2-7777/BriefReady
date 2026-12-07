@@ -116,6 +116,7 @@ const app = createServer({ headersTimeout: 15_000, requestTimeout: 45_000 }, asy
     let pathname: string;
     try {
       pathname = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+      if (pathname === '/app') pathname = '/app.html';
     } catch {
       outgoing.writeHead(400).end('Invalid request');
       return;

@@ -31,6 +31,7 @@ The lockup SVGs contain outlined lettering. Use a minimum lockup height of 24 CS
 | Ink | `#151B2D` | Primary logo, body text, headlines and dark surfaces |
 | Signal Blue | `#3846D9` | Primary action and focus outlines |
 | Citation Lime | `#D9F779` | Selected source text |
+| Night | `#05070E` | Landing-page background and dark panels |
 | Paper | `#F6F4ED` | Default brand surface and reversed logo |
 | Wash | `#DEE3FF` | Selected panels and quiet blue surfaces |
 | Secondary | `#505971` | Supporting copy and labels on light surfaces |
@@ -38,4 +39,6 @@ The lockup SVGs contain outlined lettering. Use a minimum lockup height of 24 CS
 
 Ink on Paper measures **15.56:1**, Paper on Signal Blue **6.26:1**, Ink on Citation Lime **14.29:1**, and Secondary on Paper **6.34:1**. Give review statuses written labels alongside their symbols. Use Citation Lime for the selected quote.
 
-Use **Manrope** for buttons, forms, body text, and section labels. Use **Newsreader** for short editorial headlines. Set **IBM Plex Mono** for source references and technical labels. [Manrope](https://fonts.google.com/specimen/Manrope) · [Newsreader](https://fonts.google.com/specimen/Newsreader) · [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)
+Use **Mona Sans** for interface text and headlines, with a slightly wide setting (`font-stretch: 112%`) for display sizes. Set **Geist Mono** in small uppercase for labels, statuses and source references. The lockup keeps its outlined Manrope lettering, and the PDF and slide guide still show the earlier type pairing. [Mona Sans](https://github.com/github/mona-sans) · [Geist Mono](https://vercel.com/font)
+
+The landing-page film is rendered from [`scripts/hero-sequence.py`](../scripts/hero-sequence.py) with `blender -b -P scripts/hero-sequence.py -- <output-dir>`, then encoded to WebP in `public/hero`.

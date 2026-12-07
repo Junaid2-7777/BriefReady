@@ -57,7 +57,7 @@ test('uses the approved logo and badge and keeps intake readable at narrow width
     readFile(new URL('../branding/logos/briefready-app-icon-180.png', import.meta.url)),
   ]);
   await page.setViewportSize({ width: 320, height: 840 });
-  await page.goto('/');
+  await page.goto('/app');
   const logo = page.getByRole('link', { name: 'BriefReady home', exact: true }).locator('img');
   await expect(logo).toBeVisible();
   await expect(logo).toHaveJSProperty('complete', true);
@@ -104,7 +104,7 @@ test('uses the approved logo and badge and keeps intake readable at narrow width
     await document.fonts.ready;
     return [...document.fonts].filter(({ status }) => status === 'loaded').map(({ family }) => family);
   });
-  expect(fonts).toEqual(expect.arrayContaining(['Manrope', 'Newsreader', 'IBM Plex Mono']));
+  expect(fonts).toEqual(expect.arrayContaining(['Mona Sans', 'Geist Mono']));
 
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 840 });
@@ -120,7 +120,7 @@ for (const width of [320, 1440]) {
   test(`keeps evidence controls within reach for a long request at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 840 });
     await page.route(reviewRoute, fulfillReview);
-    await page.goto('/');
+    await page.goto('/app');
     await submit(page, longDraft);
     const original = page.getByRole('region', { name: 'Original message' });
     await expect(original).toContainText('📌 Public workshop notes');
@@ -154,7 +154,7 @@ for (const width of [320, 1440]) {
 test('keeps the logo and selected review tab legible in dark forced colors', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.route(reviewRoute, fulfillReview);
-  await page.goto('/');
+  await page.goto('/app');
   await submit(page);
   const scope = page.getByRole('tab', { name: 'Scope', exact: true });
   const brief = page.getByRole('tab', { name: 'Brief', exact: true });
@@ -180,7 +180,7 @@ test('cancel retains the draft and restores keyboard focus to the source field',
     await fulfillReview(route).catch(() => {});
   });
   try {
-    await page.goto('/');
+    await page.goto('/app');
     const input = await submit(page);
     await page.getByRole('button', { name: 'Cancel', exact: true }).focus();
     await page.keyboard.press('Enter');
@@ -194,7 +194,7 @@ test('cancel retains the draft and restores keyboard focus to the source field',
 
 test('keeps the draft intact when a native paste would cut off scope', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/');
+  await page.goto('/app');
   const input = page.getByRole('textbox', { name: 'Paste your client’s message' });
   await input.fill(opening);
   await input.press('End');
@@ -213,7 +213,7 @@ test('keeps the draft intact when a native paste would cut off scope', async ({ 
 
 test('rejects a native drop that would cut off scope and accepts a short text drop', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'Native text drop is dispatched through Chromium CDP.');
-  await page.goto('/');
+  await page.goto('/app');
   const input = page.getByRole('textbox', { name: 'Paste your client’s message' });
   await input.fill(opening);
   const box = await input.boundingBox();
@@ -245,7 +245,7 @@ test('restores a working draft after switching between examples', async ({ page 
     reviewRequests += 1;
     return route.abort();
   });
-  await page.goto('/');
+  await page.goto('/app');
   const input = page.getByRole('textbox', { name: 'Paste your client’s message' });
   const restore = page.getByRole('button', { name: 'Restore previous draft' });
   await expect(restore).toHaveCount(0);
@@ -281,7 +281,7 @@ test('brings manual copy into view and returns focus to its trigger without rely
     Object.defineProperty(navigator.clipboard, 'writeText', { value: async () => { throw new Error('Denied'); } });
   });
   await page.route(reviewRoute, fulfillReview);
-  await page.goto('/');
+  await page.goto('/app');
   await submit(page);
   await page.getByRole('tab', { name: 'Brief' }).click();
   const button = page.getByRole('button', { name: 'Copy brief' });
@@ -301,7 +301,7 @@ test('recovers when a stalled review never resolves', async ({ page }) => {
       ? new Promise<Response>(() => {})
       : realFetch(resource, options);
   });
-  await page.goto('/');
+  await page.goto('/app');
   const input = await submit(page);
   await expect(page.getByRole('button', { name: 'Cancel', exact: true })).toBeVisible();
   await page.clock.fastForward(60_000);
@@ -321,7 +321,7 @@ test('respects Retry-After on a gateway rate-limit page while preserving the dra
     }
     await fulfillReview(route);
   });
-  await page.goto('/');
+  await page.goto('/app');
   const input = await submit(page);
   await expect(page.getByRole('alert')).toContainText('Reviews paused briefly');
   await expect(page.getByRole('button', { name: /^Retry in \d+s$/ })).toBeDisabled();
@@ -345,7 +345,7 @@ test('rejects an unreadable successful response without losing the draft or expo
     }
     await fulfillReview(route);
   });
-  await page.goto('/');
+  await page.goto('/app');
   const input = await submit(page);
   await expect(page.getByRole('alert')).toContainText('The review service returned an unreadable result. Your request is ready to retry.');
   await expect(input).toHaveValue(opening);

@@ -2,7 +2,7 @@
 
 BriefReady turns a raw client request into an editable project brief, a builder checklist, and ranked questions to ask before quoting. Each reviewed commitment links to the client’s words. Team Crashout built it for CodeElite Pune Round 2.
 
-[Open BriefReady](https://briefready-pi-lyart.vercel.app) · [Round 1 proposal](docs/02-round-1-proposal/BriefReady_Round1_Crashout.pdf) · [Execution roadmap](docs/07-execution/README.md)
+[Open BriefReady](https://briefready.junaidahamed.cv) · [Go straight to the app](https://briefready.junaidahamed.cv/app) · [Round 1 proposal](docs/02-round-1-proposal/BriefReady_Round1_Crashout.pdf) · [Execution roadmap](docs/07-execution/README.md)
 
 ## Try the review
 
@@ -22,7 +22,7 @@ npm ci
 npm run dev
 ```
 
-Open <http://127.0.0.1:5173>. For a local production build, run `npm run build` and `npm start`, then open <http://127.0.0.1:4173>. `GET /api/health` checks configuration without making an inference call.
+Open <http://127.0.0.1:5173> for the landing page or <http://127.0.0.1:5173/app> for the review workspace. For a local production build, run `npm run build` and `npm start`, then open <http://127.0.0.1:4173>. `GET /api/health` checks configuration without making an inference call.
 
 ```sh
 npm run typecheck

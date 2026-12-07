@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, CircleAlert, ClipboardCopy, CodeXml, FileText, Link2, LockKeyhole, RotateCcw, ScanText, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, CircleAlert, ClipboardCopy, FileText, LockKeyhole, RotateCcw, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import primaryLogo from '../../branding/logos/briefready-primary.svg?url';
@@ -31,7 +31,7 @@ function LinkedSource({ review, select }: { review: Review; select: (id: string)
 }
 
 export function App() {
-  const [text, setText] = useState('');
+  const [text, setText] = useState(() => examples.find(({ id }) => `#${id}` === window.location.hash)?.text ?? '');
   const [phase, setPhase] = useState<Phase>('draft');
   const [error, setError] = useState<ReviewError | null>(null);
   const [inputOverflow, setInputOverflow] = useState<'paste' | 'drop' | null>(null);
@@ -223,14 +223,14 @@ export function App() {
           <source media={darkForcedColors} srcSet={reverseLogo} />
           <img src={primaryLogo} alt="" width="362" height="64" />
         </picture></a>
-        <a className="header-link" href={repository} target="_blank" rel="noreferrer"><CodeXml size={17} aria-hidden="true" /><span>GitHub</span><ArrowUpRight size={13} aria-hidden="true" /></a>
+        <a className="header-link" href={repository} target="_blank" rel="noreferrer"><span>GitHub</span><ArrowUpRight size={13} aria-hidden="true" /></a>
       </div>
     </header>
 
     <main className={`site-width${review ? ' workspace-ready' : ''}`}>
       {review ? <h1 className="sr-only">Review client scope</h1> : <section className="intro" aria-labelledby="main-heading">
-        <h1 id="main-heading">Scope you<br /> <em>can trace.</em></h1>
-        <p>Paste a client request to get a brief and checklist backed by their words, plus the questions to settle before you quote.</p>
+        <h1 id="main-heading">Review a client request</h1>
+        <p>Brief, checklist and client questions, each tied to their words.</p>
       </section>}
 
       {review && <div className="mobile-workbar"><button type="button" className="button small outlined" onClick={focusSource}>
@@ -242,7 +242,6 @@ export function App() {
       <div className={`workbench${phase === 'draft' ? ' workbench-draft' : ''}`} id="workbench">
         <section className="panel source-panel" ref={sourceCard} aria-labelledby="source-title">
           <div className="panel-heading"><div className="panel-title">
-            <span className="panel-icon"><FileText size={19} aria-hidden="true" /></span>
             <h2 id="source-title" tabIndex={-1} ref={sourceHeading}>Client request</h2>
           </div>{review ? <button type="button" className="button small outlined" onClick={editSource}>Edit request</button>
             : <span id="request-length" className={`char-count${text.length === MAX_SOURCE_LENGTH ? ' at-limit' : ''}`}>
@@ -250,7 +249,7 @@ export function App() {
             </span>}</div>
           {review ? <div className="source-review">
             {current && <div className="evidence-details">
-              <div className="evidence-heading"><ScanText size={17} aria-hidden="true" /><h3>Selected evidence</h3></div>
+                <div className="evidence-heading"><h3>Selected evidence</h3></div>
               <blockquote>“{current.quote}”</blockquote>
               <p>{current.reason}</p>
               {related.length > 1 && <details open={selection?.fromSource || undefined}><summary>Scope linked to this clause ({related.length})</summary>
@@ -313,7 +312,7 @@ export function App() {
             </p>
             <div className="examples"><span>Try an example</span><div className="example-list">
               {examples.map((example) => <button className="example" type="button" key={example.name}
-                onClick={() => loadExample(example.text)}>{example.name}<ArrowUpLeft size={12} aria-hidden="true" /></button>)}
+                onClick={() => loadExample(example.text)}>{example.name}</button>)}
             </div></div>
             <div className="intake-footer">
               <button className="button primary analyze" type="submit" aria-keyshortcuts="Control+Enter Meta+Enter" disabled={!text.trim() || phase === 'submitting' || retrySeconds > 0 || (phase === 'failed' && error?.retryable === false)}>
@@ -332,7 +331,6 @@ export function App() {
 
         <section className="panel output-panel" aria-labelledby="output-title" aria-busy={phase === 'submitting'}>
           <div className="panel-heading"><div className="panel-title">
-            <span className="panel-icon output-icon"><ScanText size={20} aria-hidden="true" /></span>
             <h2 id="output-title" tabIndex={-1} ref={reviewHeading}>Scope review</h2>
           </div>{phase === 'ready' && <span className="ready-indicator"><span /> Review ready</span>}</div>
           {review && <ReviewPanel key={review.source.id} review={review} selectedId={selection?.id ?? null}
@@ -370,7 +368,7 @@ export function App() {
       <span><picture>
         <source media={darkForcedColors} srcSet={reverseMark} />
         <img src={brandMark} width="28" height="21" alt="" />
-      </picture>BriefReady · Team Crashout</span>
+      </picture>BriefReady · By Junaid</span>
       <a href={`${repository}#readme`} target="_blank" rel="noreferrer">How it works <ArrowUpRight size={13} aria-hidden="true" /></a>
     </footer>
   </>;
@@ -379,11 +377,11 @@ export function App() {
 function EmptyReview() {
   return <div className="empty-review">
     <figure className="annotation" aria-label="Example of a verified constraint">
-      <div className="annotation-source"><FileText size={15} aria-hidden="true" /><span>Client message</span></div>
+      <div className="annotation-source"><span>Client message</span></div>
       <blockquote>“Each class has <mark>12 places</mark>.”</blockquote>
-      <div className="annotation-result"><Link2 size={16} aria-hidden="true" /><span>Class capacity</span><Status value="confirmed" /></div>
+      <div className="annotation-result"><span>Class capacity</span><Status value="confirmed" /></div>
     </figure>
     <div className="empty-copy"><h3>Your review will appear here</h3>
-      <p>Get scope linked to the original message, an editable brief, a builder checklist, and questions for your client.</p></div>
+      <p>Paste a request on the left, or try an example.</p></div>
   </div>;
 }

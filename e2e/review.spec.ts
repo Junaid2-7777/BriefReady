@@ -42,7 +42,7 @@ test('source, keyboard, edits, all four copy actions, and 320px reflow', async (
     await route.fulfill({ json: { review: reviewFor(text, revision) } });
   });
   await page.setViewportSize({ width: 320, height: 790 });
-  await page.goto('/');
+  await page.goto('/app');
   await expect(page.getByRole('button', { name: 'Review request' })).toBeDisabled();
   await page.getByRole('button', { name: 'Class booking' }).click();
   await expect(page.getByRole('textbox', { name: 'Paste your client’s message' })).toHaveValue(/Each class has 12 places/);
@@ -111,7 +111,7 @@ test('interrupted review retains text; retry and denied clipboard recover', asyn
     }
     await route.fulfill({ json: { review: reviewFor(text, revision) } });
   });
-  await page.goto('/');
+  await page.goto('/app');
   await submit(page, firstText);
   await expect(page.getByRole('alert')).toContainText('The review took too long.');
   await expect(page.getByRole('textbox', { name: 'Paste your client’s message' })).toHaveValue(firstText);
@@ -145,7 +145,7 @@ test('a superseded response cannot overwrite a newer request or its clipboard', 
       return actualFetch(input, init);
     };
   }, { first: firstText, second: secondText, reviewA: reviewFor(firstText, 0), reviewB: reviewFor(secondText, 0) });
-  await page.goto('/');
+  await page.goto('/app');
   await submit(page, firstText);
   await expect(page.getByText('Reading the request and checking its evidence…')).toBeVisible();
   await submit(page, secondText);
