@@ -1,6 +1,7 @@
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, CircleAlert, ClipboardCopy, FileText, LockKeyhole, RotateCcw, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CircleAlert, ClipboardCopy, FileText, LockKeyhole, RotateCcw, ScanText, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { flushSync } from 'react-dom';
 import primaryLogo from '../../branding/logos/briefready-primary.svg?url';
 import reverseLogo from '../../branding/logos/briefready-reverse.svg?url';
 import brandMark from '../../branding/logos/briefready-mark.svg?url';
@@ -39,6 +40,7 @@ export function App() {
   const [retryAt, setRetryAt] = useState<number | null>(null);
   const [clock, setClock] = useState(Date.now);
   const [review, setReview] = useState<Review | null>(null);
+  const [pane, setPane] = useState<'review' | 'source'>('review');
   const [selection, setSelection] = useState<{ id: string; evidence: Evidence; fromSource: boolean } | null>(null);
   const [recordJump, setRecordJump] = useState<{ id: string; nonce: number } | null>(null);
   const [announcement, setAnnouncement] = useState('');
@@ -81,6 +83,10 @@ export function App() {
     field.focus({ preventScroll: true });
   }, [clipboard]);
 
+  useLayoutEffect(() => {
+    if (review) reviewHeading.current?.focus();
+  }, [review]);
+
   function changeDraft(value: string) {
     pending.current?.abort();
     pending.current = null;
@@ -90,6 +96,7 @@ export function App() {
     setError(null);
     setInputOverflow(null);
     setReview(null);
+    setPane('review');
     setSelection(null);
     setRecordJump(null);
     setClipboard(null);
@@ -98,16 +105,19 @@ export function App() {
   }
 
   function focusSource() {
-    requestAnimationFrame(() => {
-      const narrow = window.matchMedia('(max-width: 820px)').matches;
-      sourceCard.current?.scrollIntoView({ block: narrow ? 'start' : 'nearest' });
-      sourceHeading.current?.focus({ preventScroll: true });
-      const paper = sourcePaper.current;
-      const mark = paper?.querySelector('mark');
-      if (paper && mark) {
-        paper.scrollTop += mark.getBoundingClientRect().top - paper.getBoundingClientRect().top - 18;
-      }
-    });
+    const narrow = window.matchMedia('(max-width: 820px)').matches;
+    sourceCard.current?.scrollIntoView({ block: narrow ? 'start' : 'nearest' });
+    sourceHeading.current?.focus({ preventScroll: true });
+    const paper = sourcePaper.current;
+    const mark = paper?.querySelector('mark');
+    if (paper && mark) {
+      paper.scrollTop += mark.getBoundingClientRect().top - paper.getBoundingClientRect().top - 18;
+    }
+  }
+
+  function focusReview() {
+    setPane('review');
+    reviewHeading.current?.focus();
   }
 
   function editSource() {
@@ -160,7 +170,6 @@ export function App() {
       setReview(result);
       setPhase('ready');
       setAnnouncement('Review ready.');
-      requestAnimationFrame(() => reviewHeading.current?.focus());
     } catch (failure) {
       if (revision.current !== sentRevision) return;
       if (failure instanceof ReviewRequestError) {
@@ -182,13 +191,19 @@ export function App() {
   function onEvidence(recordId: string, explicit?: Evidence, fromSource = false) {
     const evidence = explicit ?? review?.records.find(({ id }) => id === recordId)?.evidence;
     if (!evidence || evidence.sourceId !== review?.source.id) return;
-    setSelection({ id: recordId, evidence, fromSource });
+    flushSync(() => {
+      setSelection({ id: recordId, evidence, fromSource });
+      setPane('source');
+    });
     focusSource();
   }
 
   function returnToRecord(id: string) {
-    setRecordJump({ id, nonce: ++jumpCount.current });
-    requestAnimationFrame(() => document.getElementById(`record-${id}`)?.focus());
+    flushSync(() => {
+      setPane('review');
+      setRecordJump({ id, nonce: ++jumpCount.current });
+    });
+    (document.getElementById(`record-${id}`) ?? document.getElementById(`edit-${id}`) ?? reviewHeading.current)?.focus();
   }
 
   async function copy(value: string, label: string, trigger: HTMLButtonElement) {
@@ -217,7 +232,7 @@ export function App() {
   return <>
     <a className="skip-link" href="#workbench" onClick={(event) => {
       event.preventDefault();
-      if (review) focusSource();
+      if (review) focusReview();
       else textarea.current?.focus();
     }}>Skip to review workspace</a>
     <header className="site-header">
@@ -236,20 +251,29 @@ export function App() {
       </div>
     </header>
 
-    <main className={`site-width${review ? ' workspace-ready' : ''}`}>
-      {review ? <h1 className="sr-only">Review client scope</h1> : <section className="intro" aria-labelledby="main-heading">
+    <main className={`site-width${review ? ' workspace-ready' : ''}`} data-pane={review ? pane : undefined}>
+      {review ? <div className="intro review-intro">
+        <h1 id="output-title" tabIndex={-1} ref={reviewHeading}>Scope review</h1>
+        <span className="ready-indicator"><Check size={15} aria-hidden="true" /> Review ready</span>
+      </div> : <div className="intro">
         <h1 id="main-heading">Review a client request</h1>
-        <p>Brief, checklist and client questions, each tied to their words.</p>
-      </section>}
+        <p>Get a project brief, builder checklist and questions tied to the original request.</p>
+      </div>}
 
-      {review && <div className="mobile-workbar"><button type="button" className="button small outlined" onClick={focusSource}>
-        <FileText size={15} aria-hidden="true" /> Original request
-      </button><button type="button" className="button small outlined" onClick={() => reviewHeading.current?.focus()}>
-        Review <ArrowDown size={14} aria-hidden="true" />
-      </button></div>}
+      {review && <nav className="mobile-workbar" aria-label="Review workspace">
+        <button type="button" aria-controls="output-panel" aria-pressed={pane === 'review'} onClick={focusReview}>
+          <ScanText size={17} aria-hidden="true" /> Review
+        </button>
+        <button type="button" aria-controls="source-panel" aria-pressed={pane === 'source'} onClick={() => {
+          flushSync(() => setPane('source'));
+          focusSource();
+        }}>
+          <FileText size={17} aria-hidden="true" /> Original request
+        </button>
+      </nav>}
 
       <div className={`workbench${phase === 'draft' ? ' workbench-draft' : ''}`} id="workbench">
-        <section className="panel source-panel" ref={sourceCard} aria-labelledby="source-title">
+        <section className="panel source-panel" id="source-panel" ref={sourceCard} aria-labelledby="source-title">
           <div className="panel-heading"><div className="panel-title">
             <h2 id="source-title" tabIndex={-1} ref={sourceHeading}>Client request</h2>
           </div>{review ? <button type="button" className="button small outlined" onClick={editSource}>Edit request</button>
@@ -258,7 +282,7 @@ export function App() {
             </span>}</div>
           {review ? <div className="source-review">
             {current && <div className="evidence-details">
-                <div className="evidence-heading"><h3>Selected evidence</h3></div>
+              <div className="evidence-heading"><h3>Selected evidence</h3></div>
               <blockquote>“{current.quote}”</blockquote>
               <p>{current.reason}</p>
               {related.length > 1 && <details open={selection?.fromSource || undefined}><summary>Scope linked to this clause ({related.length})</summary>
@@ -316,13 +340,6 @@ export function App() {
                 : inputOverflow === 'drop' ? 'That dropped text is over the character limit. Shorten it and try again.'
                 : 'The request has reached the character limit.'}
             </p>}
-            <p className="processor" id="processor-note"><LockKeyhole size={15} aria-hidden="true" />
-              <span>A review may send this message to Adaption AI. Use text you’re allowed to share. BriefReady keeps your review in this tab.</span>
-            </p>
-            <div className="examples"><span>Try an example</span><div className="example-list">
-              {examples.map((example) => <button className="example" type="button" key={example.name}
-                onClick={() => loadExample(example.text)}>{example.name}</button>)}
-            </div></div>
             <div className="intake-footer">
               <button className="button primary analyze" type="submit" aria-keyshortcuts="Control+Enter Meta+Enter" disabled={!text.trim() || phase === 'submitting' || retrySeconds > 0 || (phase === 'failed' && error?.retryable === false)}>
                 {retrySeconds > 0 ? <>Retry in {retrySeconds}s</>
@@ -332,16 +349,23 @@ export function App() {
               </button>
               {phase === 'submitting' && <button className="button outlined" type="button" ref={cancelButton} onClick={editSource}>Cancel</button>}
             </div>
+            <p className="processor" id="processor-note"><LockKeyhole size={15} aria-hidden="true" />
+              <span>A review may send this message to Adaption AI. Use text you’re allowed to share. BriefReady keeps your review in this tab.</span>
+            </p>
+            <div className="examples"><span>Try an example</span><div className="example-list">
+              {examples.map((example) => <button className="example" type="button" key={example.name}
+                onClick={() => loadExample(example.text)}>{example.name}</button>)}
+            </div></div>
             {previousDraft !== null && <button className="text-button" type="button" onClick={restorePreviousDraft}>
               <RotateCcw size={13} aria-hidden="true" /> Restore previous draft
             </button>}
           </form>}
         </section>
 
-        <section className="panel output-panel" aria-labelledby="output-title" aria-busy={phase === 'submitting'}>
-          <div className="panel-heading"><div className="panel-title">
+        <section className="panel output-panel" id="output-panel" aria-labelledby="output-title" aria-busy={phase === 'submitting'}>
+          {!review && <div className="panel-heading"><div className="panel-title">
             <h2 id="output-title" tabIndex={-1} ref={reviewHeading}>Scope review</h2>
-          </div>{phase === 'ready' && <span className="ready-indicator"><span /> Review ready</span>}</div>
+          </div></div>}
           {review && <ReviewPanel key={review.source.id} review={review} selectedId={selection?.id ?? null}
             onEvidence={onEvidence} copy={(value, label, trigger) => void copy(value, label, trigger)} requestedRecord={recordJump} />}
           {phase === 'draft' && <EmptyReview />}
@@ -360,6 +384,7 @@ export function App() {
         <div className="subheading"><h3>{clipboard.label} · Select to copy</h3><button type="button" className="icon-button" aria-label="Close manual copy"
           onClick={() => {
             setClipboard(null);
+            setPane('review');
             requestAnimationFrame(() => {
               const trigger = copyTrigger.current;
               if (trigger?.isConnected) trigger.focus();
@@ -385,12 +410,12 @@ export function App() {
 
 function EmptyReview() {
   return <div className="empty-review">
+    <div className="empty-copy"><h3>Your review will appear here</h3>
+      <p>Each confirmed scope item links to the client’s original wording.</p></div>
     <figure className="annotation" aria-label="Example of a verified constraint">
       <div className="annotation-source"><span>Client message</span></div>
       <blockquote>“Each class has <mark>12 places</mark>.”</blockquote>
       <div className="annotation-result"><span>Class capacity</span><Status value="confirmed" /></div>
     </figure>
-    <div className="empty-copy"><h3>Your review will appear here</h3>
-      <p>Paste a request on the left, or try an example.</p></div>
   </div>;
 }

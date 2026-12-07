@@ -126,11 +126,18 @@ for (const width of [320, 1440]) {
     await page.goto('/app');
     await submit(page, longDraft);
     const original = page.getByRole('region', { name: 'Original message' });
-    await expect(original).toContainText('📌 Public workshop notes');
-    await expect(original).toContainText(closing);
+    const narrow = width === 320;
+    if (narrow) await page.getByRole('button', { name: 'Original request', exact: true }).click();
+    await expect(original).toHaveJSProperty('textContent', longDraft);
     expect(await original.evaluate((element) => (
       element.scrollHeight > element.clientHeight && ['auto', 'scroll'].includes(getComputedStyle(element).overflowY)
     ))).toBe(true);
+    if (narrow) {
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
+      await page.getByRole('button', { name: 'Review', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Scope review' })).toBeFocused();
+    }
 
     for (const [statement, quote] of [
       ['Deliver a summary.', opening],

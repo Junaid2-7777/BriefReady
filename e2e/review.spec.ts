@@ -36,7 +36,7 @@ async function clipboard(page: Page, expected: RegExp | string) {
 
 test.beforeEach(async ({ context }) => { await context.grantPermissions(['clipboard-read', 'clipboard-write']); });
 
-test('source, keyboard, edits, all four copy actions, and 320px reflow', async ({ page }) => {
+test('320px review starts with results and supports evidence, edits, and all four copy actions', async ({ page }) => {
   await page.route('**/api/reviews', async (route) => {
     const { text, revision } = route.request().postDataJSON();
     await route.fulfill({ json: { review: reviewFor(text, revision) } });
@@ -49,18 +49,40 @@ test('source, keyboard, edits, all four copy actions, and 320px reflow', async (
   await submit(page, firstText);
   const reviewHeading = page.getByRole('heading', { name: 'Scope review' });
   await expect(reviewHeading).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'When should the pages be delivered?' })).toBeInViewport();
+  const sourceSwitch = page.getByRole('button', { name: 'Original request', exact: true });
+  const reviewSwitch = page.getByRole('button', { name: 'Review', exact: true });
+  const original = page.getByRole('region', { name: 'Original message' });
+  const tabs = page.getByRole('tablist', { name: 'Review views' });
+  await expect(reviewSwitch).toHaveAttribute('aria-pressed', 'true');
+  await expect(sourceSwitch).toHaveAttribute('aria-pressed', 'false');
+  await expect(original).toBeHidden();
+  await expect(tabs).toBeInViewport();
+  const viewTabs = await tabs.getByRole('tab').all();
+  for (const control of [sourceSwitch, reviewSwitch, ...viewTabs]) {
+    expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+  }
+
+  await sourceSwitch.click();
+  await expect(sourceSwitch).toHaveAttribute('aria-pressed', 'true');
+  await expect(tabs).toBeHidden();
+  await expect(original).toHaveJSProperty('textContent', firstText);
   const article = page.getByRole('article', { name: 'Build up to 12 pages.' });
   await page.getByRole('button', { name: 'Inspect evidence: build up to 12 pages.' }).click();
   await expect(page.locator('mark')).toHaveText('build up to 12 pages.');
   await page.getByRole('button', { name: 'Show all evidence' }).click();
   await expect(page.getByRole('button', { name: 'Inspect evidence: build up to 12 pages.' })).toBeFocused();
+  await reviewSwitch.click();
   await article.getByRole('button', { name: 'View source' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('mark')).toHaveText('build up to 12 pages.');
+  await expect(original).toHaveJSProperty('textContent', firstText);
   await expect(page.getByRole('heading', { name: 'Client request' })).toBeFocused();
   await page.getByRole('button', { name: 'Back to record' }).focus();
   await page.keyboard.press('Enter');
   await expect(article.getByRole('heading', { name: 'Build up to 12 pages.' })).toBeFocused();
+  await expect(reviewSwitch).toHaveAttribute('aria-pressed', 'true');
+  await expect(original).toBeHidden();
   await article.getByRole('button', { name: 'Edit Build up to 12 pages.' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('textbox', { name: 'Working wording' })).toBeFocused();
@@ -74,10 +96,27 @@ test('source, keyboard, edits, all four copy actions, and 320px reflow', async (
   await page.getByRole('button', { name: 'Copy brief' }).click();
   const brief = await clipboard(page, /User notes\s+- Build up to 20 pages\./);
   expect(brief).not.toContain('12 pages');
-  await page.getByRole('tab', { name: 'Brief' }).focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab', { name: 'Checklist' })).toBeFocused();
-  await page.getByRole('button', { name: 'Copy checklist' }).click();
+
+  // The sticky tabs should reveal a new view's title and copy action from deep in Scope.
+  await page.setViewportSize({ width: 320, height: 420 });
+  await page.getByRole('tab', { name: 'Scope' }).click();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(tabs).toBeInViewport({ ratio: 1 });
+  const checklistTab = page.getByRole('tab', { name: 'Checklist' });
+  await checklistTab.click();
+  const checklistHeading = page.getByRole('heading', { name: 'Builder checklist' });
+  const copyChecklist = page.getByRole('button', { name: 'Copy checklist' });
+  await expect(copyChecklist).toBeInViewport({ ratio: 1 });
+  await expect.poll(async () => {
+    const [headingBox, tabBox] = await Promise.all([checklistHeading.boundingBox(), tabs.boundingBox()]);
+    return headingBox && tabBox ? headingBox.y - (tabBox.y + tabBox.height) : -1;
+  }).toBeGreaterThanOrEqual(0);
+  await page.setViewportSize({ width: 320, height: 790 });
+  await sourceSwitch.click();
+  await expect(original).toHaveJSProperty('textContent', firstText);
+  await reviewSwitch.click();
+  await expect(checklistTab).toHaveAttribute('aria-selected', 'true');
+  await copyChecklist.click();
   const checklist = await clipboard(page, /Builder tasks\s+- Build pages\./);
   expect(checklist).toContain('To be confirmed');
   expect(checklist).not.toMatch(/(?:12|20) pages/);
@@ -96,6 +135,12 @@ test('source, keyboard, edits, all four copy actions, and 320px reflow', async (
   await page.getByRole('button', { name: 'Save edit' }).click();
   await page.getByRole('tab', { name: 'Checklist' }).click();
   await expect(page.getByRole('heading', { name: 'Builder tasks' })).toHaveCount(0);
+  await sourceSwitch.click();
+  await page.getByRole('button', { name: 'Edit request', exact: true }).click();
+  const draft = page.getByRole('textbox', { name: 'Paste your client’s message' });
+  await expect(draft).toHaveValue(firstText);
+  await expect(draft).toBeFocused();
+  await expect(tabs).toHaveCount(0);
 });
 
 test('interrupted review retains text; retry and denied clipboard recover', async ({ page }) => {
