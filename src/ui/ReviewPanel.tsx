@@ -29,7 +29,7 @@ interface PanelProps {
   review: Review;
   selectedId: string | null;
   onEvidence: (id: string, evidence?: Evidence) => void;
-  copy: (text: string, label: string) => void;
+  copy: (text: string, label: string, trigger: HTMLButtonElement) => void;
   requestedRecord: { id: string; nonce: number } | null;
 }
 
@@ -63,8 +63,8 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
   const first = questions[0];
   const groups = view === 'brief' || view === 'checklist' ? outputGroups(lines, view) : [];
   const onCopy = view === 'brief' || view === 'checklist'
-    ? () => copy(serializeOutput(lines, view), view === 'brief' ? 'Project brief' : 'Builder checklist')
-    : () => copy(serializeQuestions(questions), 'All questions');
+    ? (trigger: HTMLButtonElement) => copy(serializeOutput(lines, view), view === 'brief' ? 'Project brief' : 'Builder checklist', trigger)
+    : (trigger: HTMLButtonElement) => copy(serializeQuestions(questions), 'All questions', trigger);
 
   return <>
     <div className="review-tools">
@@ -136,7 +136,7 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
       {(view === 'brief' || view === 'checklist') && <>
         <div className="subheading export-heading">
           <h3>{view === 'brief' ? 'Project brief' : 'Builder checklist'}</h3>
-          <button className="button small dark" type="button" onClick={onCopy}><ClipboardCopy size={15} aria-hidden="true" />
+          <button className="button small dark" type="button" onClick={(event) => onCopy(event.currentTarget)}><ClipboardCopy size={15} aria-hidden="true" />
             Copy {view === 'brief' ? 'brief' : 'checklist'}
           </button>
         </div>
@@ -153,7 +153,7 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
       </>}
       {view === 'questions' && <>
         <div className="subheading export-heading"><h3>Client questions</h3>{questions.length > 0 &&
-          <button className="button small dark" type="button" onClick={onCopy}><ClipboardCopy size={15} aria-hidden="true" /> Copy all</button>}
+          <button className="button small dark" type="button" onClick={(event) => onCopy(event.currentTarget)}><ClipboardCopy size={15} aria-hidden="true" /> Copy all</button>}
         </div>
         {questions.length ? <div className="question-list">{questions.map((item, index) =>
           <QuestionCard key={item.record.id} primary={index === 0} item={item} copy={copy} onEvidence={onEvidence} />)}</div>
@@ -174,7 +174,7 @@ function QuestionCard({ primary, scopeLead, item, copy, onEvidence }: {
     {primary && <span className="question-label"><CircleHelp size={15} aria-hidden="true" /> Ask first</span>}
     <div className="question-main"><Heading className="question-heading">{text}</Heading>
       <button className="icon-button copy-question" type="button" aria-label={`Copy question: ${text}`} title="Copy question"
-        onClick={() => copy(text, 'Question')}><ClipboardCopy size={17} aria-hidden="true" /></button>
+        onClick={(event) => copy(text, 'Question', event.currentTarget)}><ClipboardCopy size={17} aria-hidden="true" /></button>
     </div>
     <details className="question-detail">
       <summary>Why this is open <ChevronDown size={14} aria-hidden="true" /></summary>

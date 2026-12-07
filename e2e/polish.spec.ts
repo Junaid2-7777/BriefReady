@@ -207,6 +207,33 @@ test('keeps the draft intact when a native paste would cut off scope', async ({ 
   await expect(input).not.toHaveAccessibleDescription(/That paste is over the character limit/);
 });
 
+test('rejects a native drop that would cut off scope and accepts a short text drop', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Native text drop is dispatched through Chromium CDP.');
+  await page.goto('/');
+  const input = page.getByRole('textbox', { name: 'Paste your client’s message' });
+  await input.fill(opening);
+  const box = await input.boundingBox();
+  expect(box).not.toBeNull();
+  const cdp = await page.context().newCDPSession(page);
+
+  async function drop(value: string) {
+    for (const type of ['dragEnter', 'dragOver', 'drop'] as const) {
+      await cdp.send('Input.dispatchDragEvent', {
+        type, x: Math.round(box!.x + box!.width / 2), y: Math.round(box!.y + box!.height / 2),
+        data: { items: [{ mimeType: 'text/plain', data: value }], dragOperationsMask: 1 },
+      });
+    }
+  }
+
+  await drop('a'.repeat(MAX_SOURCE_LENGTH) + '\n' + closing);
+  await expect(input).toHaveValue(opening);
+  await expect(input).toHaveAccessibleDescription(/That dropped text is over the character limit/);
+  await input.clear();
+  await drop(closing);
+  await expect(input).toHaveValue(closing);
+  await expect(input).not.toHaveAccessibleDescription(/That dropped text is over the character limit/);
+});
+
 test('restores a working draft after switching between examples', async ({ page }) => {
   let reviewRequests = 0;
   await page.route(reviewRoute, (route) => {
@@ -228,6 +255,24 @@ test('restores a working draft after switching between examples', async ({ page 
   await expect(input).toBeFocused();
   await expect(restore).toHaveCount(0);
   expect(reviewRequests).toBe(0);
+});
+
+test('brings manual copy into view and returns focus to its trigger without relying on click focus', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.clipboard, 'writeText', { value: async () => { throw new Error('Denied'); } });
+  });
+  await page.route(reviewRoute, fulfillReview);
+  await page.goto('/');
+  await submit(page);
+  await page.getByRole('tab', { name: 'Brief' }).click();
+  const button = page.getByRole('button', { name: 'Copy brief' });
+  await button.evaluate((element: HTMLButtonElement) => element.click());
+  const fallback = page.getByRole('textbox', { name: 'Project brief' });
+  await expect(fallback).toBeFocused();
+  await expect(fallback).toBeInViewport({ ratio: 0.95 });
+  await page.getByRole('button', { name: 'Close manual copy' }).click();
+  await expect(button).toBeFocused();
 });
 
 test('recovers when a stalled review never resolves', async ({ page }) => {

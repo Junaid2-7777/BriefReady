@@ -4,6 +4,7 @@ import type { Alternative, CandidateRecord, CheckedRecord, Decision, Evidence, S
 
 const microjob = /\b(?:the entire job|the whole job|the complete specification|specification is complete|nothing else is needed|only change is|no other changes|no other work)\b/u;
 const dateValue = /\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?|(?:mon|tues|wednes|thurs|fri|satur|sun)day|today|tomorrow|next week|end of (?:this|next) (?:week|month)|q[1-4])\b/u;
+const bareWebsite = /^(?:please )?(?:build|create|design|develop|make) (?:me |us )?(?:a |an |the )?(?:(?:modern|stylish|clean|beautiful|professional|simple|new|user[- ]friendly) )?(?:web ?site)(?: (?:soon|quickly|asap|as soon as possible))?[.!]?$/u;
 
 export function canonicalField(value: string): string {
   const field = normalize(value).replace(/[._-]+/gu, ' ');
@@ -67,6 +68,7 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
     (record.status === 'unclear' || (record.status === 'confirmed' && field !== 'reference material')) && !field.endsWith('date'))) return false;
 
   if (/\b(?:date|deadline)\b/u.test(field)) {
+    if (field === 'launch date' && bareWebsite.test(text)) return false;
     if (settledDate(source, field) || records.some((record) => record.field !== null && canonicalField(record.field) === field &&
       (record.status === 'unclear' || record.status === 'missing' || (record.status === 'confirmed' && record.type === 'date')))) return false;
     if (/\b(?:website|web site|launch|landing page|book a (?:class|place|seat)|migration|redesign|application|storefront|ecommerce)\b/u.test(text)) {
@@ -85,7 +87,7 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
   }
   if (field === 'functions') {
     return /\b(?:website|web site|redesign|site rebuild)\b/u.test(text) &&
-      !confirmed.some((record) => record.type === 'feature');
+      (bareWebsite.test(text) || !confirmed.some((record) => record.type === 'feature'));
   }
   if (field === 'content owner') {
     return /\b(?:website|web site|redesign|site rebuild)\b/u.test(text) &&
@@ -96,6 +98,31 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
     confirmed.some((record) => record.type === 'deliverable' && record.field !== null &&
       overlap(record.field, field) > 0 && (/\b(?:quantity|owner|location|length|size|format|metric|criterion|contact|address)\b/u.test(field)))) &&
     confirmed.some((record) => record.type === 'deliverable' || record.type === 'feature');
+}
+
+export function websiteScopeGaps(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord[] {
+  if (!bareWebsite.test(normalize(source.text))) return [];
+  const task = records.find((record) => record.status === 'confirmed' && ['feature', 'deliverable'].includes(record.type));
+  if (!task) return [];
+
+  const fields = { pages: 'Which pages are needed, and how many?', functions: 'What should visitors be able to do on the website?',
+    'content owner': 'Who will supply the website content?' };
+  return Object.entries(fields).flatMap(([field, question]) => {
+    if (records.some((record) => canonicalField(record.field ?? '') === field)) return [];
+    let id = 'website-' + field.replaceAll(' ', '-');
+    while (usedIds.has(id)) id += '_';
+    const candidate: CandidateRecord = {
+      id, type: 'constraint', statement: gapLabels[field], quote: null, context: null, commitment: 'missing',
+      actor: null, quantity: null, phase: null, guard: null, field, reason: 'The request does not specify this part of the website.',
+      question, affects: [task.id], alternatives: [],
+    };
+    return missingMatters(candidate, source.text, records) ? [candidate] : [];
+  });
+}
+
+export function approvalTerms(guard: string): { approver: string; action: string } | null {
+  const match = /\b(?:if|when|once|after)\s+([\p{L}\p{M} ]{2,60}?)\s+approves?\s+([^.,;!?]{1,100})/iu.exec(guard);
+  return match ? { approver: match[1].trim(), action: match[2].trim() } : null;
 }
 
 export function launchMilestoneGap(source: string, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {
@@ -192,15 +219,15 @@ function questionFor(candidate: CandidateRecord, field: string, clause: string, 
     return 'What should a modern look mean for this project?';
   }
   if (/\b(?:approval|permission|prerequisite)\b/u.test(field)) {
-    const approval = /\b(?:if|when|once|unless|that)\s+([\p{L}\p{M} ]{2,60}?)\s+approves?\s+([^.,;!?]{1,100})/iu.exec(clause);
-    if (approval) return 'Has ' + approval[1].trim() + ' approved ' + approval[2].trim() + '?';
+    const approval = approvalTerms(quote) ?? approvalTerms(clause);
+    if (approval) return `Has ${approval.approver} approved ${approval.action}?`;
   }
   if (field === 'payment' && modality(clause) === 'undecided') return 'Will customers be able to pay online?';
   if (field === 'launch date') return 'What is the target launch date?';
   if (field === 'delivery date') return 'What is the final delivery deadline?';
   if (field === 'review date') return 'When is the review or proof due?';
   if (field === 'date' && candidate.commitment === 'missing') return 'What is the target deadline?';
-  if (field === 'pages' && candidate.commitment === 'missing') return 'Which pages are needed?';
+  if (field === 'pages' && candidate.commitment === 'missing') return 'Which pages are needed, and how many?';
   if (field === 'functions' && candidate.commitment === 'missing') return 'What should visitors be able to do on the website?';
   if (field === 'content owner' && candidate.commitment === 'missing') return 'Who will supply the website content?';
   if (field === 'reference material' && candidate.commitment === 'missing') return 'Could you share the referenced material or describe the details it specifies?';

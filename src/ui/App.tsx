@@ -31,7 +31,7 @@ export function App() {
   const [text, setText] = useState('');
   const [phase, setPhase] = useState<Phase>('draft');
   const [error, setError] = useState<ReviewError | null>(null);
-  const [pasteTooLong, setPasteTooLong] = useState(false);
+  const [inputOverflow, setInputOverflow] = useState<'paste' | 'drop' | null>(null);
   const [previousDraft, setPreviousDraft] = useState<string | null>(null);
   const [retryAt, setRetryAt] = useState<number | null>(null);
   const [clock, setClock] = useState(Date.now);
@@ -41,6 +41,7 @@ export function App() {
   const [announcement, setAnnouncement] = useState('');
   const [clipboard, setClipboard] = useState<{ text: string; label: string } | null>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
+  const draggingFromDraft = useRef(false);
   const cancelButton = useRef<HTMLButtonElement>(null);
   const sourceHeading = useRef<HTMLHeadingElement>(null);
   const reviewHeading = useRef<HTMLHeadingElement>(null);
@@ -76,7 +77,7 @@ export function App() {
     copySequence.current += 1;
     setText(value);
     setError(null);
-    setPasteTooLong(false);
+    setInputOverflow(null);
     setReview(null);
     setSelection(null);
     setRecordJump(null);
@@ -179,8 +180,8 @@ export function App() {
     requestAnimationFrame(() => document.getElementById(`record-${id}`)?.focus());
   }
 
-  async function copy(value: string, label: string) {
-    copyTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  async function copy(value: string, label: string, trigger: HTMLButtonElement) {
+    copyTrigger.current = trigger;
     setAnnouncement('');
     const activeRevision = revision.current;
     const sequence = ++copySequence.current;
@@ -194,7 +195,11 @@ export function App() {
       if (revision.current !== activeRevision || sequence !== copySequence.current) return;
       setClipboard({ text: value, label });
       setAnnouncement('Clipboard access is unavailable. The text is ready to select.');
-      requestAnimationFrame(() => document.getElementById('manual-copy')?.focus());
+      requestAnimationFrame(() => {
+        const field = document.getElementById('manual-copy');
+        field?.scrollIntoView({ block: 'nearest' });
+        field?.focus({ preventScroll: true });
+      });
     }
   }
 
@@ -266,13 +271,25 @@ export function App() {
             <textarea id="client-message" className="input-paper" ref={textarea} value={text}
               onChange={(event) => changeDraft(event.target.value)} maxLength={MAX_SOURCE_LENGTH}
               placeholder="Paste an email, chat message, or project request here…"
-              aria-describedby={`processor-note request-length${pasteTooLong || text.length === MAX_SOURCE_LENGTH ? ' input-limit' : ''}`}
+              aria-describedby={`processor-note request-length${inputOverflow || text.length === MAX_SOURCE_LENGTH ? ' input-limit' : ''}`}
               onPaste={(event) => {
                 const field = event.currentTarget;
                 const inserted = event.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n');
                 if (field.value.length - (field.selectionEnd - field.selectionStart) + inserted.length > MAX_SOURCE_LENGTH) {
                   event.preventDefault();
-                  setPasteTooLong(true);
+                  setInputOverflow('paste');
+                }
+              }}
+              onDragStart={() => { draggingFromDraft.current = true; }}
+              onDragEnd={() => { draggingFromDraft.current = false; }}
+              onDrop={(event) => {
+                const transfer = event.dataTransfer;
+                const movingWithinDraft = draggingFromDraft.current && transfer.dropEffect === 'move';
+                draggingFromDraft.current = false;
+                const inserted = transfer.getData('text/plain').replace(/\r\n?/g, '\n');
+                if (!movingWithinDraft && event.currentTarget.value.length + inserted.length > MAX_SOURCE_LENGTH) {
+                  event.preventDefault();
+                  setInputOverflow('drop');
                 }
               }}
               onKeyDown={(event) => {
@@ -280,9 +297,14 @@ export function App() {
                 event.preventDefault();
                 event.currentTarget.form?.requestSubmit();
               }} autoComplete="off" spellCheck={false} />
-            {(pasteTooLong || text.length === MAX_SOURCE_LENGTH) && <p className="input-limit" id="input-limit" role="status">
-              {pasteTooLong ? 'That paste is over the character limit. Shorten the text and paste it again.' : 'The request has reached the character limit.'}
+            {(inputOverflow || text.length === MAX_SOURCE_LENGTH) && <p className="input-limit" id="input-limit" role="status">
+              {inputOverflow === 'paste' ? 'That paste is over the character limit. Shorten the text and paste it again.'
+                : inputOverflow === 'drop' ? 'That dropped text is over the character limit. Shorten it and try again.'
+                : 'The request has reached the character limit.'}
             </p>}
+            <p className="processor" id="processor-note"><LockKeyhole size={15} aria-hidden="true" />
+              <span>Reviews send this message to Adaption AI. Use text you’re allowed to share. BriefReady keeps your review in this tab.</span>
+            </p>
             <div className="examples"><span>Try an example</span><div className="example-list">
               {examples.map((example) => <button className="example" type="button" key={example.name}
                 onClick={() => loadExample(example.text)}>{example.name}<ArrowUpLeft size={12} aria-hidden="true" /></button>)}
@@ -299,9 +321,6 @@ export function App() {
               </button>
               {phase === 'submitting' && <button className="button outlined" type="button" ref={cancelButton} onClick={editSource}>Cancel</button>}
             </div>
-            <p className="processor" id="processor-note"><LockKeyhole size={15} aria-hidden="true" />
-              <span>Reviews send this message to Adaption AI. Use text you’re allowed to share. BriefReady keeps your review in this tab.</span>
-            </p>
           </form>}
         </section>
 
@@ -311,7 +330,7 @@ export function App() {
             <h2 id="output-title" tabIndex={-1} ref={reviewHeading}>Scope review</h2>
           </div>{phase === 'ready' && <span className="ready-indicator"><span /> Review ready</span>}</div>
           {review && <ReviewPanel key={review.source.id} review={review} selectedId={selection?.id ?? null}
-            onEvidence={onEvidence} copy={(value, label) => void copy(value, label)} requestedRecord={recordJump} />}
+            onEvidence={onEvidence} copy={(value, label, trigger) => void copy(value, label, trigger)} requestedRecord={recordJump} />}
           {phase === 'draft' && <EmptyReview />}
           {phase === 'submitting' && <div className="loading" role="status"><p>Reading the request and checking its evidence…</p>
             <div className="skeleton" aria-hidden="true"><span /><span /><span /></div>
@@ -326,7 +345,14 @@ export function App() {
 
       {clipboard && <section className="clipboard" aria-label="Manual copy">
         <div className="subheading"><h3>{clipboard.label} · Select to copy</h3><button type="button" className="icon-button" aria-label="Close manual copy"
-          onClick={() => { setClipboard(null); requestAnimationFrame(() => copyTrigger.current?.focus()); }}><X size={19} aria-hidden="true" /></button></div>
+          onClick={() => {
+            setClipboard(null);
+            requestAnimationFrame(() => {
+              const trigger = copyTrigger.current;
+              if (trigger?.isConnected) trigger.focus();
+              else reviewHeading.current?.focus();
+            });
+          }}><X size={19} aria-hidden="true" /></button></div>
         <textarea aria-label={clipboard.label} id="manual-copy" readOnly value={clipboard.text} onFocus={(event) => event.target.select()} />
       </section>}
 

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { CandidateRecord } from '../src/core/model.ts';
+import { derive, serializeOutput } from '../src/core/projections.ts';
 import { verify } from '../src/core/verify.ts';
 import { candidate, sourceOf } from './fixtures/candidates.ts';
 
@@ -202,6 +203,77 @@ test('identical task and constraint text from the same clause are shown once', (
   assert.deepEqual(results.records[2].decision?.affects, ['page']);
 });
 
+test('using supplied artwork and promising new client inputs are distinct actions', () => {
+  const reuse = 'Reuse our supplied soundtrack.';
+  const completed = 'We have already uploaded the script.';
+  const later = 'We will supply the voice recordings.';
+  const review = verify(sourceOf(`${reuse} ${completed} ${later}`), { records: [
+    candidate({ id: 'reuse', statement: 'The client will supply the soundtrack.', quote: reuse, type: 'responsibility', actor: 'client' }),
+    candidate({ id: 'format', statement: reuse, quote: reuse, type: 'constraint' }),
+    candidate({ id: 'script', statement: 'The client will upload the script.', quote: completed, type: 'responsibility', actor: 'client' }),
+    candidate({ id: 'voice', statement: later, quote: later, type: 'responsibility', actor: 'client' }),
+  ] });
+  const { lines } = derive(review, {});
+  assert.deepEqual(lines.map(({ category, text }) => [category, text]), [
+    ['Constraints', reuse], ['Client inputs', completed], ['Client inputs', later],
+  ]);
+  assert.equal(review.records[0].actor, 'builder');
+  assert.equal(review.records[0].evidence?.quote, reuse);
+});
+
+test('an identical secondary facet collapses into its task without dropping dates or quantities', () => {
+  const task = 'Deliver 3 signed copies by Tuesday.';
+  const paper = 'Use acid-free paper.';
+  const review = verify(sourceOf(`${task} ${paper}`), { records: [
+    candidate({ id: 'date', statement: task, quote: 'by Tuesday', type: 'date', field: 'schedule.delivery' }),
+    candidate({ id: 'copies', statement: task, quote: task, type: 'deliverable', quantity: '3 signed copies' }),
+    candidate({ id: 'sign', statement: task, quote: '3 signed copies', type: 'constraint', field: 'format.signature' }),
+    candidate({ id: 'paper', statement: paper, quote: paper, type: 'constraint' }),
+  ] });
+  assert.deepEqual(review.records.map(({ id }) => id), ['copies', 'paper']);
+  assert.equal(review.records[0].quantity, '3 signed copies');
+  const { lines } = derive(review, {});
+  for (const surface of ['brief', 'checklist'] as const) {
+    const exportText = serializeOutput(lines, surface);
+    assert.equal(exportText.split(task).length - 1, 1);
+    assert(exportText.includes(paper));
+  }
+});
+
+test('an explicit outside approval stays attached to work and gets its own linked question', () => {
+  const task = 'Publish the meeting minutes only after the committee approves the transcript.';
+  const records = [candidate({ id: 'minutes', type: 'deliverable', statement: task, quote: task, commitment: 'conditional' })];
+  const open = verify(sourceOf(`${task} The committee has already approved the transcript budget.`), { records });
+  assert.equal(open.records[0].commitment, 'conditional');
+  assert.equal(open.records[0].guard, 'only after the committee approves the transcript');
+  const { questions } = derive(open, {});
+  assert.deepEqual(questions.map(({ text }) => text), ['Has the committee approved the transcript?']);
+  assert.equal(questions[0].record.evidence?.quote, open.records[0].guard);
+  assert.deepEqual(questions[0].record.decision?.affects, ['minutes']);
+
+  for (const outcome of ['approved', 'rejected']) {
+    const settled = verify(sourceOf(`${task} The committee has already ${outcome} the transcript.`), { records });
+    assert.equal(derive(settled, {}).questions.length, 0);
+    assert.equal(settled.records[0].guard, open.records[0].guard);
+  }
+});
+
+test('bare whole-website requests ask about pages, functionality and content ownership', () => {
+  const task = 'Create a simple web site soon.';
+  const records = [
+    candidate({ id: 'site', statement: task, quote: task }),
+    candidate({ id: 'launch', statement: 'Website launch date', quote: null, type: 'date', commitment: 'missing',
+      field: 'schedule.launch', question: 'When should it launch?' }),
+  ];
+  const sparse = verify(sourceOf(task), { records });
+  assert.deepEqual(derive(sparse, {}).questions.map(({ text }) => text), [
+    'Which pages are needed, and how many?', 'What should visitors be able to do on the website?', 'Who will supply the website content?',
+  ]);
+  assert(sparse.records.slice(1).every(({ status, evidence }) => status === 'missing' && evidence === null));
+  const detailed = verify(sourceOf(`${task} Include a calendar and registration. We will send the copy.`), { records });
+  assert.equal(detailed.records.some(({ id }) => id.startsWith('website-')), false);
+});
+
 test('a shared two-language quantity stays fixed while the variant allocation remains open', () => {
   const posters = 'Design three posters for our English and Marathi campaign.';
   const analyze = (statement: string, following: string) => verify(sourceOf(`${statement} ${following}`), { records: [
@@ -213,6 +285,7 @@ test('a shared two-language quantity stays fixed while the variant allocation re
   assert.equal(decision?.status, 'unclear');
   assert.equal(decision.evidence?.quote, posters);
   assert.deepEqual(decision.decision?.affects, ['posters']);
+  assert.equal(decision.statement, 'How the requested quantity is counted across the languages is unspecified.');
 
   assert.equal(analyze(posters, 'Make one in English and two in Marathi.').records.length, 1);
   assert.equal(analyze('Design three bilingual posters for our English and Marathi campaign.', '').records.length, 1);

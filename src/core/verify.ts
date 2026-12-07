@@ -1,5 +1,5 @@
-import { buildDecision, canonicalField, confirmationSettled, fieldFor, languageAllocationGap, launchMilestoneGap, missingLabel, missingMatters, referenceMaterialGap, reservationMethodGap, staffApprovalFeedback } from './decisions.ts';
-import { enclosingSpan, indexEvidence, narrowClause, normalize, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
+import { approvalTerms, buildDecision, canonicalField, confirmationSettled, fieldFor, languageAllocationGap, launchMilestoneGap, missingLabel, missingMatters, referenceMaterialGap, reservationMethodGap, staffApprovalFeedback, websiteScopeGaps } from './decisions.ts';
+import { enclosingSpan, indexEvidence, narrowClause, normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
 import { actorInClause, canonicalPhase, clauseParts, guardOf, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
 import type { CandidateBatch, CandidateRecord, CheckedRecord, Commitment, Evidence, RecordStatus, RecordType, Review, Source } from './model.ts';
 
@@ -113,11 +113,26 @@ function separableDecision(candidate: CandidateRecord, evidence: Evidence, focus
 }
 
 function approvalIsSettled(source: Source, guard: string): boolean {
+  const approval = approvalTerms(guard);
   return sentences(source.text).some(({ start, end }) => {
     const clause = source.text.slice(start, end);
-    return modality(clause) === null && overlap(clause, guard) >= 2 &&
+    if (modality(clause) !== null) return false;
+    const settled = /^(.{2,60}?)\s+(?:has |have )?(?:already )?(?:approved|rejected|declined)\s+([^.,;!?]{1,100})[.!]?$/iu.exec(clause);
+    if (approval && settled) return normalize(settled[1]) === normalize(approval.approver) &&
+      normalize(settled[2]) === normalize(approval.action);
+    return overlap(clause, guard) >= 2 &&
       /\b(?:has|have|already)\s+approved\b|\b(?:approval|permission|consent)\s+(?:is|was|has been)\s+(?:granted|received|given)\b|\b(?:has|have) signed off\b/iu.test(clause);
   });
+}
+
+const explicitFutureSupply = /\b(?:will|shall|must|should|is going to|are going to)\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*)\b|\b(?:we|i|you)'ll\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*)\b/u;
+const completedSupply = /\b(?:i|we|the client)\s+(?:(?:has|have|already)\s+)*(?:provided|supplied|sent|uploaded|shared|given)\b/u;
+
+function usesExistingInput(value: string): boolean {
+  const text = normalize(withoutQuotedContent(value));
+  return /^(?:please )?(?:use|reuse|keep|apply|incorporate)\b/u.test(text) &&
+    /\b(?:(?:our|the) (?:already )?(?:existing|current|supplied|provided)|client[- ](?:supplied|provided)|already (?:supplied|provided|sent)|(?:supplied|provided) by (?:us|the client))\b/u.test(text) &&
+    !explicitFutureSupply.test(text);
 }
 
 function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: string | null, sourceClause: string): RecordType {
@@ -125,11 +140,12 @@ function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: 
   if (commitment === 'context') return 'context';
   const guard = commitment === 'conditional' ? guardOf(sourceClause) : null;
   if (guard && modality(sourceClause.replace(guard, ' ')) === 'excluded') return 'exclusion';
-  if (actor === 'client' && /\b(?:provid\w*|suppl\w*|send|sent|writ\w*|upload|share|giv\w*)\b/iu.test(sourceClause) &&
+  if (actor === 'builder' && usesExistingInput(mainClause(sourceClause))) return 'constraint';
+  if (actor === 'client' && /\b(?:provid\w*|suppl\w*|send|sent|writ\w*|upload\w*|shar\w*|giv\w*)\b/iu.test(sourceClause) &&
     candidate.type !== 'date' && candidate.type !== 'constraint') return 'responsibility';
   if (commitment === 'required' && /\b(?:only\s+(?:the )?(?:staff|system|client|builder|customer|owner|admin)\s+(?:can|may|will|must)|(?:keep|leave)\b.{0,80}\b(?:unchanged|as is|as it is)|(?:each|every) \w+\s+has\s+\d+|the entire job|the whole job)\b/iu.test(sourceClause)) return 'constraint';
   if (actor === 'builder' && candidate.type === 'responsibility' &&
-    /\b(?:writ\w*|design|build|create|produce|install|publish|draw|compose|shoot|edit|supply)\b/iu.test(sourceClause)) return 'deliverable';
+    /\b(?:writ\w*|design|build|create|produce|install|publish|draw|compose|shoot|edit|supply|choose|pick|select)\b/iu.test(sourceClause)) return 'deliverable';
   if (candidate.type === 'exclusion') return commitment === 'undecided' ? 'feature' : 'constraint';
   return candidate.type;
 }
@@ -175,6 +191,7 @@ function statementFor(candidate: CandidateRecord, commitment: Commitment, focuse
   const explicitActor = actorInClause(mainClause(proposed)) ??
     (/^(?:the )?(?:client|we|i)\b/iu.test(proposed) ? 'client' : /^(?:the )?(?:builder|designer|developer|you)\b/iu.test(proposed) ? 'builder' : null);
   const compatibleActor = explicitActor === null || explicitActor === actor;
+  const keepsTiming = !completedSupply.test(normalize(withoutQuotedContent(mainClause(focused)))) || !explicitFutureSupply.test(normalized);
   const keepsGuard = guard === null || normalize(proposed).includes(normalize(guard));
   const sameForce = commitment === 'excluded' ? modality(proposed) === 'excluded' :
     commitment === 'conditional' ? modality(proposed) === 'conditional' : modality(proposed) !== 'excluded';
@@ -182,7 +199,7 @@ function statementFor(candidate: CandidateRecord, commitment: Commitment, focuse
   const keepsSpecificity = !semanticMarker.test(focused) ||
     (normalized === normalize(focused) || (!losesQuantity && [...sourceTerms].every((term) => statementTerms.has(term))));
   if (proposed && !addsContent && !losesQuantity && !addsNumbers && !addsForce && keepsPhase && compatibleActor &&
-    keepsGuard && sameForce && keepsSpecificity && preservesOrder) return { statement: proposed, recovered: false };
+    keepsGuard && sameForce && keepsSpecificity && preservesOrder && keepsTiming) return { statement: proposed, recovered: false };
 
   return { statement: focused, recovered: true };
 }
@@ -196,7 +213,7 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
 
   const { evidence, focused, wide } = locate(source, candidate, index);
   const { main, guard } = clauseParts(focused);
-  const actor = actorInClause(main);
+  const actor = usesExistingInput(main) ? 'builder' : completedSupply.test(normalize(withoutQuotedContent(main))) ? 'client' : actorInClause(main);
   const phase = inferredPhase(candidate, main, wide);
   const signal = modality(focused);
   const selectedPhrase = normalize(evidence.quote).replace(/[.!?,;]+$/u, '');
@@ -239,6 +256,39 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
   };
 }
 
+function approvalGaps(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>, index: ReturnType<typeof indexEvidence>): CandidateRecord[] {
+  const gaps = new Map<string, CandidateRecord>();
+  for (const task of records) {
+    const { evidence, guard } = task;
+    if (task.status !== 'confirmed' || !guard || !evidence || !['deliverable', 'feature'].includes(task.type)) continue;
+    const approval = approvalTerms(guard);
+    if (!approval || approvalIsSettled(source, guard)) continue;
+    const context = source.text.slice(evidence.clauseStart, evidence.clauseEnd);
+    if (quoteMatches(context, guard).length !== 1 || index.find(context).length !== 1) continue;
+    if (records.some((record) => record.status === 'unclear' && record.evidence &&
+      /\b(?:approval|permission|prerequisite)\b/u.test(canonicalField(record.field ?? '')) &&
+      record.evidence.start >= evidence.clauseStart && record.evidence.end <= evidence.clauseEnd &&
+      quoteMatches(guard, record.evidence.quote).length === 1)) continue;
+
+    const key = normalize(`${approval.approver}: ${approval.action}: ${task.phase ?? ''}`);
+    const duplicate = gaps.get(key);
+    if (duplicate) {
+      duplicate.affects.push(task.id);
+      continue;
+    }
+    let id = `prerequisite-approval-${gaps.size + 1}`;
+    while (usedIds.has(id)) id += '_';
+    const field = `prerequisite.approval ${approval.approver} ${approval.action}`;
+    gaps.set(key, {
+      id, type: 'workflow', statement: `Approval from ${approval.approver} is unconfirmed.`, quote: guard, context,
+      commitment: 'undecided', actor: null, quantity: null, phase: task.phase, guard: null, field,
+      reason: 'The requested work depends on an explicit approval that the request has not confirmed.',
+      question: `Has ${approval.approver} approved ${approval.action}?`, affects: [task.id], alternatives: [],
+    });
+  }
+  return [...gaps.values()];
+}
+
 function gap(candidate: CandidateRecord): CheckedRecord {
   const date = fieldFor(candidate).endsWith('date');
   const reason = date ? 'The timing affects the delivery plan.' : 'This affects the scope or materials needed for the requested work.';
@@ -248,41 +298,51 @@ function gap(candidate: CandidateRecord): CheckedRecord {
   };
 }
 
+function scopeProof(record: CheckedRecord) {
+  return JSON.stringify([
+    normalize(record.statement).replace(/[.!?]+$/u, ''), quotedWording(record.statement), record.commitment,
+    record.actor, record.phase, normalize(record.guard ?? ''),
+    record.evidence?.sourceId, record.evidence?.clauseStart, record.evidence?.clauseEnd,
+  ]);
+}
+
 function fingerprint(record: CheckedRecord) {
   const type = record.status === 'confirmed' && (record.type === 'feature' || record.type === 'deliverable') ? 'builder task' : record.type;
   return record.status === 'missing' || record.status === 'unclear' ?
     [record.status, canonicalField(record.field ?? record.statement), record.actor ?? '', record.phase ? canonicalPhase(record.phase) : ''].join(':') :
-    [record.status, type, normalize(record.statement).replace(/[.!?]+$/u, ''), record.commitment, record.actor ?? '',
-      record.phase ? canonicalPhase(record.phase) : '', normalize(record.guard ?? '')].join(':');
+    JSON.stringify([record.status, type, scopeProof(record), normalize(record.quantity ?? '')]);
 }
 
-function collapseRepeatedConstraints(records: CheckedRecord[], candidateIds: Map<string, string>): CheckedRecord[] {
-  // A task can already say its whole constraint verbatim. Keep independent constraints and proofs.
-  const taskByProof = new Map<string, string>();
-  const sameProof = (record: CheckedRecord) => JSON.stringify([
-    normalize(record.statement).replace(/[.!?]+$/u, ''), record.commitment, record.actor, record.phase, record.guard,
-    record.evidence?.sourceId, record.evidence?.clauseStart, record.evidence?.clauseEnd,
-  ]);
+function collapseRepeatedScope(records: CheckedRecord[], candidateIds: Map<string, string>): CheckedRecord[] {
+  const byProof = new Map<string, CheckedRecord[]>();
   for (const record of records) {
-    if (record.status === 'confirmed' && record.evidence && (record.type === 'deliverable' || record.type === 'feature')) {
-      taskByProof.set(sameProof(record), record.id);
-    }
+    if (record.status !== 'confirmed' || !record.evidence) continue;
+    const key = scopeProof(record);
+    const same = byProof.get(key) ?? [];
+    same.push(record);
+    byProof.set(key, same);
   }
 
+  // Retain the actionable record when it already states a secondary facet in full.
+  const priority = { deliverable: 0, feature: 0, responsibility: 1, exclusion: 1, constraint: 2, quality: 2,
+    workflow: 2, date: 3, context: 3 } satisfies Record<RecordType, number>;
   const removed = new Map<string, string>();
-  const retained = records.filter((record) => {
-    if (record.status !== 'confirmed' || record.type !== 'constraint' || !record.evidence) return true;
-    const task = taskByProof.get(sameProof(record));
-    if (!task) return true;
-    removed.set(record.id, task);
-    return false;
-  });
+  for (const matching of byProof.values()) {
+    if (matching.length < 2) continue;
+    matching.sort((left, right) => priority[left.type] - priority[right.type] || Number(Boolean(right.quantity)) - Number(Boolean(left.quantity)));
+    const kept: CheckedRecord[] = [];
+    for (const record of matching) {
+      const same = kept.find((existing) => !record.quantity || normalize(existing.quantity ?? '') === normalize(record.quantity));
+      if (same) removed.set(record.id, same.id);
+      else kept.push(record);
+    }
+  }
   if (removed.size === 0) return records;
   for (const [candidate, checked] of candidateIds) {
-    const task = removed.get(checked);
-    if (task) candidateIds.set(candidate, task);
+    const canonical = removed.get(checked);
+    if (canonical) candidateIds.set(candidate, canonical);
   }
-  return retained;
+  return records.filter((record) => !removed.has(record.id));
 }
 
 export function verify(source: Source, candidates: CandidateBatch): Review {
@@ -315,6 +375,18 @@ export function verify(source: Source, candidates: CandidateBatch): Review {
   for (const candidate of candidates.records) {
     if (candidate.commitment === 'missing' && missingMatters(candidate, source.text, records)) add(gap(candidate));
   }
+  for (const candidate of websiteScopeGaps(source, records, duplicateIds)) {
+    candidateById.set(candidate.id, candidate);
+    duplicateIds.add(candidate.id);
+    add(gap(candidate));
+  }
+  for (const candidate of approvalGaps(source, records, duplicateIds, index)) {
+    const checked = verifyIndexedRecord(source, candidate, index);
+    if (!checked) continue;
+    candidateById.set(candidate.id, candidate);
+    duplicateIds.add(candidate.id);
+    add({ ...checked, statement: candidate.statement });
+  }
   const inferredDecision = staffApprovalFeedback(source, records, duplicateIds) ?? reservationMethodGap(source, records, duplicateIds);
   if (inferredDecision) {
     const checked = verifyIndexedRecord(source, inferredDecision, index);
@@ -330,7 +402,7 @@ export function verify(source: Source, candidates: CandidateBatch): Review {
     if (checked) {
       candidateById.set(languageAllocation.id, languageAllocation);
       duplicateIds.add(languageAllocation.id);
-      add(checked);
+      add({ ...checked, statement: languageAllocation.statement });
     }
   }
   const referenceMaterial = referenceMaterialGap(source, records, duplicateIds);
@@ -346,7 +418,7 @@ export function verify(source: Source, candidates: CandidateBatch): Review {
   }
   if (records.length === 0) throw new VerificationError('no-checkable-records');
 
-  const retained = collapseRepeatedConstraints(records, candidateIds);
+  const retained = collapseRepeatedScope(records, candidateIds);
   return {
     source,
     records: retained.map((record) => {
