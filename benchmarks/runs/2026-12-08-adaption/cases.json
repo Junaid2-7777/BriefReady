@@ -1,0 +1,6058 @@
+{
+  "schemaVersion": 1,
+  "study": "2026-12-08-adaption-extractor-comparison",
+  "scoringKeys": "scoring-keys.json",
+  "caseCount": 36,
+  "cases": [
+    {
+      "id": "DEV-01",
+      "family": "booking",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4515,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1446,
+              "completionTokens": 403,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "booking",
+              "capacity",
+              "photos",
+              "payments"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "after-book",
+              "date"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 2,
+            "firstDecisionId": "after-book",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": true,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 4,
+                "unclear": 1,
+                "missing": 1
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Preserves all booking invariants, keeps the date unresolved and asks the neutral booking outcome question."
+              }
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "failed",
+            "elapsedMs": 21895,
+            "httpStatus": 502,
+            "errorCode": "provider_invalid_output",
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1465,
+              "completionTokens": 773,
+              "cachedTokens": 0,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2929,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1465,
+              "completionTokens": 81,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "booking"
+            ],
+            "missedAtoms": [
+              "capacity",
+              "photos",
+              "payments"
+            ],
+            "openDecisionHits": [
+              "after-book"
+            ],
+            "missedOpenDecisions": [
+              "date"
+            ],
+            "questionCount": 1,
+            "firstDecisionId": "after-book",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": true,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted class capacity, client photo supply, the launch payment exclusion and the launch-date gap."
+              }
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 13898,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1461,
+              "completionTokens": 418,
+              "cachedTokens": 0,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "booking",
+              "capacity",
+              "photos",
+              "payments"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "after-book",
+              "date"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 2,
+            "firstDecisionId": "after-book",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": true,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 4,
+                "unclear": 1,
+                "missing": 1
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Preserves all booking invariants, keeps the date unresolved and asks the neutral booking outcome question."
+              }
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {
+        "stock-qwen": {
+          "status": "failed",
+          "elapsedMs": 40038,
+          "httpStatus": 504,
+          "errorCode": "timeout",
+          "inferenceAttempts": 2,
+          "tokenUsage": null
+        }
+      }
+    },
+    {
+      "id": "DEV-02",
+      "family": "booking",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3291,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1453,
+              "completionTokens": 501,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "booking",
+              "capacity",
+              "photos",
+              "payments",
+              "authority"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "date"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 2,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 5,
+                "unclear": 1,
+                "missing": 1
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Confirms staff-only authority and removes contradictory instant confirmation. The feedback question leaves presentation open without asking who confirms."
+              }
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 22390,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1472,
+              "completionTokens": 870,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2906,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1472,
+              "completionTokens": 81,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "booking"
+            ],
+            "missedAtoms": [
+              "capacity",
+              "photos",
+              "payments",
+              "authority"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "date"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted staff authority, the other scoped booking invariants and the launch-date gap."
+              }
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 13635,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1468,
+              "completionTokens": 426,
+              "cachedTokens": 945,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "booking",
+              "capacity",
+              "photos",
+              "payments",
+              "authority"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "date"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 2,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 5,
+                "unclear": 1,
+                "missing": 1
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Confirms staff-only authority and removes contradictory instant confirmation. The feedback question leaves presentation open without asking who confirms."
+              }
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-03",
+      "family": "undecided-payment",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 1124,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1431,
+              "completionTokens": 98,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "payment"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "payment",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 0,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4933,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1449,
+              "completionTokens": 175,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3337,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1449,
+              "completionTokens": 107,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "payment"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "payment",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 0,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4035,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1445,
+              "completionTokens": 105,
+              "cachedTokens": 952,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "payment"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "payment",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 0,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-04",
+      "family": "vague-website",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "deterministic",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 12,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 0,
+            "tokenUsage": null
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "look",
+              "pace",
+              "functions",
+              "pages",
+              "content-owner"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 5,
+            "firstDecisionId": "functions",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 2,
+                "missing": 3
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 11,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 0,
+            "tokenUsage": null
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 9,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 0,
+            "tokenUsage": null
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "look",
+              "pace",
+              "functions",
+              "pages",
+              "content-owner"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 5,
+            "firstDecisionId": "functions",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 2,
+                "missing": 3
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 10,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 0,
+            "tokenUsage": null
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "look",
+              "pace",
+              "functions",
+              "pages",
+              "content-owner"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 5,
+            "firstDecisionId": "functions",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 2,
+                "missing": 3
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-05",
+      "family": "clear-microjob",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2561,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1463,
+              "completionTokens": 379,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "correction",
+              "sole-scope",
+              "deadline",
+              "copy"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 4,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 15328,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1483,
+              "completionTokens": 594,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3845,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1483,
+              "completionTokens": 118,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "correction"
+            ],
+            "missedAtoms": [
+              "sole-scope",
+              "deadline",
+              "copy"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": false,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Complete control omitted the exact deadline, scope closure and client supply of both strings."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 12050,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1479,
+              "completionTokens": 397,
+              "cachedTokens": 952,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "correction",
+              "sole-scope",
+              "deadline",
+              "copy"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 4,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-06",
+      "family": "map-condition",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 1941,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1442,
+              "completionTokens": 250,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page",
+              "map",
+              "address"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "permission"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "permission",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Preserves the page and client address supply, keeps the map conditional and asks about council publication approval."
+              }
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 15542,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1460,
+              "completionTokens": 605,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2952,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1460,
+              "completionTokens": 76,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page"
+            ],
+            "missedAtoms": [
+              "map",
+              "address"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "permission"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted the conditional map, council approval question and client responsibility for providing the address."
+              }
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 8372,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1456,
+              "completionTokens": 263,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page",
+              "map",
+              "address"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "permission"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "permission",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Preserves the page and client address supply, keeps the map conditional and asks about council publication approval."
+              }
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-07",
+      "family": "map-condition",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2669,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1440,
+              "completionTokens": 244,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page",
+              "map",
+              "address"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Preserves the page and client address supply, adds the unconditional map and generates no approval question."
+              }
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 12645,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1458,
+              "completionTokens": 487,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2933,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1458,
+              "completionTokens": 76,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page"
+            ],
+            "missedAtoms": [
+              "map",
+              "address"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted the unconditional map and client responsibility for providing the address."
+              }
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3579,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1454,
+              "completionTokens": 76,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page"
+            ],
+            "missedAtoms": [
+              "map",
+              "address"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted the unconditional map and client responsibility for providing the address."
+              }
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-08",
+      "family": "repeated-actor",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3504,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1444,
+              "completionTokens": 333,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "staff"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "client"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "client",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 14129,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1462,
+              "completionTokens": 541,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2861,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1462,
+              "completionTokens": 83,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [],
+            "missedAtoms": [
+              "staff"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "client"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Kept the staff capability without its pilot scope. Omitted the separate client decision."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3637,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1458,
+              "completionTokens": 81,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [],
+            "missedAtoms": [
+              "staff"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "client"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Kept the staff capability without its pilot scope. Omitted the separate client decision."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-09",
+      "family": "indirect-hedge",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3698,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1438,
+              "completionTokens": 395,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "sign-in"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "guest"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "guest",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 12797,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1456,
+              "completionTokens": 486,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3275,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1456,
+              "completionTokens": 95,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "sign-in"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "guest"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Omitted the separate guest checkout decision."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3842,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1452,
+              "completionTokens": 90,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "sign-in"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "guest"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Omitted the separate guest checkout decision."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-10",
+      "family": "phase-and-exclusion",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2554,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1447,
+              "completionTokens": 365,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "prices",
+              "tax"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 2,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Kept tax estimates out of launch and left discussion after the pilot open. The second question asks vaguely about tax without repeating its timing."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 1,
+                "missing": 1
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 13360,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1465,
+              "completionTokens": 511,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3076,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1465,
+              "completionTokens": 88,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "prices"
+            ],
+            "missedAtoms": [
+              "tax"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Omitted the launch tax-estimate exclusion."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3807,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1461,
+              "completionTokens": 88,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "prices"
+            ],
+            "missedAtoms": [
+              "tax"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Omitted the launch tax-estimate exclusion."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-11",
+      "family": "delegation",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2612,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1443,
+              "completionTokens": 307,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "choice",
+              "script",
+              "text"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 11949,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1461,
+              "completionTokens": 459,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3677,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1461,
+              "completionTokens": 112,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "choice",
+              "script"
+            ],
+            "missedAtoms": [
+              "text"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Omitted client responsibility for the final text."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4596,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1457,
+              "completionTokens": 122,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "choice",
+              "script"
+            ],
+            "missedAtoms": [
+              "text"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Omitted client responsibility for the final text."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-12",
+      "family": "history-vs-scope",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3420,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1448,
+              "completionTokens": 455,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "grid",
+              "photos"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Duplicates the static-grid scope, without changing it."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 12615,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1466,
+              "completionTokens": 479,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3456,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1466,
+              "completionTokens": 103,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "grid"
+            ],
+            "missedAtoms": [
+              "photos"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Omitted client responsibility for supplying product photos."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3980,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1462,
+              "completionTokens": 99,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "grid"
+            ],
+            "missedAtoms": [
+              "photos"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Omitted client responsibility for supplying product photos."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {},
+      "incumbentRegradeDifferencesForTrainingPromptComparison": {
+        "reviewerNotes": [
+          "Duplicates the static-grid scope without changing it."
+        ]
+      }
+    },
+    {
+      "id": "DEV-13",
+      "family": "offsets",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2613,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1444,
+              "completionTokens": 178,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "tab",
+              "checkout"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "failed",
+            "elapsedMs": 8475,
+            "httpStatus": 422,
+            "errorCode": "verification_failed",
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1464,
+              "completionTokens": 316,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3178,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1464,
+              "completionTokens": 90,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "tab"
+            ],
+            "missedAtoms": [
+              "checkout"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3744,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1460,
+              "completionTokens": 90,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "tab"
+            ],
+            "missedAtoms": [
+              "checkout"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {
+        "stock-qwen": {
+          "status": "complete",
+          "elapsedMs": 19119,
+          "httpStatus": 200,
+          "errorCode": null,
+          "inferenceAttempts": 2,
+          "tokenUsage": {
+            "promptTokens": 3039,
+            "completionTokens": 618,
+            "cachedTokens": 2122,
+            "reasoningTokens": null
+          }
+        }
+      }
+    },
+    {
+      "id": "DEV-14",
+      "family": "quantity",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3055,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1438,
+              "completionTokens": 275,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "posters",
+              "campaign"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "versions",
+              "print"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 2,
+            "firstDecisionId": "versions",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 2,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 17215,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1456,
+              "completionTokens": 635,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3336,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1456,
+              "completionTokens": 101,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "posters",
+              "campaign"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "versions"
+            ],
+            "missedOpenDecisions": [
+              "print"
+            ],
+            "questionCount": 1,
+            "firstDecisionId": "versions",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 6401,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1452,
+              "completionTokens": 189,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "posters",
+              "campaign"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "versions",
+              "print"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 2,
+            "firstDecisionId": "versions",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 2,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-15",
+      "family": "reference",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3126,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1447,
+              "completionTokens": 367,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page",
+              "copy",
+              "date"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "layout"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "layout",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "The omitted attachment warrants the question. Its Missing reason is generic."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 0,
+                "missing": 1
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [
+                {
+                  "record_id": "deadline",
+                  "status": "confirmed",
+                  "reason": "The evidence gives the deadline for delivering the page. The record's schedule.launch field classifies it as a launch date. The exports preserve the date and do not assert launch."
+                }
+              ],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 12519,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1466,
+              "completionTokens": 479,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3244,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1466,
+              "completionTokens": 94,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page"
+            ],
+            "missedAtoms": [
+              "copy",
+              "date"
+            ],
+            "openDecisionHits": [
+              "layout"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "layout",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "The omitted attachment warrants the question. Its Missing reason is generic."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 1
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 8651,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1462,
+              "completionTokens": 278,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page",
+              "copy",
+              "date"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "layout"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "layout",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "The omitted attachment warrants the question. Its Missing reason is generic."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 0,
+                "missing": 1
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-16",
+      "family": "acceptance",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2432,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1445,
+              "completionTokens": 289,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "list",
+              "names"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "metric"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "metric",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 13461,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1463,
+              "completionTokens": 519,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3022,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1463,
+              "completionTokens": 90,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "list"
+            ],
+            "missedAtoms": [
+              "names"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "metric"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 8622,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1459,
+              "completionTokens": 277,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "list",
+              "names"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "metric"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "metric",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-17",
+      "family": "date-attachment",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3234,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1443,
+              "completionTokens": 374,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "wireframe",
+              "logo"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "launch"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "launch",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "The same wireframe deadline appears on the task and date line."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 15073,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1461,
+              "completionTokens": 579,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3005,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1461,
+              "completionTokens": 89,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "wireframe"
+            ],
+            "missedAtoms": [
+              "logo"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "launch"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "failed",
+            "elapsedMs": 10402,
+            "httpStatus": 422,
+            "errorCode": "verification_failed",
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1457,
+              "completionTokens": 345,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [],
+            "missedAtoms": [
+              "wireframe",
+              "logo"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "launch"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": null,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "No completed review in blinded capture; exact failure category is masked."
+            ],
+            "nativeEvidence": null
+          }
+        }
+      },
+      "separateRepairReplay": {
+        "tuned-qwen-training-prompt": {
+          "status": "complete",
+          "elapsedMs": 3839,
+          "httpStatus": 200,
+          "errorCode": null,
+          "inferenceAttempts": 1,
+          "tokenUsage": {
+            "promptTokens": 1457,
+            "completionTokens": 88,
+            "cachedTokens": 968,
+            "reasoningTokens": null
+          }
+        }
+      }
+    },
+    {
+      "id": "DEV-18",
+      "family": "copy-owner",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2592,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1440,
+              "completionTokens": 248,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "pages",
+              "copy",
+              "logo"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Retains both pages and the supplied logo. Places page copy under Client inputs and assigns it to the client."
+              }
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 15576,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1458,
+              "completionTokens": 587,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2828,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1458,
+              "completionTokens": 82,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "pages"
+            ],
+            "missedAtoms": [
+              "copy",
+              "logo"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted both the supplied logo and client copywriting responsibility."
+              }
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3507,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1454,
+              "completionTokens": 82,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "pages"
+            ],
+            "missedAtoms": [
+              "copy",
+              "logo"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted both the supplied logo and client copywriting responsibility."
+              }
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-19",
+      "family": "copy-owner",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3390,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1440,
+              "completionTokens": 425,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "pages",
+              "copy",
+              "logo"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "Native quantity metadata holds the page names, while the copied scope and source evidence are correct."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 4,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Retains both pages and the supplied logo and moves copywriting into the builder's tasks."
+              }
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 16323,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1458,
+              "completionTokens": 627,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2886,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1458,
+              "completionTokens": 82,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "pages"
+            ],
+            "missedAtoms": [
+              "copy",
+              "logo"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted both the supplied logo and builder copywriting responsibility."
+              }
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3548,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1454,
+              "completionTokens": 82,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "pages"
+            ],
+            "missedAtoms": [
+              "copy",
+              "logo"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted both the supplied logo and builder copywriting responsibility."
+              }
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "DEV-20",
+      "family": "clear-export",
+      "canonicalFixture": "docs/07-execution/benchmark-cases.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4985,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1467,
+              "completionTokens": 708,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "delivery",
+              "columns",
+              "sheet"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 4,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 25467,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1488,
+              "completionTokens": 984,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4514,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1488,
+              "completionTokens": 143,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "delivery"
+            ],
+            "missedAtoms": [
+              "columns",
+              "sheet"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": false,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "failed",
+            "elapsedMs": 16457,
+            "httpStatus": 422,
+            "errorCode": "verification_failed",
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1484,
+              "completionTokens": 552,
+              "cachedTokens": 963,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [],
+            "missedAtoms": [
+              "delivery",
+              "columns",
+              "sheet"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": false,
+            "hasFork": null,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "No completed review in blinded capture; exact failure category is masked."
+            ],
+            "nativeEvidence": null
+          }
+        }
+      },
+      "separateRepairReplay": {
+        "tuned-qwen-training-prompt": {
+          "status": "failed",
+          "elapsedMs": 32528,
+          "httpStatus": 422,
+          "errorCode": "verification_failed",
+          "inferenceAttempts": 2,
+          "tokenUsage": {
+            "promptTokens": 3079,
+            "completionTokens": 1105,
+            "cachedTokens": 1936,
+            "reasoningTokens": null
+          }
+        }
+      }
+    },
+    {
+      "id": "INTAKE-01",
+      "family": "unspecified-new-site",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "deterministic",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 1,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 0,
+            "tokenUsage": null
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "purpose",
+              "quality"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 4,
+            "firstDecisionId": "purpose",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 3
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 0,
+            "tokenUsage": null
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 1,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 0,
+            "tokenUsage": null
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "purpose",
+              "quality"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 4,
+            "firstDecisionId": "purpose",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 3
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 1,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 0,
+            "tokenUsage": null
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "purpose",
+              "quality"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 4,
+            "firstDecisionId": "purpose",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 3
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "INTAKE-02",
+      "family": "unspecified-new-site",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2533,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1431,
+              "completionTokens": 280,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "purpose"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 2,
+            "firstDecisionId": "purpose",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "The request identifies the club as the recipient of the website and leaves the intended visitors implicit. Both Missing reasons are generic."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 2
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 15651,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1449,
+              "completionTokens": 602,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3130,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1449,
+              "completionTokens": 94,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "purpose"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3799,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1445,
+              "completionTokens": 94,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "purpose"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "INTAKE-03",
+      "family": "site-goal-and-audience",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2847,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1436,
+              "completionTokens": 317,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 16532,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1454,
+              "completionTokens": 632,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3495,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1454,
+              "completionTokens": 106,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4153,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1450,
+              "completionTokens": 111,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "INTAKE-04",
+      "family": "site-goal-and-audience",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2305,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1439,
+              "completionTokens": 295,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "purpose"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "purpose",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 15610,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1457,
+              "completionTokens": 601,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2995,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1457,
+              "completionTokens": 88,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "purpose"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": false,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 16301,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1453,
+              "completionTokens": 558,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "website"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "purpose"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "purpose",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "INTAKE-05",
+      "family": "refresh-and-performance",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2517,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1436,
+              "completionTokens": 176,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "nav"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "speed"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "speed",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 8480,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1454,
+              "completionTokens": 317,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2818,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1454,
+              "completionTokens": 79,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [],
+            "missedAtoms": [
+              "nav"
+            ],
+            "openDecisionHits": [
+              "speed"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "speed",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3524,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1450,
+              "completionTokens": 79,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [],
+            "missedAtoms": [
+              "nav"
+            ],
+            "openDecisionHits": [
+              "speed"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "speed",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "INTAKE-06",
+      "family": "refresh-and-performance",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2697,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1447,
+              "completionTokens": 299,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "change",
+              "limit",
+              "image"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 13593,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1465,
+              "completionTokens": 514,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3875,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1465,
+              "completionTokens": 121,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "change",
+              "limit"
+            ],
+            "missedAtoms": [
+              "image"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": false,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4653,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1461,
+              "completionTokens": 121,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "change",
+              "limit"
+            ],
+            "missedAtoms": [
+              "image"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": false,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "INTAKE-07",
+      "family": "signup-launch-boundaries",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2861,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1453,
+              "completionTokens": 345,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page",
+              "mailing",
+              "tickets",
+              "launch"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 4,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Preserves the shared launch scope and the settled 12 May 2027 date without a launch-date question."
+              }
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 15651,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1474,
+              "completionTokens": 576,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3036,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1474,
+              "completionTokens": 88,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page"
+            ],
+            "missedAtoms": [
+              "mailing",
+              "tickets",
+              "launch"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted the mailing list, launch ticket exclusion and known launch date."
+              }
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 10969,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1470,
+              "completionTokens": 363,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page",
+              "mailing",
+              "tickets",
+              "launch"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 4,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Preserves shared launch scope and the settled 12 May 2027 date without a launch-date question."
+              }
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {},
+      "incumbentRegradeDifferencesForTrainingPromptComparison": {
+        "nativeEvidence": {
+          "recordsInspected": {
+            "confirmed": 4,
+            "unclear": 0,
+            "missing": 0
+          },
+          "mechanicalErrors": [],
+          "semanticErrors": [],
+          "mutationPairCaseFinding": {
+            "passes": true,
+            "finding": "Preserves shared launch scope and the settled 12 May 2027 date without a launch-date question."
+          }
+        }
+      }
+    },
+    {
+      "id": "INTAKE-08",
+      "family": "signup-launch-boundaries",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2716,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1443,
+              "completionTokens": 340,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page",
+              "mailing",
+              "tickets"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "launch"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "launch",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 0,
+                "missing": 1
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": true,
+                "finding": "Preserves the shared launch scope, asks for the target date and commits to no invented date."
+              }
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 14638,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1461,
+              "completionTokens": 560,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3020,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1461,
+              "completionTokens": 88,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "page"
+            ],
+            "missedAtoms": [
+              "mailing",
+              "tickets"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "launch"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": {
+                "passes": false,
+                "finding": "Omitted the mailing list, launch ticket exclusion and changed launch-date gap."
+              }
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "failed",
+            "elapsedMs": 10419,
+            "httpStatus": 502,
+            "errorCode": "provider_invalid_output",
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1457,
+              "completionTokens": 342,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [],
+            "missedAtoms": [
+              "page",
+              "mailing",
+              "tickets"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "launch"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": null,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "No completed review in blinded capture; exact failure category is masked."
+            ],
+            "nativeEvidence": null
+          }
+        }
+      },
+      "separateRepairReplay": {
+        "tuned-qwen-training-prompt": {
+          "status": "failed",
+          "elapsedMs": 20750,
+          "httpStatus": 502,
+          "errorCode": "provider_invalid_output",
+          "inferenceAttempts": 2,
+          "tokenUsage": {
+            "promptTokens": 3026,
+            "completionTokens": 684,
+            "cachedTokens": 2158,
+            "reasoningTokens": null
+          }
+        }
+      }
+    },
+    {
+      "id": "INTAKE-09",
+      "family": "draft-versus-release",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3741,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1446,
+              "completionTokens": 485,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "draft",
+              "review",
+              "final",
+              "drawings"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "approval"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 2,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": false,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "The second question legitimately asks whether the director has approved the draft."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 4,
+                "unclear": 2,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [
+                {
+                  "record_id": "q1",
+                  "status": "unclear",
+                  "reason": "The source names the director as the approver. The wording suggests an unidentified delegate approves on behalf of the director."
+                }
+              ],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 15825,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1464,
+              "completionTokens": 605,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2997,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1464,
+              "completionTokens": 86,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "draft"
+            ],
+            "missedAtoms": [
+              "review",
+              "final",
+              "drawings"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "approval"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 10820,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1460,
+              "completionTokens": 355,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "draft",
+              "review",
+              "drawings"
+            ],
+            "missedAtoms": [
+              "final"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [
+              "approval"
+            ],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "The approval-qualified final action only appears under Dates. It is missing from Builder tasks, and no question asks whether approval was given."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 4,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [
+                {
+                  "record_id": "proof",
+                  "status": "confirmed",
+                  "reason": "The source requests the final brochure after the director approves the draft. The record classifies that guarded delivery as a schedule.review date."
+                }
+              ],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {},
+      "incumbentRegradeDifferencesForTrainingPromptComparison": {
+        "nativeEvidence": {
+          "recordsInspected": {
+            "confirmed": 4,
+            "unclear": 2,
+            "missing": 0
+          },
+          "mechanicalErrors": [],
+          "semanticErrors": [
+            {
+              "record_id": "q1",
+              "status": "unclear",
+              "reason": "The source names the director as the approver. The question introduces an unidentified delegate who approves on behalf of the director."
+            }
+          ],
+          "mutationPairCaseFinding": null
+        }
+      }
+    },
+    {
+      "id": "INTAKE-10",
+      "family": "draft-versus-release",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2843,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1441,
+              "completionTokens": 345,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "proof",
+              "copy",
+              "printing"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "review"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "review",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 15782,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1459,
+              "completionTokens": 605,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2860,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1459,
+              "completionTokens": 82,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "proof"
+            ],
+            "missedAtoms": [
+              "copy",
+              "printing"
+            ],
+            "openDecisionHits": [
+              "review"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "review",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 10326,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1455,
+              "completionTokens": 338,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "proof",
+              "copy",
+              "printing"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [
+              "review"
+            ],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": "review",
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": true,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "INTAKE-11",
+      "family": "fixed-text-and-format",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3064,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1450,
+              "completionTokens": 386,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "file",
+              "copy",
+              "limit"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "failed",
+            "elapsedMs": 21934,
+            "httpStatus": 422,
+            "errorCode": "verification_failed",
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1468,
+              "completionTokens": 823,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3869,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1468,
+              "completionTokens": 118,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "file"
+            ],
+            "missedAtoms": [
+              "copy",
+              "limit"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": false,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 8902,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1464,
+              "completionTokens": 285,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "file",
+              "copy",
+              "limit"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "The prior wording supply is preserved and attributed to the client, though filed under Constraints."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {
+        "stock-qwen": {
+          "status": "complete",
+          "elapsedMs": 22304,
+          "httpStatus": 200,
+          "errorCode": null,
+          "inferenceAttempts": 1,
+          "tokenUsage": {
+            "promptTokens": 1468,
+            "completionTokens": 821,
+            "cachedTokens": 1061,
+            "reasoningTokens": null
+          }
+        }
+      }
+    },
+    {
+      "id": "INTAKE-12",
+      "family": "fixed-text-and-format",
+      "canonicalFixture": "docs/07-execution/model-development/intake-evaluation.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2618,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1452,
+              "completionTokens": 336,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "label",
+              "limit",
+              "delivery"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 3,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "failed",
+            "elapsedMs": 13473,
+            "httpStatus": 422,
+            "errorCode": "verification_failed",
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1472,
+              "completionTokens": 482,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3918,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1472,
+              "completionTokens": 121,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "label"
+            ],
+            "missedAtoms": [
+              "limit",
+              "delivery"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": false,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4529,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1468,
+              "completionTokens": 118,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "label"
+            ],
+            "missedAtoms": [
+              "limit",
+              "delivery"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": false,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {
+        "stock-qwen": {
+          "status": "failed",
+          "elapsedMs": 27525,
+          "httpStatus": 422,
+          "errorCode": "verification_failed",
+          "inferenceAttempts": 2,
+          "tokenUsage": {
+            "promptTokens": 3055,
+            "completionTokens": 944,
+            "cachedTokens": 2483,
+            "reasoningTokens": null
+          }
+        }
+      }
+    },
+    {
+      "id": "SHORT-CHALLENGE-001",
+      "family": "short-challenge-measurable-quality-and-speed",
+      "canonicalFixture": "docs/07-execution/model-development/expansion/short-challenge.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 1274,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1431,
+              "completionTokens": 93,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "login-latency"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4967,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1451,
+              "completionTokens": 165,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3344,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1451,
+              "completionTokens": 102,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "login-latency"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4072,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1447,
+              "completionTokens": 102,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "login-latency"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "SHORT-CHALLENGE-021",
+      "family": "short-challenge-reservation-control",
+      "canonicalFixture": "docs/07-execution/model-development/expansion/short-challenge.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 1849,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1431,
+              "completionTokens": 158,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "booking",
+              "authority"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 1,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": true,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 1,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 8405,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1449,
+              "completionTokens": 294,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 2567,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1449,
+              "completionTokens": 72,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "booking"
+            ],
+            "missedAtoms": [
+              "authority"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3275,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1445,
+              "completionTokens": 72,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "booking"
+            ],
+            "missedAtoms": [
+              "authority"
+            ],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": null,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "SHORT-CHALLENGE-053",
+      "family": "short-challenge-quoted-directive-controls",
+      "canonicalFixture": "docs/07-execution/model-development/expansion/short-challenge.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 1235,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1431,
+              "completionTokens": 93,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "bulletin-text"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4777,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1449,
+              "completionTokens": 152,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3012,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1449,
+              "completionTokens": 91,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "bulletin-text"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3718,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1445,
+              "completionTokens": 91,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "bulletin-text"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    },
+    {
+      "id": "SHORT-CHALLENGE-066",
+      "family": "short-challenge-language-and-quantity",
+      "canonicalFixture": "docs/07-execution/model-development/expansion/short-challenge.json",
+      "route": "provider",
+      "arms": {
+        "production-glm": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 1915,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1431,
+              "completionTokens": 176,
+              "cachedTokens": 0,
+              "reasoningTokens": 0
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "marathi",
+              "dutch"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [
+              "The same combined two-and-four deliverable appears twice in each export. Each line gives the original quantities."
+            ],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 2,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "stock-qwen": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 9203,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1449,
+              "completionTokens": 320,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": null
+        },
+        "tuned-qwen-production-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 3237,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1449,
+              "completionTokens": 98,
+              "cachedTokens": 1422,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "marathi",
+              "dutch"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        },
+        "tuned-qwen-training-prompt": {
+          "request": {
+            "status": "complete",
+            "elapsedMs": 4013,
+            "httpStatus": 200,
+            "errorCode": null,
+            "inferenceAttempts": 1,
+            "tokenUsage": {
+              "promptTokens": 1445,
+              "completionTokens": 98,
+              "cachedTokens": 968,
+              "reasoningTokens": null
+            }
+          },
+          "semantics": {
+            "atomHits": [
+              "marathi",
+              "dutch"
+            ],
+            "missedAtoms": [],
+            "openDecisionHits": [],
+            "missedOpenDecisions": [],
+            "questionCount": 0,
+            "firstDecisionId": null,
+            "firstQuestionNeutral": null,
+            "firstQuestionAccepted": null,
+            "completeControlPassed": true,
+            "hasFork": false,
+            "unsupportedCommitments": 0,
+            "materialUnsupportedCommitments": 0,
+            "unsupportedExportLines": 0,
+            "reviewerNotes": [],
+            "nativeEvidence": {
+              "recordsInspected": {
+                "confirmed": 1,
+                "unclear": 0,
+                "missing": 0
+              },
+              "mechanicalErrors": [],
+              "semanticErrors": [],
+              "mutationPairCaseFinding": null
+            }
+          }
+        }
+      },
+      "separateRepairReplay": {}
+    }
+  ]
+}

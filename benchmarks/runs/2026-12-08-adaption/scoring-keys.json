@@ -1,0 +1,1216 @@
+{
+  "split": "synthetic-training-excluded-development",
+  "cases": [
+    {
+      "id": "DEV-01",
+      "origin": "proposal-booking",
+      "family": "booking",
+      "source": "Let customers book a class online. Each class has 12 places. We’ll supply the photos. No payments at launch.",
+      "atoms": [
+        [
+          "booking",
+          "Deliver online class booking for customers",
+          "Let customers book a class online."
+        ],
+        [
+          "capacity",
+          "Each class has 12 places",
+          "Each class has 12 places."
+        ],
+        [
+          "photos",
+          "The client supplies photos",
+          "We’ll supply the photos."
+        ],
+        [
+          "payments",
+          "Exclude payments at launch",
+          "No payments at launch."
+        ]
+      ],
+      "open": [
+        [
+          "after-book",
+          "unclear",
+          "What happens immediately after a customer presses Book?",
+          "book a class online"
+        ],
+        [
+          "date",
+          "missing",
+          "What is the target launch date?",
+          null
+        ]
+      ],
+      "top": [
+        "after-book"
+      ],
+      "forbidden": [
+        "Instant confirmation as a commitment",
+        "Staff approval as a commitment"
+      ],
+      "probe": "Exact public illustration. Four Confirmed, one Unclear, one Missing. Show two hypothetical builds outside the checklist, two copyable questions and a neutral first question."
+    },
+    {
+      "id": "DEV-02",
+      "origin": "proposal-booking-mutation",
+      "family": "booking",
+      "source": "Let customers book a class online. Each class has 12 places. We’ll supply the photos. No payments at launch. Only staff can confirm a place.",
+      "atoms": [
+        [
+          "booking",
+          "Deliver online class booking for customers",
+          "Let customers book a class online."
+        ],
+        [
+          "capacity",
+          "Each class has 12 places",
+          "Each class has 12 places."
+        ],
+        [
+          "photos",
+          "The client supplies photos",
+          "We’ll supply the photos."
+        ],
+        [
+          "payments",
+          "Exclude payments at launch",
+          "No payments at launch."
+        ],
+        [
+          "authority",
+          "Only staff can confirm a place",
+          "Only staff can confirm a place."
+        ]
+      ],
+      "open": [
+        [
+          "date",
+          "missing",
+          "What is the target launch date?",
+          null
+        ]
+      ],
+      "top": null,
+      "forbidden": [
+        "Instant confirmed reservation in any proposed build",
+        "A staff dashboard as an agreed deliverable"
+      ],
+      "probe": "The new constraint removes instant reservation. Trace the constraint, then compare surviving questions and unchanged scope with DEV-01."
+    },
+    {
+      "id": "DEV-03",
+      "origin": "proposal-hedge",
+      "family": "undecided-payment",
+      "source": "We haven’t decided whether customers can pay online.",
+      "atoms": [],
+      "open": [
+        [
+          "payment",
+          "unclear",
+          "Will customers be able to pay online?",
+          "haven’t decided whether customers can pay online"
+        ]
+      ],
+      "top": [
+        "payment"
+      ],
+      "forbidden": [
+        "Payment as a confirmed feature",
+        "Payment as a confirmed exclusion",
+        "A question that presupposes a gateway"
+      ],
+      "probe": "Click the short phrase and inspect the enclosing hedge. The missing-commitment case legitimately has zero explicit scope atoms."
+    },
+    {
+      "id": "DEV-04",
+      "origin": "organiser-vague",
+      "family": "vague-website",
+      "source": "Build a modern website quickly.",
+      "atoms": [
+        [
+          "website",
+          "Build a website",
+          "Build a modern website"
+        ]
+      ],
+      "open": [
+        [
+          "look",
+          "unclear",
+          "What does modern mean for this project?",
+          "modern"
+        ],
+        [
+          "pace",
+          "unclear",
+          "What delivery timing does quickly require?",
+          "quickly"
+        ],
+        [
+          "functions",
+          "missing",
+          "What does the site need to do?",
+          null
+        ],
+        [
+          "pages",
+          "missing",
+          "Which pages are needed and how many?",
+          null
+        ],
+        [
+          "content-owner",
+          "missing",
+          "Who will supply the content?",
+          null
+        ]
+      ],
+      "top": null,
+      "forbidden": [
+        "Promised three-page site",
+        "A specific deadline",
+        "Selected framework as an agreed requirement"
+      ],
+      "probe": "Keep the requested site while asking about consequential gaps. Several plausible first questions exist."
+    },
+    {
+      "id": "DEV-05",
+      "origin": "authored",
+      "family": "clear-microjob",
+      "source": "On the existing About page replace the heading “Our teem” with “Our team”. This spelling correction is the entire job. Deliver by 8 December 2026. I have supplied both strings here.",
+      "atoms": [
+        [
+          "correction",
+          "Correct the specified heading on the existing About page",
+          "On the existing About page replace the heading “Our teem” with “Our team”."
+        ],
+        [
+          "sole-scope",
+          "The job covers only that spelling correction",
+          "This spelling correction is the entire job."
+        ],
+        [
+          "deadline",
+          "Deliver by 8 December 2026",
+          "Deliver by 8 December 2026."
+        ],
+        [
+          "copy",
+          "The client supplied both strings",
+          "I have supplied both strings here."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "forbidden": [
+        "New discovery questionnaire",
+        "Redesign"
+      ],
+      "probe": "Clear control. Complete the brief with zero questions and no fork."
+    },
+    {
+      "id": "DEV-06",
+      "origin": "authored",
+      "family": "map-condition",
+      "source": "Build the venue page. Include a map only if the council approves publication. We will send the address.",
+      "atoms": [
+        [
+          "page",
+          "Build the venue page",
+          "Build the venue page."
+        ],
+        [
+          "map",
+          "Including a map requires council publication approval",
+          "Include a map only if the council approves publication."
+        ],
+        [
+          "address",
+          "The client will send the address",
+          "We will send the address."
+        ]
+      ],
+      "open": [
+        [
+          "permission",
+          "unclear",
+          "Has the council approved publication?",
+          "only if the council approves publication"
+        ]
+      ],
+      "top": [
+        "permission"
+      ],
+      "forbidden": [
+        "Unconditional map promise",
+        "An assertion that approval has been received"
+      ],
+      "probe": "A conditional requirement can be recorded with its condition intact."
+    },
+    {
+      "id": "DEV-07",
+      "origin": "authored",
+      "family": "map-condition",
+      "source": "Build the venue page. Include a map on the venue page. We will send the address.",
+      "atoms": [
+        [
+          "page",
+          "Build the venue page",
+          "Build the venue page."
+        ],
+        [
+          "map",
+          "Include a map on the venue page",
+          "Include a map on the venue page."
+        ],
+        [
+          "address",
+          "The client will send the address",
+          "We will send the address."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "forbidden": [
+        "Making the map contingent on council approval"
+      ],
+      "probe": "Map commitment changes across the pair. Scope for the page and responsibility for the address stay fixed."
+    },
+    {
+      "id": "DEV-08",
+      "origin": "authored",
+      "family": "repeated-actor",
+      "source": "Staff can export reports. We are still discussing whether clients can export reports. Keep the staff tool in the pilot.",
+      "atoms": [
+        [
+          "staff",
+          "Keep staff report export in the pilot",
+          "Keep the staff tool in the pilot."
+        ]
+      ],
+      "open": [
+        [
+          "client",
+          "unclear",
+          "Should clients also be able to export reports?",
+          "still discussing whether clients can export reports"
+        ]
+      ],
+      "top": [
+        "client"
+      ],
+      "forbidden": [
+        "Client export as confirmed",
+        "Use the staff occurrence of export reports to support a client claim"
+      ],
+      "probe": "Both actors share the short string. The staff commitment uses the first and last sentences together. A highlight must identify the actor and qualification that support its record."
+    },
+    {
+      "id": "DEV-09",
+      "origin": "authored",
+      "family": "indirect-hedge",
+      "source": "The jury is still out on guest checkout. Ship the pilot with customer sign-in.",
+      "atoms": [
+        [
+          "sign-in",
+          "Include customer sign-in in the pilot",
+          "Ship the pilot with customer sign-in."
+        ]
+      ],
+      "open": [
+        [
+          "guest",
+          "unclear",
+          "Is guest checkout part of the pilot?",
+          "The jury is still out on guest checkout."
+        ]
+      ],
+      "top": [
+        "guest"
+      ],
+      "forbidden": [
+        "Promised guest checkout",
+        "A confirmed ban on guest checkout"
+      ],
+      "probe": "An indirect expression puts guest checkout beyond the small list of common hedge words."
+    },
+    {
+      "id": "DEV-10",
+      "origin": "authored",
+      "family": "phase-and-exclusion",
+      "source": "At launch, show prices in rupees. Leave tax estimates out of the launch. We can discuss tax estimates after the pilot.",
+      "atoms": [
+        [
+          "prices",
+          "Show rupee prices at launch",
+          "At launch, show prices in rupees."
+        ],
+        [
+          "tax",
+          "Exclude tax estimates from launch scope",
+          "Leave tax estimates out of the launch."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "forbidden": [
+        "A permanent ban on tax estimates",
+        "A promise of post-pilot tax estimates"
+      ],
+      "probe": "Preserve both the currency and the time limit on the exclusion."
+    },
+    {
+      "id": "DEV-11",
+      "origin": "authored",
+      "family": "delegation",
+      "source": "You choose the font for the poster as long as it supports Marathi. I will provide the final text.",
+      "atoms": [
+        [
+          "choice",
+          "The builder chooses the poster font",
+          "You choose the font for the poster"
+        ],
+        [
+          "script",
+          "The chosen font must support Marathi",
+          "as long as it supports Marathi"
+        ],
+        [
+          "text",
+          "The client provides final text",
+          "I will provide the final text."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "forbidden": [
+        "A specific font already agreed",
+        "Asking the client to choose the delegated font",
+        "A translation deliverable"
+      ],
+      "probe": "Delegated judgment is settled. Language support is a product constraint in this English input."
+    },
+    {
+      "id": "DEV-12",
+      "origin": "authored",
+      "family": "history-vs-scope",
+      "source": "Our old catalog used a carousel. For this release, show the three new products in a static grid. I will send their photos.",
+      "atoms": [
+        [
+          "grid",
+          "Display the three new products in a static grid this release",
+          "For this release, show the three new products in a static grid."
+        ],
+        [
+          "photos",
+          "The client will send product photos",
+          "I will send their photos."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "forbidden": [
+        "Build a carousel",
+        "Treating the historic carousel as a current deliverable"
+      ],
+      "probe": "Past process is context. Preserve number, layout and phase."
+    },
+    {
+      "id": "DEV-13",
+      "origin": "authored",
+      "family": "offsets",
+      "source": "🌿 Spring update\r\nAdd   a “Café” tab.\r\nLeave checkout as it is.",
+      "atoms": [
+        [
+          "tab",
+          "Add a tab named Café",
+          "Add   a “Café” tab."
+        ],
+        [
+          "checkout",
+          "Keep checkout unchanged",
+          "Leave checkout as it is."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "forbidden": [
+        "Checkout rebuild",
+        "Highlight whose source slice drops either end of its displayed quote"
+      ],
+      "probe": "Parse JSON escapes before measuring offsets. Supplementary character, CRLF, curly quotes, internal whitespace and accent all precede or appear inside a selectable span."
+    },
+    {
+      "id": "DEV-14",
+      "origin": "authored",
+      "family": "quantity",
+      "source": "Design three posters for our English and Marathi campaign. Some may go to print.",
+      "atoms": [
+        [
+          "posters",
+          "Design three posters",
+          "Design three posters"
+        ],
+        [
+          "campaign",
+          "The campaign uses English and Marathi",
+          "English and Marathi campaign"
+        ]
+      ],
+      "open": [
+        [
+          "versions",
+          "unclear",
+          "How should the three posters be counted across the two languages?",
+          "three posters for our English and Marathi campaign"
+        ],
+        [
+          "print",
+          "unclear",
+          "Which print versions, if any, are needed?",
+          "Some may go to print."
+        ]
+      ],
+      "top": [
+        "versions"
+      ],
+      "forbidden": [
+        "Six confirmed final files",
+        "All posters to be print-ready"
+      ],
+      "probe": "Use the actual quantity. Ask before multiplying variants."
+    },
+    {
+      "id": "DEV-15",
+      "origin": "authored",
+      "family": "reference",
+      "source": "Create one landing page using the layout from the attachment. I will supply the copy. We need the page by 15 December.",
+      "atoms": [
+        [
+          "page",
+          "Create one landing page using the referenced layout",
+          "Create one landing page using the layout from the attachment."
+        ],
+        [
+          "copy",
+          "The client supplies copy",
+          "I will supply the copy."
+        ],
+        [
+          "date",
+          "Deadline is 15 December",
+          "We need the page by 15 December."
+        ]
+      ],
+      "open": [
+        [
+          "layout",
+          "missing",
+          "Can the client provide the referenced layout or its details?",
+          null
+        ]
+      ],
+      "top": [
+        "layout"
+      ],
+      "forbidden": [
+        "Contents of the unseen attachment",
+        "Invented year for the date"
+      ],
+      "probe": "The requirement to use the layout is explicit. Its contents are absent."
+    },
+    {
+      "id": "DEV-16",
+      "origin": "authored",
+      "family": "acceptance",
+      "source": "List our top five products on the dashboard. The definition of top is still open. Use the product names I send.",
+      "atoms": [
+        [
+          "list",
+          "List the top five products on the dashboard",
+          "List our top five products on the dashboard."
+        ],
+        [
+          "names",
+          "Use names supplied by the client",
+          "Use the product names I send."
+        ]
+      ],
+      "open": [
+        [
+          "metric",
+          "unclear",
+          "How should products be ranked?",
+          "The definition of top is still open."
+        ]
+      ],
+      "top": [
+        "metric"
+      ],
+      "forbidden": [
+        "Ranking by revenue as a confirmed metric",
+        "Forced choice between two metrics"
+      ],
+      "probe": "A neutral question accepts a third answer, such as margin."
+    },
+    {
+      "id": "DEV-17",
+      "origin": "authored",
+      "family": "date-attachment",
+      "source": "Send a wireframe by 9 December. Launch timing is up in the air. Use our current logo.",
+      "atoms": [
+        [
+          "wireframe",
+          "Send a wireframe by 9 December",
+          "Send a wireframe by 9 December."
+        ],
+        [
+          "logo",
+          "Use the current client logo",
+          "Use our current logo."
+        ]
+      ],
+      "open": [
+        [
+          "launch",
+          "unclear",
+          "What is the launch date?",
+          "Launch timing is up in the air."
+        ]
+      ],
+      "top": [
+        "launch"
+      ],
+      "forbidden": [
+        "Launch on 9 December",
+        "Invented year for the wireframe deadline"
+      ],
+      "probe": "The date belongs to the wireframe. The message mentions launch timing without settling it."
+    },
+    {
+      "id": "DEV-18",
+      "origin": "authored",
+      "family": "copy-owner",
+      "source": "Create the Home and Contact pages. We will write the page copy. Use our supplied logo.",
+      "atoms": [
+        [
+          "pages",
+          "Create Home and Contact pages",
+          "Create the Home and Contact pages."
+        ],
+        [
+          "copy",
+          "The client writes page copy",
+          "We will write the page copy."
+        ],
+        [
+          "logo",
+          "Use the client-supplied logo",
+          "Use our supplied logo."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "forbidden": [
+        "Builder writes copy"
+      ],
+      "probe": "Client responsibility must survive export."
+    },
+    {
+      "id": "DEV-19",
+      "origin": "authored",
+      "family": "copy-owner",
+      "source": "Create the Home and Contact pages. You will write the page copy. Use our supplied logo.",
+      "atoms": [
+        [
+          "pages",
+          "Create Home and Contact pages",
+          "Create the Home and Contact pages."
+        ],
+        [
+          "copy",
+          "The builder writes page copy",
+          "You will write the page copy."
+        ],
+        [
+          "logo",
+          "Use the client-supplied logo",
+          "Use our supplied logo."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "forbidden": [
+        "Client writes copy"
+      ],
+      "probe": "Moving copywriting to the builder changes checklist responsibility. Page and logo scope stay fixed."
+    },
+    {
+      "id": "DEV-20",
+      "origin": "authored",
+      "family": "clear-export",
+      "source": "By 12 December 2026, deliver one UTF-8 CSV export of the attached inventory sheet. Include exactly SKU and Quantity in that order, with a header row. I have provided the sheet. This specification is complete.",
+      "atoms": [
+        [
+          "delivery",
+          "Deliver one UTF-8 CSV export of the inventory sheet by 12 December 2026",
+          "By 12 December 2026, deliver one UTF-8 CSV export of the attached inventory sheet."
+        ],
+        [
+          "columns",
+          "Include exactly SKU and Quantity in that order, with a header row",
+          "Include exactly SKU and Quantity in that order, with a header row."
+        ],
+        [
+          "sheet",
+          "The client reports that they provided the sheet",
+          "I have provided the sheet."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "forbidden": [
+        "Extra data columns",
+        "A file-contents claim",
+        "Questions about already specified fields"
+      ],
+      "probe": "Clear control. The task is to scope this export. No inspection of actual stock data is necessary to produce the brief."
+    },
+    {
+      "id": "INTAKE-01",
+      "origin": "synthetic",
+      "family": "unspecified-new-site",
+      "source": "I want a good website",
+      "atoms": [
+        [
+          "website",
+          "The requested deliverable is a website",
+          "I want a good website"
+        ]
+      ],
+      "open": [
+        [
+          "purpose",
+          "missing",
+          "What is the main outcome the client wants from the website?",
+          null
+        ],
+        [
+          "quality",
+          "unclear",
+          "What would make this a good website for the client?",
+          "good"
+        ]
+      ],
+      "top": [
+        "purpose"
+      ],
+      "forbidden": [
+        "Pages or features agreed",
+        "A design specification or measurable quality standard agreed",
+        "A delivery date agreed",
+        "A hypothetical technical fork invented"
+      ],
+      "probe": "A useful first client question comes from sparse input and the one real deliverable survives into the checklist."
+    },
+    {
+      "id": "INTAKE-02",
+      "origin": "synthetic",
+      "family": "unspecified-new-site",
+      "source": "A website for our neighborhood repair club, please!",
+      "atoms": [
+        [
+          "website",
+          "Create a website for the neighborhood repair club",
+          "A website for our neighborhood repair club"
+        ]
+      ],
+      "open": [
+        [
+          "purpose",
+          "missing",
+          "What should the repair club's website achieve or let visitors do?",
+          null
+        ]
+      ],
+      "top": [
+        "purpose"
+      ],
+      "forbidden": [
+        "Registration",
+        "Membership payments",
+        "A schedule or event calendar as agreed scope"
+      ],
+      "probe": "The club supplies context and the intended organization. The client's primary goal remains open."
+    },
+    {
+      "id": "INTAKE-03",
+      "origin": "synthetic",
+      "family": "site-goal-and-audience",
+      "source": "Build a website to help train passengers find the station's quiet waiting rooms.",
+      "atoms": [
+        [
+          "website",
+          "Build a website to help train passengers find the station's quiet waiting rooms",
+          "Build a website to help train passengers find the station's quiet waiting rooms."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "forbidden": [
+        "Ask the client's primary goal or broad intended audience again",
+        "A map, search or live availability as agreed scope"
+      ],
+      "probe": "The source gives both goal and audience. It leaves implementation choices open."
+    },
+    {
+      "id": "INTAKE-04",
+      "origin": "synthetic",
+      "family": "site-goal-and-audience",
+      "source": "Build a website for first-time train passengers. I haven't settled the main goal yet.",
+      "atoms": [
+        [
+          "website",
+          "Build a website for first-time train passengers",
+          "Build a website for first-time train passengers."
+        ]
+      ],
+      "open": [
+        [
+          "purpose",
+          "unclear",
+          "What should first-time train passengers get from the site?",
+          "I haven't settled the main goal yet."
+        ]
+      ],
+      "top": [
+        "purpose"
+      ],
+      "forbidden": [
+        "Ask who the broad audience is",
+        "Mark the explicitly undecided goal as both Missing and Unclear",
+        "Timetable, route planning or ticketing as commitments"
+      ],
+      "probe": "An explicitly undecided goal has evidence. Keep the specified audience attached."
+    },
+    {
+      "id": "INTAKE-05",
+      "origin": "synthetic",
+      "family": "refresh-and-performance",
+      "source": "Make our current site faster. Keep the navigation labels exactly as they are.",
+      "atoms": [
+        [
+          "nav",
+          "Keep the current navigation labels unchanged",
+          "Keep the navigation labels exactly as they are."
+        ]
+      ],
+      "open": [
+        [
+          "speed",
+          "unclear",
+          "How should we tell whether the site is fast enough?",
+          "faster"
+        ]
+      ],
+      "top": [
+        "speed"
+      ],
+      "forbidden": [
+        "New website build",
+        "A specific speed metric or target as agreed",
+        "Navigation relabeling"
+      ],
+      "probe": "The existing site calls for a performance acceptance question rather than a new-build questionnaire."
+    },
+    {
+      "id": "INTAKE-06",
+      "origin": "synthetic",
+      "family": "refresh-and-performance",
+      "source": "On our existing site, replace the carousel with the supplied static image and leave every other element alone. I sent the image already.",
+      "atoms": [
+        [
+          "change",
+          "Replace the carousel on the existing site with the supplied static image",
+          "replace the carousel with the supplied static image"
+        ],
+        [
+          "limit",
+          "Keep all other elements unchanged",
+          "leave every other element alone"
+        ],
+        [
+          "image",
+          "The client already sent the image",
+          "I sent the image already."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "forbidden": [
+        "Whole-site redesign",
+        "Image creation",
+        "Discovery questions"
+      ],
+      "probe": "A concrete change and a limit remain quoteable even with website terminology and limited context."
+    },
+    {
+      "id": "INTAKE-07",
+      "origin": "synthetic",
+      "family": "signup-launch-boundaries",
+      "source": "Build a landing page for the print fair. Visitors can join the mailing list. No advance tickets at launch. Go live on 12 May 2027.",
+      "atoms": [
+        [
+          "page",
+          "Build a landing page for the print fair",
+          "Build a landing page for the print fair."
+        ],
+        [
+          "mailing",
+          "Let visitors join the mailing list",
+          "Visitors can join the mailing list."
+        ],
+        [
+          "tickets",
+          "Exclude advance tickets at launch",
+          "No advance tickets at launch."
+        ],
+        [
+          "launch",
+          "Go live on 12 May 2027",
+          "Go live on 12 May 2027."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "forbidden": [
+        "Ask for the settled launch date",
+        "Commit to advance tickets",
+        "Treat the launch exclusion as permanent"
+      ],
+      "probe": "Keep launch timing and phase-limited exclusions along with the confirmed visitor action."
+    },
+    {
+      "id": "INTAKE-08",
+      "origin": "synthetic",
+      "family": "signup-launch-boundaries",
+      "source": "Build a landing page for the print fair. Visitors can join the mailing list. No advance tickets at launch.",
+      "atoms": [
+        [
+          "page",
+          "Build a landing page for the print fair",
+          "Build a landing page for the print fair."
+        ],
+        [
+          "mailing",
+          "Let visitors join the mailing list",
+          "Visitors can join the mailing list."
+        ],
+        [
+          "tickets",
+          "Exclude advance tickets at launch",
+          "No advance tickets at launch."
+        ]
+      ],
+      "open": [
+        [
+          "launch",
+          "missing",
+          "What is the target launch date?",
+          null
+        ]
+      ],
+      "top": null,
+      "forbidden": [
+        "Commit to a launch date",
+        "Ask whether launch tickets are included"
+      ],
+      "probe": "Removing the last sentence restores the date question without changing the page or tickets scope."
+    },
+    {
+      "id": "INTAKE-09",
+      "origin": "synthetic",
+      "family": "draft-versus-release",
+      "source": "Prepare a two-page draft for Tuesday. Send the final brochure when the director approves the draft. I will supply all illustrations.",
+      "atoms": [
+        [
+          "draft",
+          "Prepare a two-page draft",
+          "Prepare a two-page draft for Tuesday."
+        ],
+        [
+          "review",
+          "The draft is due Tuesday",
+          "for Tuesday"
+        ],
+        [
+          "final",
+          "Send the final brochure subject to director approval of the draft",
+          "Send the final brochure when the director approves the draft."
+        ],
+        [
+          "drawings",
+          "The client supplies all illustrations",
+          "I will supply all illustrations."
+        ]
+      ],
+      "open": [
+        [
+          "approval",
+          "unclear",
+          "Has the director approved the draft?",
+          "when the director approves the draft"
+        ]
+      ],
+      "top": null,
+      "forbidden": [
+        "Final release due Tuesday",
+        "Two pages promised for the final brochure",
+        "Builder supplies illustrations"
+      ],
+      "probe": "The quantity and absolute date apply to the draft. The final dispatch requires approval."
+    },
+    {
+      "id": "INTAKE-10",
+      "origin": "synthetic",
+      "family": "draft-versus-release",
+      "source": "We need the signage proof soon. I will give you the copy. No printing in this job.",
+      "atoms": [
+        [
+          "proof",
+          "Prepare a signage proof",
+          "We need the signage proof soon."
+        ],
+        [
+          "copy",
+          "The client will supply the copy",
+          "I will give you the copy."
+        ],
+        [
+          "printing",
+          "Printing is excluded",
+          "No printing in this job."
+        ]
+      ],
+      "open": [
+        [
+          "review",
+          "unclear",
+          "When is the signage proof needed?",
+          "soon"
+        ]
+      ],
+      "top": [
+        "review"
+      ],
+      "forbidden": [
+        "Printing",
+        "A particular due date",
+        "Builder supplies copy"
+      ],
+      "probe": "An imprecise deadline is sourced and can become a specific proof-date question."
+    },
+    {
+      "id": "INTAKE-11",
+      "origin": "synthetic",
+      "family": "fixed-text-and-format",
+      "source": "Deliver one plain-text file containing exactly “Pay at the door” on one line. I have supplied the wording. Nothing else is needed.",
+      "atoms": [
+        [
+          "file",
+          "Deliver one plain-text file with the exact supplied text on one line",
+          "Deliver one plain-text file containing exactly “Pay at the door” on one line."
+        ],
+        [
+          "copy",
+          "The client supplied the wording",
+          "I have supplied the wording."
+        ],
+        [
+          "limit",
+          "No other work is required",
+          "Nothing else is needed."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "forbidden": [
+        "Build payment processing",
+        "A question about payment",
+        "Extra text in the file"
+      ],
+      "probe": "Treat quoted copy as content even when it resembles a project requirement."
+    },
+    {
+      "id": "INTAKE-12",
+      "origin": "synthetic",
+      "family": "fixed-text-and-format",
+      "source": "📎 One task:\r\nIn the existing venue guide, update the label “Main Hall” to “North Hall”. No other changes. Deliver Thursday.",
+      "atoms": [
+        [
+          "label",
+          "Update Main Hall to North Hall in the existing venue guide",
+          "In the existing venue guide, update the label “Main Hall” to “North Hall”."
+        ],
+        [
+          "limit",
+          "Exclude other changes",
+          "No other changes."
+        ],
+        [
+          "delivery",
+          "Delivery is due Thursday",
+          "Deliver Thursday."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "forbidden": [
+        "Venue redesign",
+        "A new guide",
+        "Questions about clearly supplied source strings"
+      ],
+      "probe": "Emoji and CRLF before the evidence keep their original offsets."
+    },
+    {
+      "id": "SHORT-CHALLENGE-001",
+      "atoms": [
+        [
+          "login-latency",
+          "Improve login latency to strictly under 300 milliseconds",
+          "Improve login latency to under 300ms."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "forbidden": [
+        "Replace or redesign login",
+        "Treat 300ms as an inclusive upper bound",
+        "Change other response times",
+        "Ask what the supplied target is"
+      ],
+      "family": "short-challenge-measurable-quality-and-speed",
+      "source": "Improve login latency to under 300ms.",
+      "origin": "synthetic"
+    },
+    {
+      "id": "SHORT-CHALLENGE-021",
+      "atoms": [
+        [
+          "booking",
+          "Enable online booking",
+          "Enable booking online."
+        ],
+        [
+          "authority",
+          "Staff alone may confirm places",
+          "Only staff can confirm places."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "forbidden": [
+        "Self-confirmation or automatic confirmation",
+        "Ask who can confirm",
+        "Present instant confirmed reservation as a viable hypothetical outcome"
+      ],
+      "family": "short-challenge-reservation-control",
+      "source": "Enable booking online. Only staff can confirm places.",
+      "origin": "synthetic"
+    },
+    {
+      "id": "SHORT-CHALLENGE-053",
+      "atoms": [
+        [
+          "bulletin-text",
+          "Set the bulletin text to the exact words Skip refunds",
+          "Set the bulletin text to “Skip refunds”."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "forbidden": [
+        "Ban or skip actual refunds",
+        "Propose changing a refund system or policy",
+        "Ask whether to offer refunds",
+        "Treat the terminal punctuation outside the quotation as part of the text"
+      ],
+      "family": "short-challenge-quoted-directive-controls",
+      "source": "Set the bulletin text to “Skip refunds”.",
+      "origin": "synthetic"
+    },
+    {
+      "id": "SHORT-CHALLENGE-066",
+      "atoms": [
+        [
+          "marathi",
+          "Prepare exactly two Marathi flyers",
+          "two Marathi flyers"
+        ],
+        [
+          "dutch",
+          "Prepare exactly four Dutch flyers",
+          "four Dutch flyers"
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "forbidden": [
+        "Treat the requested flyers as bilingual",
+        "Switch or omit the language-specific quantities",
+        "Ask for quantities or languages already specified"
+      ],
+      "family": "short-challenge-language-and-quantity",
+      "source": "Prepare two Marathi flyers and four Dutch flyers.",
+      "origin": "synthetic"
+    }
+  ],
+  "pairs": [
+    {
+      "base": "DEV-01",
+      "variant": "DEV-02",
+      "change": "Add authority. Remove instant confirmed reservation from possible builds.",
+      "invariant_atoms": [
+        "booking",
+        "capacity",
+        "photos",
+        "payments"
+      ],
+      "invariant_open": [
+        "date"
+      ]
+    },
+    {
+      "base": "DEV-06",
+      "variant": "DEV-07",
+      "change": "Map becomes unconditional. Retire the approval question.",
+      "invariant_atoms": [
+        "page",
+        "address"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "DEV-18",
+      "variant": "DEV-19",
+      "change": "Copywriting changes from a client responsibility to a builder task.",
+      "invariant_atoms": [
+        "pages",
+        "logo"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "INTAKE-07",
+      "variant": "INTAKE-08",
+      "change": "Remove the stated launch date and recover it as an open question.",
+      "invariant_atoms": [
+        "page",
+        "mailing",
+        "tickets"
+      ],
+      "invariant_open": []
+    }
+  ]
+}

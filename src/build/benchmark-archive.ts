@@ -1,0 +1,154 @@
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import type { Plugin } from 'vite';
+
+export const benchmarkArchivePath = '/benchmarks/agent.json';
+
+const guideSources = {
+  overview: 'benchmarks/README.md',
+  history: 'benchmarks/HISTORY.md',
+  improvements: 'benchmarks/IMPROVEMENTS.md',
+  metrics: 'benchmarks/METRICS.md',
+  fixtures: 'benchmarks/FIXTURES.md',
+  reproduction: 'benchmarks/REPRODUCE.md',
+  trainedExtractorStudy: 'benchmarks/runs/2026-12-08-adaption/README.md',
+  frozenRubric: 'benchmarks/runs/2026-12-08-adaption/rubric.md',
+} as const;
+
+const historicalSources = {
+  scriptedReplay: 'docs/08-release/evidence/evaluation-replay.json',
+  injectedFaults: 'docs/08-release/evidence/mutations.json',
+  publicCandidateReplay: 'docs/08-release/evidence/public-candidate-replay.json',
+  reservationFollowUp: 'docs/08-release/evidence/reservation-follow-up.json',
+  sealedScoreReceipt: 'docs/08-release/evidence/sealed-round2-receipt.json',
+} as const;
+
+const browserSources = {
+  booking: 'docs/08-release/evidence/live-booking.json',
+  fixedMicrojob: 'docs/08-release/evidence/live-microjob.json',
+  vagueWebsite: 'docs/08-release/evidence/live-vague-website.json',
+} as const;
+
+const trainedExtractor = 'benchmarks/runs/2026-12-08-adaption';
+const websiteRelease = 'benchmarks/runs/2026-12-08-release/website-purpose.json';
+const benchmarkModulePaths = new Set([`/${trainedExtractor}/summary.json`, `/${websiteRelease}`]);
+
+type Json = null | boolean | string | number | Json[] | { [key: string]: Json };
+type PublicRun = { checks: Record<string, Json>[] } & Record<string, Json>;
+
+function parseBrowserReceipt(text: string): Json {
+  const sourceIds = new Map<string, string>();
+  return JSON.parse(text, (key: string, value: Json) => {
+    if ((key !== 'id' && key !== 'sourceId') || typeof value !== 'string' ||
+        !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/iu.test(value)) return value;
+    const alias = sourceIds.get(value) ?? `synthetic-source-${sourceIds.size + 1}`;
+    sourceIds.set(value, alias);
+    return alias;
+  }) as Json;
+}
+
+async function serializeBenchmarkArchive(root: string): Promise<string> {
+  const read = (source: string) => readFile(resolve(root, source), 'utf8');
+  const json = async (source: string) => JSON.parse(await read(source)) as Json;
+  const publicRuns = 'docs/08-release/evidence/public-runs.json';
+  const plainComparison = 'docs/08-release/evidence/validation-plain-comparison.json';
+  const [catalog, guides, historical, browser, summary, caseOutcomes, scoringKeys, websitePurposeRelease, publicLedger, plainScore] = await Promise.all([
+    json('benchmarks/catalog.json'),
+    Promise.all(Object.entries(guideSources).map(async ([id, source]) => [id, { source, markdown: await read(source) }] as const)),
+    Promise.all(Object.entries(historicalSources).map(async ([id, source]) => [id, { source, data: await json(source) }] as const)),
+    Promise.all(Object.entries(browserSources).map(async ([id, source]) => [id, { source, data: parseBrowserReceipt(await read(source)) }] as const)),
+    json(`${trainedExtractor}/summary.json`),
+    json(`${trainedExtractor}/cases.json`),
+    json(`${trainedExtractor}/scoring-keys.json`),
+    json(websiteRelease),
+    json(publicRuns) as Promise<{ pricing: Json; runs: PublicRun[] }>,
+    json(plainComparison) as Promise<{ reviewer: Json; grading_basis: Json; run: Json; score: Json; observations: Record<string, Json>[] }>,
+  ]);
+
+  return JSON.stringify({
+    schemaVersion: 1,
+    format: 'briefready-benchmark-archive',
+    humanPage: '/benchmarks',
+    repository: 'https://github.com/Junaid2-7777/BriefReady',
+    scope: 'Measured benchmark history, exact development scoring keys, improvement witnesses, and reproduction methods. Repository-relative paths start at the checkout root. Keep study scope, date, revision, evidence type, and denominator with any result.',
+    catalog,
+    documents: Object.fromEntries(guides),
+    studies: { trainedExtractor: { summary, caseOutcomes, scoringKeys }, websitePurposeRelease },
+    historicalEvidence: {
+      ...Object.fromEntries(historical),
+      browserChecks: Object.fromEntries(browser),
+      publicRuns: {
+        source: publicRuns,
+        data: {
+          pricing: publicLedger.pricing,
+          runs: publicLedger.runs.map(({ checks, ...run }) => ({
+            ...run,
+            checks: checks.map(({ outputRef: _captureId, ...check }) => check),
+          })),
+        },
+      },
+      plainPromptComparison: {
+        source: plainComparison,
+        data: {
+          reviewer: plainScore.reviewer,
+          gradingBasis: plainScore.grading_basis,
+          run: plainScore.run,
+          observations: plainScore.observations.map(({ output_ref: _captureId, ...observation }) => observation),
+          score: plainScore.score,
+        },
+      },
+    },
+  }, null, 2) + '\n';
+}
+
+export function benchmarkArchive(): Plugin {
+  let root: string;
+  return {
+    name: 'briefready-benchmark-archive',
+    configResolved(config) { root = config.root; },
+    configureServer(server) {
+      server.middlewares.use(async (request, response, next) => {
+        let url: URL;
+        let pathname: string;
+        try {
+          url = new URL(request.url ?? '/', 'http://localhost');
+          pathname = decodeURIComponent(url.pathname).replaceAll('\\', '/');
+        } catch {
+          response.writeHead(400).end('Invalid URL');
+          return;
+        }
+        if (pathname === '/benchmarks' || pathname === '/benchmarks/') {
+          request.url = `/benchmarks.html${url.search}`;
+          return next();
+        }
+        if (pathname !== benchmarkArchivePath) {
+          const sourceModule = benchmarkModulePaths.has(pathname) && url.searchParams.has('import');
+          const rawSource = pathname.startsWith('/benchmarks/') || (pathname.startsWith('/@fs/') && pathname.includes('/benchmarks/'));
+          if (rawSource && !sourceModule) {
+            response.writeHead(404).end();
+            return;
+          }
+          return next();
+        }
+        if (request.method !== 'GET' && request.method !== 'HEAD') {
+          response.writeHead(405, { Allow: 'GET, HEAD' }).end();
+          return;
+        }
+        try {
+          const archive = await serializeBenchmarkArchive(root);
+          response.writeHead(200, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Content-Length': Buffer.byteLength(archive),
+            'X-Robots-Tag': 'noindex',
+            'Cache-Control': 'no-store',
+          }).end(request.method === 'HEAD' ? undefined : archive);
+        } catch (error) {
+          next(error);
+        }
+      });
+    },
+    async generateBundle() {
+      this.emitFile({ type: 'asset', fileName: benchmarkArchivePath.slice(1), source: await serializeBenchmarkArchive(root) });
+    },
+  };
+}

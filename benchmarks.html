@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore BriefReady’s model benchmarks, scope coverage, verifier improvements and release checks." />
+    <meta name="theme-color" content="#05070e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Benchmarks · BriefReady" />
+    <meta property="og:description" content="See how BriefReady measures whether a review preserves a client’s requirements." />
+    <meta property="og:image" content="https://briefready.junaidahamed.cv/briefready-social.png" />
+    <link rel="alternate" type="application/json" title="BriefReady benchmark data for agents" href="/benchmarks/agent.json" />
+    <link rel="icon" type="image/svg+xml" href="/branding/logos/briefready-app-icon.svg" />
+    <link rel="icon" type="image/x-icon" href="/branding/logos/briefready-favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/branding/logos/briefready-app-icon-180.png" />
+    <title>Benchmarks · BriefReady</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to benchmarks</a>
+    <header class="site-header">
+      <div class="frame masthead">
+        <a href="/" class="wordmark" aria-label="BriefReady home">
+          <img src="/branding/logos/briefready-reverse.svg" alt="" width="362" height="64" />
+        </a>
+        <nav class="page-nav" aria-label="On this page">
+          <a href="#comparison">Model comparison</a>
+          <a href="#release">What shipped</a>
+          <a href="#history">History</a>
+        </nav>
+        <a class="button-link" href="/app">Open the app</a>
+      </div>
+    </header>
+
+    <main class="frame" id="main">
+      <header class="intro">
+        <div class="intro-copy">
+          <h1>BriefReady benchmarks</h1>
+          <p>We test whether a review keeps the client’s requirements, asks the right question first and works from paste to copy.</p>
+        </div>
+        <aside class="release-decision" aria-labelledby="release-decision">
+          <time datetime="2026-12-08">8 December 2026</time>
+          <h2 id="release-decision">GLM stays in production</h2>
+          <p>Tuning improved review completion over stock Qwen. GLM retained more explicit requirements than either tuned Qwen setup.</p>
+        </aside>
+      </header>
+
+      <section class="comparison" id="comparison" aria-labelledby="comparison-heading">
+        <header class="section-heading">
+          <div>
+            <h2 id="comparison-heading">Model comparison</h2>
+            <p>First attempts on 34 requests that reached a model. Two additional requests used the same local review path.</p>
+          </div>
+          <div class="metric-switch" role="group" aria-label="Compare by metric" hidden>
+            <button type="button" data-metric="scope" aria-pressed="true">Scope retained</button>
+            <button type="button" data-metric="questions" aria-pressed="false">First questions</button>
+            <button type="button" data-metric="completion" aria-pressed="false">Reviews completed</button>
+            <button type="button" data-metric="latency" aria-pressed="false">Tail latency</button>
+          </div>
+        </header>
+        <div class="comparison-body">
+          <figure class="chart" aria-labelledby="chart-title" aria-describedby="chart-caption">
+            <h3 id="chart-title">Explicit requirements retained</h3>
+            <div class="chart-axis" id="chart-axis" aria-hidden="true"></div>
+            <ul class="chart-series" id="chart-series"></ul>
+            <figcaption id="chart-caption">Count of the 81 scoped requirements in the prewritten answer key.</figcaption>
+            <noscript><p class="chart-fallback">GLM kept 81 of 81 explicit requirements. Tuned Qwen kept 35 with the production layout and 56 with its training layout. Stock Qwen was measured for completion and timing.</p></noscript>
+          </figure>
+          <aside class="comparison-notes" aria-labelledby="reading-results">
+            <h3 id="reading-results">Reading the results</h3>
+            <p id="chart-insight">Both GLM and tuned Qwen using the production prompt finished every review. Completion alone leaves scope omissions out of view.</p>
+            <dl class="definition-list">
+              <div>
+                <dt>Production layout</dt>
+                <dd>BriefReady’s normal two-message prompt.</dd>
+              </div>
+              <div>
+                <dt>Training layout</dt>
+                <dd>The instructions and input follow the same single-message format used for tuning.</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+        <p class="visually-hidden" id="chart-announcement" role="status" aria-live="polite"></p>
+        <p class="measurement-note">These development cases are fictional. GLM ran through Adaption and Qwen ran locally with quantized weights. <a href="https://github.com/Junaid2-7777/BriefReady/blob/main/benchmarks/METRICS.md">How the tests were scored</a></p>
+      </section>
+
+      <section class="improvement" id="release" aria-labelledby="release-heading">
+        <div class="improvement-copy">
+          <header class="section-heading">
+            <div>
+              <h2 id="release-heading">What shipped</h2>
+              <p>A small verifier change recovered a useful first question for short website requests.</p>
+            </div>
+          </header>
+          <div class="witness">
+            <blockquote>“Our theatre needs a website.”</blockquote>
+            <dl>
+              <div><dt>Before</dt><dd>The website task appeared with no follow-up question.</dd></div>
+              <div><dt>Now</dt><dd>“What should the website help visitors do?”</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figure class="release-chart" aria-labelledby="release-chart-title">
+          <h3 id="release-chart-title">First question recovered</h3>
+          <p>Four requests with an unspecified website purpose.</p>
+          <div id="release-chart-values"></div>
+          <noscript><p>Before the change, 0 of 4 put the website-purpose question first. After the change, 4 of 4 did.</p></noscript>
+          <figcaption>All seven controls kept their expected results. All 36 frozen cases replayed with the same checked records.</figcaption>
+        </figure>
+      </section>
+
+      <section class="history" id="history" aria-labelledby="history-heading">
+        <header class="section-heading">
+          <div>
+            <h2 id="history-heading">Benchmark history</h2>
+            <p>Each run answers a specific question about extraction, verification or the released app.</p>
+          </div>
+        </header>
+        <ol class="timeline">
+          <li>
+            <time datetime="2026-12-07">7 Dec</time>
+            <div>
+              <h3>Round 2 held-out comparison</h3>
+              <p>BriefReady completed 8 of 12 independent fictional requests. It made fewer unsupported promises than the plain prompt baseline and missed more explicit requirements.</p>
+            </div>
+            <a href="https://github.com/Junaid2-7777/BriefReady/blob/main/docs/08-release/evidence/sealed-comparison.md">Read results</a>
+          </li>
+          <li>
+            <time datetime="2026-12-07">7 Dec</time>
+            <div>
+              <h3>Development and review checks</h3>
+              <p>Public cases and saved model outputs exposed failures in evidence, scope and question routing. Separate browser tests checked paste, editing, copying and retry.</p>
+            </div>
+            <a href="https://github.com/Junaid2-7777/BriefReady/blob/main/benchmarks/HISTORY.md">Trace the runs</a>
+          </li>
+          <li>
+            <time datetime="2026-12-08">8 Dec</time>
+            <div>
+              <h3>Adaption training and model selection</h3>
+              <p>Training used 1,356 verified synthetic examples. Adaption reported an 80.16% win rate against stock Qwen on its own evaluation. Its judged sample size was unavailable. The chart above uses BriefReady’s development cases.</p>
+            </div>
+            <a href="https://github.com/Junaid2-7777/BriefReady/tree/main/benchmarks/runs/2026-12-08-adaption">Inspect the run</a>
+          </li>
+          <li>
+            <time datetime="2026-12-08">8 Dec</time>
+            <div>
+              <h3>Website intake release</h3>
+              <p>The verified website-purpose fix passed its paired checks and four signed-out browser tests on the deployed release.</p>
+            </div>
+            <a href="https://github.com/Junaid2-7777/BriefReady/blob/main/benchmarks/runs/2026-12-08-release/website-purpose.json">See release evidence</a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="records" aria-labelledby="records-heading">
+        <div>
+          <h2 id="records-heading">Full benchmark record</h2>
+          <p>Browse the scoring rules, per-case results, release history and commands for reproducing each study.</p>
+        </div>
+        <div class="records-links">
+          <a class="button-link button-primary" href="/benchmarks/agent.json" type="application/json">Open agent benchmark JSON</a>
+          <a class="text-link" href="https://github.com/Junaid2-7777/BriefReady/tree/main/benchmarks">View files on GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="frame">
+        <a href="/" class="wordmark" aria-label="BriefReady home">
+          <img src="/branding/logos/briefready-reverse.svg" alt="" width="362" height="64" />
+        </a>
+        <a href="/app" class="text-link">Review a request</a>
+      </div>
+    </footer>
+    <script type="module" src="/src/benchmarks/main.ts"></script>
+  </body>
+</html>

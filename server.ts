@@ -18,6 +18,7 @@ const output = dev ? null : await realpath('dist').catch(() => null);
 const contentTypes: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
+  '.json': 'application/json; charset=utf-8',
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png',
   '.ico': 'image/vnd.microsoft.icon', '.webmanifest': 'application/manifest+json',
 };
@@ -117,6 +118,7 @@ const app = createServer({ headersTimeout: 15_000, requestTimeout: 45_000 }, asy
     try {
       pathname = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
       if (pathname === '/app') pathname = '/app.html';
+      if (pathname === '/benchmarks' || pathname === '/benchmarks/') pathname = '/benchmarks.html';
     } catch {
       outgoing.writeHead(400).end('Invalid request');
       return;
@@ -130,6 +132,7 @@ const app = createServer({ headersTimeout: 15_000, requestTimeout: 45_000 }, asy
     outgoing.writeHead(200, {
       'Content-Type': contentTypes[extname(file)] ?? 'application/octet-stream',
       'X-Content-Type-Options': 'nosniff',
+      ...(pathname === '/benchmarks/agent.json' && { 'X-Robots-Tag': 'noindex' }),
     });
     if (method === 'HEAD') outgoing.end();
     else createReadStream(file).on('error', () => outgoing.destroy()).pipe(outgoing);

@@ -51,6 +51,7 @@ h1, h2, h3, h4, h5, p, blockquote, figure { margin: 0; }
 .site-width { width: min(1240px, calc(100% - 96px)); margin-inline: auto; }
 .site-header { border-bottom: 1px solid var(--line); background: var(--page); }
 .header-inner { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 16px; }
+.header-nav { display: flex; align-items: center; gap: 20px; }
 .brand { display: inline-flex; align-items: center; min-height: 44px; border-radius: 2px; }
 .brand img { display: block; width: 150px; height: auto; }
 .header-link, .site-footer a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; min-height: 44px; border-radius: 2px; }
@@ -261,6 +262,7 @@ mark { border-radius: 2px; background: var(--lime); color: var(--ink); box-decor
 
 @media (max-width: 420px) {
   .site-width { width: calc(100% - 28px); }
+  .header-inner, .header-nav { gap: 8px; }
   .brand img { width: 140px; }
   .panel-heading { min-height: 50px; padding: 8px 12px; }
   .intake, .source-review, .review-body { padding: 12px; }
@@ -271,6 +273,10 @@ mark { border-radius: 2px; background: var(--lime); color: var(--ink); box-decor
   .tabs button svg { display: none; }
   .alternatives { grid-template-columns: 1fr; }
   .annotation blockquote { font-size: 1.28rem; }
+}
+
+@media (max-width: 360px) {
+  .brand img { width: 120px; }
 }
 
 @media (max-height: 580px) and (min-width: 821px) {

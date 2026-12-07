@@ -226,7 +226,13 @@ export function App() {
           <source media={darkForcedColors} srcSet={reverseLogo} />
           <img src={primaryLogo} alt="" width="362" height="64" />
         </picture></a>
-        <a className="header-link" href={repository} target="_blank" rel="noreferrer"><span>GitHub</span><ArrowUpRight size={13} aria-hidden="true" /></a>
+        <nav className="header-nav" aria-label="Primary">
+          <a className="header-link" href="/benchmarks" target="_blank" rel="noopener" aria-describedby="benchmark-tab-note">
+            Benchmarks <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+          <span className="sr-only" id="benchmark-tab-note">Opens in a new tab</span>
+          <a className="header-link" href={repository} target="_blank" rel="noreferrer"><span>GitHub</span><ArrowUpRight size={13} aria-hidden="true" /></a>
+        </nav>
       </div>
     </header>
 

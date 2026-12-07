@@ -1,0 +1,189 @@
+{
+  "formatVersion": 1,
+  "pathBase": "repository root",
+  "recordDate": "2026-12-08",
+  "timezone": "Asia/Calcutta",
+  "guides": {
+    "overview": "benchmarks/README.md",
+    "history": "benchmarks/HISTORY.md",
+    "fixtures": "benchmarks/FIXTURES.md",
+    "metrics": "benchmarks/METRICS.md",
+    "improvements": "benchmarks/IMPROVEMENTS.md",
+    "reproduction": "benchmarks/REPRODUCE.md",
+    "originalProtocol": "docs/07-execution/benchmark-protocol.md",
+    "originalProposal": "docs/02-round-1-proposal/BriefReady_Round1_Crashout.md"
+  },
+  "latestVerifiedRelease": {
+    "sourceCommit": "353a7d02dcebf3f4b6bccea93588d25354d77f18",
+    "releaseDay": "2026-12-08",
+    "productionUrl": "https://briefready.junaidahamed.cv",
+    "provider": "Adaption",
+    "model": "glm-5.3-flash",
+    "extractor": "briefready-r2-v6",
+    "releaseReceipt": "benchmarks/runs/2026-12-08-release/website-purpose.json",
+    "modelSelectionStudy": "2026-12-08-adaption-extractor-comparison"
+  },
+  "fixtureSets": [
+    {
+      "id": "public-development",
+      "count": 20,
+      "families": 17,
+      "explicitAtoms": 49,
+      "keyedOpenDecisions": 17,
+      "completeControls": 2,
+      "mutationPairs": 3,
+      "visibility": "developer-visible",
+      "source": "docs/07-execution/benchmark-cases.json"
+    },
+    {
+      "id": "synthetic-intake-development",
+      "count": 12,
+      "families": 6,
+      "explicitAtoms": 28,
+      "keyedOpenDecisions": 8,
+      "completeControls": 3,
+      "mutationPairs": 1,
+      "visibility": "developer-visible",
+      "source": "docs/07-execution/model-development/intake-evaluation.json"
+    },
+    {
+      "id": "short-challenges",
+      "count": 86,
+      "families": 7,
+      "stemGroups": 72,
+      "authoredPairs": 14,
+      "visibility": "developer-visible, reserved from labelled training export",
+      "source": "docs/07-execution/model-development/expansion/short-challenge.json"
+    },
+    {
+      "id": "synthetic-training-excluded-development",
+      "count": 36,
+      "composition": {
+        "allFrom": ["public-development", "synthetic-intake-development"],
+        "extraCases": ["SHORT-CHALLENGE-001", "SHORT-CHALLENGE-021", "SHORT-CHALLENGE-053", "SHORT-CHALLENGE-066"]
+      },
+      "providerCases": 34,
+      "sharedLocalCases": ["DEV-04", "INTAKE-01"],
+      "explicitAtoms": 83,
+      "providerAtoms": 81,
+      "keyedOpenDecisions": 25,
+      "firstQuestionEligibleCases": 14,
+      "completeControls": 8,
+      "mutationPairs": 4,
+      "visibility": "developer-visible, exact inputs absent from training",
+      "source": "benchmarks/runs/2026-12-08-adaption/scoring-keys.json"
+    },
+    {
+      "id": "round-2-sealed",
+      "count": 12,
+      "families": 11,
+      "strata": 4,
+      "explicitAtoms": 47,
+      "visibility": "independently authored fictional cases in evaluator custody",
+      "publicReceipt": "docs/08-release/evidence/sealed-round2-receipt.json"
+    },
+    {
+      "id": "scoped-world",
+      "count": 288,
+      "oracleMeanings": 48,
+      "alteredCandidates": 864,
+      "visibility": "repository-authored synthetic grammar",
+      "source": "tests/fixtures/scoped-world.ts"
+    }
+  ],
+  "studies": [
+    {
+      "id": "2026-12-07-round-2-offline",
+      "kind": "fixed-candidate replay, checker invariants and deliberate faults",
+      "status": "measured",
+      "fixtures": ["scoped-world"],
+      "reports": ["docs/08-release/evidence/evaluation.md"],
+      "data": ["docs/08-release/evidence/evaluation-replay.json", "docs/08-release/evidence/mutations.json"],
+      "runners": ["scripts/replay.ts", "scripts/mutation-test.ts", "tests/scoped-world.test.ts"],
+      "decision": "Early release isolates clause verification, preservation of scoped meanings and detection of seeded faults."
+    },
+    {
+      "id": "2026-12-07-round-2-public-development",
+      "kind": "prompt baselines and first-attempt product availability",
+      "status": "measured with incomplete primary samples",
+      "fixtures": ["public-development"],
+      "reports": ["docs/08-release/evidence/evaluation.md"],
+      "data": ["docs/08-release/evidence/public-runs.json", "docs/08-release/evidence/validation-plain-comparison.json", "docs/08-release/evidence/public-candidate-replay.json"],
+      "runners": ["scripts/evaluate-public.ts", "docs/07-execution/benchmark-score.py"],
+      "decision": "Four-case plain comparison favored checked scope. Strong baseline hit the token cap in seven of eight cases. Full public product-only run completed 18/20."
+    },
+    {
+      "id": "2026-12-07-round-2-sealed",
+      "kind": "independent synthetic same-model plain-prompt comparison",
+      "status": "measured, comparative gate failed",
+      "fixtures": ["round-2-sealed"],
+      "sourceCommit": "843099da65fc59ea22428c558c6c52a2f9a5cca3",
+      "reports": ["docs/08-release/evidence/sealed-comparison.md"],
+      "data": ["docs/08-release/evidence/sealed-round2-receipt.json"],
+      "decision": "Product emitted 0 versus 28 unsupported promises, completed 8/12 versus 12/12, and missed 20/47 versus 3/47 requirements."
+    },
+    {
+      "id": "2026-12-07-round-2-browser-release",
+      "kind": "signed-out browser, AI workflow observation and controlled browser fault",
+      "status": "measured",
+      "reports": ["docs/08-release/evidence/release.md"],
+      "data": ["docs/08-release/evidence/live-booking.json", "docs/08-release/evidence/live-vague-website.json", "docs/08-release/evidence/live-microjob.json", "docs/08-release/evidence/reservation-follow-up.json"],
+      "runners": ["e2e/review.spec.ts", "e2e/live.spec.ts"],
+      "decision": "Verify paste, source, questions, edit, clipboard and recovery on named scenarios. The AI workflow observation has its own denominator."
+    },
+    {
+      "id": "2026-12-07-app-audit",
+      "kind": "browser hardening, transport, controlled load, checker performance and live/replay regression",
+      "status": "measured",
+      "fixtures": ["public-development"],
+      "reports": ["docs/09-app-audit/README.md", "benchmarks/HISTORY.md"],
+      "runners": ["e2e/polish.spec.ts", "e2e/review.spec.ts", "src/server/api.test.ts", "src/server/node-transport.test.ts"],
+      "decision": "Controlled changes improved the reviewed workflow. The dated 20-case live run completed 19 first attempts and one after repair. Checker timings use a fixed synthetic note."
+    },
+    {
+      "id": "2026-12-07-intake-sweeps",
+      "kind": "model and prompt sweep, intake grading, replay and live deployment probes",
+      "status": "measured",
+      "fixtures": ["synthetic-intake-development"],
+      "reports": ["docs/07-execution/model-development/intake-results.md", "benchmarks/HISTORY.md"],
+      "runners": ["scripts/evaluate-public.ts", "e2e/live.spec.ts"],
+      "decision": "GLM 5.3 Flash v6 was qualified for intake; capture IDs and intermediate failures are distinct observations."
+    },
+    {
+      "id": "2026-12-07-corpus-integrity",
+      "kind": "synthetic expansion, training-input validation and raw import",
+      "status": "measured",
+      "reports": ["docs/07-execution/model-development/README.md", "benchmarks/HISTORY.md"],
+      "data": ["docs/07-execution/model-development/training-seed.json", "docs/07-execution/model-development/expansion/short-training.json"],
+      "runners": ["scripts/export-adaption-seed.ts", "scripts/structured-intake-cases.ts", "scripts/advanced-intake-cases.ts"],
+      "decision": "All 1,356 labelled rows round-tripped through raw import and are included in the training study. Keep unlabelled Invent output separate."
+    },
+    {
+      "id": "2026-12-08-adaption-extractor-comparison",
+      "kind": "trained extractor and prompt-layout diagnostics behind the pinned verifier",
+      "status": "measured, candidate rejected",
+      "fixtures": ["synthetic-training-excluded-development"],
+      "sourceCommit": "276456aa130427791482ecd370ebdbb99dc70e5c",
+      "reports": ["benchmarks/runs/2026-12-08-adaption/README.md", "docs/07-execution/model-development/trained-extractor.md"],
+      "data": ["benchmarks/runs/2026-12-08-adaption/summary.json", "benchmarks/runs/2026-12-08-adaption/cases.json", "benchmarks/runs/2026-12-08-adaption/scoring-keys.json"],
+      "runners": ["scripts/compare-trained-extractor.ts", "docs/07-execution/benchmark-score.py"],
+      "decision": "Keep GLM. It retained 81/81 provider-path requirements versus 35/81 and 56/81 for the tuned Qwen layouts."
+    },
+    {
+      "id": "2026-12-08-website-purpose-release",
+      "kind": "fixed-candidate verifier comparison, regression replay and signed-out release checks",
+      "status": "measured, shipped",
+      "sourceCommit": "353a7d02dcebf3f4b6bccea93588d25354d77f18",
+      "reports": ["benchmarks/IMPROVEMENTS.md", "docs/07-execution/model-development/trained-extractor.md"],
+      "data": ["benchmarks/runs/2026-12-08-release/website-purpose.json"],
+      "runners": ["tests/hardening.test.ts", "e2e/live.spec.ts"],
+      "decision": "Recover first purpose question on 4/4 probe positives, preserve all seven controls and retain identical verified replay results on all 36 frozen inputs."
+    }
+  ],
+  "outstandingEvidence": [
+    { "status": "outstanding", "target": "Fresh independent sealed comparison on a newer release", "plan": "docs/07-execution/benchmark-protocol.md" },
+    { "status": "outstanding", "target": "Matched live load qualification, sequential and concurrency two", "plan": "docs/07-execution/adaption-experiments.md" },
+    { "status": "outstanding", "target": "Participant workflow and observed customer time savings", "plan": "docs/04-delivery/evaluation.md" },
+    { "status": "planned", "target": "Round 3 positive and near-miss comparisons, subject to entry and build window", "plan": "docs/08-release/README.md" }
+  ]
+}

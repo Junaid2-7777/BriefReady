@@ -176,6 +176,7 @@ section.example { display: grid; align-items: center; min-height: 100vh; min-hei
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 26px clamp(18px, 4vw, 56px); border-top: 1px solid var(--hair); color: var(--dim); }
 .foot span { display: inline-flex; align-items: center; gap: 10px; }
 .foot img { display: block; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .foot a { position: relative; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .foot a:hover { color: var(--paper); }
 

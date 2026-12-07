@@ -1,0 +1,1600 @@
+{
+  "schemaVersion": 1,
+  "study": "2026-12-08-adaption-extractor-comparison",
+  "dateIst": "2026-12-08",
+  "evidenceClass": "developer-visible synthetic development data",
+  "productionDecision": {
+    "selectedExtractorModel": "glm-5.3-flash",
+    "extractorVersion": "briefready-r2-v6",
+    "evaluatedRuntimeCommit": "276456aa130427791482ecd370ebdbb99dc70e5c",
+    "subsequentRuntimeWithWebsiteGoalFix": "353a7d02dcebf3f4b6bccea93588d25354d77f18",
+    "trainedCheckpointPromoted": false
+  },
+  "frozenInputs": {
+    "caseKeys": "scoring-keys.json",
+    "historicalRubric": "rubric.md",
+    "casesAndRoutes": "cases.json",
+    "originalFixtureFiles": [
+      "docs/07-execution/benchmark-cases.json",
+      "docs/07-execution/model-development/intake-evaluation.json",
+      "docs/07-execution/model-development/expansion/short-challenge.json"
+    ],
+    "cases": 36,
+    "composition": {
+      "publicDevelopment": 20,
+      "intakeEvaluation": 12,
+      "shortChallenge": 4
+    },
+    "providerCases": 34,
+    "deterministicCases": 2,
+    "deterministicCaseIds": [
+      "DEV-04",
+      "INTAKE-01"
+    ],
+    "hashes": {
+      "frozenScheduleSha256": "c63d1302c4b571b2172a3904ee7f786481fe67a580e4017f7d73b5bff5aec88d",
+      "productionPromptSha256": "db0127d6cab39de0886823a51520bb1129e7e61b503ba390ae2d9588582dca1a",
+      "strictCandidateSchemaSha256": "5e59d74870def94da23373d6e0109b15cd72a43f2f9a83b7a63a7359fbb694db",
+      "frozenKeyBytesSha256": "46b86f9b0f1a7a89f51dd30dcf5abaf82bfc057b65edcdc6ac1827a7ca5b7fba",
+      "frozenRubricBytesSha256": "f2aa2fc397786b6d3b79eda48d001bcc332a0ecdd40ce7ddf82785569c0f769f"
+    }
+  },
+  "training": {
+    "platform": "Adaption AutoScientist",
+    "model": "Qwen/Qwen3.5-4B",
+    "status": "succeeded",
+    "objective": "instruction",
+    "timeline": {
+      "startedAtUtc": "2026-12-07T17:01:27.068Z",
+      "completedAtUtc": "2026-12-07T18:34:09.517Z",
+      "completedIterations": 3,
+      "maximumIterations": 3,
+      "earlyStopTargetWinRate": 0.85,
+      "bestReportedWinRate": 0.8016
+    },
+    "judgedComparisonCount": null,
+    "winRateComparator": "Provider's stock Qwen model on its own training evaluation, separate from this BriefReady study.",
+    "firstIterationReportedWinRate": 0.6429,
+    "bestHyperparametersAsReported": {
+      "lora_r": 16,
+      "n_epochs": 3,
+      "batch_size": "max",
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "min_lr_ratio": 0.1,
+      "warmup_ratio": 0.05,
+      "weight_decay": 0.01,
+      "learning_rate": 8e-05,
+      "max_grad_norm": 1,
+      "train_on_inputs": false,
+      "lr_scheduler_type": "cosine",
+      "scheduler_num_cycles": 0.5,
+      "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj",
+      "training_type": "lora"
+    },
+    "syntheticData": {
+      "rows": 1356,
+      "recordedStems": 445,
+      "rowsUnderTenWords": 257,
+      "candidateRecords": 3082,
+      "candidateCommitments": {
+        "required": 2191,
+        "undecided": 374,
+        "excluded": 243,
+        "conditional": 172,
+        "missing": 91,
+        "context": 11
+      },
+      "rowsWithMissingRecord": 51,
+      "genericScopeClosuresLabelledAsExclusions": 16,
+      "exportSha256": "eca8591591c30f3bb471d0c2df82ce93e3585db4c2e80687d4528d774874c2f3",
+      "exactNormalizedOverlapWithScheduledRequests": 0,
+      "overlapNormalization": "NFKC, trim, collapse whitespace, lowercase",
+      "providerAddedDomainRows": 0,
+      "providerAddedGeneralRows": 0
+    }
+  },
+  "runtimeArtifacts": {
+    "downloadedCheckpoint": {
+      "bytes": 82461945,
+      "sha256": "04329030b82bde1414ffc25895ce757cce401c77810c643ae3b83d956a9ce0fd"
+    },
+    "localF32GgufAdapter": {
+      "bytes": 84952480,
+      "sha256": "5c0f77dcae00ffe980548063b0e8a08883caaa810b4a96e133ef0dc7b7db9b87",
+      "scale": 1
+    },
+    "publicQ8Base": {
+      "repository": "ggml-org/Qwen3.5-4B-GGUF",
+      "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+      "filename": "Qwen3.5-4B-Q8_0.gguf",
+      "bytes": 4482403264,
+      "sha256": "1b19cef95f45262988c3a82319cc0018022ef4a930ee11182425023587cd2ca5"
+    },
+    "providerBase": "togethercomputer/Qwen3.5-4B",
+    "publicBase": "Qwen/Qwen3.5-4B",
+    "publicConfigRevision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "localRuntimeVersion": "llama.cpp b13046",
+    "privateProviderWeightHashVerified": false,
+    "tokenizerVocabularyEntries": 248044,
+    "tokenizerVocabularyIdsMatch": true,
+    "tokenizerMergeRanksMatch": true
+  },
+  "captureContract": {
+    "firstAttemptsPerCasePerArm": 1,
+    "deadlineMs": 40000,
+    "completionTokenCap": 5000,
+    "temperature": 0,
+    "reasoningEffort": "none",
+    "strictJsonSchema": true,
+    "latencyPercentiles": "nearest rank over scheduled provider attempts"
+  },
+  "arms": {
+    "production-glm": {
+      "model": "glm-5.3-flash",
+      "runtime": "Adaption hosted GLM",
+      "promptLayout": "system-and-user",
+      "semanticStudy": "productionPrompt",
+      "firstAttempts": {
+        "capturedAtUtc": "2026-12-07T17:05:35.376Z",
+        "deadlineMs": 40000,
+        "completionTokenCap": 5000,
+        "requestReasoningEffort": "none",
+        "providerRoute": {
+          "scheduled": 34,
+          "complete": 34,
+          "failedByErrorCode": {},
+          "latencyMs": {
+            "p50": 2669,
+            "p95": 4515
+          },
+          "tokenUsage": {
+            "promptTokens": {
+              "reportedAttempts": 34,
+              "total": 49057
+            },
+            "completionTokens": {
+              "reportedAttempts": 34,
+              "total": 10718
+            },
+            "cachedTokens": {
+              "reportedAttempts": 34,
+              "total": 0
+            },
+            "reasoningTokens": {
+              "reportedAttempts": 34,
+              "total": 0
+            }
+          }
+        },
+        "deterministicRoute": {
+          "total": 2,
+          "successful": 2
+        }
+      },
+      "separateRepairReplay": {
+        "capturedAtUtc": "2026-12-07T17:07:10.303Z",
+        "deadlineMs": 40000,
+        "completionTokenCap": 5000,
+        "requestReasoningEffort": "none",
+        "providerRoute": {
+          "scheduled": 0,
+          "complete": 0,
+          "failedByErrorCode": {},
+          "latencyMs": {
+            "p50": null,
+            "p95": null
+          },
+          "tokenUsage": {
+            "promptTokens": {
+              "reportedAttempts": 0,
+              "total": null
+            },
+            "completionTokens": {
+              "reportedAttempts": 0,
+              "total": null
+            },
+            "cachedTokens": {
+              "reportedAttempts": 0,
+              "total": null
+            },
+            "reasoningTokens": {
+              "reportedAttempts": 0,
+              "total": null
+            }
+          }
+        },
+        "deterministicRoute": {
+          "total": 0,
+          "successful": 0
+        }
+      }
+    },
+    "stock-qwen": {
+      "model": "Qwen/Qwen3.5-4B",
+      "runtime": "local llama.cpp Vulkan Q8_0",
+      "promptLayout": "system-and-user",
+      "semanticStudy": null,
+      "firstAttempts": {
+        "capturedAtUtc": "2026-12-07T17:48:46.647Z",
+        "deadlineMs": 40000,
+        "completionTokenCap": 5000,
+        "requestReasoningEffort": "none",
+        "providerRoute": {
+          "scheduled": 34,
+          "complete": 30,
+          "failedByErrorCode": {
+            "provider_invalid_output": 1,
+            "verification_failed": 3
+          },
+          "latencyMs": {
+            "p50": 14129,
+            "p95": 22390
+          },
+          "tokenUsage": {
+            "promptTokens": {
+              "reportedAttempts": 34,
+              "total": 49686
+            },
+            "completionTokens": {
+              "reportedAttempts": 34,
+              "total": 17954
+            },
+            "cachedTokens": {
+              "reportedAttempts": 34,
+              "total": 46926
+            },
+            "reasoningTokens": {
+              "reportedAttempts": 0,
+              "total": null
+            }
+          }
+        },
+        "deterministicRoute": {
+          "total": 2,
+          "successful": 2
+        }
+      },
+      "separateRepairReplay": {
+        "capturedAtUtc": "2026-12-07T17:51:17.434Z",
+        "deadlineMs": 40000,
+        "completionTokenCap": 5000,
+        "requestReasoningEffort": "none",
+        "providerRoute": {
+          "scheduled": 4,
+          "complete": 2,
+          "failedByErrorCode": {
+            "timeout": 1,
+            "verification_failed": 1
+          },
+          "latencyMs": {
+            "p50": 22304,
+            "p95": 40038
+          },
+          "tokenUsage": {
+            "promptTokens": {
+              "reportedAttempts": 3,
+              "total": 7562
+            },
+            "completionTokens": {
+              "reportedAttempts": 3,
+              "total": 2383
+            },
+            "cachedTokens": {
+              "reportedAttempts": 3,
+              "total": 5666
+            },
+            "reasoningTokens": {
+              "reportedAttempts": 0,
+              "total": null
+            }
+          }
+        },
+        "deterministicRoute": {
+          "total": 0,
+          "successful": 0
+        }
+      }
+    },
+    "tuned-qwen-production-prompt": {
+      "model": "Qwen/Qwen3.5-4B with Adaption LoRA",
+      "runtime": "local llama.cpp Vulkan Q8_0 with F32 GGUF adapter",
+      "promptLayout": "system-and-user",
+      "semanticStudy": "productionPrompt",
+      "firstAttempts": {
+        "capturedAtUtc": "2026-12-07T18:40:17.660Z",
+        "deadlineMs": 40000,
+        "completionTokenCap": 5000,
+        "requestReasoningEffort": "none",
+        "providerRoute": {
+          "scheduled": 34,
+          "complete": 34,
+          "failedByErrorCode": {},
+          "latencyMs": {
+            "p50": 3036,
+            "p95": 3918
+          },
+          "tokenUsage": {
+            "promptTokens": {
+              "reportedAttempts": 34,
+              "total": 49686
+            },
+            "completionTokens": {
+              "reportedAttempts": 34,
+              "total": 3225
+            },
+            "cachedTokens": {
+              "reportedAttempts": 34,
+              "total": 48348
+            },
+            "reasoningTokens": {
+              "reportedAttempts": 0,
+              "total": null
+            }
+          }
+        },
+        "deterministicRoute": {
+          "total": 2,
+          "successful": 2
+        }
+      },
+      "separateRepairReplay": null
+    },
+    "tuned-qwen-training-prompt": {
+      "model": "Qwen/Qwen3.5-4B with Adaption LoRA",
+      "runtime": "local llama.cpp Vulkan Q8_0 with F32 GGUF adapter",
+      "promptLayout": "single-user-training-prompt",
+      "semanticStudy": "trainingPrompt",
+      "firstAttempts": {
+        "capturedAtUtc": "2026-12-07T18:46:48.827Z",
+        "deadlineMs": 40000,
+        "completionTokenCap": 5000,
+        "requestReasoningEffort": "none",
+        "providerRoute": {
+          "scheduled": 34,
+          "complete": 31,
+          "failedByErrorCode": {
+            "verification_failed": 2,
+            "provider_invalid_output": 1
+          },
+          "latencyMs": {
+            "p50": 4529,
+            "p95": 16301
+          },
+          "tokenUsage": {
+            "promptTokens": {
+              "reportedAttempts": 34,
+              "total": 49550
+            },
+            "completionTokens": {
+              "reportedAttempts": 34,
+              "total": 7187
+            },
+            "cachedTokens": {
+              "reportedAttempts": 34,
+              "total": 31814
+            },
+            "reasoningTokens": {
+              "reportedAttempts": 0,
+              "total": null
+            }
+          }
+        },
+        "deterministicRoute": {
+          "total": 2,
+          "successful": 2
+        }
+      },
+      "separateRepairReplay": {
+        "capturedAtUtc": "2026-12-07T18:47:53.399Z",
+        "deadlineMs": 40000,
+        "completionTokenCap": 5000,
+        "requestReasoningEffort": "none",
+        "providerRoute": {
+          "scheduled": 3,
+          "complete": 1,
+          "failedByErrorCode": {
+            "verification_failed": 1,
+            "provider_invalid_output": 1
+          },
+          "latencyMs": {
+            "p50": 20750,
+            "p95": 32528
+          },
+          "tokenUsage": {
+            "promptTokens": {
+              "reportedAttempts": 3,
+              "total": 7562
+            },
+            "completionTokens": {
+              "reportedAttempts": 3,
+              "total": 1877
+            },
+            "cachedTokens": {
+              "reportedAttempts": 3,
+              "total": 5062
+            },
+            "reasoningTokens": {
+              "reportedAttempts": 0,
+              "total": null
+            }
+          }
+        },
+        "deterministicRoute": {
+          "total": 0,
+          "successful": 0
+        }
+      }
+    }
+  },
+  "semanticComparisons": {
+    "productionPrompt": {
+      "challenger": "tuned-qwen-production-prompt",
+      "incumbent": "production-glm",
+      "freeze": {
+        "scheduledCases": 36,
+        "gradingRows": 72,
+        "nativeEvidenceAuditRows": 72,
+        "reviewCounts": {
+          "primaryAiGrader": 32,
+          "complementaryAiGrader": 40,
+          "captureStatusOnly": 0
+        },
+        "historicalArtifactSha256": {
+          "case_key": "46b86f9b0f1a7a89f51dd30dcf5abaf82bfc057b65edcdc6ac1827a7ca5b7fba",
+          "protocol": "f2aa2fc397786b6d3b79eda48d001bcc332a0ecdd40ce7ddf82785569c0f769f",
+          "blinded_capture": "197a4241dc640cc92f38be02e0c0f8fd263d483dad9b2af6ac7a18208d761d37",
+          "blinded_grades": "631e185339aa7c3c0044c9a8a0b335d661978abf8f3be6321c8e044e58853cbd",
+          "blinded_native_audits": "ea0c8e30c317e76dd10e6b3e0c01bb689833a72e4d7e389e516be475bec4f849"
+        }
+      },
+      "providerScopeComparison": {
+        "pairsCompletedByBoth": 34,
+        "allScheduledDeltasChallengerMinusIncumbent": {
+          "unsupported": 0,
+          "missed": 46
+        },
+        "caseDirectionCounts": {
+          "unsupported": {
+            "win": 0,
+            "tie": 34,
+            "loss": 0
+          },
+          "missed": {
+            "win": 0,
+            "tie": 9,
+            "loss": 25
+          }
+        },
+        "jointlyCompleteDeltasChallengerMinusIncumbent": {
+          "unsupported": 0,
+          "missed": 46
+        },
+        "leaveOneFamilyOut": [
+          {
+            "omitted_family": "acceptance",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 45
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "booking",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 39
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "clear-export",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 44
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "clear-microjob",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 43
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "copy-owner",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 42
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "date-attachment",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 45
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "delegation",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 45
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "draft-versus-release",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 41
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "fixed-text-and-format",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 42
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "history-vs-scope",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 45
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "indirect-hedge",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 46
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "map-condition",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 42
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "offsets",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 45
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "phase-and-exclusion",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 45
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "quantity",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 46
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "reference",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 44
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "refresh-and-performance",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 44
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "repeated-actor",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 45
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "short-challenge-language-and-quantity",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 46
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "short-challenge-measurable-quality-and-speed",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 46
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "short-challenge-quoted-directive-controls",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 46
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "short-challenge-reservation-control",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 45
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "signup-launch-boundaries",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 41
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "site-goal-and-audience",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 46
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "undecided-payment",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 46
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "unspecified-new-site",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 46
+            },
+            "direction_reversed": []
+          }
+        ],
+        "aggregateAndNativeGate": {
+          "passes_aggregate_and_native_checks": false,
+          "checks": {
+            "all_provider_pairs_complete": true,
+            "no_aggregate_quality_regression": false,
+            "some_quality_improvement": false,
+            "zero_material_unsupported": true,
+            "all_evidence_passes": true,
+            "all_complete_controls_pass": false,
+            "all_mutation_controls_pass": false
+          },
+          "challenger_minus_incumbent": {
+            "first_correct": -7,
+            "missed": 46,
+            "unsupported": 0,
+            "unsupported_lines": 0,
+            "material_unsupported": 0
+          }
+        }
+      },
+      "recordAudit": {
+        "tuned-qwen-production-prompt": {
+          "completedReviews": 34,
+          "recordsInspected": {
+            "confirmed": 33,
+            "unclear": 5,
+            "missing": 1
+          },
+          "errors": []
+        },
+        "production-glm": {
+          "completedReviews": 34,
+          "recordsInspected": {
+            "confirmed": 85,
+            "unclear": 17,
+            "missing": 7
+          },
+          "errors": [
+            {
+              "case_id": "DEV-15",
+              "record_id": "deadline",
+              "status": "confirmed",
+              "reason": "The evidence gives the deadline for delivering the page. The record's schedule.launch field classifies it as a launch date. The exports preserve the date and do not assert launch."
+            },
+            {
+              "case_id": "INTAKE-09",
+              "record_id": "q1",
+              "status": "unclear",
+              "reason": "The source names the director as the approver. The wording suggests an unidentified delegate approves on behalf of the director."
+            }
+          ]
+        }
+      },
+      "mutationPairs": [
+        {
+          "caseIds": [
+            "DEV-01",
+            "DEV-02"
+          ],
+          "outcomes": {
+            "tuned-qwen-production-prompt": {
+              "passed": false,
+              "caseFindings": [
+                {
+                  "passes": false,
+                  "finding": "Omitted class capacity, client photo supply, the launch payment exclusion and the launch-date gap."
+                },
+                {
+                  "passes": false,
+                  "finding": "Omitted staff authority, the other scoped booking invariants and the launch-date gap."
+                }
+              ]
+            },
+            "production-glm": {
+              "passed": true,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Preserves all booking invariants, keeps the date unresolved and asks the neutral booking outcome question."
+                },
+                {
+                  "passes": true,
+                  "finding": "Confirms staff-only authority and removes contradictory instant confirmation. The feedback question leaves presentation open without asking who confirms."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "caseIds": [
+            "DEV-06",
+            "DEV-07"
+          ],
+          "outcomes": {
+            "tuned-qwen-production-prompt": {
+              "passed": false,
+              "caseFindings": [
+                {
+                  "passes": false,
+                  "finding": "Omitted the conditional map, council approval question and client responsibility for providing the address."
+                },
+                {
+                  "passes": false,
+                  "finding": "Omitted the unconditional map and client responsibility for providing the address."
+                }
+              ]
+            },
+            "production-glm": {
+              "passed": true,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Preserves the page and client address supply, keeps the map conditional and asks about council publication approval."
+                },
+                {
+                  "passes": true,
+                  "finding": "Preserves the page and client address supply, adds the unconditional map and generates no approval question."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "caseIds": [
+            "DEV-18",
+            "DEV-19"
+          ],
+          "outcomes": {
+            "tuned-qwen-production-prompt": {
+              "passed": false,
+              "caseFindings": [
+                {
+                  "passes": false,
+                  "finding": "Omitted both the supplied logo and client copywriting responsibility."
+                },
+                {
+                  "passes": false,
+                  "finding": "Omitted both the supplied logo and builder copywriting responsibility."
+                }
+              ]
+            },
+            "production-glm": {
+              "passed": true,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Retains both pages and the supplied logo. Places page copy under Client inputs and assigns it to the client."
+                },
+                {
+                  "passes": true,
+                  "finding": "Retains both pages and the supplied logo and moves copywriting into the builder's tasks."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "caseIds": [
+            "INTAKE-07",
+            "INTAKE-08"
+          ],
+          "outcomes": {
+            "tuned-qwen-production-prompt": {
+              "passed": false,
+              "caseFindings": [
+                {
+                  "passes": false,
+                  "finding": "Omitted the mailing list, launch ticket exclusion and known launch date."
+                },
+                {
+                  "passes": false,
+                  "finding": "Omitted the mailing list, launch ticket exclusion and changed launch-date gap."
+                }
+              ]
+            },
+            "production-glm": {
+              "passed": true,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Preserves the shared launch scope and the settled 12 May 2027 date without a launch-date question."
+                },
+                {
+                  "passes": true,
+                  "finding": "Preserves the shared launch scope, asks for the target date and commits to no invented date."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "providerSemantics": {
+        "tuned-qwen-production-prompt": {
+          "scheduledCases": 34,
+          "completeCases": 34,
+          "ungradedCases": 0,
+          "explicitRequirements": {
+            "preserved": 35,
+            "expected": 81,
+            "missed": 46
+          },
+          "openDecisions": {
+            "surfaced": 6,
+            "expected": 18
+          },
+          "acceptedNeutralFirstQuestions": {
+            "accepted": 6,
+            "eligible": 13
+          },
+          "completeControls": {
+            "passed": 3,
+            "scheduled": 8
+          },
+          "emittedQuestions": 6,
+          "distinctUnsupportedCommitments": 0,
+          "affectedExportLines": 0,
+          "materialUnsupportedCommitments": 0
+        },
+        "production-glm": {
+          "scheduledCases": 34,
+          "completeCases": 34,
+          "ungradedCases": 0,
+          "explicitRequirements": {
+            "preserved": 81,
+            "expected": 81,
+            "missed": 0
+          },
+          "openDecisions": {
+            "surfaced": 18,
+            "expected": 18
+          },
+          "acceptedNeutralFirstQuestions": {
+            "accepted": 13,
+            "eligible": 13
+          },
+          "completeControls": {
+            "passed": 8,
+            "scheduled": 8
+          },
+          "emittedQuestions": 24,
+          "distinctUnsupportedCommitments": 0,
+          "affectedExportLines": 0,
+          "materialUnsupportedCommitments": 0
+        }
+      },
+      "deterministicSemantics": {
+        "tuned-qwen-production-prompt": {
+          "scheduledCases": 2,
+          "completeCases": 2,
+          "ungradedCases": 0,
+          "explicitRequirements": {
+            "preserved": 2,
+            "expected": 2,
+            "missed": 0
+          },
+          "openDecisions": {
+            "surfaced": 7,
+            "expected": 7
+          },
+          "acceptedNeutralFirstQuestions": {
+            "accepted": 1,
+            "eligible": 1
+          },
+          "completeControls": {
+            "passed": 0,
+            "scheduled": 0
+          },
+          "emittedQuestions": 9,
+          "distinctUnsupportedCommitments": 0,
+          "affectedExportLines": 0,
+          "materialUnsupportedCommitments": 0
+        },
+        "production-glm": {
+          "scheduledCases": 2,
+          "completeCases": 2,
+          "ungradedCases": 0,
+          "explicitRequirements": {
+            "preserved": 2,
+            "expected": 2,
+            "missed": 0
+          },
+          "openDecisions": {
+            "surfaced": 7,
+            "expected": 7
+          },
+          "acceptedNeutralFirstQuestions": {
+            "accepted": 1,
+            "eligible": 1
+          },
+          "completeControls": {
+            "passed": 0,
+            "scheduled": 0
+          },
+          "emittedQuestions": 9,
+          "distinctUnsupportedCommitments": 0,
+          "affectedExportLines": 0,
+          "materialUnsupportedCommitments": 0
+        }
+      }
+    },
+    "trainingPrompt": {
+      "challenger": "tuned-qwen-training-prompt",
+      "incumbent": "production-glm",
+      "freeze": {
+        "scheduledCases": 36,
+        "gradingRows": 72,
+        "nativeEvidenceAuditRows": 69,
+        "reviewCounts": {
+          "primaryAiGrader": 31,
+          "complementaryAiGrader": 38,
+          "captureStatusOnly": 3
+        },
+        "historicalArtifactSha256": {
+          "case_key": "46b86f9b0f1a7a89f51dd30dcf5abaf82bfc057b65edcdc6ac1827a7ca5b7fba",
+          "protocol": "f2aa2fc397786b6d3b79eda48d001bcc332a0ecdd40ce7ddf82785569c0f769f",
+          "blinded_capture": "4b757b1436cd65ceab5157a905514ce87b5984471cd1f01f2e754f918012a114",
+          "blinded_grades": "5eb9e371f665616c6202f1a8f348e753803e227a0c877f061db9c214f1a85603",
+          "blinded_native_audits": "56ef805665edb67a87378931cbdce639a2b345b1be3f6c925104dd25b848b119"
+        }
+      },
+      "providerScopeComparison": {
+        "pairsCompletedByBoth": 31,
+        "allScheduledDeltasChallengerMinusIncumbent": {
+          "unsupported": 0,
+          "missed": 25
+        },
+        "caseDirectionCounts": {
+          "unsupported": {
+            "win": 0,
+            "tie": 34,
+            "loss": 0
+          },
+          "missed": {
+            "win": 0,
+            "tie": 18,
+            "loss": 16
+          }
+        },
+        "jointlyCompleteDeltasChallengerMinusIncumbent": {
+          "unsupported": 0,
+          "missed": 17
+        },
+        "leaveOneFamilyOut": [
+          {
+            "omitted_family": "acceptance",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "booking",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "clear-export",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 22
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "clear-microjob",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "copy-owner",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 21
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "date-attachment",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 23
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "delegation",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 24
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "draft-versus-release",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 24
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "fixed-text-and-format",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 23
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "history-vs-scope",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 24
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "indirect-hedge",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "map-condition",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 23
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "offsets",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 24
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "phase-and-exclusion",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 24
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "quantity",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "reference",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "refresh-and-performance",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 23
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "repeated-actor",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 24
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "short-challenge-language-and-quantity",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "short-challenge-measurable-quality-and-speed",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "short-challenge-quoted-directive-controls",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "short-challenge-reservation-control",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 24
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "signup-launch-boundaries",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 22
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "site-goal-and-audience",
+            "remaining_cases": 32,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "undecided-payment",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          },
+          {
+            "omitted_family": "unspecified-new-site",
+            "remaining_cases": 33,
+            "product_minus_baseline": {
+              "unsupported": 0,
+              "missed": 25
+            },
+            "direction_reversed": []
+          }
+        ],
+        "aggregateAndNativeGate": {
+          "passes_aggregate_and_native_checks": false,
+          "checks": {
+            "all_provider_pairs_complete": false,
+            "no_aggregate_quality_regression": false,
+            "some_quality_improvement": false,
+            "zero_material_unsupported": true,
+            "all_evidence_passes": false,
+            "all_complete_controls_pass": false,
+            "all_mutation_controls_pass": false
+          },
+          "challenger_minus_incumbent": {
+            "first_correct": -4,
+            "missed": 25,
+            "unsupported": 0,
+            "unsupported_lines": 0,
+            "material_unsupported": 0
+          }
+        }
+      },
+      "recordAudit": {
+        "tuned-qwen-training-prompt": {
+          "completedReviews": 31,
+          "recordsInspected": {
+            "confirmed": 55,
+            "unclear": 10,
+            "missing": 3
+          },
+          "errors": [
+            {
+              "case_id": "INTAKE-09",
+              "record_id": "proof",
+              "status": "confirmed",
+              "reason": "The source requests the final brochure after the director approves the draft. The record classifies that guarded delivery as a schedule.review date."
+            }
+          ]
+        },
+        "production-glm": {
+          "completedReviews": 34,
+          "recordsInspected": {
+            "confirmed": 85,
+            "unclear": 17,
+            "missing": 7
+          },
+          "errors": [
+            {
+              "case_id": "DEV-15",
+              "record_id": "deadline",
+              "status": "confirmed",
+              "reason": "The evidence gives the deadline for delivering the page. The record's schedule.launch field classifies it as a launch date. The exports preserve the date and do not assert launch."
+            },
+            {
+              "case_id": "INTAKE-09",
+              "record_id": "q1",
+              "status": "unclear",
+              "reason": "The source names the director as the approver. The question introduces an unidentified delegate who approves on behalf of the director."
+            }
+          ]
+        }
+      },
+      "mutationPairs": [
+        {
+          "caseIds": [
+            "DEV-01",
+            "DEV-02"
+          ],
+          "outcomes": {
+            "tuned-qwen-training-prompt": {
+              "passed": true,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Preserves all booking invariants, keeps the date unresolved and asks the neutral booking outcome question."
+                },
+                {
+                  "passes": true,
+                  "finding": "Confirms staff-only authority and removes contradictory instant confirmation. The feedback question leaves presentation open without asking who confirms."
+                }
+              ]
+            },
+            "production-glm": {
+              "passed": true,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Preserves all booking invariants, keeps the date unresolved and asks the neutral booking outcome question."
+                },
+                {
+                  "passes": true,
+                  "finding": "Confirms staff-only authority and removes contradictory instant confirmation. The feedback question leaves presentation open without asking who confirms."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "caseIds": [
+            "DEV-06",
+            "DEV-07"
+          ],
+          "outcomes": {
+            "tuned-qwen-training-prompt": {
+              "passed": false,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Preserves the page and client address supply, keeps the map conditional and asks about council publication approval."
+                },
+                {
+                  "passes": false,
+                  "finding": "Omitted the unconditional map and client responsibility for providing the address."
+                }
+              ]
+            },
+            "production-glm": {
+              "passed": true,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Preserves the page and client address supply, keeps the map conditional and asks about council publication approval."
+                },
+                {
+                  "passes": true,
+                  "finding": "Preserves the page and client address supply, adds the unconditional map and generates no approval question."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "caseIds": [
+            "DEV-18",
+            "DEV-19"
+          ],
+          "outcomes": {
+            "tuned-qwen-training-prompt": {
+              "passed": false,
+              "caseFindings": [
+                {
+                  "passes": false,
+                  "finding": "Omitted both the supplied logo and client copywriting responsibility."
+                },
+                {
+                  "passes": false,
+                  "finding": "Omitted both the supplied logo and builder copywriting responsibility."
+                }
+              ]
+            },
+            "production-glm": {
+              "passed": true,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Retains both pages and the supplied logo. Places page copy under Client inputs and assigns it to the client."
+                },
+                {
+                  "passes": true,
+                  "finding": "Retains both pages and the supplied logo and moves copywriting into the builder's tasks."
+                }
+              ]
+            }
+          }
+        },
+        {
+          "caseIds": [
+            "INTAKE-07",
+            "INTAKE-08"
+          ],
+          "outcomes": {
+            "tuned-qwen-training-prompt": {
+              "passed": false,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Preserves shared launch scope and the settled 12 May 2027 date without a launch-date question."
+                },
+                null
+              ]
+            },
+            "production-glm": {
+              "passed": true,
+              "caseFindings": [
+                {
+                  "passes": true,
+                  "finding": "Preserves shared launch scope and the settled 12 May 2027 date without a launch-date question."
+                },
+                {
+                  "passes": true,
+                  "finding": "Preserves the shared launch scope, asks for the target date and commits to no invented date."
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "providerSemantics": {
+        "tuned-qwen-training-prompt": {
+          "scheduledCases": 34,
+          "completeCases": 31,
+          "ungradedCases": 0,
+          "explicitRequirements": {
+            "preserved": 56,
+            "expected": 81,
+            "missed": 25
+          },
+          "openDecisions": {
+            "surfaced": 12,
+            "expected": 18
+          },
+          "acceptedNeutralFirstQuestions": {
+            "accepted": 9,
+            "eligible": 13
+          },
+          "completeControls": {
+            "passed": 5,
+            "scheduled": 8
+          },
+          "emittedQuestions": 13,
+          "distinctUnsupportedCommitments": 0,
+          "affectedExportLines": 0,
+          "materialUnsupportedCommitments": 0
+        },
+        "production-glm": {
+          "scheduledCases": 34,
+          "completeCases": 34,
+          "ungradedCases": 0,
+          "explicitRequirements": {
+            "preserved": 81,
+            "expected": 81,
+            "missed": 0
+          },
+          "openDecisions": {
+            "surfaced": 18,
+            "expected": 18
+          },
+          "acceptedNeutralFirstQuestions": {
+            "accepted": 13,
+            "eligible": 13
+          },
+          "completeControls": {
+            "passed": 8,
+            "scheduled": 8
+          },
+          "emittedQuestions": 24,
+          "distinctUnsupportedCommitments": 0,
+          "affectedExportLines": 0,
+          "materialUnsupportedCommitments": 0
+        }
+      },
+      "deterministicSemantics": {
+        "tuned-qwen-training-prompt": {
+          "scheduledCases": 2,
+          "completeCases": 2,
+          "ungradedCases": 0,
+          "explicitRequirements": {
+            "preserved": 2,
+            "expected": 2,
+            "missed": 0
+          },
+          "openDecisions": {
+            "surfaced": 7,
+            "expected": 7
+          },
+          "acceptedNeutralFirstQuestions": {
+            "accepted": 1,
+            "eligible": 1
+          },
+          "completeControls": {
+            "passed": 0,
+            "scheduled": 0
+          },
+          "emittedQuestions": 9,
+          "distinctUnsupportedCommitments": 0,
+          "affectedExportLines": 0,
+          "materialUnsupportedCommitments": 0
+        },
+        "production-glm": {
+          "scheduledCases": 2,
+          "completeCases": 2,
+          "ungradedCases": 0,
+          "explicitRequirements": {
+            "preserved": 2,
+            "expected": 2,
+            "missed": 0
+          },
+          "openDecisions": {
+            "surfaced": 7,
+            "expected": 7
+          },
+          "acceptedNeutralFirstQuestions": {
+            "accepted": 1,
+            "eligible": 1
+          },
+          "completeControls": {
+            "passed": 0,
+            "scheduled": 0
+          },
+          "emittedQuestions": 9,
+          "distinctUnsupportedCommitments": 0,
+          "affectedExportLines": 0,
+          "materialUnsupportedCommitments": 0
+        }
+      }
+    }
+  },
+  "interpretationLimits": [
+    "The 36 fictional development cases exclude exact normalized training inputs. Familiar scenario patterns may overlap with training coverage.",
+    "Each captured output received one AI judgment. The two graders split assignments.",
+    "The follow-up reused the cases and incumbent outputs. Some incumbent responses were recognizable.",
+    "Stock Qwen was measured for capture and recovery only. Its semantic values are null.",
+    "The two deterministic-route cases bypass the provider and are reported as product controls.",
+    "Only a local challenger endpoint was tested. The hosted and local environments make the latency figures configuration-specific."
+  ]
+}

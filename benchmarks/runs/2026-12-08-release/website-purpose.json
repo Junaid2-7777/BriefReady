@@ -1,0 +1,174 @@
+{
+  "formatVersion": 1,
+  "studyId": "2026-12-08-website-purpose-release",
+  "observedOn": "2026-12-08",
+  "timezone": "Asia/Calcutta",
+  "provenance": "All distributed request text was authored for synthetic evaluation.",
+  "release": {
+    "commit": "353a7d02dcebf3f4b6bccea93588d25354d77f18",
+    "deployment": "dpl_2ww9aLq9hkQjgj9FQ5vJU2YJcgsH",
+    "publicUrl": "https://briefready.junaidahamed.cv",
+    "provider": "Adaption",
+    "model": "glm-5.3-flash",
+    "extractor": "briefready-r2-v6",
+    "reasoningEffort": "none"
+  },
+  "verifierComparison": {
+    "previousCommit": "276456aa130427791482ecd370ebdbb99dc70e5c",
+    "method": "Both verifiers processed the same fresh GLM candidate batch for each probe. Verify exact source round-trip and original quotes. Check unrelated checked records after normalizing the per-request identifier. The rows preserve the observed ordered questions.",
+    "captureSha256": "399c8dc9ed5e5a9197a908b761ddabd5dee352dd2ecfcf5afd5510f02ab406c0",
+    "positives": {
+      "total": 4,
+      "expectedFirstQuestionBefore": 0,
+      "expectedFirstQuestionAfter": 4
+    },
+    "controls": {
+      "total": 7,
+      "sameQuestionsAndCheckedRecords": 7
+    },
+    "cases": [
+      {
+        "source": "Our club needs its site contact address changed. Nothing else is needed.",
+        "kind": "control",
+        "before": [],
+        "after": []
+      },
+      {
+        "source": "Our astronomy group wants a website.",
+        "kind": "missing-purpose",
+        "before": [],
+        "after": [
+          "What should the website help visitors do?"
+        ]
+      },
+      {
+        "source": "We need a simple website by Tuesday.",
+        "kind": "missing-purpose",
+        "before": [
+          "What should 'simple' mean for the website?"
+        ],
+        "after": [
+          "What should the website help visitors do?",
+          "What should 'simple' mean for the website?"
+        ]
+      },
+      {
+        "source": "Our construction crew needs a site.",
+        "kind": "control",
+        "before": [],
+        "after": []
+      },
+      {
+        "source": "Build a tailor’s website with one gallery page. I will supply all photos and text.",
+        "kind": "control",
+        "before": [],
+        "after": []
+      },
+      {
+        "source": "Our film crew needs a site by Friday.",
+        "kind": "control",
+        "before": [],
+        "after": []
+      },
+      {
+        "source": "Our theatre needs a website.",
+        "kind": "missing-purpose",
+        "before": [],
+        "after": [
+          "What should the website help visitors do?"
+        ]
+      },
+      {
+        "source": "Our club needs a website. We will supply the content so the site can promote the event.",
+        "kind": "control",
+        "before": [],
+        "after": []
+      },
+      {
+        "source": "We need a website before Thursday so visitors can apply for grants.",
+        "kind": "control",
+        "before": [],
+        "after": []
+      },
+      {
+        "source": "Our museum needs a website to sell advance tickets.",
+        "kind": "control",
+        "before": [
+          "What is the target launch date?"
+        ],
+        "after": [
+          "What is the target launch date?"
+        ]
+      },
+      {
+        "source": "Build a jeweller’s website. I will supply photos.",
+        "kind": "missing-purpose",
+        "before": [],
+        "after": [
+          "What should the website help visitors do?"
+        ]
+      }
+    ]
+  },
+  "frozenReplay": {
+    "total": 36,
+    "identicalCheckedReviews": 36,
+    "method": "Replay the frozen incumbent candidates and shared model-free reviews through both verifiers. Normalize per-request identifiers and compare checked records, source text and evidence. No fresh provider inference was used in this replay.",
+    "fixturePath": "benchmarks/runs/2026-12-08-adaption/scoring-keys.json"
+  },
+  "releaseChecks": {
+    "unitTests": {
+      "passed": 80,
+      "scheduled": 80
+    },
+    "localBrowser": {
+      "passed": 7,
+      "scheduled": 7,
+      "specs": [
+        "e2e/live.spec.ts",
+        "e2e/review.spec.ts"
+      ]
+    },
+    "signedOutApi": {
+      "passed": 3,
+      "scheduled": 3,
+      "captureSha256": "8c8f1908adaa964eaedbc8e05c452b29f3a4de3579b7bd6bed91d61c46264e29",
+      "cases": [
+        {
+          "source": "Our theatre needs a website.",
+          "route": "provider",
+          "firstQuestion": "What should the website help visitors do?",
+          "questionCount": 1
+        },
+        {
+          "source": "I want a good website",
+          "route": "local",
+          "firstQuestion": "What should the website help visitors do?",
+          "questionCount": 4
+        },
+        {
+          "source": "Our club needs its site contact address changed. Nothing else is needed.",
+          "route": "provider",
+          "firstQuestion": null,
+          "questionCount": 0
+        }
+      ]
+    },
+    "signedOutBrowser": {
+      "passed": 4,
+      "scheduled": 4,
+      "spec": "e2e/live.spec.ts",
+      "observed": [
+        "Booking authority pair with evidence and clipboard",
+        "Vague website with separate source qualifiers",
+        "Short website with copyable goal and no inferred design scope",
+        "Complete spelling edit with zero questions"
+      ]
+    }
+  },
+  "limitations": [
+    "Probe and replay inputs are developer-visible synthetic cases.",
+    "The release changed a verifier fallback. The extractor prompt and production model selection were preserved.",
+    "The replay covers frozen model-study cases and the observed browser/API checks cover the named release behaviors."
+  ]
+}
