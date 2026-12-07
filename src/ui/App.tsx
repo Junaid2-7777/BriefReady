@@ -2,7 +2,9 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight, CircleAler
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import primaryLogo from '../../branding/logos/briefready-primary.svg?url';
+import reverseLogo from '../../branding/logos/briefready-reverse.svg?url';
 import brandMark from '../../branding/logos/briefready-mark.svg?url';
+import reverseMark from '../../branding/logos/briefready-mark-reverse.svg?url';
 import { MAX_SOURCE_LENGTH } from '../core/model.ts';
 import type { Evidence, Review, ReviewError } from '../core/model.ts';
 import { examples } from './examples.ts';
@@ -12,6 +14,7 @@ import { requestReview, ReviewRequestError } from './reviewRequest.ts';
 type Phase = 'draft' | 'submitting' | 'ready' | 'failed';
 const repository = 'https://github.com/Junaid2-7777/BriefReady';
 const clientDeadlineMs = 55_000;
+const darkForcedColors = '(forced-colors: active) and (prefers-color-scheme: dark)';
 
 function LinkedSource({ review, select }: { review: Review; select: (id: string) => void }) {
   const links = review.records.flatMap(({ id, evidence }) => evidence ? [{ id, evidence }] : [])
@@ -216,7 +219,10 @@ export function App() {
     }}>Skip to review workspace</a>
     <header className="site-header">
       <div className="site-width header-inner">
-        <a className="brand" href="/" aria-label="BriefReady home"><img src={primaryLogo} alt="" width="305" height="56" /></a>
+        <a className="brand" href="/" aria-label="BriefReady home"><picture>
+          <source media={darkForcedColors} srcSet={reverseLogo} />
+          <img src={primaryLogo} alt="" width="362" height="64" />
+        </picture></a>
         <a className="header-link" href={repository} target="_blank" rel="noreferrer"><CodeXml size={17} aria-hidden="true" /><span>GitHub</span><ArrowUpRight size={13} aria-hidden="true" /></a>
       </div>
     </header>
@@ -360,7 +366,13 @@ export function App() {
       {announcement.endsWith('copied.') && <div className="toast" aria-hidden="true"><ClipboardCopy size={17} />{announcement}</div>}
     </main>
 
-    <footer className="site-width site-footer"><span><img src={brandMark} width="19" height="19" alt="" />BriefReady · Team Crashout</span><a href={`${repository}#readme`} target="_blank" rel="noreferrer">How it works <ArrowUpRight size={13} aria-hidden="true" /></a></footer>
+    <footer className="site-width site-footer">
+      <span><picture>
+        <source media={darkForcedColors} srcSet={reverseMark} />
+        <img src={brandMark} width="28" height="21" alt="" />
+      </picture>BriefReady · Team Crashout</span>
+      <a href={`${repository}#readme`} target="_blank" rel="noreferrer">How it works <ArrowUpRight size={13} aria-hidden="true" /></a>
+    </footer>
   </>;
 }
 

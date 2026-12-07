@@ -67,7 +67,7 @@ h1, h2, h3, h4, h5, p, blockquote, figure { margin: 0; }
 .site-header { border-bottom: 1px solid var(--line); background: var(--page); }
 .header-inner { display: flex; min-height: 70px; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: inline-flex; align-items: center; min-height: 44px; border-radius: 4px; }
-.brand img { display: block; width: 153px; height: auto; }
+.brand img { display: block; width: 176px; height: auto; }
 .header-link, .site-footer a { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .84rem; font-weight: 690; text-decoration: none; min-height: 44px; border-radius: 4px; }
 .header-link:hover, .site-footer a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
 
@@ -233,6 +233,7 @@ mark { border-radius: 3px; background: var(--lime); color: var(--ink); box-decor
 
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .76rem; padding: 10px 0 17px; }
 .site-footer > span { display: inline-flex; align-items: center; gap: 6px; }
+.site-footer img { display: block; }
 .site-footer a { font-size: inherit; }
 .mobile-workbar { display: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
@@ -265,7 +266,7 @@ mark { border-radius: 3px; background: var(--lime); color: var(--ink); box-decor
 
 @media (max-width: 420px) {
   .site-width { width: calc(100% - 28px); }
-  .brand img { width: 138px; }
+  .brand img { width: 168px; }
   .header-link { gap: 6px; font-size: .78rem; }
   .intro h1 { font-size: 3.65rem; }
   .panel-heading { min-height: 58px; padding: 9px 12px; }

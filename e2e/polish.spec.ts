@@ -151,13 +151,17 @@ for (const width of [320, 1440]) {
   });
 }
 
-test('distinguishes the selected review tab in forced colors', async ({ page }) => {
-  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+test('keeps the logo and selected review tab legible in dark forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.route(reviewRoute, fulfillReview);
   await page.goto('/');
   await submit(page);
   const scope = page.getByRole('tab', { name: 'Scope', exact: true });
   const brief = page.getByRole('tab', { name: 'Brief', exact: true });
+  for (const selector of ['.brand img', 'footer img']) {
+    await expect.poll(() => page.locator(selector).evaluate((logo: HTMLImageElement) =>
+      logo.complete && logo.naturalWidth > 0 && logo.currentSrc !== logo.src)).toBe(true);
+  }
   await expect(scope).toHaveCSS('text-decoration-line', 'underline');
   await expect(brief).toHaveCSS('text-decoration-line', 'none');
   await scope.focus();
