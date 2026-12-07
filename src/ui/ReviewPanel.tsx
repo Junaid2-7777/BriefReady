@@ -113,7 +113,7 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
                 {record.status === 'confirmed' && <label className="hold-label"><input type="checkbox" checked={draft.hold}
                   onChange={(event) => setEditing({ ...draft, hold: event.target.checked })} /> Mark scope to be confirmed</label>}
                 <div className="button-row">
-                  <button className="button small dark" type="submit" disabled={!draft.text.trim()}>Save edit</button>
+                  <button className="button small primary" type="submit" disabled={!draft.text.trim()}>Save edit</button>
                   <button className="button small outlined" type="button" onClick={() => { setEditing(null); focusRecord(record.id); }}>Cancel</button>
                 </div>
               </form> : <>
@@ -136,7 +136,7 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
       {(view === 'brief' || view === 'checklist') && <>
         <div className="subheading export-heading">
           <h3>{view === 'brief' ? 'Project brief' : 'Builder checklist'}</h3>
-          <button className="button small dark" type="button" onClick={(event) => onCopy(event.currentTarget)}><ClipboardCopy size={15} aria-hidden="true" />
+          <button className="button small primary" type="button" onClick={(event) => onCopy(event.currentTarget)}><ClipboardCopy size={15} aria-hidden="true" />
             Copy {view === 'brief' ? 'brief' : 'checklist'}
           </button>
         </div>
@@ -153,7 +153,7 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
       </>}
       {view === 'questions' && <>
         <div className="subheading export-heading"><h3>Client questions</h3>{questions.length > 0 &&
-          <button className="button small dark" type="button" onClick={(event) => onCopy(event.currentTarget)}><ClipboardCopy size={15} aria-hidden="true" /> Copy all</button>}
+          <button className="button small primary" type="button" onClick={(event) => onCopy(event.currentTarget)}><ClipboardCopy size={15} aria-hidden="true" /> Copy all</button>}
         </div>
         {questions.length ? <div className="question-list">{questions.map((item, index) =>
           <QuestionCard key={item.record.id} primary={index === 0} item={item} copy={copy} onEvidence={onEvidence} />)}</div>

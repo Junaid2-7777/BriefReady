@@ -14,7 +14,7 @@ import { requestReview, ReviewRequestError } from './reviewRequest.ts';
 type Phase = 'draft' | 'submitting' | 'ready' | 'failed';
 const repository = 'https://github.com/Junaid2-7777/BriefReady';
 const clientDeadlineMs = 55_000;
-const darkForcedColors = '(forced-colors: active) and (prefers-color-scheme: dark)';
+const lightForcedColors = '(forced-colors: active) and (prefers-color-scheme: light)';
 
 function LinkedSource({ review, select }: { review: Review; select: (id: string) => void }) {
   const links = review.records.flatMap(({ id, evidence }) => evidence ? [{ id, evidence }] : [])
@@ -223,8 +223,8 @@ export function App() {
     <header className="site-header">
       <div className="site-width header-inner">
         <a className="brand" href="/" aria-label="BriefReady home"><picture>
-          <source media={darkForcedColors} srcSet={reverseLogo} />
-          <img src={primaryLogo} alt="" width="362" height="64" />
+          <source media={lightForcedColors} srcSet={primaryLogo} />
+          <img src={reverseLogo} alt="" width="362" height="64" />
         </picture></a>
         <nav className="header-nav" aria-label="Primary">
           <a className="header-link" href="/benchmarks" target="_blank" rel="noopener" aria-describedby="benchmark-tab-note">
@@ -375,8 +375,8 @@ export function App() {
 
     <footer className="site-width site-footer">
       <span><picture>
-        <source media={darkForcedColors} srcSet={reverseMark} />
-        <img src={brandMark} width="28" height="21" alt="" />
+        <source media={lightForcedColors} srcSet={brandMark} />
+        <img src={reverseMark} width="28" height="21" alt="" />
       </picture>BriefReady · By Junaid</span>
       <a href={`${repository}#readme`} target="_blank" rel="noreferrer">How it works <ArrowUpRight size={13} aria-hidden="true" /></a>
     </footer>

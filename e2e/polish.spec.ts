@@ -48,16 +48,19 @@ async function submit(page: Page, text = opening) {
   return input;
 }
 
-test('uses the approved logo and badge and keeps intake readable at narrow widths', async ({ page, request }) => {
+test('uses the dark theme and approved brand assets at narrow widths', async ({ page, request }) => {
   const [approvedLogo, approvedBadge, approvedMark, approvedFavicon, approvedAppleIcon] = await Promise.all([
-    readFile(new URL('../branding/logos/briefready-primary.svg', import.meta.url), 'utf8'),
+    readFile(new URL('../branding/logos/briefready-reverse.svg', import.meta.url), 'utf8'),
     readFile(new URL('../branding/logos/briefready-app-icon.svg', import.meta.url), 'utf8'),
-    readFile(new URL('../branding/logos/briefready-mark.svg', import.meta.url), 'utf8'),
+    readFile(new URL('../branding/logos/briefready-mark-reverse.svg', import.meta.url), 'utf8'),
     readFile(new URL('../branding/logos/briefready-favicon.ico', import.meta.url)),
     readFile(new URL('../branding/logos/briefready-app-icon-180.png', import.meta.url)),
   ]);
   await page.setViewportSize({ width: 320, height: 840 });
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/app');
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(5, 7, 14)');
   const logo = page.getByRole('link', { name: 'BriefReady home', exact: true }).locator('img');
   await expect(logo).toBeVisible();
   await expect(logo).toHaveJSProperty('complete', true);
@@ -160,7 +163,7 @@ test('keeps the logo and selected review tab legible in dark forced colors', asy
   const brief = page.getByRole('tab', { name: 'Brief', exact: true });
   for (const selector of ['.brand img', 'footer img']) {
     await expect.poll(() => page.locator(selector).evaluate((logo: HTMLImageElement) =>
-      logo.complete && logo.naturalWidth > 0 && logo.currentSrc !== logo.src)).toBe(true);
+      logo.complete && logo.naturalWidth > 0 && logo.currentSrc === logo.src)).toBe(true);
   }
   await expect(scope).toHaveCSS('text-decoration-line', 'underline');
   await expect(brief).toHaveCSS('text-decoration-line', 'none');
