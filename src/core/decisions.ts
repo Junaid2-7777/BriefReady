@@ -128,6 +128,7 @@ function readableField(value: string): string {
 }
 
 function questionFor(candidate: CandidateRecord, field: string, clause: string, quote: string): string {
+  if (field === 'reservation method') return 'How should people reserve a spot?';
   if (field === 'confirmation' && /\b(?:book|class|place|seat)\b/u.test(normalize(clause))) {
     return 'What should happen immediately after someone presses Book?';
   }
@@ -201,6 +202,32 @@ export function confirmationSettled(source: Source, phase: string | null): boole
     return actionOf(text) === 'confirmation' && !modality(text) &&
       /\bonly (?:the )?(?:staff|system)\b|\b(?:automatically|immediately) confirm\w*\b|\b(?:staff|manual) approval (?:is )?required\b/u.test(normalize(text));
   });
+}
+
+export function reservationMethodGap(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {
+  const capability = /\b(?:(?:let|allow|enable) (?:customers|visitors|users|participants|guests)(?: to)?|(?:customers|visitors|users|participants|guests) (?:can|should be able to|must be able to)) (?:book|reserve)\b/iu;
+  const task = records.find((record) => record.status === 'confirmed' && record.evidence &&
+    (record.type === 'feature' || record.type === 'deliverable') && capability.test(record.evidence.quote));
+  if (!task?.evidence || confirmationSettled(source, task.phase) || records.some((record) => record.status === 'unclear' &&
+    /\b(?:confirmation|booking|reservation)\b/iu.test(canonicalField(record.field ?? record.statement)) &&
+    (record.type === 'workflow' || canonicalField(record.field ?? record.statement) === 'confirmation'))) return null;
+
+  const settledMechanism = sentences(source.text).some(({ start, end }) => {
+    const part = source.text.slice(start, end);
+    return /\b(?:booking|book|reserve|reservation)\b/iu.test(part) &&
+      /\b(?:(?:using|through|via)\b|(?:embed|link to)\b.{0,50}\b(?:form|widget|tool|calendar)|request (?:form|notice)|pending|automatic(?:ally)?|instant(?:ly)?)\b/iu.test(part) &&
+      modality(part) !== 'undecided';
+  });
+  if (settledMechanism) return null;
+
+  let id = 'reservation-method';
+  while (usedIds.has(id)) id += '_';
+  const evidence = task.evidence;
+  return { id, type: 'workflow', statement: 'How visitors reserve a spot is unspecified.',
+    quote: evidence.quote, context: source.text.slice(evidence.clauseStart, evidence.clauseEnd), commitment: 'undecided',
+    actor: null, quantity: null, phase: task.phase, guard: null, field: 'reservation.method',
+    reason: 'The request asks for reservations and leaves the process open.', question: 'How should people reserve a spot?',
+    affects: [task.id], alternatives: [] };
 }
 
 export function staffApprovalFeedback(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {

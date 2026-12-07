@@ -1,4 +1,4 @@
-import { buildDecision, canonicalField, confirmationSettled, fieldFor, launchMilestoneGap, missingLabel, missingMatters, staffApprovalFeedback } from './decisions.ts';
+import { buildDecision, canonicalField, confirmationSettled, fieldFor, launchMilestoneGap, missingLabel, missingMatters, reservationMethodGap, staffApprovalFeedback } from './decisions.ts';
 import { enclosingSpan, narrowClause, normalize, quoteMatches, sentences } from './evidence.ts';
 import { actorInClause, canonicalActor, canonicalPhase, guardOf, looksLikeIllustration, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
 import type { CandidateBatch, CandidateRecord, CheckedRecord, Commitment, Evidence, RecordStatus, RecordType, Review, Source } from './model.ts';
@@ -108,7 +108,7 @@ const planning = /\b(?:versions?|variant|languages?|locali[sz]ation|metric|defin
 
 function separableDecision(candidate: CandidateRecord, evidence: Evidence, focused: string, guard: string | null): boolean {
   const field = fieldFor(candidate);
-  if ((field === 'confirmation' || field === 'booking feedback') && /\b(?:book\w*|reserv\w*|appointment\w*)\b/u.test(normalize(focused))) return true;
+  if (['confirmation', 'booking feedback', 'reservation method'].includes(field) && /\b(?:book\w*|reserv\w*|appointment\w*)\b/u.test(normalize(focused))) return true;
   if (guard && overlap(evidence.quote, guard) > 0 && /\b(?:approval|permission|prerequisite|condition|council|consent)\b/u.test(field)) return true;
   return vagueQualifier.test(evidence.quote) ||
     (/\b(?:allocation|languages?|locali[sz]ation|versions?|variants?)\b/u.test(field) &&
@@ -250,9 +250,11 @@ function gap(candidate: CandidateRecord): CheckedRecord {
 }
 
 function fingerprint(record: CheckedRecord) {
+  const type = record.status === 'confirmed' && (record.type === 'feature' || record.type === 'deliverable') ? 'builder task' : record.type;
   return record.status === 'missing' || record.status === 'unclear' ?
     [record.status, canonicalField(record.field ?? record.statement), record.actor ?? '', record.phase ? canonicalPhase(record.phase) : ''].join(':') :
-    [record.status, record.type, normalize(record.statement), record.phase ? canonicalPhase(record.phase) : ''].join(':');
+    [record.status, type, normalize(record.statement).replace(/[.!?]+$/u, ''), record.commitment, record.actor ?? '',
+      record.phase ? canonicalPhase(record.phase) : '', normalize(record.guard ?? '')].join(':');
 }
 
 export function verify(source: Source, candidates: CandidateBatch): Review {
@@ -284,12 +286,12 @@ export function verify(source: Source, candidates: CandidateBatch): Review {
   for (const candidate of candidates.records) {
     if (candidate.commitment === 'missing' && missingMatters(candidate, source.text, records)) add(gap(candidate));
   }
-  const feedback = staffApprovalFeedback(source, records, duplicateIds);
-  if (feedback) {
-    const checked = verifyRecord(source, feedback);
+  const inferredDecision = staffApprovalFeedback(source, records, duplicateIds) ?? reservationMethodGap(source, records, duplicateIds);
+  if (inferredDecision) {
+    const checked = verifyRecord(source, inferredDecision);
     if (checked) {
-      candidateById.set(feedback.id, feedback);
-      duplicateIds.add(feedback.id);
+      candidateById.set(inferredDecision.id, inferredDecision);
+      duplicateIds.add(inferredDecision.id);
       add(checked);
     }
   }

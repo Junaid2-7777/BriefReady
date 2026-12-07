@@ -96,6 +96,24 @@ test('a longer style quote stays open and an explicitly named theme remains sour
   assert.equal(review.records[0]?.status, 'confirmed');
 });
 
+test('deduplicates equivalent builder lines and asks about an unspecified reservation method', () => {
+  const landing = 'Build one workshop landing page with the existing mailing-list signup.';
+  const booking = 'Visitors should be able to reserve a spot.';
+  const records = [
+    candidate({ id: 'D', statement: landing, quote: landing, type: 'deliverable' }),
+    candidate({ id: 'F', statement: landing, quote: landing, type: 'feature' }),
+    candidate({ id: 'B', statement: booking, quote: booking, type: 'feature' }),
+  ];
+  const open = verify(sourceOf(`${landing} ${booking}`), { records });
+  assert.equal(open.records.filter((record) => record.statement === landing).length, 1);
+  const method = open.records.find((record) => record.field === 'reservation.method');
+  assert.equal(method?.evidence?.quote, booking);
+  assert.deepEqual(method?.decision?.affects, ['B']);
+  assert.equal(method?.decision?.question, 'How should people reserve a spot?');
+  const settled = verify(sourceOf(`${landing} ${booking} Embed the existing reservation widget.`), { records });
+  assert.equal(settled.records.some((record) => record.field === 'reservation.method'), false);
+});
+
 test('a separate location on the approval clause becomes a question alongside the conditional map', () => {
   const map = 'Include a map only if the council approves publication.';
   const guard = 'only if the council approves publication';
