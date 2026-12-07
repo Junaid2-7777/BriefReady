@@ -1,0 +1,19 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { normaliseBaseline } from '../scripts/public-benchmark-prompts.ts';
+
+test('baseline parser captures the final brief and does not count prefatory deliberation as questions', () => {
+  const content = 'Let me analyze the client request.\n\n## Questions\n1. Do we need to ask about copy?\n\nReady.## Brief\n\n1. Build the About page.\n\n## Checklist\n- Create the About page.\n\n## Questions';
+  assert.deepEqual(normaliseBaseline(content), {
+    brief: ['Build the About page.'], checklist: ['Create the About page.'], questions: [],
+  });
+});
+
+test('baseline parser keeps a substantive brief even if a token cap cuts the response short', () => {
+  assert.deepEqual(normaliseBaseline('## Project Brief\n1. Build the venue page.\n2. A map needs council approval.'), {
+    brief: ['Build the venue page.', 'A map needs council approval.'], checklist: [], questions: [],
+  });
+  assert.deepEqual(normaliseBaseline('Let me analyze the client request.\nFirst I need to work out the desired response.'), {
+    brief: [], checklist: [], questions: [],
+  });
+});

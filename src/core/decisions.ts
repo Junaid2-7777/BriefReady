@@ -1,0 +1,304 @@
+import { enclosingSpan, normalize, narrowClause, quoteMatches, sentences } from './evidence.ts';
+import { actionOf, actorInClause, canonicalActor, canonicalPhase, modality, overlap, phaseOf, terms } from './meaning.ts';
+import type { Alternative, CandidateRecord, CheckedRecord, Decision, Evidence, Source } from './model.ts';
+
+const microjob = /\b(?:the entire job|the whole job|the complete specification|specification is complete|nothing else is needed|only change is|no other changes|no other work)\b/u;
+const dateValue = /\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?|(?:mon|tues|wednes|thurs|fri|satur|sun)day|today|tomorrow|next week|end of (?:this|next) (?:week|month)|q[1-4])\b/u;
+
+export function canonicalField(value: string): string {
+  const field = normalize(value).replace(/[._-]+/gu, ' ');
+  if (/\bbooking\b/u.test(field) && /\b(?:feedback|response message|customer facing|customer experience|what customers see)\b/u.test(field)) return 'booking feedback';
+  if (/\b(?:after book|confirm(?:ation)?|booking (?:behavior|behaviour|flow|workflow)|request vs reservation)\b/u.test(field)) return 'confirmation';
+  if (/\b(?:payments?|pay (?:online|ment)|payment scope)\b/u.test(field)) return 'payment';
+  if (/\b(?:date|deadline|timing|schedule|pace)\b/u.test(field)) {
+    if (/\b(?:launch|go live|rollout)\b/u.test(field)) return 'launch date';
+    if (/\b(?:proof|draft|wireframe|review)\b/u.test(field)) return 'review date';
+    if (/\b(?:final|delivery|due)\b/u.test(field)) return 'delivery date';
+    return 'date';
+  }
+  if (/\b(?:pages|page (?:count|list|scope|inventory)|sitemap)\b/u.test(field)) return 'pages';
+  if (/\b(?:functionalities|functions?|website features?)\b/u.test(field)) return 'functions';
+  if (/\b(?:content|assets?|photography|photos?|copy|logo)\b/u.test(field) && /\b(?:owner\w*|responsib\w*|suppl\w*|provid\w*|handoff)\b/u.test(field)) return 'content owner';
+  if (/\b(?:attachment|referenced layout|layout reference|source file)\b/u.test(field)) return 'reference material';
+  return field;
+}
+
+export function fieldFor(candidate: CandidateRecord): string {
+  return canonicalField(candidate.field ?? candidate.statement);
+}
+
+const gapLabels: Record<string, string> = {
+  'launch date': 'Target launch date',
+  'delivery date': 'Final delivery deadline',
+  'review date': 'Review or proof date',
+  'date': 'Target deadline',
+  'pages': 'Pages and page count',
+  'functions': 'Website functionality',
+  'content owner': 'Website content owner',
+  'reference material': 'Referenced layout or material',
+};
+
+export function missingLabel(candidate: CandidateRecord): string {
+  const field = fieldFor(candidate);
+  if (gapLabels[field]) return gapLabels[field];
+  const statement = candidate.statement.trim();
+  if (/\p{L}/u.test(statement) && !/^[\s.:;'"()[\]{}_-]*(?:null|none|n\/a|nil|undefined|unknown|placeholder|tbd)[\s.:;'"()[\]{}_-]*$/iu.test(statement)) return statement;
+  return field ? field.charAt(0).toUpperCase() + field.slice(1) : 'Open scope detail';
+}
+
+function settledDate(source: string, field: string): boolean {
+  return sentences(source).some(({ start, end }) => {
+    const clause = source.slice(start, end);
+    const text = normalize(clause);
+    if (!dateValue.test(text) || modality(clause) === 'undecided') return false;
+    if (field === 'launch date') return /\b(?:launch|rollout|go live)\b/u.test(text);
+    if (field === 'review date') return /\b(?:proof|review|draft|wireframe|mockup)\b/u.test(text);
+    if (field === 'delivery date') return /\b(?:deadline|deliver\w*|final|due|complete|need .*by|finish)\b/u.test(text) &&
+      (/\b(?:delivery|final|deliver the (?:project|site|website))\b/u.test(text) || !/\b(?:proof|review|draft|wireframe|mockup)\b/u.test(text));
+    return !/\b(?:proof|review|draft|wireframe|mockup|event)\b/u.test(text) || /\b(?:deliver\w*|launch|final)\b/u.test(text);
+  });
+}
+
+export function missingMatters(candidate: CandidateRecord, source: string, records: CheckedRecord[]): boolean {
+  const field = fieldFor(candidate);
+  const text = normalize(source);
+  const confirmed = records.filter((record) => record.status === 'confirmed');
+  if (!candidate.question || !candidate.field || records.some((record) => record.field !== null && canonicalField(record.field) === field &&
+    (record.status === 'unclear' || record.status === 'confirmed') && !field.endsWith('date'))) return false;
+
+  if (/\b(?:date|deadline)\b/u.test(field)) {
+    if (settledDate(source, field) || records.some((record) => record.field !== null && canonicalField(record.field) === field &&
+      (record.status === 'unclear' || record.status === 'missing' || (record.status === 'confirmed' && record.type === 'date')))) return false;
+    if (/\b(?:website|web site|launch|landing page|book a (?:class|place|seat)|migration|redesign|application|storefront|ecommerce)\b/u.test(text)) {
+      return !microjob.test(text);
+    }
+    return false;
+  }
+  if (microjob.test(text)) return false;
+  if (field === 'reference material') {
+    return /\b(?:attachment|attached|reference|file|asset|mockup)\b/u.test(text) &&
+      !/\b(?:i|we) (?:have )?(?:provi\w*|attached|sent|supplied|included)\b[^.]{0,40}\b(?:sheet|layout|reference|file|mockup|attachment)\b/u.test(text);
+  }
+  if (field === 'pages') {
+    return /\b(?:website|web site|redesign|site rebuild)\b/u.test(text) &&
+      !/\b(?:one|two|three|four|five|single|\d+) (?:new )?pages?\b|\b(?:home|contact|about) and (?:home|contact|about)\b/u.test(text);
+  }
+  if (field === 'functions') {
+    return /\b(?:website|web site|redesign|site rebuild)\b/u.test(text) &&
+      !confirmed.some((record) => record.type === 'feature');
+  }
+  if (field === 'content owner') {
+    return /\b(?:website|web site|redesign|site rebuild)\b/u.test(text) &&
+      !confirmed.some((record) => record.type === 'responsibility' && record.actor !== null);
+  }
+
+  return (/\b(?:missing|haven't included|will send later|need to (?:choose|specify|provide)|waiting (?:on|for))\b/u.test(text) ||
+    confirmed.some((record) => record.type === 'deliverable' && record.field !== null &&
+      overlap(record.field, field) > 0 && (/\b(?:quantity|owner|location|length|size|format|metric|criterion|contact|address)\b/u.test(field)))) &&
+    confirmed.some((record) => record.type === 'deliverable' || record.type === 'feature');
+}
+
+export function launchMilestoneGap(source: string, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {
+  const hasLaunchScope = records.some((record) => record.status === 'confirmed' && record.phase === 'launch' &&
+    (record.type === 'constraint' || record.type === 'exclusion'));
+  const hasLaunchWork = records.some((record) => record.status === 'confirmed' && record.evidence !== null &&
+    (record.type === 'feature' || record.type === 'deliverable') &&
+    /\b(?:build|create|develop|deliver|redesign|migrate|implement|set up|ship|roll out|add|introduce|let|enable|support)\b/iu.test(record.evidence.quote) &&
+    /\b(?:site|website|portal|page|application|app|system|tool|service|workflow|flow|dashboard|signup|checkout|book\w*|reserv\w*|storefront|store)\b/iu.test(record.evidence.quote));
+  if (!hasLaunchScope || !hasLaunchWork || microjob.test(normalize(source))) return null;
+  const hasUnclearMilestone = sentences(source).some(({ start, end }) => {
+    const text = source.slice(start, end);
+    return /\b(?:launch|go live|release)\b/iu.test(text) &&
+      /\b(?:when|date|timing|window|schedule)\b/iu.test(text) && modality(text) === 'undecided';
+  });
+  if (hasUnclearMilestone) return null;
+  let id = 'launch-milestone';
+  while (usedIds.has(id)) id += '_';
+  const candidate: CandidateRecord = {
+    id, type: 'date', statement: 'Target launch date', quote: null, context: null, commitment: 'missing',
+    actor: null, quantity: null, phase: null, guard: null, field: 'schedule.launch',
+    reason: 'The request defines launch scope. A date helps plan the launch.',
+    question: 'What is the target launch date?', affects: [], alternatives: [],
+  };
+  return missingMatters(candidate, source, records) ? candidate : null;
+}
+
+function readableField(value: string): string {
+  return value.replace(/[._-]+/gu, ' ').replace(/[?!.,;:"'“”‘’]+$/gu, '').trim();
+}
+
+function questionFor(candidate: CandidateRecord, field: string, clause: string, quote: string): string {
+  if (field === 'confirmation' && /\b(?:book|class|place|seat)\b/u.test(normalize(clause))) {
+    return 'What should happen immediately after someone presses Book?';
+  }
+  if (/^(?:quickly|soon|asap|as soon as possible)$/u.test(normalize(quote))) return 'What is the target delivery deadline?';
+  if (normalize(quote) === 'modern') return 'What should a modern look mean for this project?';
+  if (/\b(?:approval|permission|prerequisite)\b/u.test(field)) {
+    const approval = /\b(?:if|when|once|unless|that)\s+([\p{L}\p{M} ]{2,60}?)\s+approves?\s+([^.,;!?]{1,100})/iu.exec(clause);
+    if (approval) return 'Has ' + approval[1].trim() + ' approved ' + approval[2].trim() + '?';
+  }
+  if (field === 'payment' && modality(clause) === 'undecided') return 'Will customers be able to pay online?';
+  if (field === 'launch date') return 'What is the target launch date?';
+  if (field === 'delivery date') return 'What is the final delivery deadline?';
+  if (field === 'review date') return 'When is the review or proof due?';
+  if (field === 'date' && candidate.commitment === 'missing') return 'What is the target deadline?';
+  if (field === 'pages' && candidate.commitment === 'missing') return 'Which pages are needed?';
+  if (field === 'functions' && candidate.commitment === 'missing') return 'What should visitors be able to do on the website?';
+  if (field === 'content owner' && candidate.commitment === 'missing') return 'Who will supply the website content?';
+  if (field === 'reference material' && candidate.commitment === 'missing') return 'Could you share the referenced material or describe the details it specifies?';
+
+  const proposed = candidate.question?.trim();
+  if (proposed && /^(?:what|which|who|when|where|whether|why|how|should|could|can|will|is|are|do|does|has|have)\b/iu.test(proposed) &&
+    proposed.endsWith('?') && !/[\r\n]/u.test(proposed) &&
+    !/\b(?:confirm that|agree that|surely|obviously|don't you|which of these (?:two|options))\b/iu.test(proposed) &&
+    overlap(proposed, field + ' ' + clause + ' ' + candidate.statement) > 0) return proposed;
+
+  const name = readableField(candidate.field ?? '');
+  return name ? 'What should we confirm about ' + name + '?' : 'How should we interpret this part of the request?';
+}
+
+function matchingConstraint(source: Source, records: CheckedRecord[], effect: { field: string; value: string }, phase: string | null): Evidence | null {
+  const [scope, dimension] = normalize(effect.field).split('.');
+  const value = normalize(effect.value);
+  for (const span of sentences(source.text)) {
+    const clause = source.text.slice(span.start, span.end);
+    const normalized = normalize(clause);
+    const matchesScope = scope === 'payments' ? actionOf(clause) === 'payment' : actionOf(clause) === scope;
+    if (!matchesScope || modality(clause) === 'undecided' || modality(clause) === 'context') continue;
+    const limit = phaseOf(clause);
+    if (limit && phase && canonicalPhase(limit) !== canonicalPhase(phase)) continue;
+
+    const actor = actorInClause(clause);
+    const actorConflict = dimension === 'actor' && actor !== null && canonicalActor(value) !== actor &&
+      /\bonly\b|^(?:the )?(?:staff|system) (?:must|will|shall)\b/u.test(normalized) && modality(clause) !== 'excluded';
+    const timingConflict = scope === 'confirmation' && dimension === 'timing' && /^(?:immediate|instant|automatic|right away)$/u.test(value) &&
+      (/\bonly (?:the )?staff\b|\b(?:staff|manual) (?:approval|confirmation)\b|\bafter (?:the )?staff (?:approve|confirm)\w*\b/u.test(normalized));
+    const exclusionConflict = (dimension === 'enabled' || dimension === 'state') && /^(?:true|on|enabled|yes|included|required)$/u.test(value) &&
+      modality(clause) === 'excluded';
+    const forbiddenActor = dimension === 'actor' && actor !== null && canonicalActor(value) === actor && modality(clause) === 'excluded';
+    if (!actorConflict && !timingConflict && !exclusionConflict && !forbiddenActor) continue;
+
+    const existing = records.find((record) => record.status === 'confirmed' && record.evidence &&
+      record.evidence.start >= span.start && record.evidence.end <= span.end)?.evidence;
+    if (existing) return existing;
+    const governing = enclosingSpan(source.text, span);
+    const exact = narrowClause(source.text, governing, span);
+    return {
+      sourceId: source.id, start: exact.start, end: exact.end, clauseStart: governing.start, clauseEnd: governing.end,
+      quote: source.text.slice(exact.start, exact.end), reason: 'An explicit constraint rules out this effect.',
+    };
+  }
+  return null;
+}
+
+export function confirmationSettled(source: Source, phase: string | null): boolean {
+  return sentences(source.text).some(({ start, end }) => {
+    const text = source.text.slice(start, end);
+    const limit = phaseOf(text);
+    if (limit && (!phase || canonicalPhase(limit) !== canonicalPhase(phase))) return false;
+    return actionOf(text) === 'confirmation' && !modality(text) &&
+      /\bonly (?:the )?(?:staff|system)\b|\b(?:automatically|immediately) confirm\w*\b|\b(?:staff|manual) approval (?:is )?required\b/u.test(normalize(text));
+  });
+}
+
+export function staffApprovalFeedback(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {
+  const task = records.find((record) => record.status === 'confirmed' && record.evidence &&
+    (record.type === 'feature' || record.type === 'deliverable') &&
+    /\b(?:book\w*|reserv\w*|appointment\w*)\b/iu.test(record.evidence.quote) &&
+    /\b(?:online|website|portal|app|customers?|users?|visitors?)\b/iu.test(record.evidence.quote));
+  if (!task?.evidence || records.some((record) => record.status === 'unclear' && record.field && canonicalField(record.field) === 'booking feedback')) return null;
+  const authority = records.find((record) => record.status === 'confirmed' && record.actor === 'staff' && record.evidence &&
+    (!record.phase || (task.phase && canonicalPhase(record.phase) === canonicalPhase(task.phase))) &&
+    /\bonly (?:the )?staff\b/iu.test(record.evidence.quote) &&
+    actionOf(source.text.slice(record.evidence.clauseStart, record.evidence.clauseEnd)) === 'confirmation');
+  if (!authority) return null;
+
+  const hasOutcome = sentences(source.text).some(({ start, end }) => {
+    const clause = source.text.slice(start, end);
+    const signal = modality(clause);
+    if (signal !== null && signal !== 'conditional') return false;
+    const norm = normalize(clause);
+    return /\b(?:customers?|users?|visitors?|they)\s+(?:see|receive|get|will see|will receive|are shown)\b/u.test(norm) ||
+      /\b(?:press\w* book|book\w*|reserv\w*|appointments?|request)\b/u.test(norm) &&
+      /\b(?:confirmation message|acknowledg\w*|pending|request received|show\w*|notif\w*|email\w*|text message|on[- ]screen|receipt)\b/u.test(norm);
+  });
+  if (hasOutcome) return null;
+
+  let id = 'booking-feedback';
+  while (usedIds.has(id)) id += '_';
+  return {
+    id, type: 'workflow', statement: 'What customers see after they try to book online', quote: task.evidence.quote,
+    context: source.text.slice(task.evidence.clauseStart, task.evidence.clauseEnd), commitment: 'undecided',
+    actor: task.actor, quantity: null, phase: task.phase, guard: null, field: 'booking.feedback',
+    reason: 'Staff confirmation is specified. The customer-facing result is still open.',
+    question: 'What should customers see after they try to book online?', affects: [task.id], alternatives: [],
+  };
+}
+
+const standardEffects: Record<string, readonly string[]> = {
+  'confirmation.actor': ['staff', 'system'],
+  'confirmation.timing': ['after_approval', 'immediate'],
+  'confirmation.state': ['pending', 'confirmed'],
+  'payment.enabled': ['true', 'false', 'yes', 'no', 'on', 'off', 'disabled', 'enabled', 'included', 'excluded'],
+  'payment.state': ['true', 'false', 'yes', 'no', 'on', 'off', 'disabled', 'enabled', 'included', 'excluded'],
+};
+
+function scopedEffect(effect: { field: string; value: string }, field: string, source: Source): boolean {
+  if (field === 'confirmation' || field === 'payment') {
+    const key = effect.field.replace(/^payments\./u, 'payment.');
+    return key.startsWith(field + '.') &&
+      (key.endsWith('.phase') ? quoteMatches(source.text, effect.value).length > 0 : standardEffects[key]?.includes(normalize(effect.value)) === true);
+  }
+  return overlap(effect.field, field) > 0 && quoteMatches(source.text, effect.value).length > 0;
+}
+
+function compatibleAlternatives(candidate: CandidateRecord, field: string, source: Source, records: CheckedRecord[]) {
+  const distinct = new Set<string>();
+  const alternatives: Alternative[] = [];
+  const excludedAlternatives: Decision['excludedAlternatives'] = [];
+  for (const alternative of candidate.alternatives) {
+    if (alternative.effects.length === 0 || !alternative.title.trim() || !alternative.description.trim()) continue;
+    const encoding = alternative.effects.map(({ field: key, value }) => normalize(key) + '=' + normalize(value)).sort().join('&');
+    if (distinct.has(encoding)) continue;
+    distinct.add(encoding);
+    const phase = alternative.effects.find((effect) => effect.field.endsWith('.phase'))?.value ?? candidate.phase;
+    const explicit = alternative.effects.map((effect) => matchingConstraint(source, records, effect, phase)).find(Boolean);
+    const description = normalize(alternative.title + ' ' + alternative.description);
+    const implied = field === 'confirmation' && /\b(?:confirmed? (?:immediately|instantly|automatically)|instant (?:reservation|confirmation)|immediately (?:reserv|confirm)\w*|you(?:'re| are) booked)\b/u.test(description) ?
+      { field: 'confirmation.timing', value: 'immediate' } : null;
+    const conflict = explicit || (implied && matchingConstraint(source, records, implied, phase));
+    if (conflict) {
+      excludedAlternatives.push({ title: alternative.title, reason: 'This example conflicts with a requirement in the request.', evidence: conflict });
+      continue;
+    }
+    const effectFields = new Set<string>();
+    const scoped = alternative.effects.every((effect) => {
+      if (effectFields.has(effect.field)) return false;
+      effectFields.add(effect.field);
+      return scopedEffect(effect, field, source);
+    });
+    if (scoped && terms(alternative.description).size > 0) alternatives.push(alternative);
+  }
+  return { alternatives: alternatives.length >= 2 ? alternatives.slice(0, 2) : [], excludedAlternatives };
+}
+
+export function buildDecision(
+  candidate: CandidateRecord, record: CheckedRecord, source: Source, records: CheckedRecord[],
+  candidateIds: ReadonlyMap<string, string>,
+): Decision {
+  const field = record.field === null ? fieldFor(candidate) : canonicalField(record.field);
+  const clause = record.evidence ? source.text.slice(record.evidence.clauseStart, record.evidence.clauseEnd) : '';
+  const tasks = records.filter((item) => item.status === 'confirmed' && (item.type === 'deliverable' || item.type === 'feature'));
+  const affects = new Set(candidate.affects.map((id) => candidateIds.get(id) ?? id)
+    .filter((id) => tasks.some((task) => task.id === id)));
+  if (field === 'confirmation') {
+    tasks.filter((task) => /\b(?:book\w*|reserv\w*|appointment\w*)\b/u.test(normalize(task.statement)))
+      .forEach((task) => affects.add(task.id));
+  }
+  if (affects.size === 0 && field !== 'date' && !field.endsWith('date')) {
+    tasks.filter((task) => overlap(task.statement, clause || field) > 0 &&
+      (overlap(task.statement, clause || field) >= 2 || tasks.length === 1)).forEach((task) => affects.add(task.id));
+  }
+
+  return { question: questionFor(candidate, field, clause, record.evidence?.quote ?? ''), affects: [...affects], ...compatibleAlternatives(candidate, field, source, records) };
+}

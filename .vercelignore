@@ -1,0 +1,10 @@
+.env
+.env.*
+.evaluation
+.impeccable
+docs
+tests
+scripts
+e2e
+playwright-report
+test-results

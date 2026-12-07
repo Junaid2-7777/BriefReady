@@ -2,7 +2,7 @@
 
 **Record date:** 7 December 2026, India Standard Time (UTC+05:30). **Project:** BriefReady Project Brief Review. **Team:** Crashout. **Participant, team leader and sole builder:** Junaid Ahamed. The repository was created under the GitHub account `Junaid2-7777`. The exact certificate name, leader email, and division of responsibilities are in the [roster](04-delivery/README.md#roster-and-responsibilities).
 
-A freelancer pastes one client message before agreeing a quote. The proposed website keeps that message visible, produces an editable brief and checklist supported by the text, and gives the freelancer a short list of questions to copy. The model proposes records. Application code checks the supporting words and their surrounding clauses. A person can inspect the evidence, correct the output and decide what to send. For the most consequential genuine ambiguity, **Two Possible Builds** presents two plausible customer experiences in words and asks one neutral question. The worked example changes when the judge adds “Only staff can confirm a place.” [Product specification](03-product/README.md) · [Worked cases](03-product/worked-cases.md)
+A freelancer pastes one client message before agreeing a quote. BriefReady keeps that message visible, produces an editable brief and checklist supported by the text, and gives the freelancer a short list of questions to copy. The model proposes records. Application code checks the supporting words and their surrounding clauses. A person can inspect the evidence, correct the output and decide what to send. For the most consequential genuine ambiguity, **Two Possible Builds** presents two plausible customer experiences in words and asks one neutral question. The worked example changes when the judge adds “Only staff can confirm a place.” [Live workspace](https://briefready-pi-lyart.vercel.app) · [Round 2 release and evidence](08-release/README.md) · [Original product specification](03-product/README.md)
 
 ## Read in this order
 
@@ -19,7 +19,7 @@ A freelancer pastes one client message before agreeing a quote. The proposed web
 | Reconstruct how the document was prepared | [Claude PDF-generation prompt](05-decisions-and-history/claude-generation-prompt.md), [plain text for copying](https://raw.githubusercontent.com/Junaid2-7777/BriefReady/025a3939efa7480bc65563857e74291f13cebce4/docs/05-decisions-and-history/claude-generation-prompt.md), and [AI assistance and source register](06-sources-and-resources/sources-and-evidence.md) | The archived prompt includes the original blank input fields and hypothetical page layout. The completed PDF supplies the actual roster and nine-page design. |
 | Retrieve the input supplied by the organiser | [Group announcements](01-event/organiser-announcements.md) and [pasted problem statement](01-event/problem-statement-as-pasted.txt) | The group notices include the form and sharing requirements. The linked Word document restores scoring tables lost in the paste. |
 
-## Current decisions and evidence
+## Planning record at the start of Round 2
 
 | Subject | Status on the record date |
 |---|---|

@@ -1,0 +1,12 @@
+/node_modules/
+/dist/
+/.vercel/
+/.evaluation/
+/.impeccable/
+/playwright-report/
+/test-results/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+__pycache__/

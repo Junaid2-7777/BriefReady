@@ -1,0 +1,197 @@
+import { ArrowDownLeft, ArrowUpRight, Check, ChevronDown, CircleHelp, ClipboardCopy, FileText, ListChecks, PencilLine, RotateCcw, ScanText } from 'lucide-react';
+import { useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
+import type { CheckedRecord, Evidence, Review } from '../core/model.ts';
+import { assessEdit, derive, outputGroups, serializeOutput, serializeQuestions } from '../core/projections.ts';
+import type { Edit, RankedQuestion } from '../core/projections.ts';
+
+const views = [
+  { id: 'scope', title: 'Scope', icon: ScanText },
+  { id: 'brief', title: 'Brief', icon: FileText },
+  { id: 'checklist', title: 'Checklist', icon: ListChecks },
+  { id: 'questions', title: 'Questions', icon: CircleHelp },
+] as const;
+
+type View = (typeof views)[number]['id'];
+
+const typeLabels = {
+  deliverable: 'Deliverable', feature: 'Feature', constraint: 'Constraint', responsibility: 'Responsibility',
+  exclusion: 'Exclusion', date: 'Date', quality: 'Quality', workflow: 'Workflow', context: 'Context',
+};
+
+export function Status({ value }: { value: CheckedRecord['status'] }) {
+  const label = { confirmed: 'Confirmed', unclear: 'Unclear', missing: 'Missing', context: 'Context' }[value];
+  const symbol = { confirmed: '✓', unclear: '?', missing: '–', context: '·' }[value];
+  return <span className={`status ${value}`}><span aria-hidden="true">{symbol}</span>{label}</span>;
+}
+
+interface PanelProps {
+  review: Review;
+  selectedId: string | null;
+  onEvidence: (id: string, evidence?: Evidence) => void;
+  copy: (text: string, label: string) => void;
+  requestedRecord: { id: string; nonce: number } | null;
+}
+
+export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRecord }: PanelProps) {
+  const [view, setView] = useState<View>('scope');
+  const [edits, setEdits] = useState<Record<string, Edit>>({});
+  const [editing, setEditing] = useState<{ id: string; text: string; hold: boolean } | null>(null);
+  const [lastJump, setLastJump] = useState(0);
+  const { lines, questions } = derive(review, edits);
+  const tabs = useRef<HTMLButtonElement[]>([]);
+
+  if (requestedRecord && lastJump !== requestedRecord.nonce) {
+    setLastJump(requestedRecord.nonce);
+    setView('scope');
+  }
+
+  function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const next = { ArrowRight: (index + 1) % views.length, ArrowLeft: (index + views.length - 1) % views.length,
+      Home: 0, End: views.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    setView(views[next].id);
+    tabs.current[next]?.focus();
+  }
+
+  function focusRecord(id: string) {
+    requestAnimationFrame(() => document.getElementById(`record-${id}`)?.focus());
+  }
+
+  const first = questions[0];
+  const onCopy = view === 'brief' || view === 'checklist'
+    ? () => copy(serializeOutput(lines, view), view === 'brief' ? 'Project brief' : 'Builder checklist')
+    : () => copy(serializeQuestions(questions), 'All questions');
+
+  return <>
+    <div className="review-tools">
+      <div className="tabs" role="tablist" aria-label="Review views">
+        {views.map(({ id, icon: Icon, title }, index) => <button key={id} type="button" role="tab"
+          id={`tab-${id}`} aria-controls="review-view" aria-selected={view === id} tabIndex={view === id ? 0 : -1}
+          ref={(node) => { if (node) tabs.current[index] = node; }}
+          onKeyDown={(event) => navigateTabs(event, index)} onClick={() => setView(id)}>
+          <Icon size={15} aria-hidden="true" /><span>{title}</span>
+        </button>)}
+      </div>
+    </div>
+    <div className="review-body" id="review-view" role="tabpanel" aria-labelledby={`tab-${view}`} tabIndex={0}>
+      {view === 'scope' && <>
+        {first && <QuestionCard primary item={first} copy={copy} onEvidence={onEvidence} />}
+        <div className="subheading">
+          <h3>Scope records</h3><span>{review.records.length} {review.records.length === 1 ? 'record' : 'records'}</span>
+        </div>
+        {review.records.length === 0 && <p className="quiet">This message contains no project scope to check. Edit the source to add the request.</p>}
+        <div className="records">
+          {review.records.map((record) => {
+            const assessed = assessEdit(record, edits[record.id], review.source.revision);
+            const draft = editing?.id === record.id ? editing : null;
+            const selected = selectedId === record.id;
+            return <article className={`record${selected ? ' selected' : ''}`} key={record.id} aria-label={record.statement}>
+              <div className="record-heading">
+                <div className="record-meta"><Status value={assessed.state === 'note' || assessed.state === 'held' ? 'unclear' : record.status} />
+                  <span>{typeLabels[record.type]}</span>{assessed.state !== 'original' && <span className="edited-label">Edited</span>}</div>
+                {!draft && <button className="icon-button edit-button" type="button" aria-label={`Edit ${record.statement}`}
+                  title="Edit record" onClick={() => setEditing({ id: record.id, text: assessed.text, hold: assessed.state === 'held' })}><PencilLine size={16} aria-hidden="true" /></button>}
+              </div>
+              {draft ? <form className="edit-form" onSubmit={(event) => {
+                event.preventDefault();
+                const text = draft.text.trim();
+                if (!text) return;
+                setEdits((prior) => text === record.statement && !draft.hold
+                  ? Object.fromEntries(Object.entries(prior).filter(([id]) => id !== record.id))
+                  : { ...prior, [record.id]: { recordId: record.id, sourceRevision: review.source.revision,
+                    text, ...(draft.hold && { status: 'unclear' }) } });
+                setEditing(null);
+                focusRecord(record.id);
+              }}>
+                <label htmlFor={`edit-${record.id}`}>Working wording</label>
+                <textarea id={`edit-${record.id}`} value={draft.text} autoFocus maxLength={500}
+                  onChange={(event) => setEditing({ ...draft, text: event.target.value })} />
+                {record.status === 'confirmed' && <label className="hold-label"><input type="checkbox" checked={draft.hold}
+                  onChange={(event) => setEditing({ ...draft, hold: event.target.checked })} /> Mark scope to be confirmed</label>}
+                <div className="button-row">
+                  <button className="button small dark" type="submit" disabled={!draft.text.trim()}>Save edit</button>
+                  <button className="button small outlined" type="button" onClick={() => { setEditing(null); focusRecord(record.id); }}>Cancel</button>
+                </div>
+              </form> : <>
+                <h4 id={`record-${record.id}`} tabIndex={-1}>{assessed.text}</h4>
+                {(assessed.state === 'note' || assessed.state === 'held') && <p className="edit-note">User edit · Scope to be confirmed</p>}
+                {record.status === 'missing' && <p className="record-reason">{record.reason}</p>}
+                <div className="record-actions">
+                  {record.evidence && <button className="text-button evidence-link" type="button"
+                    onClick={() => onEvidence(record.id)}><ArrowDownLeft size={15} aria-hidden="true" /> View source</button>}
+                  {assessed.state !== 'original' && <button className="text-button" type="button" onClick={() => {
+                    setEdits((prior) => Object.fromEntries(Object.entries(prior).filter(([id]) => id !== record.id)));
+                    focusRecord(record.id);
+                  }}><RotateCcw size={13} aria-hidden="true" /> Restore wording</button>}
+                </div>
+              </>}
+            </article>;
+          })}
+        </div>
+      </>}
+      {(view === 'brief' || view === 'checklist') && <>
+        <div className="subheading export-heading">
+          <h3>{view === 'brief' ? 'Project brief' : 'Builder checklist'}</h3>
+          <button className="button small dark" type="button" onClick={onCopy}><ClipboardCopy size={15} aria-hidden="true" />
+            Copy {view === 'brief' ? 'brief' : 'checklist'}
+          </button>
+        </div>
+        {outputGroups(lines, view).map(({ category, lines: items }) => <section className="export-group" key={category}>
+          <h4>{category}</h4>
+          <ul>{items.map((line, index) => <li key={`${line.recordId}-${index}`}>{line.text}
+            {line.provenance === 'edited-source' && <span className="export-edited">Edited</span>}
+            {line.provenance !== 'user' && review.records.find(({ id }) => id === line.recordId)?.evidence &&
+              <button className="icon-button line-evidence" type="button" aria-label={`View source for ${line.text}`}
+                onClick={() => onEvidence(line.recordId)}><ArrowUpRight size={14} aria-hidden="true" /></button>}
+          </li>)}</ul>
+        </section>)}
+        {outputGroups(lines, view).length === 0 && <p className="quiet">No source-backed scope yet.</p>}
+      </>}
+      {view === 'questions' && <>
+        <div className="subheading export-heading"><h3>Client questions</h3>{questions.length > 0 &&
+          <button className="button small dark" type="button" onClick={onCopy}><ClipboardCopy size={15} aria-hidden="true" /> Copy all</button>}
+        </div>
+        {questions.length ? <div className="question-list">{questions.map((item, index) =>
+          <QuestionCard key={item.record.id} primary={index === 0} item={item} copy={copy} onEvidence={onEvidence} />)}</div>
+          : <p className="no-questions"><Check size={19} aria-hidden="true" /> No open questions for this request.</p>}
+      </>}
+    </div>
+  </>;
+}
+
+function QuestionCard({ primary, item, copy, onEvidence }: {
+  primary: boolean; item: RankedQuestion;
+  copy: PanelProps['copy']; onEvidence: PanelProps['onEvidence'];
+}) {
+  const { record, text, affected } = item;
+  const decision = record.decision;
+  return <section className={`question${primary ? ' first-question' : ''}`}>
+    {primary && <span className="question-label"><CircleHelp size={15} aria-hidden="true" /> Ask first</span>}
+    <div className="question-main"><h4>{text}</h4>
+      <button className="icon-button copy-question" type="button" aria-label={`Copy question: ${text}`} title="Copy question"
+        onClick={() => copy(text, 'Question')}><ClipboardCopy size={17} aria-hidden="true" /></button>
+    </div>
+    <details className="question-detail">
+      <summary>Why this is open <ChevronDown size={14} aria-hidden="true" /></summary>
+      <p>{decision ? record.reason : 'The revised wording needs confirmation before it can enter committed scope.'}</p>
+      {affected.length > 0 && <p><strong>Affects</strong> {affected.map((entry) => entry.statement).join(' · ')}</p>}
+      {record.evidence && <button className="text-button evidence-link" type="button" onClick={() => onEvidence(record.id)}>
+        <ArrowDownLeft size={15} aria-hidden="true" /> View source
+      </button>}
+      {decision?.excludedAlternatives.map((alternative) => <div className="rejected" key={alternative.title}>
+        <p><strong>{alternative.title} ruled out.</strong> {alternative.reason}</p>
+        {alternative.evidence && <button className="text-button evidence-link" type="button"
+          onClick={() => onEvidence(record.id, alternative.evidence!)}>View constraint</button>}
+      </div>)}
+    </details>
+    {decision && decision.alternatives.length >= 2 && <details className="question-detail fork">
+      <summary>Two possible builds <ChevronDown size={14} aria-hidden="true" /></summary>
+      <p>These examples are hypothetical. The client can describe a different outcome.</p>
+      <div className="alternatives">{decision.alternatives.map((alternative) => <div key={alternative.title}>
+        <h5>{alternative.title}</h5><p>{alternative.description}</p>
+      </div>)}</div>
+    </details>}
+  </section>;
+}
