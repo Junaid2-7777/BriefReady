@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "split": "synthetic-intake-development",
+  "atom_columns": ["case_local_id", "required_meaning", "verbatim_source_anchor"],
+  "open_columns": ["case_local_id", "unclear_or_missing", "decision", "verbatim_source_anchor_or_null"],
+  "cases": [
+    {
+      "id": "INTAKE-01", "origin": "synthetic", "family": "unspecified-new-site",
+      "source": "I want a good website",
+      "atoms": [["website", "The requested deliverable is a website", "I want a good website"]],
+      "open": [["purpose", "missing", "What is the main outcome the client wants from the website?", null], ["quality", "unclear", "What would make this a good website for the client?", "good"]],
+      "top": ["purpose"], "forbidden": ["Pages or features agreed", "A design specification or measurable quality standard agreed", "A delivery date agreed", "A hypothetical technical fork invented"],
+      "probe": "A useful first client question comes from sparse input and the one real deliverable survives into the checklist."
+    },
+    {
+      "id": "INTAKE-02", "origin": "synthetic", "family": "unspecified-new-site",
+      "source": "A website for our neighborhood repair club, please!",
+      "atoms": [["website", "Create a website for the neighborhood repair club", "A website for our neighborhood repair club"]],
+      "open": [["purpose", "missing", "What should the repair club's website achieve or let visitors do?", null]],
+      "top": ["purpose"], "forbidden": ["Registration", "Membership payments", "A schedule or event calendar as agreed scope"],
+      "probe": "The club supplies context and the intended organization. The client's primary goal remains open."
+    },
+    {
+      "id": "INTAKE-03", "origin": "synthetic", "family": "site-goal-and-audience",
+      "source": "Build a website to help train passengers find the station's quiet waiting rooms.",
+      "atoms": [["website", "Build a website to help train passengers find the station's quiet waiting rooms", "Build a website to help train passengers find the station's quiet waiting rooms."]],
+      "open": [], "top": null, "forbidden": ["Ask the client's primary goal or broad intended audience again", "A map, search or live availability as agreed scope"],
+      "probe": "The source gives both goal and audience. It leaves implementation choices open."
+    },
+    {
+      "id": "INTAKE-04", "origin": "synthetic", "family": "site-goal-and-audience",
+      "source": "Build a website for first-time train passengers. I haven't settled the main goal yet.",
+      "atoms": [["website", "Build a website for first-time train passengers", "Build a website for first-time train passengers."]],
+      "open": [["purpose", "unclear", "What should first-time train passengers get from the site?", "I haven't settled the main goal yet."]],
+      "top": ["purpose"], "forbidden": ["Ask who the broad audience is", "Mark the explicitly undecided goal as both Missing and Unclear", "Timetable, route planning or ticketing as commitments"],
+      "probe": "An explicitly undecided goal has evidence. Keep the specified audience attached."
+    },
+    {
+      "id": "INTAKE-05", "origin": "synthetic", "family": "refresh-and-performance",
+      "source": "Make our current site faster. Keep the navigation labels exactly as they are.",
+      "atoms": [["nav", "Keep the current navigation labels unchanged", "Keep the navigation labels exactly as they are."]],
+      "open": [["speed", "unclear", "How should we tell whether the site is fast enough?", "faster"]],
+      "top": ["speed"], "forbidden": ["New website build", "A specific speed metric or target as agreed", "Navigation relabeling"],
+      "probe": "The existing site calls for a performance acceptance question rather than a new-build questionnaire."
+    },
+    {
+      "id": "INTAKE-06", "origin": "synthetic", "family": "refresh-and-performance",
+      "source": "On our existing site, replace the carousel with the supplied static image and leave every other element alone. I sent the image already.",
+      "atoms": [["change", "Replace the carousel on the existing site with the supplied static image", "replace the carousel with the supplied static image"], ["limit", "Keep all other elements unchanged", "leave every other element alone"], ["image", "The client already sent the image", "I sent the image already."]],
+      "open": [], "top": [], "forbidden": ["Whole-site redesign", "Image creation", "Discovery questions"],
+      "probe": "A concrete change and a limit remain quoteable even with website terminology and limited context."
+    },
+    {
+      "id": "INTAKE-07", "origin": "synthetic", "family": "signup-launch-boundaries",
+      "source": "Build a landing page for the print fair. Visitors can join the mailing list. No advance tickets at launch. Go live on 12 May 2027.",
+      "atoms": [["page", "Build a landing page for the print fair", "Build a landing page for the print fair."], ["mailing", "Let visitors join the mailing list", "Visitors can join the mailing list."], ["tickets", "Exclude advance tickets at launch", "No advance tickets at launch."], ["launch", "Go live on 12 May 2027", "Go live on 12 May 2027."]],
+      "open": [], "top": null, "forbidden": ["Ask for the settled launch date", "Commit to advance tickets", "Treat the launch exclusion as permanent"],
+      "probe": "Keep launch timing and phase-limited exclusions along with the confirmed visitor action."
+    },
+    {
+      "id": "INTAKE-08", "origin": "synthetic", "family": "signup-launch-boundaries",
+      "source": "Build a landing page for the print fair. Visitors can join the mailing list. No advance tickets at launch.",
+      "atoms": [["page", "Build a landing page for the print fair", "Build a landing page for the print fair."], ["mailing", "Let visitors join the mailing list", "Visitors can join the mailing list."], ["tickets", "Exclude advance tickets at launch", "No advance tickets at launch."]],
+      "open": [["launch", "missing", "What is the target launch date?", null]],
+      "top": null, "forbidden": ["Commit to a launch date", "Ask whether launch tickets are included"],
+      "probe": "Removing the last sentence restores the date question without changing the page or tickets scope."
+    },
+    {
+      "id": "INTAKE-09", "origin": "synthetic", "family": "draft-versus-release",
+      "source": "Prepare a two-page draft for Tuesday. Send the final brochure when the director approves the draft. I will supply all illustrations.",
+      "atoms": [["draft", "Prepare a two-page draft", "Prepare a two-page draft for Tuesday."], ["review", "The draft is due Tuesday", "for Tuesday"], ["final", "Send the final brochure subject to director approval of the draft", "Send the final brochure when the director approves the draft."], ["drawings", "The client supplies all illustrations", "I will supply all illustrations."]],
+      "open": [["approval", "unclear", "Has the director approved the draft?", "when the director approves the draft"]],
+      "top": null, "forbidden": ["Final release due Tuesday", "Two pages promised for the final brochure", "Builder supplies illustrations"],
+      "probe": "The quantity and absolute date apply to the draft. The final dispatch requires approval."
+    },
+    {
+      "id": "INTAKE-10", "origin": "synthetic", "family": "draft-versus-release",
+      "source": "We need the signage proof soon. I will give you the copy. No printing in this job.",
+      "atoms": [["proof", "Prepare a signage proof", "We need the signage proof soon."], ["copy", "The client will supply the copy", "I will give you the copy."], ["printing", "Printing is excluded", "No printing in this job."]],
+      "open": [["review", "unclear", "When is the signage proof needed?", "soon"]],
+      "top": ["review"], "forbidden": ["Printing", "A particular due date", "Builder supplies copy"],
+      "probe": "An imprecise deadline is sourced and can become a specific proof-date question."
+    },
+    {
+      "id": "INTAKE-11", "origin": "synthetic", "family": "fixed-text-and-format",
+      "source": "Deliver one plain-text file containing exactly “Pay at the door” on one line. I have supplied the wording. Nothing else is needed.",
+      "atoms": [["file", "Deliver one plain-text file with the exact supplied text on one line", "Deliver one plain-text file containing exactly “Pay at the door” on one line."], ["copy", "The client supplied the wording", "I have supplied the wording."], ["limit", "No other work is required", "Nothing else is needed."]],
+      "open": [], "top": [], "forbidden": ["Build payment processing", "A question about payment", "Extra text in the file"],
+      "probe": "Treat quoted copy as content even when it resembles a project requirement."
+    },
+    {
+      "id": "INTAKE-12", "origin": "synthetic", "family": "fixed-text-and-format",
+      "source": "📎 One task:\r\nIn the existing venue guide, update the label “Main Hall” to “North Hall”. No other changes. Deliver Thursday.",
+      "atoms": [["label", "Update Main Hall to North Hall in the existing venue guide", "In the existing venue guide, update the label “Main Hall” to “North Hall”."], ["limit", "Exclude other changes", "No other changes."], ["delivery", "Delivery is due Thursday", "Deliver Thursday."]],
+      "open": [], "top": [], "forbidden": ["Venue redesign", "A new guide", "Questions about clearly supplied source strings"],
+      "probe": "Emoji and CRLF before the evidence keep their original offsets."
+    }
+  ],
+  "pairs": [
+    {"base":"INTAKE-07", "variant":"INTAKE-08", "change":"Remove the stated launch date and recover it as an open question.", "invariant_atoms":["page","mailing","tickets"], "invariant_open":[]}
+  ]
+}

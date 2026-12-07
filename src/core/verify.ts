@@ -1,7 +1,12 @@
-import { approvalTerms, buildDecision, canonicalField, confirmationSettled, fieldFor, languageAllocationGap, launchMilestoneGap, missingLabel, missingMatters, referenceMaterialGap, reservationMethodGap, staffApprovalFeedback, websiteScopeGaps } from './decisions.ts';
+import {
+  approvalTerms, buildDecision, canonicalField, confirmationSettled, fieldFor, inlineDateLabel, isCalendarDate, languageAllocationGap,
+  launchMilestoneGap, missingLabel, missingMatters, referenceMaterialGap, reservationMethodGap, scheduleField, settledDate,
+  staffApprovalFeedback, vagueDeadline,
+} from './decisions.ts';
 import { enclosingSpan, indexEvidence, narrowClause, normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
 import { actorInClause, canonicalPhase, clauseParts, guardOf, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
 import type { CandidateBatch, CandidateRecord, CheckedRecord, Commitment, Evidence, RecordStatus, RecordType, Review, Source } from './model.ts';
+import { sparseWebsiteIntake, WEBSITE_PURPOSE } from './website-intake.ts';
 
 export class VerificationError extends Error {
   readonly code = 'UNVERIFIED_EXTRACTION';
@@ -64,7 +69,7 @@ function locate(source: Source, candidate: CandidateRecord, index: ReturnType<ty
 function inferredPhase(candidate: CandidateRecord, focused: string, wide: string): string | null {
   const phase = phaseOf(focused);
   if (phase) return canonicalPhase(phase);
-  if (!candidate.phase) return null;
+  if (!candidate.phase || isCalendarDate(candidate.phase)) return null;
   const literal = quoteMatches(withoutQuotedContent(focused), candidate.phase);
   if (literal.length === 1) return focused.slice(literal[0].start, literal[0].end);
 
@@ -94,9 +99,9 @@ function inferredQuantity(candidate: CandidateRecord, focused: string): string |
   return quantity;
 }
 
-const vagueQualifier = /\b(?:modern|stylish|clean|beautiful|professional|user[- ]friendly|soon|quickly|asap|reasonable|simple|better|fast(?:er)?|good|top|enough|various|some)\b/iu;
-const vagueAttribute = /^(?:modern|stylish|clean|beautiful|professional|user[- ]friendly|soon|quickly|asap|as soon as possible|reasonable|simple|better|fast(?:er)?|good|top)[.!]*$/u;
-const vagueStylePhrase = /^(?:(?:a|an|the) )?(?:modern|stylish|clean|beautiful|professional|user[- ]friendly|simple) (?:website|site|page|design|layout|look|style|interface|experience)$/u;
+const vagueQualifier = /\b(?:modern|stylish|clean|beautiful|professional|polished|user[- ]friendly|high[- ]quality|soon|quickly|asap|reasonable|simple|better|fast(?:er)?|good|great|nice|decent|top|enough|various|some)\b/iu;
+const vagueAttribute = /^(?:modern|stylish|clean|beautiful|professional|polished|user[- ]friendly|high[- ]quality|soon|quickly|asap|as soon as possible|reasonable|simple|better|fast(?:er)?|good|great|nice|decent|top)[.!]*$/u;
+const vagueStylePhrase = /^(?:(?:a|an|the) )?(?:modern|stylish|clean|beautiful|professional|polished|user[- ]friendly|high[- ]quality|simple|good|great|nice|decent|better) (?:website|site|page|design|layout|look|style|interface|experience)$/u;
 const approvalCue = /\b(?:approv\w*|consent\w*|authori[sz]\w*|grant\w*|signs? off|permission)\b/iu;
 const openValue = /\b(?:which|whether|when|who|how|what|undefined|unclear|unspecified|to be confirmed|not specified|not decided)\b/iu;
 const planning = /\b(?:versions?|variant|languages?|locali[sz]ation|metric|definition|approval|permission|acceptance|date|scope|workflow|confirmation|pace|quality|style|timing)\b/u;
@@ -127,6 +132,7 @@ function approvalIsSettled(source: Source, guard: string): boolean {
 
 const explicitFutureSupply = /\b(?:will|shall|must|should|is going to|are going to)\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*)\b|\b(?:we|i|you)'ll\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*)\b/u;
 const completedSupply = /\b(?:i|we|the client)\s+(?:(?:has|have|already)\s+)*(?:provided|supplied|sent|uploaded|shared|given)\b/u;
+const scopeClosure = /^(?:(?:this|that|it) is (?:the )?(?:(?:entire|whole|complete) (?:job|scope|request|specification)|only change)|nothing else is (?:needed|required))[.!]*$/u;
 
 function usesExistingInput(value: string): boolean {
   const text = normalize(withoutQuotedContent(value));
@@ -212,6 +218,13 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
   if (candidate.commitment === 'missing') return null;
 
   const { evidence, focused, wide } = locate(source, candidate, index);
+  const timing = candidate.type === 'date' ? vagueDeadline.exec(withoutQuotedContent(evidence.quote)) : null;
+  if (timing) {
+    evidence.start += timing.index;
+    evidence.quote = source.text.slice(evidence.start, evidence.start + timing[1].length);
+    evidence.end = evidence.start + evidence.quote.length;
+    candidate = { ...candidate, field: scheduleField(focused) };
+  }
   const { main, guard } = clauseParts(focused);
   const actor = usesExistingInput(main) ? 'builder' : completedSupply.test(normalize(withoutQuotedContent(main))) ? 'client' : actorInClause(main);
   const phase = inferredPhase(candidate, main, wide);
@@ -227,31 +240,40 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
   const namedDesign = /\b(?:named|called|theme|template)\b/iu.test(focused);
   const vague = (['quality', 'date', 'constraint', 'workflow'] as RecordType[]).includes(candidate.type) &&
     (vagueAttribute.test(selectedPhrase) || (styleField && !namedDesign && vagueStylePhrase.test(selectedPhrase)));
+  const sourceWording = normalize(withoutQuotedContent(focused));
+  const explicitScopeClosure = scopeClosure.test(sourceWording) ||
+    (selectedPhrase === "that's all" && /,\s+that's all[.!]*$/u.test(sourceWording));
   const related = overlap(candidate.statement, focused) > 0 || Boolean(candidate.field && overlap(candidate.field, focused));
-  if (!related && !(candidate.commitment === 'undecided' && separableDecision(candidate, evidence, focused, guard))) {
+  if (!related && !explicitScopeClosure && !(candidate.commitment === 'undecided' && separableDecision(candidate, evidence, focused, guard))) {
     throw new VerificationError('claim-does-not-match-clause');
   }
   const proposed = candidate.commitment;
-  let commitment: Commitment = signal ?? proposed;
+  let commitment: Commitment = explicitScopeClosure ? 'required' : signal ?? proposed;
   if (vague || approval || (proposed === 'undecided' && separableDecision(candidate, evidence, focused, guard))) commitment = 'undecided';
   if (proposed === 'undecided' && !signal && commitment === proposed &&
     !separableDecision(candidate, evidence, focused, guard)) return null;
-  if (proposed === 'excluded' && signal === null) {
+  if (proposed === 'excluded' && signal === null && !explicitScopeClosure) {
     throw new VerificationError('exclusion-not-supported');
   }
-  if (proposed === 'conditional' && signal === null) {
+  if (proposed === 'conditional' && signal === null && !explicitScopeClosure) {
     throw new VerificationError('prerequisite-not-supported');
   }
-  if (proposed === 'context' && signal === null && !looksLikeIllustration(focused)) return null;
+  if (proposed === 'context' && signal === null && !explicitScopeClosure && !looksLikeIllustration(focused)) return null;
 
   const status: RecordStatus = commitment === 'undecided' ? 'unclear' : commitment === 'context' ? 'context' : 'confirmed';
-  const type = approval ? 'workflow' : checkedType(candidate, commitment, actor, focused);
-  const { statement, recovered } = statementFor(candidate, commitment, focused, evidence, actor, phase, guard);
+  const type = explicitScopeClosure ? 'constraint' : approval ? 'workflow' : checkedType(candidate, commitment, actor, focused);
+  const inlineDate = commitment === 'required' && type === 'date' && !phase && inlineDateLabel(evidence.quote, focused);
+  const sourcedLabel = explicitScopeClosure ? evidence.quote :
+    timing && commitment === 'undecided' ? missingLabel(candidate) : inlineDate;
+  const { statement, recovered } = sourcedLabel
+    ? { statement: sourcedLabel, recovered: false }
+    : statementFor(candidate, commitment, focused, evidence, actor, phase, guard);
   const explanation = reason(commitment, evidence, candidate, recovered);
   return {
     id: candidate.id, type, statement, status, commitment,
     actor, quantity: inferredQuantity(candidate, focused), phase, guard: commitment === 'conditional' ? guard : null,
-    field: approval ? candidate.field ?? 'prerequisite.approval' : candidate.field,
+    field: approval ? candidate.field ?? 'prerequisite.approval'
+      : fieldFor(candidate) === WEBSITE_PURPOSE ? WEBSITE_PURPOSE : candidate.field,
     reason: explanation, evidence: { ...evidence, reason: explanation }, decision: null,
   };
 }
@@ -290,12 +312,44 @@ function approvalGaps(source: Source, records: CheckedRecord[], usedIds: Readonl
 }
 
 function gap(candidate: CandidateRecord): CheckedRecord {
-  const date = fieldFor(candidate).endsWith('date');
-  const reason = date ? 'The timing affects the delivery plan.' : 'This affects the scope or materials needed for the requested work.';
+  const field = fieldFor(candidate);
+  const reason = field.endsWith('date') ? 'The timing affects the delivery plan.' : 'This affects the scope or materials needed for the requested work.';
   return {
     id: candidate.id, type: candidate.type, statement: missingLabel(candidate), status: 'missing', commitment: 'missing',
-    actor: null, quantity: null, phase: null, guard: null, field: candidate.field, reason, evidence: null, decision: null,
+    actor: null, quantity: null, phase: null, guard: null, field: field === WEBSITE_PURPOSE ? field : candidate.field,
+    reason, evidence: null, decision: null,
   };
+}
+
+const openSitePerformance = /^(?:please )?(?:make|get) (?:our|the|my) (?:existing|current) (?:web ?site|site) (faster)[.!]?$/iu;
+const measurablePerformance = /(?:\b(?:load\w*|render\w*|response time|speed|performance|lcp|ttfb)\b[^.!?]{0,70}\b\d+(?:\.\d+)?\s*(?:milliseconds?|seconds?|ms|%)\b)/iu;
+
+function taskQualifierGaps(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord[] {
+  const gaps = new Map<string, CandidateRecord>();
+  for (const task of records) {
+    if (task.status !== 'confirmed' || task.commitment !== 'required' || !task.evidence ||
+      (task.type !== 'deliverable' && task.type !== 'feature')) continue;
+    const context = source.text.slice(task.evidence.clauseStart, task.evidence.clauseEnd);
+    const wording = withoutQuotedContent(context);
+    const pace = vagueDeadline.exec(wording)?.[1];
+    const speed = openSitePerformance.exec(wording)?.[1];
+    const field = pace ? scheduleField(wording) : 'performance.speed';
+    const key = canonicalField(field);
+    const quote = pace ?? speed;
+    if (!quote || quoteMatches(context, quote).length !== 1 || gaps.has(key) ||
+      records.some((item) => item.status === 'unclear' && item.field && canonicalField(item.field) === key) ||
+      (pace ? settledDate(source.text, key) : measurablePerformance.test(withoutQuotedContent(source.text)))) continue;
+    let id = pace ? 'task-pace' : 'site-performance';
+    while (usedIds.has(id) || [...gaps.values()].some((candidate) => candidate.id === id)) id += '_';
+    gaps.set(key, {
+      id, type: pace ? 'date' : 'quality', statement: pace ? 'The requested timing is unspecified.' : 'The acceptance target for a faster site is unspecified.',
+      quote, context, commitment: 'undecided', actor: null, quantity: null, phase: null, guard: null, field,
+      reason: pace ? 'The request gives urgency without a date.' : 'The request asks for a faster site without a performance target.',
+      question: pace ? 'When should this work be ready?' : 'How should we measure whether the site is fast enough?',
+      affects: [task.id], alternatives: [],
+    });
+  }
+  return [...gaps.values()];
 }
 
 function scopeProof(record: CheckedRecord) {
@@ -345,7 +399,27 @@ function collapseRepeatedScope(records: CheckedRecord[], candidateIds: Map<strin
   return records.filter((record) => !removed.has(record.id));
 }
 
+export function verifySparseWebsite(source: Source): Review | null {
+  if (source.kind !== 'request') return null;
+  const candidates = sparseWebsiteIntake(source.text);
+  if (!candidates) return null;
+  const index = indexEvidence(source.text);
+  const records = candidates.map((candidate) => {
+    if (candidate.commitment === 'missing') return { ...gap(candidate), reason: candidate.reason };
+    const checked = verifyIndexedRecord(source, candidate, index);
+    if (!checked || checked.commitment !== candidate.commitment) throw new VerificationError('inconsistent-website-intake');
+    return { ...checked, statement: candidate.statement };
+  });
+  const candidateIds = new Map(candidates.map(({ id }) => [id, id]));
+  return { source, records: records.map((record, index) => {
+    if (record.status === 'confirmed') return record;
+    return { ...record, decision: buildDecision(candidates[index], record, source, records, candidateIds) };
+  }) };
+}
+
 export function verify(source: Source, candidates: CandidateBatch): Review {
+  const sparseWebsite = verifySparseWebsite(source);
+  if (sparseWebsite) return sparseWebsite;
   const index = indexEvidence(source.text);
   const duplicateIds = new Set<string>();
   const seen = new Map<string, string>();
@@ -372,13 +446,15 @@ export function verify(source: Source, candidates: CandidateBatch): Review {
     const record = verifyIndexedRecord(source, candidate, index);
     if (record && !(record.status === 'unclear' && fieldFor(candidate) === 'confirmation' && confirmationSettled(source, record.phase))) add(record);
   }
-  for (const candidate of candidates.records) {
-    if (candidate.commitment === 'missing' && missingMatters(candidate, source.text, records)) add(gap(candidate));
-  }
-  for (const candidate of websiteScopeGaps(source, records, duplicateIds)) {
+  for (const candidate of taskQualifierGaps(source, records, duplicateIds)) {
+    const record = verifyIndexedRecord(source, candidate, index);
+    if (!record) continue;
     candidateById.set(candidate.id, candidate);
     duplicateIds.add(candidate.id);
-    add(gap(candidate));
+    add({ ...record, statement: candidate.statement });
+  }
+  for (const candidate of candidates.records) {
+    if (candidate.commitment === 'missing' && missingMatters(candidate, source.text, records)) add(gap(candidate));
   }
   for (const candidate of approvalGaps(source, records, duplicateIds, index)) {
     const checked = verifyIndexedRecord(source, candidate, index);

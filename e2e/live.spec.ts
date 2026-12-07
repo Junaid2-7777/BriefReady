@@ -90,6 +90,24 @@ test('signed-out vague website keeps the site but opens the two quoted qualifier
   }, null, 2));
 });
 
+test('a short website request gives a copyable goal question and keeps vague wording outside builder tasks', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/app');
+  const source = 'I want a good website';
+  await page.getByRole('textbox', { name: 'Paste your client’s message' }).fill(source);
+  const { body } = await generate(page);
+  expect(body.review.source.text).toBe(source);
+  expect(body.meta).toMatchObject({ provider: 'BriefReady', model: null, attempts: 0 });
+  const quality = body.review.records.find(({ type }) => type === 'quality');
+  expect(quality).toMatchObject({ status: 'unclear', evidence: { quote: 'good' } });
+  await expect(page.locator('.first-question')).toContainText('What should the website help visitors do?');
+  await page.getByRole('tab', { name: 'Checklist' }).click();
+  await page.getByRole('button', { name: 'Copy checklist' }).click();
+  const checklist = await page.evaluate(() => navigator.clipboard.readText());
+  expect(checklist).toMatch(/Builder tasks\r?\n- Build a website\.\r?\n\r?\nTo be confirmed/u);
+  expect(checklist).toContain('What “good” means is unspecified.');
+});
+
 test('signed-out fresh microjob returns a usable brief and zero questions', async ({ page }) => {
   await page.goto('/app');
   const source = 'Please change “Autum menu” to “Autumn menu” in the specials-page headline by Wednesday. Keep the rest of the page as it is.';

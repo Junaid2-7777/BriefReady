@@ -230,14 +230,31 @@ test('an identical secondary facet collapses into its task without dropping date
     candidate({ id: 'sign', statement: task, quote: '3 signed copies', type: 'constraint', field: 'format.signature' }),
     candidate({ id: 'paper', statement: paper, quote: paper, type: 'constraint' }),
   ] });
-  assert.deepEqual(review.records.map(({ id }) => id), ['copies', 'paper']);
-  assert.equal(review.records[0].quantity, '3 signed copies');
+  assert.deepEqual(review.records.map(({ id }) => id), ['date', 'copies', 'paper']);
+  assert.equal(review.records[1].quantity, '3 signed copies');
   const { lines } = derive(review, {});
   for (const surface of ['brief', 'checklist'] as const) {
     const exportText = serializeOutput(lines, surface);
     assert.equal(exportText.split(task).length - 1, 1);
+    assert.match(exportText, /Dates\n- By Tuesday/u);
     assert(exportText.includes(paper));
   }
+
+  const draft = 'Prepare a two-page draft for Tuesday.';
+  const draftReview = verify(sourceOf(draft), { records: [
+    candidate({ id: 'draft', type: 'deliverable', statement: draft, quote: draft }),
+    candidate({ id: 'draft-date', type: 'date', statement: 'The draft is due Tuesday.', quote: draft,
+      phase: 'Tuesday', field: 'schedule.draft' }),
+  ] });
+  const draftDate = draftReview.records.find(({ id }) => id === 'draft-date');
+  assert.equal(draftDate?.statement, 'Draft for Tuesday');
+  assert.equal(draftDate.phase, null);
+
+  const timed = 'Deliver 3 signed copies by Tuesday at 5 pm.';
+  const timedDate = read(timed, {
+    id: 'timed', type: 'date', statement: 'Delivery by Tuesday.', quote: 'by Tuesday', field: 'schedule.delivery',
+  });
+  assert.equal(timedDate?.statement, timed);
 });
 
 test('an explicit outside approval stays attached to work and gets its own linked question', () => {
@@ -258,7 +275,7 @@ test('an explicit outside approval stays attached to work and gets its own linke
   }
 });
 
-test('bare whole-website requests ask about pages, functionality and content ownership', () => {
+test('bare whole-website requests ask about purpose before narrower discovery', () => {
   const task = 'Create a simple web site soon.';
   const records = [
     candidate({ id: 'site', statement: task, quote: task }),
@@ -266,12 +283,86 @@ test('bare whole-website requests ask about pages, functionality and content own
       field: 'schedule.launch', question: 'When should it launch?' }),
   ];
   const sparse = verify(sourceOf(task), { records });
-  assert.deepEqual(derive(sparse, {}).questions.map(({ text }) => text), [
-    'Which pages are needed, and how many?', 'What should visitors be able to do on the website?', 'Who will supply the website content?',
+  const { questions } = derive(sparse, {});
+  assert.equal(questions[0].text, 'What should the website help visitors do?');
+  assert.deepEqual(questions.filter(({ record }) => record.status === 'missing').map(({ text }) => text), [
+    'What should the website help visitors do?', 'Which pages are needed, and how many?', 'Who will supply the website content?',
   ]);
-  assert(sparse.records.slice(1).every(({ status, evidence }) => status === 'missing' && evidence === null));
+  assert(sparse.records.filter(({ status }) => status === 'missing').every(({ evidence }) => evidence === null));
   const detailed = verify(sourceOf(`${task} Include a calendar and registration. We will send the copy.`), { records });
   assert.equal(detailed.records.some(({ id }) => id.startsWith('website-')), false);
+});
+
+test('a website performance request recovers the missing acceptance question', () => {
+  const task = 'Make our current website faster.';
+  const result = verify(sourceOf(task + ' Keep the menus as they are.'), { records: [
+    candidate({ id: 'speed', type: 'deliverable', statement: task, quote: task }),
+  ] });
+  const { lines, questions } = derive(result, {});
+  assert(lines.some(({ category, text }) => category === 'Builder tasks' && text === task));
+  assert.equal(questions.length, 1);
+  assert.match(questions[0].text, /measure.*fast enough/iu);
+  assert.equal(questions[0].record.evidence?.quote, 'faster');
+  assert.equal(questions[0].affected[0]?.id, 'speed');
+
+  const target = 'The homepage must load within 2 seconds.';
+  const measured = verify(sourceOf(task + ' ' + target), { records: [
+    candidate({ id: 'speed', type: 'deliverable', statement: task, quote: task }),
+    candidate({ id: 'target', type: 'constraint', statement: target, quote: target }),
+  ] });
+  assert.equal(derive(measured, {}).questions.length, 0);
+});
+
+test('a proof needed soon remains an open proof date and supplied copy remains client-owned', () => {
+  const task = 'We need the catalogue proof soon.';
+  const copy = 'I will give you the copy.';
+  const scope = [candidate({ id: 'proof', type: 'deliverable', statement: task, quote: task }),
+    candidate({ id: 'copy', type: 'responsibility', statement: copy, quote: copy })];
+  for (const records of [scope, [...scope, candidate({
+    id: 'proof-date', type: 'date', statement: task, quote: task, field: 'schedule.proof',
+  })]]) {
+    const { lines, questions } = derive(verify(sourceOf(task + ' ' + copy), { records }), {});
+    assert.equal(questions.length, 1);
+    assert.match(questions[0].text, /proof due/iu);
+    assert.equal(questions[0].record.evidence?.quote, 'soon');
+    assert(lines.some(({ category, text }) => category === 'Client inputs' && text === copy));
+    assert(!lines.some(({ category }) => category === 'Dates'));
+  }
+});
+
+test('a bounded edit survives a candidate that mislabels its explicit scope boundary', () => {
+  const task = 'Replace the footer label with “Back to gallery” by Thursday.';
+  for (const limit of ['This is the entire job.', 'Nothing else is needed.']) {
+    const result = verify(sourceOf(task + ' ' + limit), { records: [
+      candidate({ id: 'footer', type: 'deliverable', statement: task, quote: task }),
+      candidate({ id: 'date', type: 'date', statement: 'Deliver by Thursday.', quote: 'by Thursday', field: 'schedule.delivery' }),
+      candidate({ id: 'limit', type: 'exclusion', statement: limit, quote: limit, commitment: 'excluded' }),
+    ] });
+    const { lines, questions } = derive(result, {});
+    assert.equal(questions.length, 0);
+    assert(lines.some(({ category, text }) => category === 'Constraints' && text === limit));
+    assert(lines.some(({ category, text }) => category === 'Dates' && text === 'By Thursday'));
+  }
+  const short = "Replace the icon in the settings menu and remove the old tooltip, that's all.";
+  const colloquial = read(short, { type: 'constraint', statement: 'These are the only two changes.', quote: "that's all" });
+  assert.equal(colloquial.statement, "that's all");
+  assert.equal(colloquial.type, 'constraint');
+  assert.equal(colloquial.status, 'confirmed');
+});
+
+test('an indirect if question never confirms the contemplated feature', () => {
+  const task = 'Please build a site so people can check weekly lending hours.';
+  const hedge = 'We still need to decide if visitors should be able to reserve tools online.';
+  const result = verify(sourceOf(task + ' ' + hedge), { records: [
+    candidate({ id: 'site', type: 'deliverable', statement: task, quote: task }),
+    candidate({ id: 'booking', type: 'feature', statement: 'Visitors can reserve tools online.', quote: 'visitors should be able to reserve tools online',
+      field: 'booking.online', question: 'Can visitors reserve tools online?' }),
+  ] });
+  assert.equal(result.records[0].status, 'confirmed');
+  const booking = result.records.find(({ id }) => id === 'booking');
+  assert.equal(booking?.status, 'unclear');
+  assert.equal(booking.guard, null);
+  assert.equal(booking.evidence?.quote, 'visitors should be able to reserve tools online');
 });
 
 test('a shared two-language quantity stays fixed while the variant allocation remains open', () => {

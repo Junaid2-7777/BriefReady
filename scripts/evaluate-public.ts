@@ -14,6 +14,7 @@ type Cases = { split: string; cases: Case[]; pairs: { base: string; variant: str
 type Attempt = {
   status: 'ok' | 'timeout' | 'invalid' | 'unavailable' | 'empty';
   error: string | null;
+  provider?: 'Adaption' | 'BriefReady';
   model: string | null;
   usage: AdaptionUsage | null;
   inferenceAttempts?: number;
@@ -24,7 +25,10 @@ type Attempt = {
   candidates?: CandidateBatch;
 };
 
-const casesFile = 'docs/07-execution/benchmark-cases.json';
+const suiteFiles = {
+  core: 'docs/07-execution/benchmark-cases.json',
+  intake: 'docs/07-execution/model-development/intake-evaluation.json',
+};
 const arms: Arm[] = ['product', 'baseline'];
 
 function sha256(text: Buffer | string) {
@@ -67,10 +71,11 @@ async function main() {
     baseline: { type: 'string', default: 'strong' },
     repair: { type: 'boolean', default: false },
     case: { type: 'string', multiple: true, default: [] },
+    suite: { type: 'string', default: 'core' },
     seed: { type: 'string', default: '675321' },
   } });
   if (values.help) {
-    console.log('npm run eval:public -- [--run] [--baseline none|plain|strong] [--repair] [--case DEV-01 ...] [--seed NUMBER]\nWithout --run, print the schedule without contacting Adaption. Use --repair with --baseline none to measure deployed recovery behavior. Paired comparisons use one provider attempt per arm. Live captures go in .evaluation/.');
+    console.log('npm run eval:public -- [--run] [--suite core|intake] [--baseline none|plain|strong] [--repair] [--case ID ...] [--seed NUMBER]\nWithout --run, print the schedule without contacting Adaption. Use --repair with --baseline none to measure deployed recovery behavior. Paired comparisons use one provider attempt per arm. Live captures go in .evaluation/.');
     return;
   }
   if (!['none', 'plain', 'strong'].includes(values.baseline)) throw new TypeError('Use --baseline none, plain, or strong.');
@@ -79,16 +84,18 @@ async function main() {
   const selectedArms: Arm[] = values.baseline === 'none' ? ['product'] : arms;
   const seed = Number(values.seed);
   if (!Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff) throw new TypeError('Use an unsigned 32-bit integer for --seed.');
+  if (values.suite !== 'core' && values.suite !== 'intake') throw new TypeError('Use --suite core or intake.');
 
-  const caseBytes = await readFile(casesFile);
+  const caseBytes = await readFile(suiteFiles[values.suite]);
   const all = JSON.parse(caseBytes.toString()) as Cases;
   const selection = new Set(values.case);
   const unknown = [...selection].filter(id => !all.cases.some(item => item.id === id));
   if (unknown.length) throw new TypeError(`Unknown public case: ${unknown.join(', ')}`);
   const cases = selection.size ? all.cases.filter(item => selection.has(item.id)) : all.cases;
+  const split = selection.size ? `${all.split}-subset` : all.split;
   const submittedCaseBytes = selection.size ? Buffer.from(stableJson({
     ...all,
-    split: 'public-development-subset',
+    split,
     cases,
     pairs: all.pairs.filter(pair => selection.has(pair.base) && selection.has(pair.variant)),
   })) : caseBytes;
@@ -101,14 +108,14 @@ async function main() {
 
   if (!values.run) {
     console.log(stableJson({
-      split: selection.size ? 'public-development-subset' : all.split,
+      split,
       seed,
       baseline: values.baseline,
       cases: cases.map(({ id, family }) => ({ id, family })),
       plannedCalls: cases.length * selectedArms.length,
       maxInferenceCalls: cases.length * (values.repair ? 2 : selectedArms.length),
-      execution: values.repair ? 'local HTTP handler, one request at a time, one eligible internal repair'
-        : 'local HTTP handler and same-model baseline, one at a time, zero retries',
+      execution: values.repair ? 'HTTP handler, one request at a time, one eligible provider repair'
+        : `HTTP handler${values.baseline === 'none' ? '' : ' and Adaption prompt baseline'}, one at a time, zero retries`,
       live: false,
     }).trimEnd());
     return;
@@ -138,24 +145,26 @@ async function main() {
       signal: AbortSignal.timeout(safeConfig.timeoutMs + 250),
     }));
     const body = await response.json() as { review?: Review; error?: ReviewError; meta?: {
-      model?: string; usage?: AdaptionUsage; attempts?: number; firstFailure?: string;
+      provider?: Attempt['provider']; model?: string | null; usage?: AdaptionUsage | null; attempts?: number; firstFailure?: string;
     } };
-    const trace = { model: body.meta?.model ?? null, inferenceAttempts: body.meta?.attempts, firstFailure: body.meta?.firstFailure };
+    const trace = { provider: body.meta?.provider, model: body.meta?.model ?? null,
+      inferenceAttempts: body.meta?.attempts, firstFailure: body.meta?.firstFailure };
     if (!response.ok || !body.review) return { ...errorAttempt(body.error?.code ?? `http_${response.status}`, body.meta?.usage),
       ...trace, candidates: capturedCandidates };
     const review = body.review;
     const { lines, questions } = derive(review, {});
     const view = (surface: 'brief' | 'checklist') => outputGroups(lines, surface).flatMap(({ category, lines }) => lines.map(({ text }) => `[${category}] ${text}`));
-    return { status: 'ok', error: null, ...trace, usage: body.meta?.usage ?? null, finishReason: 'stop', native: review, candidates: capturedCandidates,
+    return { status: 'ok', error: null, ...trace, usage: body.meta?.usage ?? null, finishReason: trace.inferenceAttempts === 0 ? null : 'stop', native: review, candidates: capturedCandidates,
       surfaces: { brief: view('brief'), checklist: view('checklist'), questions: questions.map(({ text }) => text) } };
   }
 
   function baselineAttempt(content: string, model: string | null, usage: AdaptionUsage | null, finishReason: 'stop' | 'length'): Attempt {
     const surfaces = normaliseBaseline(content);
+    const trace = { provider: 'Adaption' as const, inferenceAttempts: 1, model, finishReason };
     if (!surfaces.brief.length && !surfaces.checklist.length) {
-      return { ...errorAttempt('empty_baseline', usage), status: 'empty', model, native: content, finishReason };
+      return { ...errorAttempt('empty_baseline', usage), ...trace, status: 'empty', native: content };
     }
-    return { status: 'ok', error: null, model, usage, surfaces, native: content, finishReason };
+    return { status: 'ok', error: null, usage, surfaces, native: content, ...trace };
   }
 
   async function truncatedContent(response: Response) {
@@ -184,7 +193,8 @@ async function main() {
     } catch (error) {
       if (error instanceof AdaptionError) {
         const partial = error.code === 'provider_invalid_output' ? await observation.capture : null;
-        return partial ? baselineAttempt(partial.content, partial.model, error.usage, 'length') : errorAttempt(error.code, error.usage);
+        return partial ? baselineAttempt(partial.content, partial.model, error.usage, 'length')
+          : { ...errorAttempt(error.code, error.usage), provider: 'Adaption', inferenceAttempts: 1 };
       }
       throw error;
     }
@@ -201,7 +211,7 @@ async function main() {
   const assignment = stableJson(armMap);
   const manifest = {
     run_id: runId,
-    split: selection.size ? 'public-development-subset' : all.split,
+    split,
     startsWithColdProcess: true,
     scope: 'In-process HTTP route. Browser and public deployment timings are separate.',
     revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
@@ -225,7 +235,7 @@ async function main() {
     writeFile(resolve(directory, 'arm-map.private.json'), assignment),
     ...(manifest.baseline ? [writeFile(resolve(directory, 'baseline.txt'), `${baseline}\n`)] : []),
   ]);
-  console.log(`Live public-development run: ${runId}`);
+  console.log(`Live ${split} run: ${runId}`);
 
   const attempts: { arm: Arm; status: Attempt['status']; elapsedMs: number; inferenceAttempts?: number }[] = [];
   let interrupted: string | null = null;
@@ -278,9 +288,11 @@ async function main() {
     const failures = times('failed');
     return [arm, { scheduled: cases.length, attempted: rows.length, complete: ok.length,
       ...(arm === 'product' && {
+        completedWithoutInference: rows.filter(row => row.status === 'ok' && row.inferenceAttempts === 0).length,
         completeOnFirstInference: rows.filter(row => row.status === 'ok' && row.inferenceAttempts === 1).length,
         repaired: rows.filter(row => row.status === 'ok' && row.inferenceAttempts === 2).length,
       }),
+      inferenceAttempts: rows.reduce((total, row) => total + (row.inferenceAttempts ?? 0), 0),
       successLatencyMs: { p50: percentile(ok, .50), p95: percentile(ok, .95) },
       failureLatencyMs: { p50: percentile(failures, .50), p95: percentile(failures, .95) } }];
   }));

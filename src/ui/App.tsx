@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, CircleAlert, ClipboardCopy, FileText, LockKeyhole, RotateCcw, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import primaryLogo from '../../branding/logos/briefready-primary.svg?url';
 import reverseLogo from '../../branding/logos/briefready-reverse.svg?url';
@@ -51,6 +51,7 @@ export function App() {
   const sourceCard = useRef<HTMLElement>(null);
   const sourcePaper = useRef<HTMLDivElement>(null);
   const copyTrigger = useRef<HTMLElement | null>(null);
+  const manualCopyField = useRef<HTMLTextAreaElement>(null);
   const copySequence = useRef(0);
   const revision = useRef(0);
   const pending = useRef<AbortController | null>(null);
@@ -72,6 +73,13 @@ export function App() {
     const timer = window.setTimeout(() => setAnnouncement(''), 3_500);
     return () => window.clearTimeout(timer);
   }, [announcement]);
+
+  useLayoutEffect(() => {
+    const field = manualCopyField.current;
+    if (!clipboard || !field) return;
+    field.scrollIntoView({ block: 'nearest' });
+    field.focus({ preventScroll: true });
+  }, [clipboard]);
 
   function changeDraft(value: string) {
     pending.current?.abort();
@@ -198,11 +206,6 @@ export function App() {
       if (revision.current !== activeRevision || sequence !== copySequence.current) return;
       setClipboard({ text: value, label });
       setAnnouncement('Clipboard access is unavailable. The text is ready to select.');
-      requestAnimationFrame(() => {
-        const field = document.getElementById('manual-copy');
-        field?.scrollIntoView({ block: 'nearest' });
-        field?.focus({ preventScroll: true });
-      });
     }
   }
 
@@ -308,7 +311,7 @@ export function App() {
                 : 'The request has reached the character limit.'}
             </p>}
             <p className="processor" id="processor-note"><LockKeyhole size={15} aria-hidden="true" />
-              <span>Reviews send this message to Adaption AI. Use text you’re allowed to share. BriefReady keeps your review in this tab.</span>
+              <span>A review may send this message to Adaption AI. Use text you’re allowed to share. BriefReady keeps your review in this tab.</span>
             </p>
             <div className="examples"><span>Try an example</span><div className="example-list">
               {examples.map((example) => <button className="example" type="button" key={example.name}
@@ -357,7 +360,7 @@ export function App() {
               else reviewHeading.current?.focus();
             });
           }}><X size={19} aria-hidden="true" /></button></div>
-        <textarea aria-label={clipboard.label} id="manual-copy" readOnly value={clipboard.text} onFocus={(event) => event.target.select()} />
+        <textarea ref={manualCopyField} aria-label={clipboard.label} id="manual-copy" readOnly value={clipboard.text} onFocus={(event) => event.target.select()} />
       </section>}
 
       <div className="sr-only" role="status" aria-live="polite">{announcement}</div>

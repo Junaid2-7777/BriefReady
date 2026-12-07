@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
-import { VerificationError, verify } from '../core/verify.ts';
+import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
 import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
 import { EXTRACTOR_VERSION, extractAdaption, type RepairReason } from './extract.ts';
 import { BodyTooLargeError, readJson } from './json.ts';
@@ -12,8 +12,8 @@ const REQUEST_CEILING_MS = 55_000;
 const MIN_REPAIR_BUDGET_MS = 10_000;
 
 interface ReviewMetadata {
-  provider: 'Adaption';
-  model: string;
+  provider: 'Adaption' | 'BriefReady';
+  model: string | null;
   extractor: string;
   durationMs: number;
   sourceCodeUnits: number;
@@ -150,8 +150,8 @@ export function createApiHandler({
       return failure(400, { code: 'invalid_request', message: 'Paste a client request before starting a review.', retryable: false });
     }
     if (body.text.length > MAX_SOURCE_LENGTH) return tooLarge();
-    if (!config.apiKey || request.signal.aborted) {
-      const error = new AdaptionError(config.apiKey ? 'cancelled' : 'not_configured');
+    if (request.signal.aborted) {
+      const error = new AdaptionError('cancelled');
       return failure(error.status, { code: error.code, message: error.message, retryable: true });
     }
 
@@ -202,6 +202,14 @@ export function createApiHandler({
     }
 
     try {
+      const sparse = verifySparseWebsite(source);
+      if (sparse) {
+        return json({ review: sparse, meta: { ...metadata(), provider: 'BriefReady', model: null } });
+      }
+      if (!config.apiKey) {
+        const error = new AdaptionError('not_configured');
+        return failure(error.status, { code: error.code, message: error.message, retryable: true });
+      }
       let review: Review;
       try {
         review = await attempt();

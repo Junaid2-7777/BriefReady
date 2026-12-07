@@ -1,13 +1,44 @@
 import { enclosingSpan, normalize, narrowClause, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
 import { actionOf, actorInClause, canonicalActor, canonicalPhase, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
 import type { Alternative, CandidateRecord, CheckedRecord, Decision, Evidence, Source } from './model.ts';
+import { WEBSITE_PURPOSE } from './website-intake.ts';
 
 const microjob = /\b(?:the entire job|the whole job|the complete specification|specification is complete|nothing else is needed|only change is|no other changes|no other work)\b/u;
 const dateValue = /\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?|(?:mon|tues|wednes|thurs|fri|satur|sun)day|today|tomorrow|next week|end of (?:this|next) (?:week|month)|q[1-4])\b/u;
-const bareWebsite = /^(?:please )?(?:build|create|design|develop|make) (?:me |us )?(?:a |an |the )?(?:(?:modern|stylish|clean|beautiful|professional|simple|new|user[- ]friendly) )?(?:web ?site)(?: (?:soon|quickly|asap|as soon as possible))?[.!]?$/u;
+const websiteProject = /\b(?:build|create|design|develop|make|need|want|like|redesign)\s+(?:(?:me|us|a|an|the|our|my)\s+){0,2}(?:(?!(?:to|on|in|of|for|the|an?|our|my)\b)[\p{L}-]+\s+){0,3}(?:web ?site|site)(?=\s*(?:[.;!?]|$)|\s+(?:for|to|so|with|where|that|which|quickly|soon|asap)\b)/iu;
+const websiteProjectNote = /^(?:a |an )?(?:new )?web ?site (?:for|to|with)\b/iu;
+const websiteGoal = /\b(?:purpose|goal|objective|main aim)\s*(?:is|will be|should be|:)\s*|\b(?:web ?site|site)\b[^.;!?]{0,65}\b(?:so (?:that )?(?:people|visitors|users|customers|clients) can|to\s+(?!be ready\b|be live\b|go live\b|launch\b)\p{L})|\b(?:let|allow|enable) (?:our |the )?(?:visitors|users|customers|guests|clients)\b|\b(?:visitors|users|customers|guests|clients) (?:can|need to|should be able to|must be able to)\b/iu;
+const websiteAudience = /\b(?:audience|intended visitors)\s*(?:is|are|will be|:)\s*|\b(?:web ?site|site)\s+for\s+(?:our\s+)?(?:[\p{L}-]+\s+){0,3}(?:customers|visitors|members|students|parents|staff|clients|patients|guests|tenants|subscribers|carers|managers)\b/iu;
+const inlineDeadline = new RegExp('\\b(?:by|due|no later than)\\s+' + dateValue.source, 'giu');
+const inlineReviewDate = new RegExp('\\bfor\\s+' + dateValue.source, 'giu');
+const reviewMilestone = /\b(?:proof|review|draft|wireframe|mockup)\b/iu;
+export const vagueDeadline = /\b(quickly|as soon as possible|asap|soon)[.!]?\s*$/iu;
+
+export function isCalendarDate(value: string): boolean {
+  return dateValue.exec(normalize(value))?.[0] === normalize(value);
+}
+
+export function inlineDateLabel(phrase: string, clause: string): string | null {
+  const wording = withoutQuotedContent(phrase);
+  // Keep the clause for ranges, multiple milestones, and qualifiers after the date.
+  const dates = [...normalize(wording).matchAll(new RegExp(dateValue.source, 'gu'))];
+  if (dates.length !== 1) return null;
+  const deadlines = [...wording.matchAll(inlineDeadline)];
+  const milestone = reviewMilestone.exec(withoutQuotedContent(clause))?.[0];
+  const reviewDates = [...wording.matchAll(inlineReviewDate)];
+  const reviewDate = reviewDates.length === 1 && milestone ? reviewDates[0][0] : null;
+  const date = deadlines.length === 1 ? deadlines[0][0] : reviewDate;
+  if (!date) return null;
+  const match = quoteMatches(clause, date);
+  if (match.length !== 1 || !/^[\s.!?]*$/u.test(clause.slice(match[0].end))) return null;
+  const label = reviewDate === date && milestone ? milestone + ' ' + date : date;
+  return label.replace(/^\p{L}/u, (letter) => letter.toUpperCase());
+}
 
 export function canonicalField(value: string): string {
   const field = normalize(value).replace(/[._-]+/gu, ' ');
+  if (/^(?:website|site) (?:purpose|goal|objective|visitor action|visitor outcome)$/u.test(field)) return WEBSITE_PURPOSE;
+  if (/^(?:website|site) (?:audience|target audience|intended visitors)$/u.test(field)) return 'website audience';
   if (/\bbooking\b/u.test(field) && /\b(?:feedback|response message|customer facing|customer experience|what customers see)\b/u.test(field)) return 'booking feedback';
   if (/\b(?:after book|confirm(?:ation)?|booking (?:behavior|behaviour|flow|workflow)|request vs reservation)\b/u.test(field)) return 'confirmation';
   if (/\b(?:payments?|pay (?:online|ment)|payment scope)\b/u.test(field)) return 'payment';
@@ -29,6 +60,8 @@ export function fieldFor(candidate: CandidateRecord): string {
 }
 
 const gapLabels: Record<string, string> = {
+  [WEBSITE_PURPOSE]: 'Website goal',
+  'website audience': 'Intended website visitors',
   'launch date': 'Target launch date',
   'delivery date': 'Final delivery deadline',
   'review date': 'Review or proof date',
@@ -47,17 +80,22 @@ export function missingLabel(candidate: CandidateRecord): string {
   return field ? field.charAt(0).toUpperCase() + field.slice(1) : 'Open scope detail';
 }
 
-function settledDate(source: string, field: string): boolean {
+export function settledDate(source: string, field: string): boolean {
   return sentences(source).some(({ start, end }) => {
     const clause = source.slice(start, end);
     const text = normalize(clause);
     if (!dateValue.test(text) || modality(clause) === 'undecided') return false;
     if (field === 'launch date') return /\b(?:launch|rollout|go live)\b/u.test(text);
-    if (field === 'review date') return /\b(?:proof|review|draft|wireframe|mockup)\b/u.test(text);
+    if (field === 'review date') return reviewMilestone.test(text);
     if (field === 'delivery date') return /\b(?:deadline|deliver\w*|final|due|complete|need .*by|finish)\b/u.test(text) &&
       (/\b(?:delivery|final|deliver the (?:project|site|website))\b/u.test(text) || !/\b(?:proof|review|draft|wireframe|mockup)\b/u.test(text));
     return !/\b(?:proof|review|draft|wireframe|mockup|event)\b/u.test(text) || /\b(?:deliver\w*|launch|final)\b/u.test(text);
   });
+}
+
+export function scheduleField(clause: string): string {
+  if (/\b(?:launch|go live|rollout)\b/iu.test(clause)) return 'schedule.launch';
+  return reviewMilestone.test(clause) ? 'schedule.review' : 'schedule.delivery';
 }
 
 export function missingMatters(candidate: CandidateRecord, source: string, records: CheckedRecord[]): boolean {
@@ -65,10 +103,10 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
   const text = normalize(source);
   const confirmed = records.filter((record) => record.status === 'confirmed');
   if (!candidate.question || !candidate.field || records.some((record) => record.field !== null && canonicalField(record.field) === field &&
-    (record.status === 'unclear' || (record.status === 'confirmed' && field !== 'reference material')) && !field.endsWith('date'))) return false;
+    (record.status === 'unclear' || (record.status === 'confirmed' && field !== 'reference material' && field !== WEBSITE_PURPOSE)) &&
+    !field.endsWith('date'))) return false;
 
   if (/\b(?:date|deadline)\b/u.test(field)) {
-    if (field === 'launch date' && bareWebsite.test(text)) return false;
     if (settledDate(source, field) || records.some((record) => record.field !== null && canonicalField(record.field) === field &&
       (record.status === 'unclear' || record.status === 'missing' || (record.status === 'confirmed' && record.type === 'date')))) return false;
     if (/\b(?:website|web site|launch|landing page|book a (?:class|place|seat)|migration|redesign|application|storefront|ecommerce)\b/u.test(text)) {
@@ -77,47 +115,38 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
     return false;
   }
   if (microjob.test(text)) return false;
+  if ([WEBSITE_PURPOSE, 'website audience', 'pages', 'functions', 'content owner'].includes(field)) {
+    const wholeSite = confirmed.some((record) => {
+      if (record.type !== 'deliverable' || !record.evidence) return false;
+      const clause = normalize(withoutQuotedContent(source.slice(record.evidence.clauseStart, record.evidence.clauseEnd)));
+      return websiteProject.test(clause) || websiteProjectNote.test(clause);
+    });
+    if (!wholeSite) return false;
+  }
+  if (field === WEBSITE_PURPOSE || field === 'website audience' || field === 'functions') {
+    if (field === 'functions' && confirmed.some((record) => record.type === 'feature')) return false;
+    const filled = field === 'website audience' ? websiteAudience : websiteGoal;
+    return !sentences(source).some(({ start, end }) => {
+      const clause = source.slice(start, end);
+      return modality(clause) === null && filled.test(normalize(withoutQuotedContent(clause)));
+    });
+  }
   if (field === 'reference material') {
     return /\b(?:attachment|attached|reference|file|asset|mockup)\b/u.test(text) &&
       !/\b(?:i|we) (?:have )?(?:provi\w*|attached|sent|supplied|included)\b[^.]{0,40}\b(?:sheet|layout|reference|file|mockup|attachment)\b/u.test(text);
   }
   if (field === 'pages') {
-    return /\b(?:website|web site|redesign|site rebuild)\b/u.test(text) &&
-      !/\b(?:one|two|three|four|five|single|\d+) (?:new )?pages?\b|\b(?:home|contact|about) and (?:home|contact|about)\b/u.test(text);
-  }
-  if (field === 'functions') {
-    return /\b(?:website|web site|redesign|site rebuild)\b/u.test(text) &&
-      (bareWebsite.test(text) || !confirmed.some((record) => record.type === 'feature'));
+    return !/\b(?:one|two|three|four|five|single|\d+) (?:new )?pages?\b|\b(?:home|contact|about) and (?:home|contact|about)\b/u.test(text);
   }
   if (field === 'content owner') {
-    return /\b(?:website|web site|redesign|site rebuild)\b/u.test(text) &&
-      !confirmed.some((record) => record.type === 'responsibility' && record.actor !== null);
+    return !confirmed.some((record) => record.type === 'responsibility' && record.actor !== null &&
+        /\b(?:copy|text|content|images?|logos?|photographs?|photos?|video|assets?)\b/iu.test(record.statement));
   }
 
   return (/\b(?:missing|haven't included|will send later|need to (?:choose|specify|provide)|waiting (?:on|for))\b/u.test(text) ||
     confirmed.some((record) => record.type === 'deliverable' && record.field !== null &&
       overlap(record.field, field) > 0 && (/\b(?:quantity|owner|location|length|size|format|metric|criterion|contact|address)\b/u.test(field)))) &&
     confirmed.some((record) => record.type === 'deliverable' || record.type === 'feature');
-}
-
-export function websiteScopeGaps(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord[] {
-  if (!bareWebsite.test(normalize(source.text))) return [];
-  const task = records.find((record) => record.status === 'confirmed' && ['feature', 'deliverable'].includes(record.type));
-  if (!task) return [];
-
-  const fields = { pages: 'Which pages are needed, and how many?', functions: 'What should visitors be able to do on the website?',
-    'content owner': 'Who will supply the website content?' };
-  return Object.entries(fields).flatMap(([field, question]) => {
-    if (records.some((record) => canonicalField(record.field ?? '') === field)) return [];
-    let id = 'website-' + field.replaceAll(' ', '-');
-    while (usedIds.has(id)) id += '_';
-    const candidate: CandidateRecord = {
-      id, type: 'constraint', statement: gapLabels[field], quote: null, context: null, commitment: 'missing',
-      actor: null, quantity: null, phase: null, guard: null, field, reason: 'The request does not specify this part of the website.',
-      question, affects: [task.id], alternatives: [],
-    };
-    return missingMatters(candidate, source.text, records) ? [candidate] : [];
-  });
 }
 
 export function approvalTerms(guard: string): { approver: string; action: string } | null {
@@ -214,7 +243,7 @@ function questionFor(candidate: CandidateRecord, field: string, clause: string, 
   if (field === 'confirmation' && /\b(?:book|class|place|seat)\b/u.test(normalize(clause))) {
     return 'What should happen immediately after someone presses Book?';
   }
-  if (/^(?:quickly|soon|asap|as soon as possible)$/u.test(normalize(quote))) return 'What is the target delivery deadline?';
+  if (field === 'performance speed') return 'How should we measure whether the site is fast enough?';
   if (/^(?:(?:a|an|the) )?modern(?: (?:website|site|page|design|layout|look|style|interface|experience))?$/u.test(normalize(quote))) {
     return 'What should a modern look mean for this project?';
   }
@@ -226,6 +255,9 @@ function questionFor(candidate: CandidateRecord, field: string, clause: string, 
   if (field === 'launch date') return 'What is the target launch date?';
   if (field === 'delivery date') return 'What is the final delivery deadline?';
   if (field === 'review date') return 'When is the review or proof due?';
+  if (candidate.type === 'date' && vagueDeadline.test(quote)) return 'What is the target delivery deadline?';
+  if (field === WEBSITE_PURPOSE && candidate.commitment === 'missing') return 'What should the website help visitors do?';
+  if (field === 'website audience' && candidate.commitment === 'missing') return 'Who is the website for?';
   if (field === 'date' && candidate.commitment === 'missing') return 'What is the target deadline?';
   if (field === 'pages' && candidate.commitment === 'missing') return 'Which pages are needed, and how many?';
   if (field === 'functions' && candidate.commitment === 'missing') return 'What should visitors be able to do on the website?';
@@ -305,8 +337,23 @@ export function reservationMethodGap(source: Source, records: CheckedRecord[], u
   let id = 'reservation-method';
   while (usedIds.has(id)) id += '_';
   const evidence = task.evidence;
+  const context = source.text.slice(evidence.clauseStart, evidence.clauseEnd);
+  if (/\bonline\b/iu.test(withoutQuotedContent(context))) {
+    return {
+      id, type: 'workflow', statement: 'What happens after an online booking', quote: evidence.quote, context,
+      commitment: 'undecided', actor: null, quantity: null, phase: task.phase, guard: null, field: 'confirmation.workflow',
+      reason: 'The request specifies online booking and leaves confirmation open.',
+      question: 'What should happen immediately after someone presses Book?', affects: [task.id],
+      alternatives: [
+        { title: 'Request pending approval', description: 'The customer submits a request and waits for staff to confirm the place.',
+          effects: [{ field: 'confirmation.actor', value: 'staff' }, { field: 'confirmation.timing', value: 'after_approval' }] },
+        { title: 'Instant reservation', description: 'The customer receives confirmation immediately after pressing Book.',
+          effects: [{ field: 'confirmation.actor', value: 'system' }, { field: 'confirmation.timing', value: 'immediate' }] },
+      ],
+    };
+  }
   return { id, type: 'workflow', statement: 'How visitors reserve a spot is unspecified.',
-    quote: evidence.quote, context: source.text.slice(evidence.clauseStart, evidence.clauseEnd), commitment: 'undecided',
+    quote: evidence.quote, context, commitment: 'undecided',
     actor: null, quantity: null, phase: task.phase, guard: null, field: 'reservation.method',
     reason: 'The request asks for reservations and leaves the process open.', question: 'How should people reserve a spot?',
     affects: [task.id], alternatives: [] };

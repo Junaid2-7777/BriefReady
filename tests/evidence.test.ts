@@ -81,24 +81,22 @@ test('required map keeps a prerequisite in the next clause', () => {
 
 test('vague website qualifiers stay open while the explicitly requested website remains confirmed', () => {
   const sentence = 'Build a modern website quickly.';
-  const review = verify(sourceOf(sentence), { records: [
-    candidate({ id: 'D1', type: 'deliverable', statement: 'Build a modern website.', quote: 'Build a modern website', context: sentence }),
-    candidate({ id: 'C1', type: 'constraint', statement: 'The website build should be done quickly.', quote: 'quickly', context: sentence, field: 'schedule.speed' }),
-    candidate({ id: 'Q1', type: 'quality', statement: 'The website should be modern.', quote: 'modern', context: sentence, field: 'design.style' }),
-  ] });
-  assert.equal(review.records.find(record => record.id === 'D1')?.status, 'confirmed');
-  const pace = review.records.find(record => record.id === 'C1');
+  const review = verify(sourceOf(sentence), { records: [] });
+  const task = review.records.find(record => record.type === 'deliverable');
+  assert.equal(task?.status, 'confirmed');
+  assert.equal(task.statement, 'Build a website.');
+  const pace = review.records.find(record => record.type === 'date');
   assert.equal(pace?.status, 'unclear');
   assert.equal(pace.evidence?.quote, 'quickly');
   assert.match(pace.decision?.question ?? '', /deadline|timing|how soon/i);
-  const look = review.records.find(record => record.id === 'Q1');
+  const look = review.records.find(record => record.type === 'quality');
   assert.equal(look?.status, 'unclear');
   assert.equal(look.evidence?.quote, 'modern');
   assert.match(look.decision?.question ?? '', /modern/i);
 });
 
 test('a longer style quote stays open and an explicitly named theme remains source-backed', () => {
-  const vague = 'Build a modern website quickly.';
+  const vague = 'Build a modern website quickly for the pottery studio.';
   const result = verify(sourceOf(vague), { records: [
     candidate({ id: 'W', statement: 'Build a modern website.', quote: 'Build a modern website', type: 'deliverable' }),
     candidate({ id: 'S', statement: 'The website should be modern.', quote: 'modern website', type: 'constraint', field: 'style.modern' }),

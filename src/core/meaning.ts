@@ -19,10 +19,10 @@ export function actorInClause(clause: string): string | null {
     /\b(?:confirmed|approved|sent|published|provided|handled) by (?:the )?staff\b/u.test(text)) return 'staff';
   if (/\b(?:the )?system\s+(?:to|will|can|must|should|may|confirms?|approves?|sends?|publish\w*|provides?)\b/u.test(text) ||
     /\b(?:confirmed|approved|sent|published|provided) (?:automatically|by (?:the )?system)\b/u.test(text)) return 'system';
-  if (/\b(?:we|i)(?:'ll|\s+(?:will|can|have|are|am|shall))?\s+(?:be\s+)?(?:provid|suppl|send|writ|upload|deliver|written|sent|given|share|submit)/u.test(text) ||
+  if (/\b(?:we|i)(?:'ll|\s+(?:will|can|have|are|am|shall))?\s+(?:be\s+)?(?:provid|suppl|send|writ|upload|deliver|written|sent|giv(?:e|en)\b|share|submit)/u.test(text) ||
     /\b(?:client[- ](?:provided|supplied)|(?:provided|supplied) by (?:us|the client)|our (?:supplied|provided))\b/u.test(text) ||
-    /\b(?:the )?client\s+(?:(?:will|can|must|should|may)\s+)?(?:provid|suppl|send|writ|upload|deliver|shar)/u.test(text)) return 'client';
-  if (/\b(?:you(?:'ll|\s+(?:will|can|must|should|shall))?|\b(?:the )?(?:builder|designer|developer)(?:\s+(?:will|must|should|can))?)\s+(?:provid|suppl|send|writ|upload|deliver|shar|choos|pick|decid|select)/u.test(text)) return 'builder';
+    /\b(?:the )?client\s+(?:(?:will|can|must|should|may)\s+)?(?:provid|suppl|send|writ|upload|deliver|giv(?:e|en)\b|shar)/u.test(text)) return 'client';
+  if (/\b(?:you(?:'ll|\s+(?:will|can|must|should|shall))?|\b(?:the )?(?:builder|designer|developer)(?:\s+(?:will|must|should|can))?)\s+(?:provid|suppl|send|writ|upload|deliver|giv(?:e|en)\b|shar|choos|pick|decid|select)/u.test(text)) return 'builder';
   if (/\b(?:customers?|users?|clients)\s+(?:can|may|must|will|should|could|might|cannot)\b/u.test(text) ||
     /\blet (?:customers?|users?|clients)\b/u.test(text)) return 'customer';
   return null;
@@ -54,15 +54,18 @@ export function canonicalPhase(value: string): string {
 
 const uncertainty = /\b(?:(?:haven't|hasn't|have not|has not|never) (?:yet )?(?:decided|specified|chosen|settled|confirmed|determined|agreed)|(?:have|has) yet to (?:decide|specify|choose|settle|confirm|determine|agree)|(?:still |currently )?(?:discussing|debating|considering|figuring out) (?:if|whether|how|when|which)|(?:not sure|not certain|uncertain|don't know|do not know|need to (?:know|decide|confirm)) (?:if|whether|how|when|which|what|who)|(?:undecided|unresolved|tbd|not yet (?:known|decided|agreed)|to be (?:confirmed|determined|decided|agreed)|to follow|up in the air|jury (?:is|'s) still out|still (?:open|unknown|unclear)|remains (?:open|unknown|unclear)|maybe|perhaps|possibly|potentially|tentatively|might|could discuss|can discuss|may go|may want|would like to (?:consider|explore)))\b/u;
 const sourceQuestion = /\?[\s"'”’)]*$/u;
-const directWorkRequest = /^(?:could|can|would|will) you\s+(?:please\s+)?(?:be able to\s+)?(?:add|build|create|design|deliver|draft|enable|include|install|make|publish|replace|send|set up|ship|supply|translate|update|write)\b/u;
+const directWorkRequest = /^(?:could|can|would|will) you\s+(?:please\s+)?(?:be able to\s+)?(?:add|build|create|design|deliver|develop|draft|enable|include|install|make|publish|replace|send|set up|ship|supply|translate|update|write)\b/u;
 const hypothetical = /\b(?:for example|for instance|as an example|such as)\b/u;
 const historic = /^(?:historically\b|previously\b|an example\b|example:|(?:in )?(?:our|the|we used an?) (?:old|previous|original)\b|at (?:our|the) (?:last|previous) (?:launch|release|event)\b|(?:our|the) (?:existing|current) [^,.;!?]{1,65}?\s+(?:has|used|uses|had|runs|ran|shows|showed|supports|offers)\b)|\b(?:currently|at present|right now)\b.*\b(?:have|use[sd]?|run|show[sn]?)\b/u;
 const optional = /^(?:please )?consider\s+(?:whether|if|how|when|which|add\w*|allow\w*|us(?:e|ing)|let\w*|includ\w*|build\w*|offer\w*)\b|\b(?:is|are|would be) optional\b/u;
 const exclusion = /\b(?:no (?!later than|more than|fewer than|less than|sooner than|earlier than|longer than|other than|matter)|(?:must|should|do|will|can) not (?!only|yet|have decided|include more than)|(?:don't|won't|can't) (?!know|include more than|have [^ ]+ yet|have decided)|cannot|exclude|excluding|omit|skip|rule out|out of (?:scope|(?:the )?(?:pilot|launch|release))|out of (?:the )?launch|leave (?:[^,.;!?]{1,90}) out|(?:leave|keep) [^,.;!?]{1,90} (?:unchanged|as is|as it is)|without|except for|only outside)\b/u;
 const conditionMarker = /\b(?:but only (?:if|once|when|after)|only (?:if|once|when|after)|as long as|unless|provided that|depending on|subject to|if|once|when|until|on condition that)\b/u;
+const indirectQuestion = /\b(?:not sure|not certain|uncertain|don't know|do not know|need to (?:know|decide|confirm)|discussing|debating|considering|figuring out|consider)\s*$/u;
 export function clauseParts(raw: string): { main: string; guard: string | null } {
-  const match = conditionMarker.exec(normalize(withoutQuotedContent(raw)));
+  const text = normalize(withoutQuotedContent(raw));
+  const match = conditionMarker.exec(text);
   if (!match) return { main: raw, guard: null };
+  if (/^(?:if|when)$/u.test(match[0]) && indirectQuestion.test(text.slice(0, match.index))) return { main: raw, guard: null };
   const rawMarker = new RegExp('\\b' + match[0].replace(/\s+/gu, '\\s+') + '\\b', 'iu').exec(withoutQuotedContent(raw));
   if (!rawMarker) return { main: raw, guard: null };
   const before = raw.slice(0, rawMarker.index).trim();

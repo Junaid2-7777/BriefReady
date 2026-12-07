@@ -1,5 +1,6 @@
 import type { CheckedRecord, Review } from './model.ts';
 import { normalize, quotedWording, withoutQuotedContent } from './evidence.ts';
+import { WEBSITE_PURPOSE } from './website-intake.ts';
 
 export const categories = [
   'Builder tasks', 'Constraints', 'Client inputs', 'Exclusions',
@@ -133,6 +134,7 @@ export function derive(review: Review, edits: Readonly<Record<string, Edit>>) {
   });
 
   questions.sort((a, b) => b.affected.length - a.affected.length
+    || (a.affected.length ? Number(b.record.field === WEBSITE_PURPOSE) - Number(a.record.field === WEBSITE_PURPOSE) : 0)
     || (a.record.evidence?.start ?? Infinity) - (b.record.evidence?.start ?? Infinity));
 
   return { lines, questions };

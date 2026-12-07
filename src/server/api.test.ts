@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 import { test } from 'node:test';
 import type { CandidateRecord, Review } from '../core/model.ts';
+import { derive, serializeOutput } from '../core/projections.ts';
 import { AdaptionError, adaptionConfig, completeAdaption } from './adaption.ts';
 import { createApiHandler } from './api.ts';
 import { EXTRACTOR_FORMAT, parseCandidates } from './extract.ts';
@@ -132,6 +133,44 @@ test('Review round-trips the submitted revision and exact UTF-16 source', async 
   assert.ok(evidence);
   assert.equal(evidence.start, 4);
   assert.equal(text.slice(evidence.start, evidence.end), message);
+});
+
+test('Explicit sparse websites get checked scope and questions without sending the request to Adaption', async () => {
+  const api = createApiHandler({ env: {}, extract: async () => assert.fail('Unexpected inference') });
+  for (const [text, expectedTask] of [
+    ['\r\n  I want a good website \r\n', 'Build a website.'],
+    ['Could you make us a decent site?', 'Make a website.'],
+    ['We’d like a new clean website soon.', 'Build a new website.'],
+  ]) {
+    const response = await api(request(text, 7));
+    assert.equal(response.status, 200);
+    const { review, meta } = await response.json() as { review: Review; meta: { provider: string; model: string | null; attempts: number } };
+    assert.equal(review.source.text, text);
+    assert.equal(review.source.revision, 7);
+    assert.equal(meta.provider, 'BriefReady');
+    assert.equal(meta.model, null);
+    assert.equal(meta.attempts, 0);
+    const { lines, questions } = derive(review, {});
+    assert.deepEqual(lines.filter(({ category }) => category === 'Builder tasks').map(({ text }) => text), [expectedTask]);
+    assert.equal(questions[0]?.text, 'What should the website help visitors do?');
+    assert.match(serializeOutput(lines, 'checklist'), /To be confirmed/u);
+    const quality = review.records.find((record) => record.type === 'quality');
+    assert.equal(quality?.status, 'unclear');
+    assert.ok(quality.evidence);
+    assert.equal(text.slice(quality.evidence.start, quality.evidence.end), quality.evidence.quote);
+  }
+});
+
+test('Uncertain requests and specific changes stay on the provider path', async () => {
+  const api = createApiHandler({ env: {}, extract: async () => assert.fail('Unconfigured provider was called') });
+  for (const text of [
+    'The website.', 'I need the website.', 'A website?!', 'Maybe we should build a website.', 'I don’t know if I want a website.',
+    'I want a good website. We will supply the copy.', 'Add a form to the website.',
+  ]) {
+    const response = await api(request(text));
+    assert.equal(response.status, 503, text);
+    assert.equal((await response.json()).error.code, 'not_configured');
+  }
 });
 
 test('A review with one unlocatable candidate returns no partial review or source text', async () => {

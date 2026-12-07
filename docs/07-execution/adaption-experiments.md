@@ -2,6 +2,8 @@
 
 Use the credit pool to answer three decisions. Which extractor preserves what the client actually said? Which checks catch mistakes the extractor misses? Will the released configuration still produce a usable review when a judge pastes an unfamiliar request? The valuable output of a run is a changed decision, a reproducible failure, or measured confidence in the deployed path.
 
+The [extractor development kit](model-development/README.md) provides an authored synthetic training seed, a separate intake evaluation set, and local export and comparison commands.
+
 **Experiment state on 7 December 2026 IST** is `PLANNED`. The team's private selection email confirms Round 2 entry. A November Adaption email supports the existence of an unspecified hackathon grant. The current owner-stated ceiling is **US$2,700 of Adaption credit value**. The archive records an earlier US$2,750 report. The event separately lists a US$500 participant benefit. The team's selection email names US$1,000 in Adaption and US$1,000 in Inkloom credits as top-three awards. Budget from the US$2,700 figure once. Actual remaining balance, eligible operations, live model access and usage are unverified. [Project provider history](../06-sources-and-resources/providers.md) · [Official event listing](https://wecodecoders.in/events/codeelitepune) · [Event playbook](event-playbook.md)
 
 ## What the executing agent can rely on
