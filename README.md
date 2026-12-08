@@ -71,4 +71,4 @@ The review endpoint accepts same-origin browser submissions and headerless JSON 
 - [Canva brand guide and downloadable logos](branding/README.md)
 - [Round 3 declarations and submission procedure](docs/07-execution/event-playbook.md)
 
-Licensed under the [MIT License](LICENSE). See the release notes for dependency, tool and evidence disclosures.
+BriefReady is licensed under the [GNU General Public License, version 3](LICENSE). See the [release notes](docs/08-release/README.md#provenance) for dependency, tool and evidence disclosures.
