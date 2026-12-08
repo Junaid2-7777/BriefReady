@@ -27,7 +27,7 @@ test('the landing page links to the human benchmark report', async ({ page }) =>
   await expect(page.getByRole('heading', { level: 1, name: 'BriefReady benchmarks' })).toBeVisible();
 });
 
-test('the review app opens the benchmarks while keeping its draft', async ({ page }) => {
+test('the review app opens benchmarks in the same tab and Back restores its draft', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/app');
   const request = page.getByRole('textbox', { name: 'Paste your client’s message' });
@@ -35,13 +35,13 @@ test('the review app opens the benchmarks while keeping its draft', async ({ pag
   await request.fill(draft);
   const benchmarks = page.getByRole('link', { name: 'Benchmarks', exact: true });
   await expect(benchmarks).toHaveAttribute('href', humanPath);
-  await expect(benchmarks).toHaveAccessibleDescription('Opens in a new tab');
+  await expect(benchmarks).toHaveAccessibleDescription('');
+  await expect(benchmarks.locator('svg')).toHaveCount(0);
   await expect(page.locator(`a[href*="${agentPath}"]`)).toHaveCount(0);
-  const opened = page.waitForEvent('popup');
   await benchmarks.click();
-  const report = await opened;
-  await expect(report).toHaveURL(/\/benchmarks\/?$/u);
-  await expect(report.getByRole('heading', { level: 1, name: 'BriefReady benchmarks' })).toBeVisible();
+  await expect(page).toHaveURL(/\/benchmarks\/?$/u);
+  await expect(page.getByRole('heading', { level: 1, name: 'BriefReady benchmarks' })).toBeVisible();
+  await page.goBack();
   await expect(page).toHaveURL(/\/app\/?$/u);
   await expect(request).toHaveValue(draft);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
