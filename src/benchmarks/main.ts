@@ -1,6 +1,3 @@
-import '../../branding/tokens.css';
-import '../ui/fonts.css';
-import './styles.css';
 import { arms, semanticComparisons } from '../../benchmarks/runs/2026-12-08-adaption/summary.json';
 import { verifierComparison } from '../../benchmarks/runs/2026-12-08-release/website-purpose.json';
 
@@ -78,60 +75,62 @@ function meter(reading: Reading): HTMLMeterElement {
   return bar;
 }
 
-const series = document.querySelector<HTMLUListElement>('#chart-series')!;
-const chartAxis = document.querySelector<HTMLElement>('#chart-axis')!;
-const chartTitle = document.querySelector<HTMLElement>('#chart-title')!;
-const chartCaption = document.querySelector<HTMLElement>('#chart-caption')!;
-const chartInsight = document.querySelector<HTMLElement>('#chart-insight')!;
-const chartAnnouncement = document.querySelector<HTMLElement>('#chart-announcement')!;
-const controls = [...document.querySelectorAll<HTMLButtonElement>('.metric-switch button')];
+export function mountBenchmarks(): void {
+  const series = document.querySelector<HTMLUListElement>('#chart-series')!;
+  const chartAxis = document.querySelector<HTMLElement>('#chart-axis')!;
+  const chartTitle = document.querySelector<HTMLElement>('#chart-title')!;
+  const chartCaption = document.querySelector<HTMLElement>('#chart-caption')!;
+  const chartInsight = document.querySelector<HTMLElement>('#chart-insight')!;
+  const chartAnnouncement = document.querySelector<HTMLElement>('#chart-announcement')!;
+  const controls = [...document.querySelectorAll<HTMLButtonElement>('.metric-switch button')];
 
-function renderMetric(metric: Metric, announce = false) {
-  const details = metricDetails[metric];
-  chartTitle.textContent = details.title;
-  chartCaption.textContent = details.caption;
-  chartInsight.textContent = details.insight;
-  for (const button of controls) button.setAttribute('aria-pressed', String(button.dataset.metric === metric));
+  function renderMetric(metric: Metric, announce = false) {
+    const details = metricDetails[metric];
+    chartTitle.textContent = details.title;
+    chartCaption.textContent = details.caption;
+    chartInsight.textContent = details.insight;
+    for (const button of controls) button.setAttribute('aria-pressed', String(button.dataset.metric === metric));
 
-  const ticks = element('div', 'chart-ticks');
-  ticks.append(...details.scale.map(label => element('span', undefined, label)));
-  chartAxis.replaceChildren(ticks);
+    const ticks = element('div', 'chart-ticks');
+    ticks.append(...details.scale.map(label => element('span', undefined, label)));
+    chartAxis.replaceChildren(ticks);
 
-  const values = configurations.map(config => {
-    const row = element('li', `chart-row ${config.color}`);
-    const label = element('div', 'chart-label');
-    label.append(element('span', 'chart-model', config.name), element('span', 'chart-context', config.context));
-    const reading = readingFor(config.id, metric);
-    const value = element('strong', 'chart-value', reading?.label ?? 'Unscored');
-    const lane = element('div', 'chart-lane');
-    if (reading) lane.append(meter(reading));
-    else lane.classList.add('empty-lane');
-    row.append(label, lane, value);
+    const values = configurations.map(config => {
+      const row = element('li', `chart-row ${config.color}`);
+      const label = element('div', 'chart-label');
+      label.append(element('span', 'chart-model', config.name), element('span', 'chart-context', config.context));
+      const reading = readingFor(config.id, metric);
+      const value = element('strong', 'chart-value', reading?.label ?? 'Unscored');
+      const lane = element('div', 'chart-lane');
+      if (reading) lane.append(meter(reading));
+      else lane.classList.add('empty-lane');
+      row.append(label, lane, value);
+      return row;
+    });
+    series.replaceChildren(...values);
+    if (announce) chartAnnouncement.textContent = details.title;
+  }
+
+  for (const control of controls) {
+    control.addEventListener('click', () => {
+      const metric = control.dataset.metric;
+      if (metric && Object.hasOwn(metricDetails, metric)) renderMetric(metric as Metric, true);
+    });
+  }
+
+  const { total, expectedFirstQuestionBefore, expectedFirstQuestionAfter } = verifierComparison.positives;
+  const releaseValues = document.querySelector('#release-chart-values')!;
+  const witnessScores = [
+    ['Before', expectedFirstQuestionBefore],
+    ['After', expectedFirstQuestionAfter],
+  ] as const;
+  releaseValues.replaceChildren(...witnessScores.map(([label, value]) => {
+    const reading = fraction(value, total);
+    const row = element('div', `release-row ${label.toLowerCase()}`);
+    row.append(element('span', undefined, label), meter(reading), element('strong', 'chart-value', reading.label));
     return row;
-  });
-  series.replaceChildren(...values);
-  if (announce) chartAnnouncement.textContent = details.title;
+  }));
+
+  renderMetric('scope');
+  controls[0]?.parentElement?.removeAttribute('hidden');
 }
-
-for (const control of controls) {
-  control.addEventListener('click', () => {
-    const metric = control.dataset.metric;
-    if (metric && Object.hasOwn(metricDetails, metric)) renderMetric(metric as Metric, true);
-  });
-}
-
-const { total, expectedFirstQuestionBefore, expectedFirstQuestionAfter } = verifierComparison.positives;
-const releaseValues = document.querySelector('#release-chart-values')!;
-const witnessScores = [
-  ['Before', expectedFirstQuestionBefore],
-  ['After', expectedFirstQuestionAfter],
-] as const;
-releaseValues.replaceChildren(...witnessScores.map(([label, value]) => {
-  const reading = fraction(value, total);
-  const row = element('div', `release-row ${label.toLowerCase()}`);
-  row.append(element('span', undefined, label), meter(reading), element('strong', 'chart-value', reading.label));
-  return row;
-}));
-
-renderMetric('scope');
-controls[0]?.parentElement?.removeAttribute('hidden');

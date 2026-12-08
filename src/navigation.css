@@ -1,0 +1,15 @@
+@import '../branding/tokens.css';
+@import './ui/fonts.css';
+
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #000;
+  forced-color-adjust: none;
+}
+
+.page-curtain[hidden] { display: none; }
+.page-curtain img { display: block; width: clamp(56px, 6vw, 80px); height: auto; }

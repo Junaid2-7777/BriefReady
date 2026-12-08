@@ -36,14 +36,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2 { font-weight: 560; font-stretch: 112%; letter-spacing: -.035em; line-height: .98; text-wrap: balance; }
 
 /* Loading screen. The closing animation is a fallback in case the script never runs. */
-.loader { position: fixed; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: center; gap: 26px; background: var(--night); animation: loader-out .6s 9s forwards; transition: opacity .7s var(--ease), visibility 0s .7s; }
+.loader {
+  position: fixed; inset: 0; z-index: 40;
+  display: grid; place-content: center; justify-items: center; gap: 26px;
+  background: var(--night);
+  animation: loader-out .56s cubic-bezier(.65, 0, .25, 1) 9s forwards;
+}
 .loader img { display: block; animation: loader-mark 1.6s ease-in-out infinite alternate; }
 .loader-bar { display: block; width: 180px; height: 1px; background: var(--hair); overflow: hidden; }
 .loader-bar span { display: block; width: 100%; height: 100%; background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .3s linear; }
 .loader-count { color: var(--dim); font-variant-numeric: tabular-nums; }
-.loaded .loader { opacity: 0; visibility: hidden; }
+.loaded .loader {
+  animation: none;
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform .56s cubic-bezier(.65, 0, .25, 1), visibility 0s .56s;
+}
+.loaded .loader img { animation: none; }
 .loader[hidden] { display: none; }
-@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+@keyframes loader-out { to { transform: translateY(-100%); visibility: hidden; } }
 @keyframes loader-mark { from { opacity: .45; } to { opacity: 1; } }
 
 .js:not(.loaded) .beat-hero > * { opacity: 0; transform: translateY(26px); }
@@ -207,6 +218,10 @@ section.example { display: grid; align-items: center; min-height: 100vh; min-hei
   :root { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .scroll-cue::after, .loader img { animation: none; }
+  .loader { animation: loader-still-out .12s linear 9s forwards; }
+  .loaded .loader { transform: none; opacity: 0; transition: opacity .12s linear, visibility 0s .12s; }
   .beat-hero > * { transition: none; }
   .message mark, .message span, .ledger button::before, .pill, .pill span { transition: none; }
 }
+
+@keyframes loader-still-out { to { opacity: 0; visibility: hidden; } }

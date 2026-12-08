@@ -60,6 +60,15 @@ export function App() {
   const jumpCount = useRef(0);
   const retrySeconds = retryAt ? Math.max(0, Math.ceil((retryAt - clock) / 1_000)) : 0;
 
+  useEffect(() => () => {
+    copySequence.current += 1;
+    if (pending.current) {
+      revision.current += 1;
+      pending.current.abort();
+      pending.current = null;
+    }
+  }, []);
+
   useEffect(() => {
     if (!retryAt) return;
     const timer = window.setInterval(() => {
