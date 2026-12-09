@@ -23,20 +23,27 @@ export function isCalendarDate(value: string): boolean {
   return dateValue.exec(normalize(value))?.[0] === normalize(value);
 }
 
+export function retainsDates(source: string, proposed: string): boolean {
+  const dates = (text: string) => normalize(withoutQuotedContent(text)).match(new RegExp(dateValue.source, 'gu')) ?? [];
+  return JSON.stringify(dates(source)) === JSON.stringify(dates(proposed));
+}
+
 export function inlineDateLabel(phrase: string, clause: string): string | null {
   const wording = withoutQuotedContent(phrase);
   // Keep the clause for ranges, multiple milestones, and qualifiers after the date.
-  const dates = [...normalize(wording).matchAll(new RegExp(dateValue.source, 'gu'))];
+  const visibleClause = withoutQuotedContent(clause);
+  const dates = [...normalize(visibleClause).matchAll(new RegExp(dateValue.source, 'gu'))];
   if (dates.length !== 1) return null;
   const deadlines = [...wording.matchAll(inlineDeadline)];
-  const milestone = reviewMilestone.exec(withoutQuotedContent(clause))?.[0];
+  const milestone = /\b(?:(?:first|initial|final|client|design) )?(?:proof|review|draft|wireframe|mockup|launch|event|delivery|handoff)\b/iu.exec(visibleClause);
   const reviewDates = [...wording.matchAll(inlineReviewDate)];
   const reviewDate = reviewDates.length === 1 && milestone ? reviewDates[0][0] : null;
   const date = deadlines.length === 1 ? deadlines[0][0] : reviewDate;
   if (!date) return null;
   const match = quoteMatches(clause, date);
   if (match.length !== 1 || !/^[\s.!?]*$/u.test(clause.slice(match[0].end))) return null;
-  const label = reviewDate === date && milestone ? milestone + ' ' + date : date;
+  if (milestone && !/^\s*(?:is\s+)?$/iu.test(visibleClause.slice(milestone.index + milestone[0].length, match[0].start))) return null;
+  const label = milestone ? milestone[0] + ' ' + date : date;
   return label.replace(/^\p{L}/u, (letter) => letter.toUpperCase());
 }
 

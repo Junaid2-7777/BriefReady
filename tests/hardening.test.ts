@@ -16,6 +16,105 @@ test('preserves the requested field order when the candidate swaps it', () => {
   assert.equal(checked.statement, source);
 });
 
+test('copied commitments preserve literal replacements, quantity bindings, destinations and deadlines', () => {
+  for (const [source, proposed] of [
+    ['Replace “Contact us” with “Reserve now”.', 'Replace “Reserve now” with “Contact us”.'],
+    ['Use the label “Tea  Menu”.', 'Use the label “Tea Menu”.'],
+    ['Build 2 posters and 8 flyers.', 'Build 8 posters and 2 flyers.'],
+    ['Ship tea from Delhi to Pune.', 'Ship tea from Pune to Delhi.'],
+    ['Build the page by Friday.', 'Build the page.'],
+  ]) {
+    const review = verify(sourceOf(source), { records: [candidate({ id: 'work', statement: proposed, quote: source })] });
+    assert.equal(review.records[0].statement, source);
+    const { lines } = derive(review, {});
+    for (const surface of ['brief', 'checklist'] as const) assert(serializeOutput(lines, surface).includes(source));
+  }
+});
+
+test('separate named page tasks survive and duplicate recovered quantity statements collapse', () => {
+  const pages = 'Create the Home and Contact pages.';
+  const named = verify(sourceOf(pages), { records: ['Home', 'Contact'].map((name) =>
+    candidate({ id: name, statement: 'Create the ' + name + ' page.', quote: pages, quantity: name })) });
+  assert.deepEqual(named.records.map(({ statement, quantity }) => [statement, quantity]),
+    [['Create the Home page.', null], ['Create the Contact page.', null]]);
+  const counts = 'Build 2 posters and 8 flyers.';
+  const combined = verify(sourceOf(counts), { records: ['2 posters', '8 flyers'].map((quantity, index) =>
+    candidate({ id: String(index), statement: 'Build 8 posters and 2 flyers.', quote: counts, quantity })) });
+  assert.equal(combined.records.length, 1);
+  assert.equal(combined.records[0].quantity, null);
+  assert.equal(derive(combined, {}).lines[0].text, counts);
+  const languages = 'Prepare two Marathi flyers and four Dutch flyers.';
+  const split = verify(sourceOf(languages), { records: [['two', 'Marathi'], ['four', 'Dutch']].map(([quantity, language]) =>
+    candidate({ id: language, statement: `Prepare ${quantity} ${language} flyers.`, quote: `${quantity} ${language} flyers`, quantity })) });
+  assert.deepEqual(derive(split, {}).lines.map((line) => line.text), ['Prepare two Marathi flyers.', 'Prepare four Dutch flyers.']);
+});
+
+test('precise scope remains independently editable beside named owners, possibilities and history', () => {
+  const brochure = 'Build a bilingual brochure';
+  const museum = 'the museum will supply the translations';
+  const items = verify(sourceOf(brochure + ', and ' + museum + '.'), { records: [
+    candidate({ id: 'brief', type: 'deliverable', statement: brochure + '.', quote: brochure }),
+    candidate({ id: 'translations', type: 'responsibility', statement: museum + '.', quote: museum }),
+  ] });
+  assert.deepEqual(derive(items, {}).lines.map(({ category, text }) => [category, text]),
+    [['Builder tasks', brochure + '.'], ['Constraints', museum + '.']]);
+  for (const [clause, task] of [
+    ['Build a landing page, with a booking form as a possible later addition.', 'Build a landing page'],
+    ['We used to mail invitations, so please design a sign-up form.', 'design a sign-up form'],
+    ['Prepare the booklet, our team handles printing.', 'Prepare the booklet'],
+  ]) {
+    const record = read(clause, { statement: task + '.', quote: task, type: 'deliverable' });
+    assert.equal(record.statement, task + '.');
+    assert.equal(record.status, 'confirmed');
+  }
+});
+
+test('using client assets preserves the builder task and an explicit client promise retains its owner', () => {
+  for (const task of ['Build the homepage using client-provided photos.', 'Design the flyer with the images supplied by the client.']) {
+    const logo = 'We will provide the logo.';
+    const review = verify(sourceOf(task + ' ' + logo), { records: [
+      candidate({ id: 'task', type: 'deliverable', actor: 'client', statement: task, quote: task }),
+      candidate({ id: 'logo', type: 'constraint', actor: 'builder', statement: logo, quote: logo }),
+    ] });
+    assert.deepEqual(review.records.map((record) => record.actor), ['builder', 'client']);
+    assert.deepEqual(derive(review, {}).lines.map((line) => [line.category, line.text]), [['Builder tasks', task], ['Client inputs', logo]]);
+  }
+});
+
+test('quoted copy cannot split the action at an apparent conjunction or exception', () => {
+  for (const source of ['Rename “News and we will see” to “Updates”.', 'Change “Contact, except for holidays” to “Enquiries”.']) {
+    for (const quote of ['“Updates”', '“Contact, except for holidays”', 'Rename', 'holidays'].filter((text) => source.includes(text))) {
+      const record = read(source, { statement: source, quote });
+      assert.equal(record.statement, source);
+      assert.equal(record.commitment, 'required');
+    }
+  }
+});
+
+test('a fronted condition stays with each coordinated promise and its own actor', () => {
+  const source = 'If staff approve, build the flyers and we will supply the logo.';
+  const record = read(source, { statement: 'We will supply the logo.', quote: 'we will supply the logo' });
+  assert.equal(record.commitment, 'conditional');
+  assert.equal(record.type, 'responsibility');
+  assert.equal(record.actor, 'client');
+  assert.equal(record.guard, 'If staff approve');
+  assert.match(record.statement, /If staff approve, we will supply the logo/u);
+  const separate = source.replace(' and ', ', but ');
+  const independent = read(separate, { statement: 'We will supply the logo.', quote: 'we will supply the logo' });
+  assert.equal(independent.commitment, 'required');
+});
+
+test('abbreviated deadlines preserve their governing milestone and multi-date clauses', () => {
+  for (const [scope, quote, label] of [
+    ['Proof due Tuesday.', 'due Tuesday', 'Proof due Tuesday'],
+    ['Final delivery is due Friday.', 'due Friday', 'Final delivery due Friday'],
+    ['Event on Tuesday and proof due Friday.', 'due Friday', 'Event on Tuesday and proof due Friday.'],
+  ]) {
+    const checked = read(scope, { statement: quote, quote, type: 'date' });
+    assert.equal(checked.statement, label);
+  }
+});
+
 test('indirect uncertainty stays open beside permission to use the same feature', () => {
   const hedge = "I'm not sure whether people need SMS alerts.";
   assert.equal(read(hedge, { statement: 'Include SMS alerts.', quote: 'need SMS alerts' }).status, 'unclear');

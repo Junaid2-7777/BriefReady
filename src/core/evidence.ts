@@ -128,7 +128,8 @@ export function enclosingSpan(source: string, quote: Span, spans = sentences(sou
 }
 
 export function narrowClause(source: string, sentence: Span, quote: Span): Span {
-  const raw = source.slice(sentence.start, sentence.end);
+  // Keep offsets and word boundaries while hiding conjunctions inside literal copy.
+  const raw = source.slice(sentence.start, sentence.end).replace(quotedContent, (literal) => '\uFFFC'.repeat(literal.length));
   const coordinated = /,?\s+(?:(?:but|however|whereas)\s+[, ]*(?!if\b|only\b|unless\b|provided\b|as long\b)|(?:while|and)\s+(?=(?:maybe|perhaps|separately|independently|need to|want to|must|will|should|do not|no)\b|(?:we|i|you|they|staff|clients?|customers?|users?|the (?:staff|client|customer|builder|system))\s+(?:will|won't|will not|would|should|must|need|don't|do not|can|can't|cannot|have|haven't|are|is|supply|provides?|send|confirm)\b))/giu;
   let start = sentence.start;
   let end = sentence.end;

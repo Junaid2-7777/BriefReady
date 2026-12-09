@@ -1,6 +1,6 @@
 import {
   approvalTerms, buildDecision, canonicalField, confirmationSettled, fieldFor, inlineDateLabel, isCalendarDate, languageAllocationGap,
-  launchMilestoneGap, missingLabel, missingMatters, referenceMaterialGap, reservationMethodGap, scheduleField, settledDate,
+  launchMilestoneGap, missingLabel, missingMatters, referenceMaterialGap, reservationMethodGap, retainsDates, scheduleField, settledDate,
   shortWebsitePurposeGap, staffApprovalFeedback, vagueDeadline,
 } from './decisions.ts';
 import { enclosingSpan, indexEvidence, narrowClause, normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
@@ -25,6 +25,20 @@ function compareWithRole(proposedActor: string | null, proposedPhase: string | n
     (proposedPhase !== null && sourcePhase !== null && canonicalPhase(proposedPhase) === canonicalPhase(sourcePhase) ? 2 : 0);
 }
 
+function countedTask(clause: string, proposed: string): string | null {
+  const list = /^(?<verb>(?:build|create|deliver|design|make|prepare|print) )(?<first>[^,;.!?]+) and (?<second>[^,;.!?]+)[.!]?$/iu.exec(clause)?.groups;
+  if (!list) return null;
+  const items = [list.first, list.second];
+  const simpleCount = /^(\d+|[a-z]+) (?:[\p{L}\p{M}-]+ ){0,2}(?:pages?|posters?|flyers?|slides?|signs?|brochures?|forms?|cards?|labels?|prints?|copies|files?)$/iu;
+  if (!items.every((item) => {
+    const value = simpleCount.exec(item)?.[1];
+    return value && numericValues(value).size === 1 && !/\b(?:if|unless|only|except|before|after|by|with|without|for|per|each|total|combined|altogether|overall|more|less|additional|extra)\b/iu.test(item);
+  })) return null;
+  const wording = normalize(proposed).replace(/[.!]$/u, '');
+  const selected = items.find((item) => normalize(list.verb + item) === wording);
+  return selected ? list.verb + selected + (clause.match(/[.!]$/u)?.[0] ?? '') : null;
+}
+
 function locate(source: Source, candidate: CandidateRecord, index: ReturnType<typeof indexEvidence>): { evidence: Evidence; focused: string; wide: string } {
   let matches = index.find(candidate.quote ?? '');
   if (matches.length === 0) throw new VerificationError('quote-not-found');
@@ -42,7 +56,17 @@ function locate(source: Source, candidate: CandidateRecord, index: ReturnType<ty
     const sentence = enclosingSpan(source.text, quote, index.passages);
     const context = contexts.find((span) => span.start <= quote.start && quote.end <= span.end);
     const scoped = narrowClause(source.text, sentence, quote);
-    const focused = source.text.slice(scoped.start, scoped.end);
+    let focused = source.text.slice(scoped.start, scoped.end);
+    const prefix = source.text.slice(sentence.start, scoped.start);
+    // A fronted condition governs coordinated promises with different subjects.
+    // Preserve the qualifier while checking the actor of this promise on its own.
+    if (/\band\s+$/iu.test(prefix) && !/\b(?:regardless|anyway|independently|either way)\b/iu.test(focused)) {
+      const guard = guardOf(prefix);
+      if (guard && prefix.startsWith(guard) && !/\b(?:but|however|whereas)\b/iu.test(withoutQuotedContent(prefix.slice(guard.length)))) {
+        focused = guard + ', ' + focused;
+      }
+    }
+    focused = countedTask(focused, candidate.statement) ?? focused;
     const governing = context && (context.start < sentence.start || context.end > sentence.end) ? {
       start: Math.min(sentence.start, context.start),
       end: Math.max(sentence.end, context.end),
@@ -84,10 +108,11 @@ function inferredPhase(candidate: CandidateRecord, focused: string, wide: string
 
 function inferredQuantity(candidate: CandidateRecord, focused: string): string | null {
   if (!candidate.quantity || candidate.commitment === 'missing') return null;
+  const proposed = numericValues(candidate.quantity);
+  if (!proposed.size && !/\b(?:all|both|each|every|single|double|pair|dozen|half|quarter|hundred|thousand)\b/iu.test(candidate.quantity)) return null;
   const exact = quoteMatches(focused, candidate.quantity);
   if (exact.length === 1) return focused.slice(exact[0].start, exact[0].end);
 
-  const proposed = numericValues(candidate.quantity);
   const source = numericValues(focused);
   if (proposed.size && ![...proposed].every((value) => source.has(value))) return null;
   // A number landing in a different slot cannot certify an arbitrary quantity phrase.
@@ -141,6 +166,12 @@ function usesExistingInput(value: string): boolean {
     !explicitFutureSupply.test(text);
 }
 
+function builderUsesClientAsset(clause: string): boolean {
+  const text = normalize(withoutQuotedContent(clause));
+  return /^(?:please )?(?:add|build|create|design|draw|edit|make|prepare|print|produce|redesign|update)\b/u.test(text) &&
+    /\b(?:using|with|from)\b[^.;!?]*\b(?:client[- ](?:provided|supplied)|(?:provided|supplied) by (?:us|the client))\b/u.test(text);
+}
+
 function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: string | null, sourceClause: string): RecordType {
   if (commitment === 'excluded') return 'exclusion';
   if (commitment === 'context') return 'context';
@@ -148,7 +179,7 @@ function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: 
   if (guard && modality(sourceClause.replace(guard, ' ')) === 'excluded') return 'exclusion';
   if (actor === 'builder' && usesExistingInput(mainClause(sourceClause))) return 'constraint';
   if (actor === 'client' && /\b(?:provid\w*|suppl\w*|send|sent|writ\w*|upload\w*|shar\w*|giv\w*)\b/iu.test(sourceClause) &&
-    candidate.type !== 'date' && candidate.type !== 'constraint') return 'responsibility';
+    candidate.type !== 'date' && (candidate.type !== 'constraint' || explicitFutureSupply.test(normalize(mainClause(sourceClause))))) return 'responsibility';
   if (commitment === 'required' && /\b(?:only\s+(?:the )?(?:staff|system|client|builder|customer|owner|admin)\s+(?:can|may|will|must)|(?:keep|leave)\b.{0,80}\b(?:unchanged|as is|as it is)|(?:each|every) \w+\s+has\s+\d+|the entire job|the whole job)\b/iu.test(sourceClause)) return 'constraint';
   if (actor === 'builder' && candidate.type === 'responsibility' &&
     /\b(?:writ\w*|design|build|create|produce|install|publish|draw|compose|shoot|edit|supply|choose|pick|select)\b/iu.test(sourceClause)) return 'deliverable';
@@ -201,11 +232,13 @@ function statementFor(candidate: CandidateRecord, commitment: Commitment, focuse
   const keepsGuard = guard === null || normalize(proposed).includes(normalize(guard));
   const sameForce = commitment === 'excluded' ? modality(proposed) === 'excluded' :
     commitment === 'conditional' ? modality(proposed) === 'conditional' : modality(proposed) !== 'excluded';
-  const preservesOrder = !orderMarker.test(focused) || normalized.replace(/[.!?]+$/u, '') === normalize(focused).replace(/[.!?]+$/u, '');
+  const literalsMatch = JSON.stringify(quotedWording(proposed)) === JSON.stringify(quotedWording(focused));
+  const orderedSlots = numbers.size > 1 || /\b(?:replace|rename|swap|exchange|translate)\b|\bfrom\b.+\bto\b/iu.test(focused);
+  const preservesOrder = !(orderMarker.test(focused) || orderedSlots) || normalized.replace(/[.!?]+$/u, '') === normalize(focused).replace(/[.!?]+$/u, '');
   const keepsSpecificity = !semanticMarker.test(focused) ||
     (normalized === normalize(focused) || (!losesQuantity && [...sourceTerms].every((term) => statementTerms.has(term))));
   if (proposed && !addsContent && !losesQuantity && !addsNumbers && !addsForce && keepsPhase && compatibleActor &&
-    keepsGuard && sameForce && keepsSpecificity && preservesOrder && keepsTiming) return { statement: proposed, recovered: false };
+    keepsGuard && sameForce && keepsSpecificity && preservesOrder && keepsTiming && literalsMatch && retainsDates(focused, proposed)) return { statement: proposed, recovered: false };
 
   return { statement: focused, recovered: true };
 }
@@ -226,7 +259,8 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
     candidate = { ...candidate, field: scheduleField(focused) };
   }
   const { main, guard } = clauseParts(focused);
-  const actor = usesExistingInput(main) ? 'builder' : completedSupply.test(normalize(withoutQuotedContent(main))) ? 'client' : actorInClause(main);
+  const actor = usesExistingInput(main) || builderUsesClientAsset(main) ? 'builder'
+    : completedSupply.test(normalize(withoutQuotedContent(main))) ? 'client' : actorInClause(main);
   const phase = inferredPhase(candidate, main, wide);
   const signal = modality(focused);
   const selectedPhrase = normalize(evidence.quote).replace(/[.!?,;]+$/u, '');
@@ -384,12 +418,13 @@ function collapseRepeatedScope(records: CheckedRecord[], candidateIds: Map<strin
   for (const matching of byProof.values()) {
     if (matching.length < 2) continue;
     matching.sort((left, right) => priority[left.type] - priority[right.type] || Number(Boolean(right.quantity)) - Number(Boolean(left.quantity)));
-    const kept: CheckedRecord[] = [];
-    for (const record of matching) {
-      const same = kept.find((existing) => !record.quantity || normalize(existing.quantity ?? '') === normalize(record.quantity));
-      if (same) removed.set(record.id, same.id);
-      else kept.push(record);
-    }
+    const [canonical, ...duplicates] = matching;
+    // One source clause may give several counts. Keep them together in its
+    // statement rather than claiming that a single count describes the whole task.
+    const quantities = new Set(matching.map((record) => normalize(record.quantity ?? '')).filter(Boolean));
+    if (quantities.size > 1) canonical.quantity = null;
+    else if (!canonical.quantity) canonical.quantity = matching.find((record) => record.quantity)?.quantity ?? null;
+    for (const record of duplicates) removed.set(record.id, canonical.id);
   }
   if (removed.size === 0) return records;
   for (const [candidate, checked] of candidateIds) {
