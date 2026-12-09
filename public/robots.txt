@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://briefready.junaidahamed.cv/sitemap.xml

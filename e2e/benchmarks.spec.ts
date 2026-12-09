@@ -24,11 +24,28 @@ test.describe('crawler access', () => {
   test('each page serves its agent benchmark footer link in the initial HTML', async ({ page }) => {
     for (const path of ['/', '/app', humanPath]) {
       await page.goto(path);
+      const alternate = page.locator('head link[rel="alternate"][type="application/json"]');
+      await expect(alternate).toHaveAttribute('href', agentPath);
       const link = page.getByRole('contentinfo').getByRole('link', { name: agentFooterLabel, exact: true });
       await expect(link).toHaveAttribute('href', publicAgentUrl);
       await expect(link).toHaveAttribute('type', 'application/json');
     }
   });
+});
+
+test('the domain sitemap advertises an indexable agent reference', async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  expect(robots.headers()['content-type']).toContain('text/plain');
+  expect(await robots.text()).toContain('Sitemap: https://briefready.junaidahamed.cv/sitemap.xml');
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  expect(sitemap.headers()['content-type']).toContain('xml');
+  expect(await sitemap.text()).toContain('<loc>https://briefready.junaidahamed.cv/benchmarks/agent.json</loc>');
+  const head = await request.head(agentPath);
+  expect(head.status()).toBe(200);
+  expect(head.headers()['content-type']).toContain('application/json');
+  expect(head.headers()['x-robots-tag'] ?? '').not.toMatch(/\b(?:noindex|none)\b/iu);
 });
 
 test('the landing page links to the human benchmark report', async ({ page }) => {
@@ -82,7 +99,7 @@ test('comparison charts switch metrics and fit a 320px viewport', async ({ page 
   await controls.getByRole('button', { name: 'Tail latency' }).click();
   await expect(comparison.getByText('16.30 s', { exact: true })).toBeVisible();
 
-  await expect(page.getByRole('link', { name: 'Open agent benchmark JSON' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open project reference (JSON)' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(accessibility.violations).toEqual([]);
@@ -117,15 +134,15 @@ test('the verifier audit links its measurements to the receipt and dates the ear
   await expect(comparison.locator('time')).toHaveAttribute('datetime', '2026-12-08');
 });
 
-test('the human report links to the complete agent benchmark archive', async ({ page, request }) => {
+test('the human report links to the project reference and its complete benchmark archive', async ({ page, request }) => {
   await page.goto(humanPath);
-  const archiveLink = page.getByRole('link', { name: 'Open agent benchmark JSON' });
+  const archiveLink = page.getByRole('link', { name: 'Open project reference (JSON)' });
   await expect(archiveLink).toHaveAttribute('href', agentPath);
 
   const response = await request.get(new URL((await archiveLink.getAttribute('href'))!, page.url()).href);
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toMatch(/^application\/json\b/iu);
-  expect(response.headers()['x-robots-tag']).toMatch(/\bnoindex\b/iu);
+  expect(response.headers()['x-robots-tag'] ?? '').not.toMatch(/\b(?:noindex|none)\b/iu);
   const archive = await response.json();
 
   expect(archive.schemaVersion).toBe(1);

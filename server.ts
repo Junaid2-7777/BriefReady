@@ -19,6 +19,7 @@ const contentTypes: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
   '.json': 'application/json; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png', '.webp': 'image/webp',
   '.ico': 'image/vnd.microsoft.icon', '.webmanifest': 'application/manifest+json',
 };
@@ -138,7 +139,6 @@ const app = createServer({ headersTimeout: 15_000, requestTimeout: 45_000 }, asy
     outgoing.writeHead(200, {
       'Content-Type': contentTypes[extname(file)] ?? 'application/octet-stream',
       'X-Content-Type-Options': 'nosniff',
-      ...(pathname === '/benchmarks/agent.json' && { 'X-Robots-Tag': 'noindex' }),
     });
     if (method === 'HEAD') outgoing.end();
     else createReadStream(file).on('error', () => outgoing.destroy()).pipe(outgoing);

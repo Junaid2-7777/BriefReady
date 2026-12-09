@@ -141,7 +141,6 @@ export function benchmarkArchive(): Plugin {
           response.writeHead(200, {
             'Content-Type': 'application/json; charset=utf-8',
             'Content-Length': Buffer.byteLength(archive),
-            'X-Robots-Tag': 'noindex',
             'Cache-Control': 'no-store',
           }).end(request.method === 'HEAD' ? undefined : archive);
         } catch (error) {

@@ -14,8 +14,7 @@
     {
       "source": "/benchmarks/agent.json",
       "headers": [
-        { "key": "Content-Type", "value": "application/json; charset=utf-8" },
-        { "key": "X-Robots-Tag", "value": "noindex" }
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" }
       ]
     },
     {
