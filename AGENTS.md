@@ -11,7 +11,7 @@
 
 ## Repository workflow
 
-- Use `Junaid2-7777` for commits and pushes when directed to publish repository changes.
+- Commit completed changes in small, focused increments as `Junaid2-7777 <junuhammad3@gmail.com>`. At the end of each session with repository changes, verify the work and push the commits to `main` using `Junaid2-7777`.
 - Verify the ordinary paste, evidence, edit, copy and retry path after changes that affect it. Keep the browser and server on the shared review model.
 
 ## Writing preferences
