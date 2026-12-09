@@ -1,4 +1,4 @@
-import { readJson } from './json.ts';
+import { BodyReadError, readJson } from './json.ts';
 import { retryAfterSeconds } from '../retry-after.ts';
 
 export const ADAPTION_CHAT_ENDPOINT = 'https://api.prod.adaptionlabs.ai/api/v1/chat/completions';
@@ -169,9 +169,9 @@ export async function completeAdaption(
     }
     try {
       payload = await readJson(response, MAX_RESPONSE_BYTES, combined);
-    } catch {
+    } catch (error) {
       void response.body?.cancel().catch(() => undefined);
-      throw new AdaptionError('provider_invalid_output');
+      throw new AdaptionError(error instanceof BodyReadError ? 'provider_unavailable' : 'provider_invalid_output');
     }
   } catch (error) {
     if (deadline.aborted) throw new AdaptionError('timeout');

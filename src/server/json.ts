@@ -1,4 +1,5 @@
 export class BodyTooLargeError extends Error {}
+export class BodyReadError extends Error {}
 
 export async function readJson(message: Request | Response, maxBytes: number, signal?: AbortSignal): Promise<unknown> {
   const declaredLength = message.headers.get('content-length');
@@ -16,7 +17,7 @@ export async function readJson(message: Request | Response, maxBytes: number, si
   try {
     signal?.throwIfAborted();
     while (true) {
-      const { value, done } = await reader.read();
+      const { value, done } = await reader.read().catch(() => { throw new BodyReadError(); });
       signal?.throwIfAborted();
       if (done) break;
       bytes += value.byteLength;

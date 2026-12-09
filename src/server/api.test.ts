@@ -99,6 +99,23 @@ test('Provider bodies rejected by the declared length are cancelled', async () =
   assert.equal(cancelled, true);
 });
 
+test('Provider stream interruptions and invalid UTF-8 are classified separately', async () => {
+  const partial = new TextEncoder().encode('{"choices":');
+  let first = true;
+  const interrupted = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      if (first) { first = false; controller.enqueue(partial); }
+      else controller.error(new Error(secret));
+    },
+  });
+  await assert.rejects(completeAdaption([], config, {
+    fetchImpl: async () => new Response(interrupted),
+  }), (error) => error instanceof AdaptionError && error.code === 'provider_unavailable' && !error.message.includes(secret));
+  await assert.rejects(completeAdaption([], config, {
+    fetchImpl: async () => new Response(Uint8Array.of(0xff)),
+  }), { code: 'provider_invalid_output' });
+});
+
 test('Candidate parser rejects shape errors, extra fields and broken references', () => {
   assert.deepEqual(parseCandidates(JSON.stringify({ records: [candidate] })), { records: [candidate] });
   for (const records of [
