@@ -2,6 +2,20 @@
 
 Use a witness to identify which part of the stack changed. Start with the input and expected invariant, read the original result, then rerun the smallest path that can disprove the intended improvement. API success alone establishes completion. It takes graded scope and evidence to establish what the review retained.
 
+## Scope and exports audited on 9 December 2026
+
+The audit replayed the same 34 saved GLM candidate batches through the starting verifier (`b5c1a0b`) and the audited verifier (`82c87cc`). Two additional requests used the deterministic website intake. Across all 36 reviews, the ordered record IDs, output categories and questions matched. All 108 inspected evidence spans matched the original text inside their enclosing clauses. Both the brief and the checklist were byte-identical on 33 of the 36 requests. [Audit receipt](runs/2026-12-09-audit/summary.json)
+
+| Changed export | What to inspect |
+| --- | --- |
+| `DEV-05` · Replacement copy | The copied instruction preserves the source punctuation around the original and replacement text. |
+| `DEV-17` · Wireframe deadline | “Send a wireframe by 9 December” retains the wireframe milestone on the date line. Launch timing stays open. |
+| `SHORT-CHALLENGE-066` · Language quantities | Two Marathi flyers and four Dutch flyers appear as independently editable tasks. Each count stays with its language. |
+
+Eleven synthetic mixed-clause probes checked what the builder could copy as committed work. For example, a brochure request and a promise that the museum will supply translations keep distinct output lines. A possible later booking form stays outside the landing-page task. All 11 probes passed. A browser regression also verifies that saving or restoring scope dismisses an obsolete manual copy and ignores feedback from a pending copy of the previous wording. [Clause regressions](../tests/hardening.test.ts) · [Browser regression](../e2e/review.spec.ts) · [Audit receipt](runs/2026-12-09-audit/summary.json)
+
+Fresh generation through Adaption supplied a separate availability check. At each of three revisions, all 20 scheduled public development requests completed. Each run used 19 first-attempt provider calls and one local review and matched all 66 inspected evidence spans. Those runs measured completion, latency and evidence location on known cases. The three export changes above come from the controlled replay. [Run IDs, timings and limits](runs/2026-12-09-audit/summary.json)
+
 ## Website intake shipped on 8 December 2026
 
 The expanded corpus exposed ten short website requests whose proposed discovery questions all disappeared during verification. In those ten cases, 20 authored question records were dropped. A correctly proposed website task could still reach the user with no question about what the website should help visitors do. A narrower verifier change recognizes qualifying statements about a whole website from the checked deliverable and original request. It adds one Missing purpose record without a quote and links the decision to the verified task. It uses the shared review model. [Train and benchmark record](../docs/07-execution/model-development/trained-extractor.md#website-intake-verifier-update) · [Verifier rules](../src/core/decisions.ts) · [Integration](../src/core/verify.ts)

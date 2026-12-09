@@ -44,6 +44,24 @@ These commands need no live credentials. `npm test` runs `tests/*.test.ts` and `
 
 For a verifier-only comparison, capture the original request and one parsed candidate batch per case once. Run the two verifier versions over identical request and candidate bytes, preserving original offsets and using the same renderer unless the renderer itself is the variable under test. Normalize only run-generated identifiers when comparing outputs, preserving all semantic fields and invariants. Derive the before/after brief, checklist and ordered questions. Record the case ID, the one change under test, explicit atom and decision outcomes, and any changed unrelated case. Keep a broad unchanged control schedule beside the narrow repair witness. Use an inference capture only when the parsed batch is available. A failed attempt without a parsed batch has no checker replay input. [Historical website-intake comparison](../docs/07-execution/model-development/trained-extractor.md#website-intake-verifier-update)
 
+### Recheck the 9 December audit
+
+The receipt identifies the starting revision (`b5c1a0b`), tested revision (`82c87cc`), case and capture digests, and the three changed exports. For a public checkout, these focused tests reproduce the source-wording, ownership, edit, baseline-format and service regressions using synthetic fixtures and mocked provider responses. The complete audit run passed 96/96 unit and server tests and detected 8/8 injected faults. [Audit receipt](runs/2026-12-09-audit/summary.json) · [Improvement witnesses](IMPROVEMENTS.md#scope-and-exports-audited-on-9-december-2026)
+
+```powershell
+node --test tests/hardening.test.ts tests/projections.test.ts tests/baseline-format.test.ts
+node --test src/server/api.test.ts src/server/recovery.test.ts src/server/node-transport.test.ts
+```
+
+Exact reproduction of the 36-case replay requires access to the original private synthetic incumbent capture. Match its SHA-256 to `fixedCandidateReplay.incumbentCaptureSha256` in the receipt. Run the same 34 saved batches and original sources through each revision's verifier, run the two local requests through the deterministic intake, then serialize the unedited brief, checklist and ordered questions. Compare record IDs, categories and question order across all 36. Compare both serialized exports byte for byte and inspect the three changed cases. For every sourced record, check that its original UTF-16 slice equals the quote and falls inside the recorded clause. [Frozen study key](runs/2026-12-08-adaption/scoring-keys.json) · [Replay results](runs/2026-12-09-audit/summary.json)
+
+For a fresh generation run, use the core public suite and the server-side Adaption credential. The audit used `glm-5.3-flash`, reasoning effort `none`, a 40-second timeout and a 5,000-token completion cap. The first command previews the 20-case schedule without inference. The second records new outputs under `.evaluation/` and permits one eligible repair per review. Use each run's own completion count, provider-call count, evidence checks and timings. The receipt contains all three observed runs and their revisions. [Runner](../scripts/evaluate-public.ts) · [Audit receipt](runs/2026-12-09-audit/summary.json)
+
+```powershell
+npm run eval:public -- --baseline none --repair
+npm run eval:public -- --run --baseline none --repair
+```
+
 ## Controlled and public browser verification
 
 ### Controlled local browser
@@ -51,10 +69,12 @@ For a verifier-only comparison, capture the original request and one parsed cand
 ```powershell
 # In a shell with BRIEFREADY_LIVE_URL unset
 npx playwright test --list
-npm run test:e2e -- e2e/landing.spec.ts e2e/review.spec.ts e2e/polish.spec.ts
+npm run test:e2e -- e2e/benchmarks.spec.ts e2e/landing.spec.ts e2e/navigation.spec.ts e2e/polish.spec.ts e2e/review.spec.ts
 ```
 
-The named specs currently register 17 controlled tests. `--list` also lists the four live cases when scanning all suites. Test discovery establishes the schedule. Read the finished run to claim passes. The config reuses a server at `127.0.0.1:5173` if one is already running. Verify that the existing process serves the intended checkout, or run without an existing server. `review.spec.ts` and `polish.spec.ts` intercept review calls for the scenarios they exercise. The controlled assertions include 320 px reflow, narrow and wide long-draft evidence access, keyboard focus, four clipboard actions, clipboard fallback, draft retention and exact text preservation, typed failure and retry, interrupted or stale response, `Retry-After`, unreadable responses, forced colors, and accessibility checks for covered states. [Landing](../e2e/landing.spec.ts) · [Review](../e2e/review.spec.ts) · [Polish](../e2e/polish.spec.ts) · [Browser audit and its scope](../docs/09-app-audit/README.md)
+The five named specs register 25 controlled Chromium tests. Discovery across all six specs lists 29, including the four live cases. The additional benchmark-page test checks that the displayed audit measurements match the receipt and that the earlier model comparison retains its date. The config reuses a server at `127.0.0.1:5173` if one is already running. Verify that the process serves the intended checkout. The controlled tests also cover navigation and restored drafts, 320 px reflow, long-draft evidence access, keyboard focus, four clipboard actions, obsolete manual copies after edits, and retry after interrupted reviews or rate limits. The review and polish suites intercept the review API for controlled scenarios. [Benchmarks](../e2e/benchmarks.spec.ts) · [Navigation](../e2e/navigation.spec.ts) · [Landing](../e2e/landing.spec.ts) · [Review](../e2e/review.spec.ts) · [Polish](../e2e/polish.spec.ts)
+
+To repeat the production-build check locally, run `npm run build` followed by `npm start`. In a second shell set `$env:BRIEFREADY_LIVE_URL = 'http://127.0.0.1:4173'` and rerun the five named specs. With the Adaption key configured on that server, run `npm run test:e2e -- e2e/live.spec.ts` for the four provider-enabled workflow checks. The audit recorded 24/24 controlled and 4/4 live passes on the local production build. Two instrumented Firefox scroll tests terminated the page at both tested widths on the starting and audited revisions. Standalone Firefox keyboard and pointer checks reached the first and last evidence at both widths. [Browser results and limits](runs/2026-12-09-audit/summary.json)
 
 The current config selects one Chromium browser. Historical Firefox, WebKit and accessibility observations carry their own tested scenarios and configuration. A successful Chromium default run is evidence for that Chromium schedule. Keep device, width, reduced-motion and forced-colors findings attached to the actual tests that exercised them.
 
