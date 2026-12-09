@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "pathBase": "repository root",
-  "recordDate": "2026-12-08",
+  "recordDate": "2026-12-09",
   "timezone": "Asia/Calcutta",
   "guides": {
     "overview": "benchmarks/README.md",
@@ -178,6 +178,17 @@
       "data": ["benchmarks/runs/2026-12-08-release/website-purpose.json"],
       "runners": ["tests/hardening.test.ts", "e2e/live.spec.ts"],
       "decision": "Recover first purpose question on 4/4 probe positives, preserve all seven controls and retain identical verified replay results on all 36 frozen inputs."
+    },
+    {
+      "id": "2026-12-09-round2-audit",
+      "kind": "fixed-candidate scope replay, fresh Adaption requests and browser workflow checks",
+      "status": "measured on the production build locally",
+      "sourceCommit": "82c87cc9caab9fa5bff0bcc4845d743dbc4128b4",
+      "fixtures": ["public-development", "synthetic-training-excluded-development"],
+      "reports": ["benchmarks/HISTORY.md"],
+      "data": ["benchmarks/runs/2026-12-09-audit/summary.json"],
+      "runners": ["scripts/evaluate-public.ts", "tests/hardening.test.ts", "tests/projections.test.ts", "e2e/review.spec.ts"],
+      "decision": "Preserve supported scope through editing and verification. All 36 replayed reviews retained the same ordered questions and record categories."
     }
   ],
   "outstandingEvidence": [

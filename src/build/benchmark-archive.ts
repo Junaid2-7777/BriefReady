@@ -16,6 +16,7 @@ const guideSources = {
 } as const;
 
 const historicalSources = {
+  round2ProductAudit: 'benchmarks/runs/2026-12-09-audit/summary.json',
   scriptedReplay: 'docs/08-release/evidence/evaluation-replay.json',
   injectedFaults: 'docs/08-release/evidence/mutations.json',
   publicCandidateReplay: 'docs/08-release/evidence/public-candidate-replay.json',

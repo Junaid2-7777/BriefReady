@@ -1,0 +1,121 @@
+{
+  "study": "2026-12-09-round2-audit",
+  "dayIST": "2026-12-09",
+  "startingRevision": "b5c1a0b2a644ab7f2a202bb46b54b43229ddb5f3",
+  "testedRevision": "82c87cc9caab9fa5bff0bcc4845d743dbc4128b4",
+  "issue": "https://github.com/Junaid2-7777/BriefReady/issues/1",
+  "fixedCandidateReplay": {
+    "fixtureSet": "synthetic-training-excluded-development",
+    "originalStudy": "2026-12-08-adaption-extractor-comparison",
+    "originalRuntime": "276456aa130427791482ecd370ebdbb99dc70e5c",
+    "incumbentCaptureSha256": "777970ee0f28a0ffee6dd37cf2e1746c51d15673b204775d1b5389b605bf7f94",
+    "method": "Apply each saved source and its incumbent candidates to both verifier revisions. Use the deterministic intake for the two local reviews, then derive and serialize the unedited outputs.",
+    "completed": 36,
+    "scheduled": 36,
+    "providerBatches": 34,
+    "localReviews": 2,
+    "sameOrderedRecordIdsCategoriesAndQuestions": 36,
+    "bothBriefAndChecklistByteIdentical": 33,
+    "evidenceSpansMatchedAndEnclosed": 108,
+    "evidenceSpansInspected": 108,
+    "missingRecords": 13,
+    "changedExports": {
+      "DEV-05": "Preserved source punctuation around quoted replacement copy.",
+      "DEV-17": "Kept the wireframe milestone on its 9 December deadline.",
+      "SHORT-CHALLENGE-066": "Separated two Marathi flyers and four Dutch flyers into independent tasks."
+    }
+  },
+  "livePublicDevelopment": {
+    "fixtureSet": "public-development",
+    "runner": "npm run eval:public -- --run --baseline none --repair",
+    "caseFileSha256": "95da53de63ff601d4c5a652bc8d47229ef4d9f0a3723f30ee602d28785dcfd49",
+    "extractor": "briefready-r2-v6",
+    "model": "glm-5.3-flash",
+    "reasoningEffort": "none",
+    "promptSha256": "db0127d6cab39de0886823a51520bb1129e7e61b503ba390ae2d9588582dca1a",
+    "schemaSha256": "5e59d74870def94da23373d6e0109b15cd72a43f2f9a83b7a63a7359fbb694db",
+    "maxAttemptsPerReview": 2,
+    "timeoutMs": 40000,
+    "maxCompletionTokens": 5000,
+    "method": "Fresh generation through the in-process HTTP handler on each revision. Latency is measured across all 20 successful requests per run, including the local intake.",
+    "runs": [
+      {
+        "revision": "b5c1a0b2a644ab7f2a202bb46b54b43229ddb5f3",
+        "id": "development-2026-12-09-c7ce8826",
+        "captureSummarySha256": "58fa85a2eac8d0620f38c7c66b37b21f60d8da1b61f791c1dea723ad39c2c7cc",
+        "scheduled": 20,
+        "completed": 20,
+        "firstInferenceSuccesses": 19,
+        "localReviews": 1,
+        "repairs": 0,
+        "providerCalls": 19,
+        "matchedEvidenceSpans": 66,
+        "inspectedEvidenceSpans": 66,
+        "latencyMs": {
+          "p50": 2456,
+          "p95": 4242
+        }
+      },
+      {
+        "revision": "5567164541363ddd90b80795a9fef3cf75b1c67c",
+        "id": "development-2026-12-09-009b408a",
+        "captureSummarySha256": "85c1b66d50da67f294ad2ad0f5358948c956a94ae127ee72f4a44a551b3ea65e",
+        "scheduled": 20,
+        "completed": 20,
+        "firstInferenceSuccesses": 19,
+        "localReviews": 1,
+        "repairs": 0,
+        "providerCalls": 19,
+        "matchedEvidenceSpans": 66,
+        "inspectedEvidenceSpans": 66,
+        "latencyMs": {
+          "p50": 2283,
+          "p95": 3910
+        }
+      },
+      {
+        "revision": "82c87cc9caab9fa5bff0bcc4845d743dbc4128b4",
+        "id": "development-2026-12-09-9dd9f34b",
+        "captureSummarySha256": "4d78b9dc149338247b2322c268340cf29da72d08b3862e49da011f26f171abd5",
+        "scheduled": 20,
+        "completed": 20,
+        "firstInferenceSuccesses": 19,
+        "localReviews": 1,
+        "repairs": 0,
+        "providerCalls": 19,
+        "matchedEvidenceSpans": 66,
+        "inspectedEvidenceSpans": 66,
+        "latencyMs": {
+          "p50": 2401,
+          "p95": 4532
+        }
+      }
+    ]
+  },
+  "verification": {
+    "node": "24.22.3",
+    "unitAndServerTestsPassed": 96,
+    "unitAndServerTestsRun": 96,
+    "mutationsDetected": 8,
+    "mutationsAttempted": 8,
+    "productionBuildChromium": {
+      "controlledPassed": 24,
+      "controlledRun": 24,
+      "livePassed": 4,
+      "liveRun": 4
+    },
+    "mixedClauseProbes": {
+      "passed": 11,
+      "run": 11
+    },
+    "baselineParser": {
+      "retainedPublicTextsInspected": 5,
+      "normalizedSurfacesChanged": 0
+    },
+    "firefox": "Two instrumented scroll-panel tests terminated the page at 320 and 1440 CSS pixels on both the untouched baseline and the candidate. Standalone Firefox passed keyboard and pointer checks for both first and last evidence at both widths."
+  },
+  "limits": [
+    "Developer-visible synthetic fixtures and public examples. Live measurements cover completion, timings and mechanical evidence integrity. Semantic accuracy on unseen requests and first-time user outcomes were not measured.",
+    "The fixed-candidate replay requires the existing private synthetic capture. The targeted unit and browser regressions run from the public checkout."
+  ]
+}

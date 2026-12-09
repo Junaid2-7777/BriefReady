@@ -1,6 +1,6 @@
 # Benchmark and release history
 
-This ledger follows the evidence through the 8 December 2026 production release. Dates and clock times use IST. The original files hold the detailed protocols, frozen manifests, grades and screenshots. A source revision identifies the exact build only when the receipt identifies a clean checkout or a deployed commit. The development manifests below record worktree changes alongside their base revisions.
+This ledger includes the 9 December 2026 product audit. Dates and clock times use IST. The original files hold the detailed protocols, frozen manifests, grades and screenshots. A source revision identifies the exact build only when the receipt identifies a clean checkout or a deployed commit. The development manifests below record worktree changes alongside their base revisions.
 
 ## Evidence before the first application build
 
@@ -168,6 +168,12 @@ Replaying labelled candidates exposed ten short website requests that lost all 2
 The paired verifier experiment used the same GLM candidate batch on the old and proposed checker for each of 11 fictional inputs. The intended website-purpose question ranked first on 4/4 gaps versus 0/4 before. All seven controls kept their questions and checked records. All 36 frozen candidate-batch replays yielded identical reviews after ignoring per-request IDs. These comparisons isolate the verifier change on these sampled batches. They leave the headline model comparison at the pinned original verifier. [Website verifier evidence](../docs/07-execution/model-development/trained-extractor.md#website-intake-verifier-update)
 
 The released change passed all 80 unit tests and seven local review/live browser checks. Production at commit `353a7d0` then passed 4/4 signed-out browser specs and 3/3 targeted API smoke checks. “Our theatre needs a website” gave one question and used hosted GLM extraction. “I want a good website” kept the same first question plus three other questions through the local route. The scoped contact-address edit gave zero questions through hosted extraction. [Recorded change and checks](../docs/07-execution/model-development/trained-extractor.md#website-intake-verifier-update) · [Live spec](../e2e/live.spec.ts) · [Published revision](https://github.com/Junaid2-7777/BriefReady/commit/353a7d02dcebf3f4b6bccea93588d25354d77f18)
+
+## 9 December 2026 · Scope and workflow audit
+
+All 36 fixed-candidate reviews retained their ordered record IDs, categories and questions. All 108 evidence spans matched the original source and fell within their enclosing clauses. Three cases changed their brief or checklist. The checker recovered punctuation in a quoted replacement, identified the wireframe deadline, and kept the two Marathi flyers and four Dutch flyers independently editable. The other 33 produced byte-identical brief and checklist exports. [Audit receipt](runs/2026-12-09-audit/summary.json)
+
+The audited build completed all 20 public development requests, including 19 Adaption calls and one local review. All 66 evidence spans matched. The local production build passed 24 controlled Chromium tests and four live workflow tests. These checks cover known requests and workflows. Independent user outcomes and a new sealed comparison remain open. [Runs, revisions and browser limits](runs/2026-12-09-audit/summary.json)
 
 ## Planned claims and outstanding evidence
 

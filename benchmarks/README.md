@@ -4,6 +4,8 @@ This directory is the entry point for evaluation, historical results and release
 
 ## Start here
 
+The 9 December audit checked scope edits, evidence and exports on 36 saved cases, then exercised the production build with fresh Adaption requests. [Audit results and limits](runs/2026-12-09-audit/summary.json)
+
 | Question | Record | What you will find |
 | --- | --- | --- |
 | What was tested? | [Benchmark catalog](catalog.json) and [fixture guide](FIXTURES.md) | Machine-readable study and suite IDs, fixture membership, frozen keys, evidence paths and outcomes |
