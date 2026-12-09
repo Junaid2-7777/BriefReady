@@ -83,6 +83,7 @@ function resetCurtain() {
   transition = undefined;
   curtain.hidden = true;
   document.body.inert = false;
+  document.documentElement.classList.remove('keep-scrollbar-gutter');
 }
 
 async function navigate(url: URL, page: PageName, restore: boolean) {
@@ -91,6 +92,9 @@ async function navigate(url: URL, page: PageName, restore: boolean) {
   const { signal } = controller;
   transition = controller;
   positions.set(entry, scrollY);
+  // Stop any smooth scroll already in flight before covering the outgoing page.
+  window.scrollTo({ top: scrollY, left: scrollX, behavior: 'instant' });
+  document.documentElement.classList.toggle('keep-scrollbar-gutter', innerWidth > document.documentElement.clientWidth);
   document.body.inert = true;
   curtain.hidden = reduced.matches;
   // If an asset stalls or was replaced by a new deployment, let the browser

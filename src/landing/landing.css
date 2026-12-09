@@ -5,6 +5,8 @@
   --dim: #a3abc2;
   --hair: #ffffff1f;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --loader-exit: .56s;
+  --loader-fallback: 9s;
   color-scheme: dark;
   font-family: var(--br-font-interface);
   font-synthesis: none;
@@ -36,11 +38,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2 { font-weight: 560; font-stretch: 112%; letter-spacing: -.035em; line-height: .98; text-wrap: balance; }
 
 /* Loading screen. The closing animation is a fallback in case the script never runs. */
+:root:not(.loaded):has(> body > .loader:not([hidden])) {
+  animation: hold-loader-scroll 0s calc(var(--loader-fallback) + var(--loader-exit)) both;
+}
+@keyframes hold-loader-scroll {
+  from { overflow: hidden; overscroll-behavior: none; touch-action: pinch-zoom; }
+  to { --loader-display: none; }
+}
 .loader {
   position: fixed; inset: 0; z-index: 40;
-  display: grid; place-content: center; justify-items: center; gap: 26px;
+  display: var(--loader-display, grid); place-content: center; justify-items: center; gap: 26px;
   background: var(--night);
-  animation: loader-out .56s cubic-bezier(.65, 0, .25, 1) 9s forwards;
+  animation: loader-out var(--loader-exit) cubic-bezier(.65, 0, .25, 1) var(--loader-fallback) forwards;
 }
 .loader img { display: block; animation: loader-mark 1.6s ease-in-out infinite alternate; }
 .loader-bar { display: block; width: 180px; height: 1px; background: var(--hair); overflow: hidden; }
@@ -50,7 +59,7 @@ h1, h2 { font-weight: 560; font-stretch: 112%; letter-spacing: -.035em; line-hei
   animation: none;
   transform: translateY(-100%);
   visibility: hidden;
-  transition: transform .56s cubic-bezier(.65, 0, .25, 1), visibility 0s .56s;
+  transition: transform var(--loader-exit) cubic-bezier(.65, 0, .25, 1), visibility 0s var(--loader-exit);
 }
 .loaded .loader img { animation: none; }
 .loader[hidden] { display: none; }
@@ -215,11 +224,11 @@ section.example { display: grid; align-items: center; min-height: 100vh; min-hei
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { scroll-behavior: auto; }
+  :root { scroll-behavior: auto; --loader-exit: .12s; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .scroll-cue::after, .loader img { animation: none; }
-  .loader { animation: loader-still-out .12s linear 9s forwards; }
-  .loaded .loader { transform: none; opacity: 0; transition: opacity .12s linear, visibility 0s .12s; }
+  .loader { animation: loader-still-out var(--loader-exit) linear var(--loader-fallback) forwards; }
+  .loaded .loader { transform: none; opacity: 0; transition: opacity var(--loader-exit) linear, visibility 0s var(--loader-exit); }
   .beat-hero > * { transition: none; }
   .message mark, .message span, .ledger button::before, .pill, .pill span { transition: none; }
 }

@@ -42,6 +42,33 @@ function observePanel(page: Page, selector: string) {
   }, selector);
 }
 
+async function expectScrollLocked(page: Page) {
+  const before = await page.evaluate(() => scrollY);
+  await page.mouse.wheel(0, 480);
+  await page.keyboard.press('PageDown');
+  // Wheel and keyboard scrolling can start on a later compositor frame.
+  const after = await page.evaluate(async () => {
+    for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
+    return scrollY;
+  });
+  expect(after).toBe(before);
+}
+
+async function checkSlidingPanel(page: Page, selector: string, direction: 'enter' | 'exit') {
+  // Hold the actual animation partway through its travel while sending real input.
+  const animations = await page.waitForFunction(({ selector, direction }) => {
+    const panel = document.querySelector(selector);
+    if (!panel) return;
+    const progress = panel.getBoundingClientRect().top / innerHeight * (direction === 'enter' ? 1 : -1);
+    if (progress <= 0.1 || progress >= 0.9) return;
+    const moving = panel.getAnimations();
+    moving.forEach(animation => animation.pause());
+    return moving.length ? moving : undefined;
+  }, { selector, direction });
+  try { await expectScrollLocked(page); }
+  finally { await animations.evaluate(moving => moving!.forEach(animation => animation.play())); }
+}
+
 test('the landing loader slides up, then the logo curtain rises over the old page and off the new one', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   // Hold one film frame until the observer is attached, even on a warm local build.
@@ -54,13 +81,19 @@ test('the landing loader slides up, then the logo curtain rises over the old pag
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const homeTitle = await page.title();
   const loader = await observePanel(page, '.loader');
+  await expectScrollLocked(page);
   releaseFrame();
+  await checkSlidingPanel(page, '.loader', 'exit');
   await expect(page.getByRole('status', { name: 'Loading BriefReady' })).toBeHidden();
   expect((await loader.evaluate(watch => watch.read())).leaving).toContain(homeTitle);
   await loader.evaluate(watch => watch.stop());
+  await page.mouse.wheel(0, 480);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
 
   const curtain = await observePanel(page, '.page-curtain');
   await page.getByRole('link', { name: 'Benchmarks', exact: true }).first().click();
+  await checkSlidingPanel(page, '.page-curtain', 'enter');
+  await checkSlidingPanel(page, '.page-curtain', 'exit');
   await expect(page.getByRole('heading', { level: 1, name: 'BriefReady benchmarks' })).toBeVisible();
   const reportTitle = 'Benchmarks · BriefReady';
   await expect(page).toHaveTitle(reportTitle);
@@ -69,6 +102,9 @@ test('the landing loader slides up, then the logo curtain rises over the old pag
     entering: [homeTitle], leaving: [reportTitle], brandedCover: true,
   });
   await curtain.evaluate(watch => watch.stop());
+  await expect(page.locator('.page-curtain')).toBeHidden();
+  await page.keyboard.press('PageDown');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
 
   const anchors = await observePanel(page, '.page-curtain');
   await page.getByRole('button', { name: 'First questions' }).click();
@@ -85,7 +121,13 @@ test('reduced-motion navigation supports a mobile workspace, Back and Forward in
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/benchmarks');
   const curtain = await observePanel(page, '.page-curtain');
+  // Reduced motion skips the curtain, but the old page still waits for the destination.
+  let releaseApp!: () => void;
+  const appGate = new Promise<void>(resolve => { releaseApp = resolve; });
+  await page.route('**/app', async route => { await appGate; await route.continue(); }, { times: 1 });
   await page.getByRole('link', { name: 'Open the app' }).click();
+  try { await expectScrollLocked(page); }
+  finally { releaseApp(); }
   const input = page.getByRole('textbox', { name: 'Paste your client’s message' });
   const draft = 'Please design the volunteer signup page.';
   await input.fill(draft);

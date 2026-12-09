@@ -36,7 +36,16 @@ export function mountLanding(onReady?: () => void) {
   const rail = film.querySelector<HTMLElement>('.film-rail span')!;
   const nav = document.querySelector<HTMLElement>('.nav')!;
   const loader = document.querySelector<HTMLElement>('.loader')!;
-  loader.hidden = Boolean(onReady);
+  loader.hidden = Boolean(onReady) || getComputedStyle(loader).display === 'none';
+  const behindLoader = loader.hidden ? [] : document.querySelectorAll<HTMLElement>('body > :is(a, header, main, footer)');
+  for (const element of behindLoader) element.inert = true;
+  function dismissLoader() {
+    loader.hidden = true;
+    for (const element of behindLoader) element.inert = false;
+  }
+  root.addEventListener('animationend', event => {
+    if (event.target === root && event.animationName === 'hold-loader-scroll') dismissLoader();
+  }, { signal });
   const loaderBar = loader.querySelector<HTMLElement>('.loader-bar span')!;
   const loaderCount = loader.querySelector<HTMLElement>('.loader-count')!;
 
@@ -170,7 +179,13 @@ export function mountLanding(onReady?: () => void) {
     revealed = true;
     window.clearTimeout(revealTimer);
     root.classList.add('loaded');
-    onReady?.();
+    if (onReady) {
+      onReady();
+    } else if (!loader.hidden) {
+      // Keep the content inert until the last frame of the loader's exit.
+      const exit = loader.getAnimations().map(animation => animation.finished);
+      void Promise.allSettled(exit).then(dismissLoader);
+    }
   }
 
   async function startFilm() {

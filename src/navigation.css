@@ -1,9 +1,20 @@
 @import '../branding/tokens.css';
 @import './ui/fonts.css';
 
+:root.keep-scrollbar-gutter { scrollbar-gutter: stable; }
+
+/* The router keeps the body inert through both curtain slides and the swap. */
+:root:has(> body[inert]),
+:root.loaded:has(> body > .loader:not([hidden])) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pinch-zoom;
+}
+
 .page-curtain {
   position: fixed;
   inset: 0;
+  width: 100vw;
   z-index: 100;
   display: grid;
   place-items: center;
