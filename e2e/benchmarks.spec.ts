@@ -44,7 +44,7 @@ test('the review app opens benchmarks in the same tab and Back restores its draf
   await page.goBack();
   await expect(page).toHaveURL(/\/app\/?$/u);
   await expect(request).toHaveValue(draft);
-  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
 });
 
 test('comparison charts switch metrics and fit a 320px viewport', async ({ page }) => {
@@ -69,7 +69,7 @@ test('comparison charts switch metrics and fit a 320px viewport', async ({ page 
   await expect(comparison.getByText('16.30 s', { exact: true })).toBeVisible();
 
   await expect(page.getByRole('link', { name: 'Open agent benchmark JSON' })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   const accessibility = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(accessibility.violations).toEqual([]);
   expect(errors).toEqual([]);

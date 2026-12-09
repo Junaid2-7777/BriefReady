@@ -9,7 +9,7 @@ test('landing page leads into the app and stays within the viewport', async ({ p
     await page.goto('/');
     await expect(page.getByRole('status', { name: 'Loading BriefReady' })).toBeHidden();
     await expect(page.getByRole('heading', { level: 1, name: 'Scope you can trace.' })).toBeVisible();
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { timeout: 4_000 }).toBe(width);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), { timeout: 4_000 }).toBe(0);
   }
   await page.getByRole('heading', { name: 'Four sentences. Six lines of scope.' }).scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: /Each class has 12 places/ }).click();
