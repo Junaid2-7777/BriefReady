@@ -5,6 +5,8 @@ import { benchmarkArchive } from './src/build/benchmark-archive.ts';
 export default defineConfig({
   plugins: [react(), benchmarkArchive()],
   server: {
+    // Playwright writes HTML snapshots during a review. Watching them reloads the app mid-request.
+    watch: { ignored: ['**/.evaluation/**', '**/test-results/**', '**/playwright-report/**'] },
     fs: {
       // Preserve Vite's default private-file filters and hide nonpublished evidence in development.
       deny: [
