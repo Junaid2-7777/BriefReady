@@ -4,7 +4,7 @@ This directory is the entry point for evaluation, historical results and release
 
 ## Start here
 
-The 9 December audit checked scope edits, evidence and exports on 36 saved cases, then exercised the production build with fresh Adaption requests. [Audit results and limits](runs/2026-12-09-audit/summary.json)
+On 9 December, all 36 saved requests retained their question order and record categories. Three exports changed to preserve the client’s exact replacement copy, deadline or item counts. The final local production build also completed 20/20 fresh development requests, with 19 Adaption calls and one local review. [Audit receipt and limits](runs/2026-12-09-audit/summary.json) · [Before-and-after witnesses](IMPROVEMENTS.md)
 
 | Question | Record | What you will find |
 | --- | --- | --- |
@@ -13,9 +13,9 @@ The 9 December audit checked scope edits, evidence and exports on 36 saved cases
 | Which model should the app use? | [December 8 Adaption run](runs/2026-12-08-adaption/README.md) and [model decision record](../docs/07-execution/model-development/trained-extractor.md) | Incumbent, stock Qwen, trained Qwen on the production layout and a follow-up matching training layout |
 | What counts as a pass? | [Metrics and decisions](METRICS.md) | Completion, scope, question ranking, evidence, controls, latency and gates for changing the model |
 | How do I reproduce it? | [Reproduction runbook](REPRODUCE.md) | Credential-free tests, provider runs, grading, repair replays and recording a new study |
-| What shipped? | [December 8 verifier and release receipt](runs/2026-12-08-release/website-purpose.json) | Eleven per-input verifier probes, three public API checks, browser checks and the exact release commit |
+| Which version was tested? | [December 9 audit](runs/2026-12-09-audit/summary.json) and [December 8 release receipt](runs/2026-12-08-release/website-purpose.json) | Per-run revisions and methods for the audit, plus the archived public checks for the website-purpose release |
 
-## Latest measured decision
+## Model selection and the 8 December release
 
 Release `353a7d02dcebf3f4b6bccea93588d25354d77f18` went to production on 8 December 2026 IST with Adaption `glm-5.3-flash`, the `briefready-r2-v6` extractor and reasoning effort `none`. Its new website-purpose check asks what a short, explicitly requested website should help visitors do when that purpose is unknown. Four of four missing-purpose probes acquired the right first question, seven of seven controls retained their questions and checked records, and all 36 frozen requests replayed to identical checked reviews with the fixed extractor outputs. Three signed-out API checks and four signed-out browser checks passed on the deployed release. [Release receipt](runs/2026-12-08-release/website-purpose.json)
 

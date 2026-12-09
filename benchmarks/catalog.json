@@ -3,6 +3,11 @@
   "pathBase": "repository root",
   "recordDate": "2026-12-09",
   "timezone": "Asia/Calcutta",
+  "latestAudit": {
+    "study": "2026-12-09-round2-audit",
+    "testedRevision": "82c87cc9caab9fa5bff0bcc4845d743dbc4128b4",
+    "receipt": "benchmarks/runs/2026-12-09-audit/summary.json"
+  },
   "guides": {
     "overview": "benchmarks/README.md",
     "history": "benchmarks/HISTORY.md",

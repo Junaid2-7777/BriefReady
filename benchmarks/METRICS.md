@@ -21,6 +21,8 @@ BriefReady takes one immutable client request and returns a checked brief, build
 
 ### Scope that counts
 
+The December 9 audit reports three different denominators. **33/36** counts cases whose serialized brief and checklist both matched the earlier revision byte for byte. **108/108** counts located evidence spans that matched their original source and fell inside their enclosing clauses in the fixed replay. The 13 Missing records have no span. **20/20** measures completed requests in the final fresh run. That run checked 66 evidence spans. It used the existing model configuration and collected no new semantic grades or participant observations. [Per-run results](runs/2026-12-09-audit/summary.json)
+
 An atom is an independently checkable part of the client request. Count a qualified requirement with its qualifier. “Show a map if the council approves publication” is conditional: omitting the map misses the atom, while promising the map unconditionally misses it and can add an unsupported commitment. If the client will provide an address, putting address research in builder tasks changes responsibility. Score copyable surfaces as shown to the user. Keep hypotheses, explicit exclusions, client inputs and attributed edits visible in their appropriate places.
 
 Use the exact source string and its revision. For a mechanical evidence check, require `0 <= clauseStart <= quoteStart < quoteEnd <= clauseEnd <= source.length` under the app's UTF-16 offsets, then compare the displayed quote with the original half-open substring. Look at the governing clause for the actor, status and qualifier. In the repeated-phrase case, both occurrences may match mechanically and only one may govern the chosen record. [Evidence specs](../tests/evidence.test.ts)

@@ -16,6 +16,10 @@ Use this map to choose a witness, inspect the exact source text and understand w
 
 The appended labelled training inputs use separate case IDs. The original seed has 20 rows. The expanded export adds 248 short authored inputs, 768 structured variants and 320 interface, accessibility and handover variants. The 1,356 export rows correspond to 445 recorded stem groups. For training, augmentation, retrieval and few-shot examples, keep evaluation sources and related stems reserved. The exporter checks exact normalized text and common close wording across the splits; related meanings may still occur. [Training export and manifest](../docs/07-execution/model-development/README.md) · [Exporter](../scripts/export-adaption-seed.ts)
 
+### Inputs reused in the 9 December audit
+
+The fixed-candidate replay reused the 34 captured incumbent batches and two local controls from the 36-case December 8 schedule. Its three changed exports are identified by case ID in the audit receipt. The fresh Adaption runs used the 20 public development cases. The 11 mixed-clause probes exercised scope boundaries separately, including client-supplied inputs, third-party responsibilities and possible later work. [Input IDs and capture digest](runs/2026-12-09-audit/summary.json) · [Public regression witnesses](../tests/hardening.test.ts)
+
 ## Public development cases
 
 | Case | What the product must preserve or distinguish | First-question grading |

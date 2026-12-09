@@ -65,6 +65,7 @@ The review endpoint accepts same-origin browser submissions and headerless JSON 
 ## Delivery and evidence
 
 - [Benchmark catalog, full results, regression witnesses and reproduction](benchmarks/README.md)
+- [December 9 scope and workflow audit, including fixed-candidate and live Adaption results](benchmarks/runs/2026-12-09-audit/summary.json)
 - [Round 2 release notes](docs/08-release/README.md)
 - [Offline and public development evaluation](docs/08-release/evidence/evaluation.md)
 - [App polish and hardening audit](docs/09-app-audit/README.md)

@@ -173,7 +173,7 @@ The released change passed all 80 unit tests and seven local review/live browser
 
 All 36 fixed-candidate reviews retained their ordered record IDs, categories and questions. All 108 evidence spans matched the original source and fell within their enclosing clauses. Three cases changed their brief or checklist. The checker recovered punctuation in a quoted replacement, identified the wireframe deadline, and kept the two Marathi flyers and four Dutch flyers independently editable. The other 33 produced byte-identical brief and checklist exports. [Audit receipt](runs/2026-12-09-audit/summary.json)
 
-The audited build completed all 20 public development requests, including 19 Adaption calls and one local review. All 66 evidence spans matched. The local production build passed 24 controlled Chromium tests and four live workflow tests. These checks cover known requests and workflows. Independent user outcomes and a new sealed comparison remain open. [Runs, revisions and browser limits](runs/2026-12-09-audit/summary.json)
+The audited application at `82c87cc` completed all 20 public development requests, including 19 Adaption calls and one local review. All 66 evidence spans matched. The local production build passed 24 controlled Chromium tests and four live workflow tests. Firefox passed the standalone keyboard checks at both widths. Two instrumented Firefox scroll-panel tests terminated the page on both the candidate and the untouched baseline. Independent user outcomes and a new sealed comparison remain open. [Runs, revisions and browser limits](runs/2026-12-09-audit/summary.json)
 
 ## Planned claims and outstanding evidence
 
