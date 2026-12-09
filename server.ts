@@ -19,7 +19,7 @@ const contentTypes: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
   '.json': 'application/json; charset=utf-8',
-  '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png',
+  '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png', '.webp': 'image/webp',
   '.ico': 'image/vnd.microsoft.icon', '.webmanifest': 'application/manifest+json',
 };
 
@@ -35,6 +35,12 @@ function isLoopbackHost(hostname: string): boolean {
 }
 
 const localListener = isLoopbackHost(host);
+
+function pageEntry(pathname: string): string {
+  if (pathname === '/app' || pathname === '/app/') return '/app.html';
+  if (pathname === '/benchmarks' || pathname === '/benchmarks/') return '/benchmarks.html';
+  return pathname;
+}
 
 function requestUrl(incoming: IncomingMessage): URL | null {
   const target = incoming.url;
@@ -106,6 +112,8 @@ const app = createServer({ headersTimeout: 15_000, requestTimeout: 45_000 }, asy
     }
 
     if (devServer) {
+      const entry = pageEntry(url.pathname);
+      if (entry !== url.pathname) incoming.url = entry + url.search;
       devServer.middlewares(incoming, outgoing, () => outgoing.writeHead(404).end());
       return;
     }
@@ -116,9 +124,7 @@ const app = createServer({ headersTimeout: 15_000, requestTimeout: 45_000 }, asy
 
     let pathname: string;
     try {
-      pathname = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
-      if (pathname === '/app') pathname = '/app.html';
-      if (pathname === '/benchmarks' || pathname === '/benchmarks/') pathname = '/benchmarks.html';
+      pathname = pageEntry(decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
     } catch {
       outgoing.writeHead(400).end('Invalid request');
       return;
