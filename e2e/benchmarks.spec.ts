@@ -135,6 +135,9 @@ test('the human report links to the complete agent benchmark archive', async ({ 
   expect(scoringKeys).toEqual(readJsonFixture(`${modelStudy}scoring-keys.json`));
   expect(archive.studies.websitePurposeRelease).toEqual(readJsonFixture(`${benchmarkArchive}runs/2026-12-08-release/website-purpose.json`));
   expect(archive.historicalEvidence.round2ProductAudit).toEqual({ source: auditReceipt, data: readJsonFixture(`../${auditReceipt}`) });
+  const release = archive.historicalEvidence.round2ProductAuditRelease;
+  expect(release.source).toBe('benchmarks/runs/2026-12-09-audit/release.json');
+  expect(release.data).toEqual(readJsonFixture(`../${release.source}`));
   for (const [section, name] of Object.entries({
     injectedFaults: 'mutations.json',
     sealedScoreReceipt: 'sealed-round2-receipt.json',

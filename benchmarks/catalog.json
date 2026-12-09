@@ -19,13 +19,13 @@
     "originalProposal": "docs/02-round-1-proposal/BriefReady_Round1_Crashout.md"
   },
   "latestVerifiedRelease": {
-    "sourceCommit": "353a7d02dcebf3f4b6bccea93588d25354d77f18",
-    "releaseDay": "2026-12-08",
+    "sourceCommit": "b9d4bc4eddfb646e257c28da759895afea1e09ce",
+    "releaseDay": "2026-12-09",
     "productionUrl": "https://briefready.junaidahamed.cv",
     "provider": "Adaption",
     "model": "glm-5.3-flash",
     "extractor": "briefready-r2-v6",
-    "releaseReceipt": "benchmarks/runs/2026-12-08-release/website-purpose.json",
+    "releaseReceipt": "benchmarks/runs/2026-12-09-audit/release.json",
     "modelSelectionStudy": "2026-12-08-adaption-extractor-comparison"
   },
   "fixtureSets": [
@@ -187,11 +187,11 @@
     {
       "id": "2026-12-09-round2-audit",
       "kind": "fixed-candidate scope replay, fresh Adaption requests and browser workflow checks",
-      "status": "measured on the production build locally",
+      "status": "measured locally and verified on the public release",
       "sourceCommit": "82c87cc9caab9fa5bff0bcc4845d743dbc4128b4",
       "fixtures": ["public-development", "synthetic-training-excluded-development"],
       "reports": ["benchmarks/HISTORY.md"],
-      "data": ["benchmarks/runs/2026-12-09-audit/summary.json"],
+      "data": ["benchmarks/runs/2026-12-09-audit/summary.json", "benchmarks/runs/2026-12-09-audit/release.json"],
       "runners": ["scripts/evaluate-public.ts", "tests/hardening.test.ts", "tests/projections.test.ts", "e2e/review.spec.ts"],
       "decision": "Preserve supported scope through editing and verification. All 36 replayed reviews retained the same ordered questions and record categories."
     }

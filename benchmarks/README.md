@@ -13,7 +13,7 @@ On 9 December, all 36 saved requests retained their question order and record ca
 | Which model should the app use? | [December 8 Adaption run](runs/2026-12-08-adaption/README.md) and [model decision record](../docs/07-execution/model-development/trained-extractor.md) | Incumbent, stock Qwen, trained Qwen on the production layout and a follow-up matching training layout |
 | What counts as a pass? | [Metrics and decisions](METRICS.md) | Completion, scope, question ranking, evidence, controls, latency and gates for changing the model |
 | How do I reproduce it? | [Reproduction runbook](REPRODUCE.md) | Credential-free tests, provider runs, grading, repair replays and recording a new study |
-| Which version was tested? | [December 9 audit](runs/2026-12-09-audit/summary.json) and [December 8 release receipt](runs/2026-12-08-release/website-purpose.json) | Per-run revisions and methods for the audit, plus the archived public checks for the website-purpose release |
+| Which version was tested? | [December 9 audit](runs/2026-12-09-audit/summary.json) and [public release receipt](runs/2026-12-09-audit/release.json) | Local runs identify their own revisions. The public receipt records two endpoint checks and nine signed-out browser checks on the deployed commit. |
 
 ## Model selection and the 8 December release
 

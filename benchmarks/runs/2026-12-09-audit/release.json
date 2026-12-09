@@ -1,0 +1,48 @@
+{
+  "formatVersion": 1,
+  "studyId": "2026-12-09-round2-audit",
+  "observedOn": "2026-12-09",
+  "timezone": "Asia/Calcutta",
+  "provenance": "Signed-out Chromium sessions used public synthetic examples and the published benchmark fixtures.",
+  "release": {
+    "commit": "b9d4bc4eddfb646e257c28da759895afea1e09ce",
+    "deployment": "dpl_AYgcvLY9gasesT2wQ9cMY44iczx1",
+    "publicUrl": "https://briefready.junaidahamed.cv",
+    "provider": "Adaption",
+    "model": "glm-5.3-flash",
+    "extractor": "briefready-r2-v6"
+  },
+  "auditReceipt": "benchmarks/runs/2026-12-09-audit/summary.json",
+  "releaseChecks": {
+    "signedOutApi": {
+      "passed": 2,
+      "scheduled": 2,
+      "observed": [
+        "Health returned ready and the expected GLM model.",
+        "The public JSON archive contained the December 9 catalog and its referenced product-audit study."
+      ]
+    },
+    "signedOutBrowser": {
+      "passed": 9,
+      "scheduled": 9,
+      "suites": [
+        {
+          "spec": "e2e/live.spec.ts",
+          "passed": 4,
+          "scheduled": 4,
+          "coverage": "Original and amended class booking, vague website, short website and a complete spelling edit."
+        },
+        {
+          "spec": "e2e/benchmarks.spec.ts",
+          "passed": 5,
+          "scheduled": 5,
+          "coverage": "Landing and workspace navigation, restored draft, responsive accessible chart, dated audit figures and archive agreement."
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "These checks establish the state of the named deployment at the time of the smoke test. The production alias can move.",
+    "The live checks did not regrade the model or measure unaided human use."
+  ]
+}

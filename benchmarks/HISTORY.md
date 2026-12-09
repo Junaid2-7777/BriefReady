@@ -175,6 +175,8 @@ All 36 fixed-candidate reviews retained their ordered record IDs, categories and
 
 The audited application at `82c87cc` completed all 20 public development requests, including 19 Adaption calls and one local review. All 66 evidence spans matched. The local production build passed 24 controlled Chromium tests and four live workflow tests. Firefox passed the standalone keyboard checks at both widths. Two instrumented Firefox scroll-panel tests terminated the page on both the candidate and the untouched baseline. Independent user outcomes and a new sealed comparison remain open. [Runs, revisions and browser limits](runs/2026-12-09-audit/summary.json)
 
+The published audit at `b9d4bc4` passed both endpoint checks and all nine signed-out browser checks. Five exercised the public benchmark report and archive. Four exercised review workflows. [Deployment and smoke results](runs/2026-12-09-audit/release.json)
+
 ## Planned claims and outstanding evidence
 
 - **Human use.** The source archive provides industry background and one independent AI task observation. Human participant outcomes, comparative human task time and product-wide savings still require participant records. [Original evaluation plan](../docs/04-delivery/evaluation.md) · [Round 2 release evidence](../docs/08-release/evidence/release.md)
