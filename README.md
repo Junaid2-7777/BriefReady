@@ -1,75 +1,154 @@
-# BriefReady
+[![BriefReady · Scope you can trace. A highlighted request links to the words “12 places”.](branding/readme/masthead.png)](https://briefready.junaidahamed.cv)
 
-BriefReady turns a raw client request into an editable project brief, a builder checklist, and ranked questions to ask before quoting. Each reviewed commitment links to the client’s words. Team Crashout built it for CodeElite Pune Round 2.
+# Turn a client request into a project brief
 
-[Open BriefReady](https://briefready.junaidahamed.cv) · [Go straight to the app](https://briefready.junaidahamed.cv/app) · [Round 1 proposal](docs/02-round-1-proposal/BriefReady_Round1_Crashout.pdf) · [Execution roadmap](docs/07-execution/README.md)
+BriefReady helps freelancers decide what they can quote. Paste a client’s message and get an **editable brief**, a **builder checklist**, and **questions to send back**, ranked by the work their answers affect. Select a scope item to read the client’s exact words in context.
 
-## Try the review
+**[Open the workspace →](https://briefready.junaidahamed.cv/app)** · [Try class booking](https://briefready.junaidahamed.cv/app#class-booking) · [See the benchmarks](#benchmarks) · [Run locally](#run-locally)
 
-1. Paste a client request or load **Class booking**. Press **Review request**. Try “I want a good website” to see how BriefReady separates the requested website from the decisions that affect its quote.
-2. Open **View source** on a scope record. BriefReady highlights the quoted words in their original clause. Where a clause supports multiple records, open its related scope list.
-3. Read **Ask first**. Open **Why this is open** to see the affected work. Some decisions have two hypothetical experiences you can expand.
-4. Open the pencil on a scope record and edit its working wording or mark it to be confirmed. A change like `12 pages` to `20 pages` keeps the new quantity in the brief’s user notes. Use **Restore wording** to reinstate the checked value.
-5. Open **Brief**, **Checklist**, or **Questions** to copy the current projection or one question. If the browser denies clipboard access, select and copy the plain text BriefReady opens below the review.
-6. For the booking example, press **Edit request**, append `Only staff can confirm a place.`, and run a fresh review. Instant reservation conflicts with the new source clause. Capacity, photos and the launch payment exclusion still apply.
+## Four sentences before a quote
+
+> Let customers book a class online. Each class has 12 places. We’ll supply the photos. No payments at launch.
+
+From this fictional request, the builder can quote **online class booking with a 12-place limit**. The client supplies the photos. Payments are excluded at launch. The first question settles the booking workflow. **What should happen immediately after someone presses Book?**
+
+![The Brief tab beside the original class-booking request. Selecting the capacity record highlights “Each class has 12 places.” The brief lists the builder task, client-owned photos and launch exclusion.](branding/readme/class-booking-review.png)
+
+Add **“Only staff can confirm a place.”** to the request and review it again. BriefReady rules out instant confirmation while keeping the class limit, photo ownership, and payment exclusion. The screenshot uses the archived fictional review. [Open the example](https://briefready.junaidahamed.cv/app#class-booking) · [Inspect the before-and-after review](docs/08-release/evidence/live-booking.json)
+
+## Benchmarks
+
+### Does a request make it through with its evidence intact?
+
+The **9 December 2026 product audit** ran 20 public, fictional client requests through the application’s review handler. On the final tested revision, 19 used Adaption and one used the local website-intake path.
+
+| What the audit measured | Result |
+| --- | ---: |
+| Requests that returned a checked review | **20 / 20** |
+| Provider-backed reviews that succeeded on the first attempt | **19 / 19** |
+| Quoted spans that matched the original request | **66 / 66** |
+| Time through the handler, including inference | **2.40 s median · 4.53 s at the 95th percentile** |
+
+The timings cover all 20 requests. Each inspected quote reproduced the client’s text at its recorded position. The model comparison below asks how much of the requested work made it into the review. [Audit measurements and limits](benchmarks/runs/2026-12-09-audit/summary.json)
+
+### How much scope survives extraction?
+
+In the **8 December model comparison**, GLM 5.3 Flash and tuned Qwen 3.5 4B both returned usable reviews on **34/34** model-backed requests with the production prompt. GLM retained **81/81** explicit requirements. Tuned Qwen retained **35/81** with that prompt and **56/81** with its training prompt. A completed review can still drop a deadline or a client responsibility.
+
+![Explicit requirements retained out of 81 on the synthetic development suite. GLM 5.3 Flash retained 81, tuned Qwen with its training prompt retained 56, and tuned Qwen with the production prompt retained 35.](branding/readme/scope-retention.png)
+
+GLM also surfaced **18/18** expected open decisions and asked an accepted, neutral first question on **13/13** eligible requests. These results on developer-visible cases informed the choice to keep GLM. On an earlier sealed test, the checked product exported fewer unsupported promises than the same-model plain prompt. It finished **8/12** requests and missed more explicit work. [Model study and frozen keys](benchmarks/runs/2026-12-08-adaption/README.md) · [Sealed comparison](docs/08-release/evidence/sealed-comparison.md) · [Interactive benchmarks](https://briefready.junaidahamed.cv/benchmarks)
 
 ## Run locally
 
-Use Node.js 24 and npm. Copy `.env.example` to `.env` if you do not already have one, then set an Adaption API key. The key is read by the Node service only.
+From a checkout, use **Node.js 24** and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open <http://127.0.0.1:5173> for the landing page or <http://127.0.0.1:5173/app> for the review workspace. For a local production build, run `npm run build` and `npm start`, then open <http://127.0.0.1:4173>. `GET /api/health` checks configuration without making an inference call.
+Open the [local workspace](http://127.0.0.1:5173/app). Try **“I want a good website”** for a review that runs entirely on the local server. For model-backed examples such as class booking, copy `.env.example` to a new `.env`, set `ADAPTION_API_KEY`, and restart the server. [Environment settings](.env.example)
+
+## Technical reference
+
+<details>
+<summary><strong>How the source, scope records, and exports fit together</strong></summary>
+
+The browser snapshots the message and its revision when you select **Review request**. A bounded set of short website requests can be interpreted directly on the server. For fuller requests, Adaption proposes structured records. Both paths use the same verifier and return the same review shape. [Review endpoint](src/server/api.ts) · [Website intake](src/core/website-intake.ts) · [Extractor and schema](src/server/extract.ts)
+
+1. **Locate the evidence.** A checked quote has a source ID, start and end offsets, and the bounds of its enclosing clause. Offsets are half-open JavaScript UTF-16 positions. `source.text.slice(start, end)` must recover the exact quote. The enclosing words matter when “payments” occurs in “No payments at launch.” [Evidence matching](src/core/evidence.ts) · [Data types](src/core/model.ts)
+2. **Decide what the client committed to.** The verifier checks the candidate against supported language patterns for actors, quantities, conditions, exclusions, and phases. An explicit exclusion can be Confirmed. Ambiguous wording can be Unclear. A Missing decision has no quotation and explains what the answer would settle. An unusable extraction can return a retryable failure. [Verifier](src/core/verify.ts) · [Decision rules](src/core/decisions.ts)
+3. **Derive the outputs.** The brief groups builder work, constraints, client responsibilities, exclusions, dates, open items, context, and user notes. The checklist keeps the work and its boundaries. Questions are ordered by how many linked, active builder tasks they affect, with tie-breaks for website purpose and source order. Hypothetical builds appear only when a decision has compatible alternatives. [Output logic and serializers](src/core/projections.ts)
+4. **Review and revise.** Use **View source** to inspect the passage and **Back to record** to return. You can edit a scope item, mark it **To be confirmed**, or **Restore wording**. If you change “12 pages” to “20 pages”, the new quantity is attributed to you. Copy the brief, checklist, question list, or a single question. If clipboard access fails, the workspace offers selectable text. [Review interface](src/ui/ReviewPanel.tsx) · [Edit and copy checks](tests/projections.test.ts)
+
+</details>
+
+<details>
+<summary><strong>Read the complete model comparison and the sealed result</strong></summary>
+
+The December 8 schedule contained 36 fictional requests. Two went through the shared model-free route. This table covers the other 34 first attempts on the pinned verifier. “Complete controls” are requests whose answer key calls for fully covered work and no unnecessary questions.
+
+| First-attempt measure | GLM 5.3 Flash | Stock Qwen | Tuned Qwen, production prompt | Tuned Qwen, training prompt |
+| --- | ---: | ---: | ---: | ---: |
+| Usable reviews | 34/34 | 30/34 | 34/34 | 31/34 |
+| Explicit requirements retained | 81/81 | Ungraded | 35/81 | 56/81 |
+| Expected open decisions surfaced | 18/18 | Ungraded | 6/18 | 12/18 |
+| Accepted first questions | 13/13 | Ungraded | 6/13 | 9/13 |
+| Complete controls passed | 8/8 | Ungraded | 3/8 | 5/8 |
+| Pairs differing by one phrase passed | 4/4 | Ungraded | 0/4 | 1/4 |
+| Distinct unsupported commitments exported | 0 | Ungraded | 0 | 0 |
+| Handler latency, median / p95 | 2.67 / 4.52 s | 14.13 / 22.39 s | 3.04 / 3.92 s | 4.53 / 16.30 s |
+
+Adaption served GLM. Qwen ran locally with quantized weights. The tuned checkpoint used 1,356 verified synthetic training pairs. The training-prompt follow-up reused the incumbent responses. Timing reflects each serving setup, and semantic grades used the frozen key and automated graders. [Per-case outcomes](benchmarks/runs/2026-12-08-adaption/cases.json) · [Scoring keys](benchmarks/runs/2026-12-08-adaption/scoring-keys.json) · [Grading rubric](benchmarks/runs/2026-12-08-adaption/rubric.md) · [Training record](docs/07-execution/model-development/trained-extractor.md)
+
+**Earlier sealed comparison, 7 December.** An independent agent authored and froze 12 fictional requests. A separate agent graded masked outputs from the checked product and a plain brief prompt using the same model. Across the full schedule, the checked product produced 0 distinct unsupported promises and missed 20/47 commitments. The plain prompt produced 28 unsupported promises and missed 3/47. Completion was 8/12 and 12/12 respectively. Across the eight pairs where both returned usable output, BriefReady made 14 fewer unsupported promises and missed one additional commitment. The comparative acceptance criteria failed. First-time freelancer outcomes and time savings remain unmeasured. [Sealed score and custody record](docs/08-release/evidence/sealed-round2-receipt.json) · [Metric definitions](benchmarks/METRICS.md)
+
+</details>
+
+<details>
+<summary><strong>Trace the December 9 audit and reproduce the checks</strong></summary>
+
+The audit tested revision [82c87cc](https://github.com/Junaid2-7777/BriefReady/tree/82c87cc9caab9fa5bff0bcc4845d743dbc4128b4). Its fixed-candidate replay reused 34 saved GLM candidate batches and two local reviews. All 36 retained their ordered record IDs, categories, and questions. All 108 inspected quotes matched their source and fell inside their enclosing clauses. The brief and checklist were byte-identical for 33/36 requests. The other three preserved quoted-copy punctuation, attached a deadline to the correct wireframe milestone, and separated Marathi and Dutch flyer quantities. [Audit receipt](benchmarks/runs/2026-12-09-audit/summary.json)
+
+A separate December 8 replay explains a change you can try in the app. On four short website requests with an unstated purpose, asking the right first question went from **0/4 to 4/4**. All seven controls retained their questions and checked records. [Website-purpose release receipt](benchmarks/runs/2026-12-08-release/website-purpose.json)
+
+The December 9 revision passed **96/96** unit and server tests, caught **8/8** seeded faults, and passed **24/24** controlled and **4/4** live Chromium workflows against the production build. Two instrumented Firefox checks terminated on both the baseline and the candidate. Standalone Firefox keyboard and pointer checks passed at both tested widths. The live audit ran the same 20 development inputs on three revisions. The headline numbers above use the final run.
+
+After deployment, signed-out Chromium sessions passed **9/9** browser checks on the public site, including a revised class booking, draft restoration, and the benchmark chart at mobile width. Both API checks passed, confirming the configured GLM model and the December 9 archive. [Public release receipt](benchmarks/runs/2026-12-09-audit/release.json)
+
+Run these checks from the repository root after `npm ci`. The controlled tests use synthetic fixtures and can run without a provider key.
 
 ```sh
 npm run typecheck
 npm test
 npm run test:replay
 npm run test:mutations
+npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
 
-The unit suite, controlled browser tests, replay, and mutation checks run without a provider key. Set `BRIEFREADY_LIVE_URL` to run `e2e/live.spec.ts` against a live instance. That suite submits synthetic requests and uses provider credits. The [extractor development kit](docs/07-execution/model-development/README.md) contains the synthetic training seed, a separate intake evaluation, and commands for previewing and running a comparison.
+For a fresh provider run, configure `ADAPTION_API_KEY` and run `npm run eval:public -- --run --baseline none --repair`. This consumes provider credits. For signed-out browser verification against a running instance, set `BRIEFREADY_LIVE_URL` and run `npx playwright test e2e/live.spec.ts`. The historical 36-case audit replay depends on its private synthetic capture. The public checkout includes regression tests, the scoring keys, case-level results, and hashes for comparing runs. [Reproduction runbook](benchmarks/REPRODUCE.md) · [Fixture inventory](benchmarks/FIXTURES.md) · [Continuous verification](.github/workflows/verify.yml)
 
-## How it works
+</details>
 
-```mermaid
-flowchart LR
-    A[Client message] --> B[Node review endpoint]
-    B --> L[Short website intake]
-    B --> C[Adaption structured candidates]
-    L --> D
-    C --> D[Quote and clause checks]
-    D --> E[Commitment and compatibility checks]
-    E --> F[Checked review]
-    F --> G[Brief, checklist and questions]
-    H[Attributed edits] --> G
+<details>
+<summary><strong>API contract, privacy, limits, and recovery</strong></summary>
+
+`POST /api/reviews` accepts an uncompressed JSON body with a nonempty `text` string of up to 12,000 UTF-16 code units and a nonnegative integer `revision`. This request exercises local intake.
+
+```json
+{"text":"I want a good website","revision":1}
 ```
 
-The React view submits one immutable revision to `POST /api/reviews`. BriefReady recognizes a bounded set of short, explicit website requests and reviews them on the server with zero inference calls. It preserves phrases such as “good” and “soon” as open decisions and asks about the website’s goal before narrower discovery. Fuller requests go through Adaption structured extraction and local schema validation. Both paths use the same source offsets and review model. For eligible Adaption extraction or verification failures, the service can make one fresh attempt within the same deadline. The browser derives and copies all outputs from the checked review and its attributed edits.
+A success returns `review.source`, `review.records`, and operational `meta`, including the route used, attempt count, and duration. Model-backed reviews include the configured model name. Local intake reports `provider: "BriefReady"` and `model: null`. The browser validates record structure, quote offsets, and the submitted text and revision before accepting a response. Failures return a typed `error` with a retryability flag. `GET /api/health` reports provider configuration without making an inference call. [API handler](src/server/api.ts) · [Browser response validation](src/ui/reviewRequest.ts)
 
-The deployment uses Vite, React and Node on Vercel. The qualified runtime uses Adaption `glm-5.3-flash` with explicit reasoning effort `none`. [Runtime API](src/server/api.ts) · [Verification](src/core/verify.ts) · [Exports and edits](src/core/projections.ts) · [Original build contract](docs/07-execution/build-contract.md)
+Review text and edits live in tab memory. Refreshing the page clears the working review. On the model-backed path, the server sends the submitted text to Adaption and requests `store: false`. The provider key stays server-side. BriefReady keeps request text and model response bodies out of its application logs. Use client text you are authorised to share with that processor. [Provider request](src/server/adaption.ts) · [Workspace state](src/ui/App.tsx)
 
-## Privacy and limits
+The default review deadline is 40 seconds. Each inference attempt has a 5,000-token completion cap. An eligible extraction or verification failure can trigger one fresh attempt within the remaining review deadline. The application defaults to 30 accepted reviews per minute per client address, 180 review or repair starts per minute per warm instance, and 8 concurrent reviews. The documented Vercel edge rule allows 120 review submissions per minute per IP per edge region. On a rate limit, the workspace retains the draft and displays the retry time when available. [Service settings](.env.example) · [Rate limiter](src/server/rate-limit.ts) · [Deployment audit](docs/09-app-audit/README.md)
 
-When a review uses Adaption AI, the server sends the submitted text and requests `store: false`. Short requests recognized by the server stay within BriefReady. BriefReady stores reviews in tab memory. Refreshing the page clears the working review. The app returns bounded operational metadata and keeps input and model response bodies out of its own logs. Review only text you are authorised to share with the processors. [Provider API](https://docs.adaptionlabs.ai/api/resources/chat/subresources/completions/methods/create)
+For a local production build, run `npm run build` followed by `npm start` and open [the production-mode workspace](http://127.0.0.1:4173/app). Vite builds the three page entries, React renders the review workspace, and the Node service handles reviews. [Build configuration](vite.config.ts) · [Local server](server.ts) · [Vercel configuration](vercel.json)
 
-BriefReady can miss explicit work when the extractor omits it, and the language checks cover a bounded set of patterns. Complex or contradictory requests may produce an open record or a retry. Verify scope against the original before quoting. Errors keep the input editable. When an app or edge limit is reached, the page keeps the request and shows when the retry becomes available.
+</details>
 
-The review endpoint accepts same-origin browser submissions and headerless JSON clients. It checks request media types, bounds the streamed body and stops slow uploads. The app defaults to 30 accepted reviews per minute per client address within a warm instance, 180 review or repair starts per minute per warm instance, and 8 concurrent reviews. Vercel separately limits `POST /api/reviews` to 120 requests per minute per IP in each edge region. Addresses can be shared, and instance counters are ephemeral. [.env.example](.env.example)
+<details>
+<summary><strong>Repository map, machine-readable evidence, and project history</strong></summary>
 
-## Delivery and evidence
+The repository catalog tracks published studies. The hosted JSON tracks the revision deployed to the website.
 
-- [Benchmark catalog, full results, regression witnesses and reproduction](benchmarks/README.md)
-- [December 9 scope and workflow audit, including fixed-candidate and live Adaption results](benchmarks/runs/2026-12-09-audit/summary.json)
-- [Round 2 release notes](docs/08-release/README.md)
-- [Offline and public development evaluation](docs/08-release/evidence/evaluation.md)
-- [App polish and hardening audit](docs/09-app-audit/README.md)
-- [Canva brand guide and downloadable logos](branding/README.md)
-- [Round 3 declarations and submission procedure](docs/07-execution/event-playbook.md)
+| If you need… | Start here |
+| --- | --- |
+| The current inventory of studies, fixture sets, and receipts | [Machine-readable catalog](benchmarks/catalog.json) · [Benchmark index](benchmarks/README.md) |
+| The data behind a specific reported result | [December 9 audit JSON](benchmarks/runs/2026-12-09-audit/summary.json) · [December 8 model comparison JSON](benchmarks/runs/2026-12-08-adaption/summary.json) |
+| The benchmark data served by the deployed website | [Hosted agent JSON](https://briefready.junaidahamed.cv/benchmarks/agent.json) · [Archive builder](src/build/benchmark-archive.ts) |
+| A worked example or a regression to reproduce | [Worked cases](docs/03-product/worked-cases.md) · [Improvement witnesses](benchmarks/IMPROVEMENTS.md) · [Benchmark history](benchmarks/HISTORY.md) |
+| The evidence rules and implementation boundaries | [Product contract](docs/07-execution/build-contract.md) · [Shared types](src/core/model.ts) · [Verifier tests](tests/evidence.test.ts) |
+| The original submission and delivery record | [Round 1 proposal](docs/02-round-1-proposal/BriefReady_Round1_Crashout.pdf) · [Round 2 release and provenance](docs/08-release/README.md) · [Execution roadmap](docs/07-execution/README.md) |
+| Official logos, colors, and editable brand assets | [Brand kit and Canva guide](branding/README.md) |
 
-BriefReady is licensed under the [GNU General Public License, version 3](LICENSE). See the [release notes](docs/08-release/README.md#provenance) for dependency, tool and evidence disclosures.
+</details>
+
+---
+
+Built by **Team Crashout** for **CodeElite Pune**. BriefReady is licensed under the [GNU General Public License, version 3](LICENSE).
