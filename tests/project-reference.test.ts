@@ -11,7 +11,7 @@ test('the embedded library reproduces the cited public sources and identifies ea
   const { sourceLibrary } = await buildProjectContext(fileURLToPath(root));
   for (const [path, entry] of Object.entries(sourceLibrary)) {
     const original = (await readFile(new URL(path, root), 'utf8')).replace(/\r\n/gu, '\n');
-    const published = entry.text ?? original;
+    const published = entry.text ?? JSON.stringify(entry.data);
     assert.equal(createHash('sha256').update(published).digest('hex'), entry.sha256, path);
     if (entry.coverage === 'excerpt') {
       assert.notEqual(published, original, path);

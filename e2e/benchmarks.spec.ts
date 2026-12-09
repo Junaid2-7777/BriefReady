@@ -168,6 +168,9 @@ test('the human report links to the project reference and its complete benchmark
   expect(model.sha256).toBe(createHash('sha256').update(model.text).digest('hex'));
   expect(context.sourceLibrary['docs/07-execution/execution-plan.json'].data)
     .toEqual(readJsonFixture('../docs/07-execution/execution-plan.json'));
+  const deploymentConfig = context.sourceLibrary['vercel.json'];
+  expect(deploymentConfig.data).toEqual(readJsonFixture('../vercel.json'));
+  expect(deploymentConfig.sha256).toBe(createHash('sha256').update(JSON.stringify(deploymentConfig.data)).digest('hex'));
   expect(context.sourceLibrary['docs/02-round-1-proposal/BriefReady_Round1_Crashout.md'].coverage).toBe('excerpt');
   expect(archive.schemaVersion).toBe(1);
   expect(archive.catalog).toEqual(readJsonFixture(`${benchmarkArchive}catalog.json`));

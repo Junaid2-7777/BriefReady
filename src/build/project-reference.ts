@@ -66,9 +66,10 @@ export async function buildProjectContext(root: string) {
     const text = excerpt ? projectExcerpt(path, original) : original;
     const content = path.endsWith('.json') ? { format: 'json', data: JSON.parse(text) as unknown }
       : { format: path.endsWith('.md') ? 'markdown' : 'text', text };
+    const digestInput = content.format === 'json' ? JSON.stringify(content.data) : text;
     return [path, {
       topic, description, coverage: excerpt ? 'excerpt' : 'full',
-      sha256: createHash('sha256').update(text).digest('hex'), ...content,
+      sha256: createHash('sha256').update(digestInput).digest('hex'), ...content,
     }] as const;
   }));
   const revision = process.env.VERCEL_GIT_COMMIT_SHA;
@@ -79,7 +80,7 @@ export async function buildProjectContext(root: string) {
     provenance: {
       sourceCommit,
       sourceBaseUrl: repositoryUrl + '/blob/' + (sourceCommit ?? 'main') + '/',
-      interpretation: 'A hosted Git build identifies the checkout with sourceCommit when available. A null value means the build did not supply that identifier. Each source-library entry gives its repository path and coverage. SHA-256 covers the published UTF-8 source text with LF line endings, before JSON parsing when applicable. For an excerpt, the digest applies to the selected text. Benchmark revisions identify their individual studies.',
+      interpretation: 'A hosted Git build identifies the checkout with sourceCommit when available. A null value means the build did not supply that identifier. Each source-library entry gives its repository path and coverage. For Markdown, code and excerpts, SHA-256 covers the UTF-8 bytes of the published text field with LF line endings. For JSON, it covers the UTF-8 bytes of JSON.stringify(entry.data), using the published property order without indentation or a trailing newline. Benchmark revisions identify their individual studies.',
       authority: [
         'For shipped behavior, use the implementation and its regression tests. For an observation on the public site, use its dated release receipt.',
         'For event rules and eligibility, use the applicable organiser notice. For what the entrant originally promised, use the Round 1 proposal. Planning documents retain the assumptions and future tense of their date.',
