@@ -140,13 +140,18 @@ async function capture(arm: Arm, cases: Case[], endpoint: URL | undefined, model
   if (!apiKey || config.model !== model) throw new Error('A valid model and provider configuration are required.');
 
   const address = endpoint?.origin ?? ADAPTION_CHAT_ENDPOINT;
+  const promptLayout = trainingLayout ? 'single-user-training-prompt' : 'system-and-user';
   const primary = repairFailures ? await readCaptures(out, arm, cases) : null;
   if (primary) {
     const original = JSON.parse(await readFile(resolve(out, `${arm}-summary.private.json`), 'utf8')) as {
-      config: typeof config; endpoint: string;
+      config: typeof config; endpoint: string; promptLayout?: string;
     };
     if (json(original.config) !== json(config) || original.endpoint !== address) {
       throw new Error('Repair replays must reuse the model and endpoint from the primary arm.');
+    }
+    // Receipts from before the training-layout experiment used separate system and user messages.
+    if ((original.promptLayout ?? 'system-and-user') !== promptLayout) {
+      throw new Error('Repair replays must reuse the prompt layout from the primary arm. Check --training-layout.');
     }
   }
   const name = repairFailures ? `${arm}-repair` : arm;
@@ -210,7 +215,7 @@ async function capture(arm: Arm, cases: Case[], endpoint: URL | undefined, model
   }
   const summary = {
     arm, config, endpoint: address, rows: rows.length, repairFailures,
-    promptLayout: trainingLayout ? 'single-user-training-prompt' : 'system-and-user',
+    promptLayout,
     local: { total: local.length, successful: local.filter(row => row.result.status === 'ok').length },
     provider: { total: provider.length, successful: ok.length, failures,
       latencyMs: { p50: percentile(latencies, .5), p95: percentile(latencies, .95) } },
