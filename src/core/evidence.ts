@@ -130,10 +130,18 @@ export function enclosingSpan(source: string, quote: Span, spans = sentences(sou
 export function narrowClause(source: string, sentence: Span, quote: Span): Span {
   // Keep offsets and word boundaries while hiding conjunctions inside literal copy.
   const raw = source.slice(sentence.start, sentence.end).replace(quotedContent, (literal) => '\uFFFC'.repeat(literal.length));
-  const coordinated = /,?\s+(?:(?:but|however|whereas)\s+[, ]*(?!if\b|only\b|unless\b|provided\b|as long\b)|(?:while|and)\s+(?=(?:maybe|perhaps|separately|independently|need to|want to|must|will|should|do not|no)\b|(?:we|i|you|they|staff|clients?|customers?|users?|the (?:staff|client|customer|builder|system))\s+(?:will|won't|will not|would|should|must|need|don't|do not|can|can't|cannot|have|haven't|are|is|supply|provides?|send|confirm)\b))/giu;
+  const subject = String.raw`(?:we|i|you|they|staff|clients?|customers?|users?|(?:the|our|your|their|my)(?:\s+(?!(?:if|when|once|unless|before|after|or|and|who|which|that|with)\b)[\p{L}\p{M}-]+){1,3})`;
+  const predicate = String.raw`(?:will|won't|would|should|must|need|don't|do not|can|can't|cannot|have|haven't|are|is|supply|provides?|send|confirm|handles?|owns?)\b`;
+  const namedClause = subject + '\\s+' + predicate;
+  const coordinated = new RegExp([
+    String.raw`,?\s+(?:but|however|whereas)\s+[, ]*(?!if\b|only\b|unless\b|provided\b|as long\b)`,
+    String.raw`,?\s+(?:while|and)\s+(?=(?:maybe|perhaps|separately|independently|need to|want to|must|will|should|do not|no)\b|` + namedClause + ')',
+    String.raw`,\s+(?=` + namedClause + ')',
+  ].join('|'), 'giu');
   let start = sentence.start;
   let end = sentence.end;
   for (const separator of raw.matchAll(coordinated)) {
+    if (/^,\s+$/u.test(separator[0]) && !/^(?:please )?(?:build|create|design|develop|deliver|prepare|print|produce|update)\b/iu.test(raw)) continue;
     const left = sentence.start + separator.index;
     const right = left + separator[0].length;
     if (left >= quote.end) {

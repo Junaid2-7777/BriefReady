@@ -62,6 +62,8 @@ test('precise scope remains independently editable beside named owners, possibil
     ['Build a landing page, with a booking form as a possible later addition.', 'Build a landing page'],
     ['We used to mail invitations, so please design a sign-up form.', 'design a sign-up form'],
     ['Prepare the booklet, our team handles printing.', 'Prepare the booklet'],
+    ['Build the brochure, and the museum will send its logo by Friday.', 'Build the brochure'],
+    ['Build the brochure, and the museum will supply 12 translations.', 'Build the brochure'],
   ]) {
     const record = read(clause, { statement: task + '.', quote: task, type: 'deliverable' });
     assert.equal(record.statement, task + '.');
