@@ -111,7 +111,7 @@ test('uses the dark theme and approved brand assets at narrow widths', async ({ 
 
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 840 });
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { timeout: 4_000 }).toBe(width);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), { timeout: 4_000 }).toBe(0);
     await expect(page.getByRole('textbox', { name: 'Paste your client’s message' })).toBeVisible();
   }
   await page.setViewportSize({ width: 320, height: 840 });
@@ -133,7 +133,7 @@ for (const width of [320, 1440]) {
       element.scrollHeight > element.clientHeight && ['auto', 'scroll'].includes(getComputedStyle(element).overflowY)
     ))).toBe(true);
     if (narrow) {
-      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
       expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
       await page.getByRole('button', { name: 'Review', exact: true }).click();
       await expect(page.getByRole('heading', { name: 'Scope review' })).toBeFocused();
@@ -155,7 +155,15 @@ for (const width of [320, 1440]) {
       await page.keyboard.press('Enter');
       await expect(card.getByRole('heading', { name: statement })).toBeFocused();
     }
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { timeout: 4_000 }).toBe(width);
+    if (narrow) await page.getByRole('button', { name: 'Original request', exact: true }).click();
+    const lastEvidence = original.getByRole('button', { name: `Inspect evidence: ${closing}` });
+    const showAll = page.getByRole('button', { name: 'Show all evidence' });
+    await showAll.click();
+    await lastEvidence.click();
+    await showAll.click();
+    await expect(lastEvidence).toBeFocused();
+    await expect(lastEvidence).toBeInViewport();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), { timeout: 4_000 }).toBe(0);
     const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
     expect(axe.violations).toEqual([]);
   });
@@ -325,7 +333,7 @@ test('respects Retry-After on a gateway rate-limit page while preserving the dra
   let attempts = 0;
   await page.route(reviewRoute, async (route) => {
     if (++attempts === 1) {
-      await route.fulfill({ status: 429, headers: { 'Retry-After': '3' },
+      await route.fulfill({ status: 429, headers: { 'Retry-After': '130' },
         contentType: 'text/html', body: '<p>Rate limit</p>' });
       return;
     }
@@ -337,7 +345,11 @@ test('respects Retry-After on a gateway rate-limit page while preserving the dra
   await expect(page.getByRole('button', { name: /^Retry in \d+s$/ })).toBeDisabled();
   await expect(input).toHaveValue(opening);
   expect(attempts).toBe(1);
-  await page.clock.fastForward(4_000);
+  await page.clock.fastForward(121_000);
+  await expect(page.getByRole('button', { name: /^Retry in \d+s$/ })).toBeDisabled();
+  await input.press('Control+Enter');
+  expect(attempts).toBe(1);
+  await page.clock.fastForward(10_000);
   await page.getByRole('button', { name: 'Retry review', exact: true }).click();
   await expect(page.getByRole('article', { name: 'Deliver a summary.' })).toBeVisible();
   expect(attempts).toBe(2);

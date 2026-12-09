@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CircleAlert, ClipboardCopy, FileText, LockKeyhole, RotateCcw, ScanText, X } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import primaryLogo from '../../branding/logos/briefready-primary.svg?url';
@@ -25,8 +25,8 @@ function LinkedSource({ review, select }: { review: Review; select: (id: string)
     if (evidence.start < end) return [];
     const before = review.source.text.slice(end, evidence.start);
     end = evidence.end;
-    return [<span key={id}>{before}<button className="source-link" type="button" onClick={() => select(id)}
-      aria-label={`Inspect evidence: ${evidence.quote}`}>{evidence.quote}</button></span>];
+    return [<Fragment key={id}>{before}<button className="source-link" id={`evidence-link-${id}`} type="button" onClick={() => select(id)}
+      aria-label={`Inspect evidence: ${evidence.quote}`}>{evidence.quote}</button></Fragment>];
   });
   return <>{portions}{review.source.text.slice(end)}</>;
 }
@@ -96,11 +96,18 @@ export function App() {
     if (review) reviewHeading.current?.focus();
   }, [review]);
 
+  function clearCopy() {
+    copySequence.current += 1;
+    copyTrigger.current = null;
+    setClipboard(null);
+    setAnnouncement('');
+  }
+
   function changeDraft(value: string) {
     pending.current?.abort();
     pending.current = null;
     revision.current += 1;
-    copySequence.current += 1;
+    clearCopy();
     setText(value);
     setError(null);
     setInputOverflow(null);
@@ -108,8 +115,6 @@ export function App() {
     setPane('review');
     setSelection(null);
     setRecordJump(null);
-    setClipboard(null);
-    setAnnouncement('');
     setPhase('draft');
   }
 
@@ -216,6 +221,7 @@ export function App() {
   }
 
   async function copy(value: string, label: string, trigger: HTMLButtonElement) {
+    setClipboard(null);
     copyTrigger.current = trigger;
     setAnnouncement('');
     const activeRevision = revision.current;
@@ -301,7 +307,10 @@ export function App() {
                   {selection.fromSource ? 'View record' : 'Back to record'}</button>}
                 <button className="text-button" type="button" onClick={() => {
                   setSelection(null);
-                  requestAnimationFrame(() => sourceCard.current?.querySelector<HTMLElement>('.source-link')?.focus());
+                  requestAnimationFrame(() => {
+                    const link = selection && document.getElementById(`evidence-link-${selection.id}`);
+                    (link ?? sourcePaper.current)?.focus();
+                  });
                 }}>Show all evidence</button>
               </div>
             </div>}
@@ -373,7 +382,7 @@ export function App() {
             <h2 id="output-title" tabIndex={-1} ref={reviewHeading}>Scope review</h2>
           </div></div>}
           {review && <ReviewPanel key={review.source.id} review={review} selectedId={selection?.id ?? null}
-            onEvidence={onEvidence} copy={(value, label, trigger) => void copy(value, label, trigger)} requestedRecord={recordJump} />}
+            onEvidence={onEvidence} onEdit={clearCopy} copy={copy} requestedRecord={recordJump} />}
           {phase === 'draft' && <EmptyReview />}
           {phase === 'submitting' && <div className="loading" role="status"><p>Reading the request and checking its evidence…</p>
             <div className="skeleton" aria-hidden="true"><span /><span /><span /></div>

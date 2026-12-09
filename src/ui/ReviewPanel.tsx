@@ -29,11 +29,12 @@ interface PanelProps {
   review: Review;
   selectedId: string | null;
   onEvidence: (id: string, evidence?: Evidence) => void;
+  onEdit: () => void;
   copy: (text: string, label: string, trigger: HTMLButtonElement) => void;
   requestedRecord: { id: string; nonce: number } | null;
 }
 
-export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRecord }: PanelProps) {
+export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requestedRecord }: PanelProps) {
   const [view, setView] = useState<View>('scope');
   const [edits, setEdits] = useState<Record<string, Edit>>({});
   const [editing, setEditing] = useState<{ id: string; text: string; hold: boolean } | null>(null);
@@ -72,6 +73,18 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
     requestAnimationFrame(() => document.getElementById(`record-${id}`)?.focus());
   }
 
+  function applyEdit(id: string, edit?: Edit) {
+    onEdit();
+    setEdits((prior) => {
+      const next = { ...prior };
+      if (edit) next[id] = edit;
+      else delete next[id];
+      return next;
+    });
+    setEditing(null);
+    focusRecord(id);
+  }
+
   const first = questions[0];
   const groups = view === 'brief' || view === 'checklist' ? outputGroups(lines, view) : [];
   const onCopy = view === 'brief' || view === 'checklist'
@@ -101,21 +114,18 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
             const assessed = assessEdit(record, edits[record.id], review.source.revision);
             const draft = editing?.id === record.id ? editing : null;
             const selected = selectedId === record.id;
-            return <article className={`record${selected ? ' selected' : ''}`} key={record.id} aria-label={record.statement}>
+            const needsConfirmation = assessed.state === 'note' || assessed.state === 'held';
+            return <article className={`record${selected ? ' selected' : ''}`} key={record.id} aria-label={assessed.text}>
               <div className="record-heading">
-                <div className="record-meta"><Status value={assessed.state === 'note' || assessed.state === 'held' ? 'unclear' : record.status} />
+                <div className="record-meta"><Status value={needsConfirmation && record.status === 'confirmed' ? 'unclear' : record.status} />
                   <span>{typeLabels[record.type]}</span>{assessed.state !== 'original' && <span className="edited-label">Edited</span>}</div>
               </div>
               {draft ? <form className="edit-form" onSubmit={(event) => {
                 event.preventDefault();
                 const text = draft.text.trim();
                 if (!text) return;
-                setEdits((prior) => text === record.statement && !draft.hold
-                  ? Object.fromEntries(Object.entries(prior).filter(([id]) => id !== record.id))
-                  : { ...prior, [record.id]: { recordId: record.id, sourceRevision: review.source.revision,
-                    text, ...(draft.hold && { status: 'unclear' }) } });
-                setEditing(null);
-                focusRecord(record.id);
+                applyEdit(record.id, text === record.statement && !draft.hold ? undefined
+                  : { recordId: record.id, sourceRevision: review.source.revision, text, ...(draft.hold && { status: 'unclear' }) });
               }}>
                 <label htmlFor={`edit-${record.id}`}>Working wording</label>
                 <textarea id={`edit-${record.id}`} value={draft.text} autoFocus maxLength={500}
@@ -128,19 +138,20 @@ export function ReviewPanel({ review, onEvidence, selectedId, copy, requestedRec
                 </div>
               </form> : <>
                 <h4 id={`record-${record.id}`} tabIndex={-1}>{assessed.text}</h4>
-                {(assessed.state === 'note' || assessed.state === 'held') && <p className="edit-note">User edit · Scope to be confirmed</p>}
+                {needsConfirmation && <p className="edit-note">User edit · Scope to be confirmed</p>}
+                {assessed.text !== record.statement && <details className="record-reason">
+                  <summary>Original review wording</summary><p>{record.statement}</p>
+                </details>}
                 {record.status === 'missing' && <p className="record-reason">{record.reason}</p>}
                 <div className="record-actions">
                   {record.evidence && <button className="text-button evidence-link" type="button"
                     onClick={() => onEvidence(record.id)}><ArrowDownLeft size={15} aria-hidden="true" /> View source</button>}
-                  <button className="text-button edit-button" type="button" aria-label={`Edit ${record.statement}`}
+                  <button className="text-button edit-button" type="button" aria-label={`Edit ${assessed.text}`}
                     onClick={() => setEditing({ id: record.id, text: assessed.text, hold: assessed.state === 'held' })}>
                     <PencilLine size={15} aria-hidden="true" /> Edit
                   </button>
-                  {assessed.state !== 'original' && <button className="text-button" type="button" onClick={() => {
-                    setEdits((prior) => Object.fromEntries(Object.entries(prior).filter(([id]) => id !== record.id)));
-                    focusRecord(record.id);
-                  }}><RotateCcw size={13} aria-hidden="true" /> Restore wording</button>}
+                  {assessed.state !== 'original' && <button className="text-button" type="button" onClick={() => applyEdit(record.id)}>
+                    <RotateCcw size={13} aria-hidden="true" /> Restore wording</button>}
                 </div>
               </>}
             </article>;

@@ -89,7 +89,10 @@ test('320px review starts with results and supports evidence, edits, and all fou
   await page.getByRole('textbox', { name: 'Working wording' }).fill('Build up to 20 pages.');
   await page.getByRole('button', { name: 'Save edit' }).focus();
   await page.keyboard.press('Enter');
-  await expect(article.getByRole('heading')).toBeFocused();
+  const editedArticle = page.getByRole('article', { name: 'Build up to 20 pages.' });
+  await expect(editedArticle.getByRole('heading')).toBeFocused();
+  await editedArticle.getByText('Original review wording').click();
+  await expect(editedArticle.getByText('Build up to 12 pages.', { exact: true })).toBeVisible();
   await page.getByRole('tab', { name: 'Scope' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('tab', { name: 'Brief' })).toBeFocused();
@@ -125,16 +128,24 @@ test('320px review starts with results and supports evidence, edits, and all fou
   await clipboard(page, /1\. What quantity should the brief specify.*\s+2\. When should the pages be delivered\?/);
   await page.getByRole('button', { name: 'Copy question: When should the pages be delivered?' }).click();
   expect(await clipboard(page, /^When should the pages be delivered\?$/)).toBe('When should the pages be delivered?');
-  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
   await page.getByRole('tab', { name: 'Scope' }).click();
-  await article.getByRole('button', { name: 'Restore wording' }).click();
+  await editedArticle.getByRole('button', { name: 'Restore wording' }).click();
   await expect(article.getByRole('heading', { name: 'Build up to 12 pages.' })).toBeFocused();
   await article.getByRole('button', { name: 'Edit Build up to 12 pages.' }).click();
   await page.getByRole('checkbox', { name: 'Mark scope to be confirmed' }).check();
   await page.getByRole('button', { name: 'Save edit' }).click();
   await page.getByRole('tab', { name: 'Checklist' }).click();
   await expect(page.getByRole('heading', { name: 'Builder tasks' })).toHaveCount(0);
+  await page.getByRole('tab', { name: 'Scope' }).click();
+  await page.getByRole('button', { name: 'Edit Delivery deadline' }).click();
+  await page.getByRole('textbox', { name: 'Working wording' }).fill('Deliver on Friday.');
+  await page.getByRole('button', { name: 'Save edit' }).click();
+  const missingDate = page.getByRole('article', { name: 'Deliver on Friday.' });
+  await expect(missingDate.getByText('Missing', { exact: false })).toBeVisible();
+  await expect(missingDate.getByText('User edit · Scope to be confirmed')).toBeVisible();
+  await expect(missingDate.getByRole('button', { name: 'View source' })).toHaveCount(0);
   await sourceSwitch.click();
   await page.getByRole('button', { name: 'Edit request', exact: true }).click();
   const draft = page.getByRole('textbox', { name: 'Paste your client’s message' });
@@ -171,6 +182,46 @@ test('interrupted review retains text; retry and denied clipboard recover', asyn
   await expect(fallback).toHaveValue(/Build up to 12 pages\./);
   await page.getByRole('button', { name: 'Close manual copy' }).click();
   await expect(copy).toBeFocused();
+});
+
+test('saving and restoring scope invalidate obsolete manual copies and pending copy feedback', async ({ page }) => {
+  await page.addInitScript(() => {
+    let writes = 0;
+    Object.defineProperty(navigator.clipboard, 'writeText', { value: async () => {
+      if (++writes === 2) {
+        await new Promise<void>((resolve) => window.addEventListener('finish-copy', () => resolve(), { once: true }));
+      }
+      throw new Error('Clipboard permission denied');
+    } });
+  });
+  await page.route('**/api/reviews', async (route) => {
+    const { text, revision } = route.request().postDataJSON();
+    await route.fulfill({ json: { review: reviewFor(text, revision) } });
+  });
+  await page.goto('/app');
+  await submit(page, firstText);
+  const scope = page.getByRole('tab', { name: 'Scope' });
+  const brief = page.getByRole('tab', { name: 'Brief' });
+  const copy = page.getByRole('button', { name: 'Copy brief' });
+  const manual = page.getByRole('region', { name: 'Manual copy' });
+  await brief.click();
+  await copy.click();
+  await expect(manual.getByRole('textbox')).toHaveValue(/Build up to 12 pages/);
+  await scope.click();
+  await page.getByRole('button', { name: 'Edit Build up to 12 pages.' }).click();
+  await page.getByRole('textbox', { name: 'Working wording' }).fill('Build up to 20 pages.');
+  await page.getByRole('button', { name: 'Save edit' }).click();
+  await expect(manual).toHaveCount(0, { timeout: 4_000 });
+  await brief.click();
+  await copy.click(); // This write is still waiting for the browser's permission decision.
+  await scope.click();
+  await page.getByRole('button', { name: 'Restore wording' }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event('finish-copy')));
+  await expect(manual).toHaveCount(0);
+  await brief.click();
+  await copy.click();
+  await expect(manual.getByRole('textbox')).toHaveValue(/Build up to 12 pages/);
+  await expect(manual.getByRole('textbox')).not.toHaveValue(/20 pages/);
 });
 
 test('a superseded response cannot overwrite a newer request or its clipboard', async ({ page }) => {

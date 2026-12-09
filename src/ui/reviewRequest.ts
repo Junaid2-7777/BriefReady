@@ -1,5 +1,6 @@
 import { commitments, recordTypes } from '../core/model.ts';
 import type { Review, ReviewError } from '../core/model.ts';
+import { retryAfterSeconds } from '../retry-after.ts';
 
 const statuses = new Set(['confirmed', 'unclear', 'missing', 'context']);
 const types = new Set<string>(recordTypes);
@@ -61,13 +62,6 @@ function checkedReview(value: unknown): value is Review {
   });
 }
 
-function retryDeadline(header: string | null) {
-  if (!header) return null;
-  const now = Date.now();
-  const delay = /^\d+$/.test(header) ? Number(header) * 1_000 : Date.parse(header) - now;
-  return Number.isFinite(delay) && delay > 0 ? now + Math.min(delay, 120_000) : null;
-}
-
 function responseError(status: number, value: unknown): ReviewError {
   if (object(value) && typeof value.code === 'string' && typeof value.message === 'string'
     && value.message.length <= 300 && typeof value.retryable === 'boolean') {
@@ -91,10 +85,10 @@ export async function requestReview(text: string, revision: number, signal: Abor
 
   if (!response.ok) {
     const detail = responseError(response.status, object(body) && body.error);
-    if (response.status === 429) {
-      throw new ReviewRequestError({ ...detail, code: 'review_rate_limited' }, retryDeadline(response.headers.get('Retry-After')));
-    }
-    throw new ReviewRequestError(detail);
+    const now = Date.now();
+    const wait = detail.retryable ? retryAfterSeconds(response.headers.get('Retry-After'), now) : null;
+    throw new ReviewRequestError(response.status === 429 ? { ...detail, code: 'review_rate_limited' } : detail,
+      wait ? now + wait * 1_000 : null);
   }
   if (!object(body) || !checkedReview(body.review)) {
     throw new ReviewRequestError({ code: 'invalid_result', message: 'The review service returned an unreadable result. Your request is ready to retry.', retryable: true });
