@@ -164,7 +164,7 @@ The repository catalog tracks published studies. The hosted JSON tracks the revi
 | --- | --- |
 | The current inventory of studies, fixture sets, and receipts | [Machine-readable catalog](benchmarks/catalog.json) · [Benchmark index](benchmarks/README.md) |
 | The data behind a specific reported result | [December 9 audit JSON](benchmarks/runs/2026-12-09-audit/summary.json) · [December 8 model comparison JSON](benchmarks/runs/2026-12-08-adaption/summary.json) |
-| The benchmark data served by the deployed website | [Hosted agent JSON](https://briefready.junaidahamed.cv/benchmarks/agent.json) · [Archive builder](src/build/benchmark-archive.ts) |
+| The complete public project reference for AI agents, including the underlying benchmark data | [Hosted project JSON](https://briefready.junaidahamed.cv/benchmarks/agent.json) · [Archive builder](src/build/benchmark-archive.ts) |
 | A worked example or a regression to reproduce | [Worked cases](docs/03-product/worked-cases.md) · [Improvement witnesses](benchmarks/IMPROVEMENTS.md) · [Benchmark history](benchmarks/HISTORY.md) |
 | The evidence rules and implementation boundaries | [Product contract](docs/07-execution/build-contract.md) · [Shared types](src/core/model.ts) · [Verifier tests](tests/evidence.test.ts) |
 | The original submission and delivery record | [Round 1 proposal](docs/02-round-1-proposal/BriefReady_Round1_Crashout.pdf) · [Round 2 release and provenance](docs/08-release/README.md) · [Execution roadmap](docs/07-execution/README.md) |

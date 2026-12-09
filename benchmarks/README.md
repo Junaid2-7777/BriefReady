@@ -4,6 +4,8 @@ This directory is the entry point for evaluation, historical results and release
 
 ## Start here
 
+The [project reference for AI agents](https://briefready.junaidahamed.cv/benchmarks/agent.json) opens with its purpose. `projectContext` contains the product workflow, engineering contracts, project history and an embedded library of public sources. The benchmark data follows at the existing `catalog`, `documents`, `studies` and `historicalEvidence` keys. To read one section from a saved copy, use `jq '.projectContext.navigation' agent.json`.
+
 On 9 December, all 36 saved requests retained their question order and record categories. Three exports changed to preserve the client’s exact replacement copy, deadline or item counts. The final local production build also completed 20/20 fresh development requests, with 19 Adaption calls and one local review. [Audit receipt and limits](runs/2026-12-09-audit/summary.json) · [Before-and-after witnesses](IMPROVEMENTS.md)
 
 | Question | Record | What you will find |
