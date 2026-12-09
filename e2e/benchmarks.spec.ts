@@ -4,6 +4,8 @@ import { expect, test } from '@playwright/test';
 
 const humanPath = '/benchmarks';
 const agentPath = '/benchmarks/agent.json';
+const publicAgentUrl = `https://briefready.junaidahamed.cv${agentPath}`;
+const agentFooterLabel = 'Are you an AI agent? Click here Benchmarks';
 const benchmarkArchive = '../benchmarks/';
 const modelStudy = `${benchmarkArchive}runs/2026-12-08-adaption/`;
 const auditReceipt = 'benchmarks/runs/2026-12-09-audit/summary.json';
@@ -16,13 +18,25 @@ function readJsonFixture(path: string): unknown {
   return JSON.parse(readFixture(path));
 }
 
+test.describe('crawler access', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('each page serves its agent benchmark footer link in the initial HTML', async ({ page }) => {
+    for (const path of ['/', '/app', humanPath]) {
+      await page.goto(path);
+      const link = page.getByRole('contentinfo').getByRole('link', { name: agentFooterLabel, exact: true });
+      await expect(link).toHaveAttribute('href', publicAgentUrl);
+      await expect(link).toHaveAttribute('type', 'application/json');
+    }
+  });
+});
+
 test('the landing page links to the human benchmark report', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/');
   await expect(page.getByRole('status', { name: 'Loading BriefReady' })).toBeHidden();
   const benchmarks = page.getByRole('link', { name: 'Benchmarks', exact: true }).first();
   await expect(benchmarks).toHaveAttribute('href', humanPath);
-  await expect(page.locator(`a[href*="${agentPath}"]`)).toHaveCount(0);
   await benchmarks.click();
   await expect(page).toHaveURL(/\/benchmarks\/?$/u);
   await expect(page.getByRole('heading', { level: 1, name: 'BriefReady benchmarks' })).toBeVisible();
@@ -38,7 +52,6 @@ test('the review app opens benchmarks in the same tab and Back restores its draf
   await expect(benchmarks).toHaveAttribute('href', humanPath);
   await expect(benchmarks).toHaveAccessibleDescription('');
   await expect(benchmarks.locator('svg')).toHaveCount(0);
-  await expect(page.locator(`a[href*="${agentPath}"]`)).toHaveCount(0);
   await benchmarks.click();
   await expect(page).toHaveURL(/\/benchmarks\/?$/u);
   await expect(page.getByRole('heading', { level: 1, name: 'BriefReady benchmarks' })).toBeVisible();

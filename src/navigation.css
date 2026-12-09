@@ -1,6 +1,29 @@
 @import '../branding/tokens.css';
 @import './ui/fonts.css';
 
+.footer-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-inline-start: auto;
+  text-align: end;
+}
+footer a.agent-benchmarks {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: #9097a7;
+  font: 400 .72rem/1.5 var(--br-font-interface);
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+}
+footer .agent-benchmarks:is(:hover, :focus-visible) {
+  color: var(--br-paper);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
 :root.keep-scrollbar-gutter { scrollbar-gutter: stable; }
 
 /* The router keeps the body inert through both curtain slides and the swap. */

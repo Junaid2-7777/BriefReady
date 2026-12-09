@@ -4,8 +4,6 @@ import type { FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import primaryLogo from '../../branding/logos/briefready-primary.svg?url';
 import reverseLogo from '../../branding/logos/briefready-reverse.svg?url';
-import brandMark from '../../branding/logos/briefready-mark.svg?url';
-import reverseMark from '../../branding/logos/briefready-mark-reverse.svg?url';
 import { MAX_SOURCE_LENGTH } from '../core/model.ts';
 import type { Evidence, Review, ReviewError } from '../core/model.ts';
 import { examples } from './examples.ts';
@@ -413,13 +411,6 @@ export function App() {
       {announcement.endsWith('copied.') && <div className="toast" aria-hidden="true"><ClipboardCopy size={17} />{announcement}</div>}
     </main>
 
-    <footer className="site-width site-footer">
-      <span><picture>
-        <source media={lightForcedColors} srcSet={brandMark} />
-        <img src={reverseMark} width="28" height="21" alt="" />
-      </picture>BriefReady · By Junaid</span>
-      <a href={`${repository}#readme`} target="_blank" rel="noreferrer">How it works <ArrowUpRight size={13} aria-hidden="true" /></a>
-    </footer>
   </>;
 }
 

@@ -334,6 +334,7 @@ time {
 }
 .records-links { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: .4rem 1.25rem; }
 .site-footer { border-top: 1px solid var(--rule); }
+.site-footer > .frame { flex-wrap: wrap; row-gap: 0; }
 .site-footer .wordmark img { width: 108px; }
 
 @media (max-width: 850px) {
