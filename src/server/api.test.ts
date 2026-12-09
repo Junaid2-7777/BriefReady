@@ -4,6 +4,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { test } from 'node:test';
 import type { CandidateRecord, Review } from '../core/model.ts';
 import { derive, serializeOutput } from '../core/projections.ts';
+import { retryAfterSeconds } from '../retry-after.ts';
 import { AdaptionError, adaptionConfig, completeAdaption } from './adaption.ts';
 import { createApiHandler } from './api.ts';
 import { EXTRACTOR_FORMAT, parseCandidates } from './extract.ts';
@@ -76,6 +77,17 @@ test('Deadline aborts the provider call', async () => {
       return completion({ content: '{}' });
     },
   }), { code: 'timeout' });
+});
+
+test('Retry-After dates use UTC and elapsed, absent and invalid delays stay distinct', () => {
+  const receipt = Date.UTC(2025, 0, 7, 10, 0, 0, 500);
+  for (const date of ['Tue, 07 Jan 2025 10:03:00 GMT', 'Tuesday, 07-Jan-25 10:03:00 GMT', 'Tue Jan  7 10:03:00 2025']) {
+    assert.equal(retryAfterSeconds(date, receipt), 180);
+  }
+  assert.equal(retryAfterSeconds('Tue, 07 Jan 2025 10:00:00 GMT', receipt), 0);
+  for (const value of [null, '', 'tomorrow', '-1', '2.5', '999999999999999999']) {
+    assert.equal(retryAfterSeconds(value, receipt), null);
+  }
 });
 
 test('Provider bodies rejected by the declared length are cancelled', async () => {

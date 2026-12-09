@@ -1,4 +1,5 @@
 import { readJson } from './json.ts';
+import { retryAfterSeconds } from '../retry-after.ts';
 
 export const ADAPTION_CHAT_ENDPOINT = 'https://api.prod.adaptionlabs.ai/api/v1/chat/completions';
 const DEFAULT_MODEL = 'glm-5.3-flash';
@@ -64,14 +65,16 @@ export class AdaptionError extends Error {
   readonly status: number;
   readonly code: ProviderErrorCode;
   readonly usage: AdaptionUsage | null;
+  readonly retryAfter: number | null;
 
-  constructor(code: ProviderErrorCode, usage: AdaptionUsage | null = null) {
+  constructor(code: ProviderErrorCode, usage: AdaptionUsage | null = null, retryAfter: number | null = null) {
     const [status, message] = providerErrors[code];
     super(message);
     this.name = 'AdaptionError';
     this.status = status;
     this.code = code;
     this.usage = usage;
+    this.retryAfter = retryAfter;
   }
 }
 
@@ -126,10 +129,11 @@ function parseUsage(raw: unknown): AdaptionUsage | null {
   };
 }
 
-function upstreamError(status: number): AdaptionError {
+function upstreamError(response: Response): AdaptionError {
+  const { status } = response;
   if (status === 401 || status === 403) return new AdaptionError('not_configured');
   if (status === 402) return new AdaptionError('provider_quota');
-  if (status === 429) return new AdaptionError('provider_busy');
+  if (status === 429) return new AdaptionError('provider_busy', null, retryAfterSeconds(response.headers.get('Retry-After')));
   return new AdaptionError('provider_unavailable');
 }
 
@@ -161,7 +165,7 @@ export async function completeAdaption(
     });
     if (!response.ok) {
       void response.body?.cancel().catch(() => undefined);
-      throw upstreamError(response.status);
+      throw upstreamError(response);
     }
     try {
       payload = await readJson(response, MAX_RESPONSE_BYTES, combined);

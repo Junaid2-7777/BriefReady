@@ -122,6 +122,23 @@ test('Provider network, timeout, allowance and capacity errors remain single-att
   }
 });
 
+test('Provider throttling returns its retry delay to the caller without retrying the extraction', async () => {
+  for (const [header, expected] of [['135', '135'], ['0', '0'], ['1.5', '5'], [null, '5']] as const) {
+    let calls = 0;
+    const api = createApiHandler({ env, extract: (source, config, options) => extractAdaption(source, config, {
+      ...options, fetchImpl: async () => {
+        calls += 1;
+        return new Response(null, { status: 429, headers: header === null ? {} : { 'Retry-After': header } });
+      },
+    }) });
+    const result = await api(request());
+    assert.equal(result.status, 429);
+    assert.equal((await result.json()).error.code, 'provider_busy');
+    assert.equal(result.headers.get('Retry-After'), expected);
+    assert.equal(calls, 1);
+  }
+});
+
 test('The absolute request deadline and minimum remaining budget prevent late repairs', async () => {
   for (const [concludedAt, expectedStatus] of [[46_000, 502], [56_000, 504]]) {
     let clockReads = 0;

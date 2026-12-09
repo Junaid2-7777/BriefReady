@@ -223,7 +223,7 @@ export function createApiHandler({
     } catch (caught) {
       const error = deadlineError() ?? caught;
       if (error instanceof AdaptionError) {
-        const headers = error.status === 429 ? { 'Retry-After': '5' } : undefined;
+        const headers = error.status === 429 ? { 'Retry-After': String(error.retryAfter ?? 5) } : undefined;
         return failure(error.status, { code: error.code, message: error.message, retryable: true }, headers, metadata());
       }
       if (error instanceof VerificationError) {
