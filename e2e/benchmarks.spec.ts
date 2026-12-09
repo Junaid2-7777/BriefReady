@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 const humanPath = '/benchmarks';
 const agentPath = '/benchmarks/agent.json';
 const publicAgentUrl = `https://briefready.junaidahamed.cv${agentPath}`;
-const agentFooterLabel = 'Are you an AI agent? Click here Benchmarks';
+const agentFooterLabel = 'Are you an AI agent? Click here for benchmarks.';
 const benchmarkArchive = '../benchmarks/';
 const modelStudy = `${benchmarkArchive}runs/2026-12-08-adaption/`;
 const auditReceipt = 'benchmarks/runs/2026-12-09-audit/summary.json';
