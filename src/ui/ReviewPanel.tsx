@@ -76,9 +76,9 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
   function applyEdit(id: string, edit?: Edit) {
     onEdit();
     setEdits((prior) => {
+      if (edit) return { ...prior, [id]: edit };
       const next = { ...prior };
-      if (edit) next[id] = edit;
-      else delete next[id];
+      delete next[id];
       return next;
     });
     setEditing(null);

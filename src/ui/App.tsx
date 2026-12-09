@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CircleAlert, ClipboardCopy, FileText, LockKeyhole, RotateCcw, ScanText, X } from 'lucide-react';
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { flushSync } from 'react-dom';
 import primaryLogo from '../../branding/logos/briefready-primary.svg?url';
@@ -25,8 +25,8 @@ function LinkedSource({ review, select }: { review: Review; select: (id: string)
     if (evidence.start < end) return [];
     const before = review.source.text.slice(end, evidence.start);
     end = evidence.end;
-    return [<Fragment key={id}>{before}<button className="source-link" id={`evidence-link-${id}`} type="button" onClick={() => select(id)}
-      aria-label={`Inspect evidence: ${evidence.quote}`}>{evidence.quote}</button></Fragment>];
+    return [<span key={id}>{before}<button className="source-link" id={`evidence-link-${id}`} type="button" onClick={() => select(id)}
+      aria-label={`Inspect evidence: ${evidence.quote}`}>{evidence.quote}</button></span>];
   });
   return <>{portions}{review.source.text.slice(end)}</>;
 }
