@@ -17,3 +17,30 @@ test('baseline parser keeps a substantive brief even if a token cap cuts the res
     brief: [], checklist: [], questions: [],
   });
 });
+
+test('plain baseline inline section labels preserve scope, checklist and the first question', () => {
+  const content = [
+    'Brief: Build a contact page.',
+    'Checklist: Add the supplied contact form.',
+    'Questions: Who will supply the address?',
+  ].join('\n');
+  assert.deepEqual(normaliseBaseline(content), {
+    brief: ['Build a contact page.'], checklist: ['Add the supplied contact form.'], questions: ['Who will supply the address?'],
+  });
+});
+
+test('inline Markdown labels work alongside titled sections and empty questions', () => {
+  const content = [
+    '## Project Brief — Contact page',
+    '### Scope',
+    '- Build a contact page.',
+    '**Checklist:** - [ ] Add a link labelled **Contact us**.',
+    '**Client questions**: None.',
+  ].join('\n');
+  assert.deepEqual(normaliseBaseline(content), {
+    brief: ['[Scope] Build a contact page.'], checklist: ['Add a link labelled **Contact us**.'], questions: [],
+  });
+  assert.deepEqual(normaliseBaseline('## Project Brief: Contact page\nAdd a link.\n**Questions**: Who supplies the URL?'), {
+    brief: ['Add a link.'], checklist: [], questions: ['Who supplies the URL?'],
+  });
+});

@@ -8,13 +8,27 @@ Return three Markdown sections headed exactly Brief, Checklist and Questions. Pu
 
 export type Surfaces = { brief: string[]; checklist: string[]; questions: string[] };
 
-function heading(line: string): keyof Surfaces | null {
-  const title = line.replace(/^[#*\s]+|[*:\s]+$/g, '').split(/\s*(?:[—–]|:)\s*/u)[0]
-    .replace(/\s*\(prioriti[sz]ed\)\s*$/i, '').toLowerCase();
+function sectionName(label: string): keyof Surfaces | null {
+  const title = label.trim().replace(/\*+$/u, '').trim().replace(/\s*\(prioriti[sz]ed\)$/i, '').toLowerCase();
   if (/^(?:editable )?(?:project )?brief$/.test(title)) return 'brief';
   if (/^(?:(?:builder|deliverables?) )?checklist$/.test(title)) return 'checklist';
   if (/^(?:(?:prioriti[sz]ed|client|open|clarifying) )*questions(?: for (?:the )?client)?$/.test(title)) return 'questions';
   return null;
+}
+
+function heading(line: string) {
+  const text = line.replace(/^[#*\s]+/u, '');
+  const separator = text.search(/[:—–]/u);
+  const label = separator < 0 ? text : text.slice(0, separator);
+  const surface = sectionName(label);
+  if (!surface) return null;
+
+  // Markdown headings can have subtitles. A plain colon label can share its line with an item.
+  const blockTitle = /^#{1,6}\s/u.test(line) || /^\*\*[^*]+\*\*:?$/u.test(line);
+  let inline = text[separator] === ':' && !blockTitle ? text.slice(separator + 1) : '';
+  const emphasis = line.match(/^\*{1,3}/u)?.[0];
+  if (emphasis && !label.endsWith(emphasis) && inline.startsWith(emphasis)) inline = inline.slice(emphasis.length);
+  return { surface, inline: inline.trim() };
 }
 
 function isOtherHeading(line: string) {
@@ -28,22 +42,21 @@ export function normaliseBaseline(content: string): Surfaces {
   const markdownBriefs = [...content.matchAll(/#{1,6}[ \t]+(?:(?:Editable|Project) )*Brief(?:[ \t]*[—–:][^\r\n]+)?[ \t]*\r?\n/gi)];
   const finalBrief = markdownBriefs.at(-1);
   const display = finalBrief ? content.slice(finalBrief.index) : content;
-  const hasStructuredSurface = display.split(/\r?\n/).some(line => ['brief', 'checklist'].includes(heading(line.trim()) ?? ''));
+  const hasStructuredSurface = display.split(/\r?\n/).some(line => ['brief', 'checklist'].includes(heading(line.trim())?.surface ?? ''));
   if (!hasStructuredSurface && /^(?:let me (?:analy[sz]e|think|review|read|check)|we need to (?:analy[sz]e|produce|generate)).*\b(?:brief|request|message)\b/i.test(display.trimStart())) return surfaces;
   for (const line of display.split(/\r?\n/)) {
     const stripped = line.trim();
     if (!stripped || /^[-*_]{3,}$/.test(stripped) || /^\|(?:\s*:?-+:?\s*\|)+$/.test(stripped)) continue;
     const section = heading(stripped);
     if (section) {
-      surface = section;
+      surface = section.surface;
       subsection = '';
-      continue;
-    }
-    if (isOtherHeading(stripped)) {
+      if (!section.inline) continue;
+    } else if (isOtherHeading(stripped)) {
       subsection = stripped.replace(/^[#*\s]+|[*:\s]+$/g, '');
       continue;
     }
-    const value = stripped.replace(/^(?:[-*+]\s+|\d+[.)]\s+)/, '').replace(/^\[(?: |x)\]\s*/i, '');
+    const value = (section?.inline ?? stripped).replace(/^(?:[-*+]\s+|\d+[.)]\s+)/, '').replace(/^\[(?: |x)\]\s*/i, '');
     if (surface === 'questions' && /^(?:\*{0,2}none(?:\b|\.\*{2})|\(empty\)|no (?:questions|clarifications)\b)/i.test(value)) continue;
     surfaces[surface].push(subsection && surface !== 'questions' ? `[${subsection}] ${value}` : value);
   }
