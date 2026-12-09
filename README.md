@@ -16,6 +16,29 @@ From this fictional request, the builder can quote **online class booking with a
 
 Add **“Only staff can confirm a place.”** to the request and review it again. BriefReady rules out instant confirmation while keeping the class limit, photo ownership, and payment exclusion. The screenshot uses the archived fictional review. [Open the example](https://briefready.junaidahamed.cv/app#class-booking) · [Inspect the before-and-after review](docs/08-release/evidence/live-booking.json)
 
+## How a request becomes a brief
+
+```mermaid
+flowchart TD
+    accTitle: How BriefReady turns a client request into three outputs
+    accDescr: Supported short website requests use local intake. Other requests use model extraction. Both routes check proposed scope against the original clauses. The checked review supplies the brief, checklist, and ranked questions.
+
+    request["Paste the client's request"]
+    request --> local["Supported website requests<br/>Local intake"]
+    request --> model["Other requests<br/>Model extraction"]
+    local --> check["Check each quote in its original clause"]
+    model --> check
+    check --> review["Review scope and open decisions"]
+    review --> brief["Editable<br/>brief"]
+    review --> tasks["Builder<br/>checklist"]
+    review --> ask["Ranked client<br/>questions"]
+
+    classDef checked fill:#D9F779,stroke:#68753B,color:#151B2D
+    class check checked
+```
+
+All three outputs are ready when the review opens. Select a quoted item to see the client’s words. If you edit its wording, the outputs update together.
+
 ## Benchmarks
 
 ### Does a request make it through with its evidence intact?
