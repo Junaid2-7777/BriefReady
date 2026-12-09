@@ -95,7 +95,7 @@ export const projectHistory = {
     },
     proposedRound3Changes: [
       { change: 'Conflicting stakeholder instructions', before: 'Round 2 can abstain on incompatible scope.', proposedEvidence: 'Show both speakers and the exact clauses when two instructions conflict in the same scope and phase. Reversing speaker order preserves the conflict. A separate later phase can coexist.' },
-      { change: 'Rank interacting ambiguities', before: 'Round 2 orders questions using the number of directly affected confirmed builder deliverables and breaks ties by source order.', proposedEvidence: 'Follow prerequisites and count distinct dependent work. Move a real dependency between decisions and show how question order and its explanation change.' },
+      { change: 'Rank interacting ambiguities', before: 'The dated Round 2 packet describes ordering by directly affected confirmed deliverables and source order. The subsequent website-purpose release added priority for that question among equally ranked decisions affecting work.', proposedEvidence: 'Follow prerequisites and count distinct dependent work. Move a real dependency between decisions and show how question order and its explanation change.' },
       { change: 'Attach a client reply to one decision', before: 'Round 2 supports manual edits and a new request revision.', proposedEvidence: 'Select a target, bind evidence to the reply source and recompute affected outputs. An unrelated decision stays open. An ambiguous answer leaves the target open.' },
     ],
     postEventIdeas: [

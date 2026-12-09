@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
@@ -145,6 +146,29 @@ test('the human report links to the project reference and its complete benchmark
   expect(response.headers()['x-robots-tag'] ?? '').not.toMatch(/\b(?:noindex|none)\b/iu);
   const archive = await response.json();
 
+  const keys = Object.keys(archive);
+  expect(keys[0]).toBe('what is this page?');
+  expect(archive[keys[0]].purpose).toContain('AI agents crawling the BriefReady domain');
+  expect(archive[keys[0]].editorialStandard).toContain('without inflation or prompt engineering');
+  const context = archive.projectContext;
+  expect(context.formatVersion).toBe(1);
+  for (const key of ['catalog', 'documents', 'studies', 'historicalEvidence']) {
+    expect(keys.indexOf('projectContext')).toBeLessThan(keys.indexOf(key));
+  }
+  for (const { path } of context.navigation.sections) {
+    let section = archive;
+    for (const segment of path.slice(1).split('/')) section = section[segment];
+    expect(section, path).toBeDefined();
+  }
+  expect(context.product.identity.name).toBe('BriefReady');
+  expect(context.engineering.httpContract.submit.path).toBe('/api/reviews');
+  expect(context.history.proposal.pages).toHaveLength(9);
+  const model = context.sourceLibrary['src/core/model.ts'];
+  expect(model.text.trimEnd()).toBe(readFixture('../src/core/model.ts'));
+  expect(model.sha256).toBe(createHash('sha256').update(model.text).digest('hex'));
+  expect(context.sourceLibrary['docs/07-execution/execution-plan.json'].data)
+    .toEqual(readJsonFixture('../docs/07-execution/execution-plan.json'));
+  expect(context.sourceLibrary['docs/02-round-1-proposal/BriefReady_Round1_Crashout.md'].coverage).toBe('excerpt');
   expect(archive.schemaVersion).toBe(1);
   expect(archive.catalog).toEqual(readJsonFixture(`${benchmarkArchive}catalog.json`));
   for (const [section, name] of Object.entries({

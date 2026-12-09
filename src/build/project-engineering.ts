@@ -24,7 +24,7 @@ export const engineeringContext = {
     health: {
       method: 'GET',
       path: '/api/health',
-      response: 'Returns status, provider, model and configuration (the extractor version). HTTP 200 ready means the server has usable configuration. HTTP 503 unconfigured means the model connection has no accepted configuration. Actual provider availability and output quality require separate checks.',
+      response: 'Returns status, provider, model and configuration (the extractor version). HTTP 200 ready means a key is present and the configured model identifier passes local validation. Otherwise health returns HTTP 503 unconfigured. Health makes no inference or credential check with the provider. A later review can still receive an authentication failure.',
     },
     submit: {
       method: 'POST',
@@ -78,7 +78,7 @@ export const engineeringContext = {
       'The handler checks admission limits, assigns a request source ID and tries deterministic website intake. A narrow grammar recognizes short whole requests for a website, optionally including a vague quality or pace. It derives a website task and missing purpose, page scope and content ownership. Recognized vague words receive their own sourced questions.',
       'Matching local requests pass through the checker and decision builder and finish without an API key. Requests outside the grammar use the configured server-side provider. A provider failure returns a typed error.',
       'The provider receives a system instruction and one user-role JSON object containing clientRequest. It receives the submitted text as data. The server requests strict structured output with temperature 0, stream false and store false. The call has no tools. The connector expects one completed choice and rejects refusal, tool calls, empty/unusable replies and invalid candidate payloads.',
-      'The application parses required keys, types, enum values, length/count bounds and record references again locally. Candidate identifiers must be unique. Affected IDs must exist and cannot refer to the record itself. Only a missing commitment may omit its quote. Missing records have their candidate quote and context cleared.',
+      'The application parses required keys, types, enum values, length/count bounds and record references again locally. Candidate identifiers must be unique and contain only ASCII letters, digits, underscores, periods or hyphens. Affected IDs must exist and cannot refer to the record itself. Only a missing commitment may omit its quote. Missing records have their candidate quote and context cleared.',
       'A recoverable shape or evidence error may trigger one fresh extraction from the same source with an added repair instruction. Repair shares the original deadline and instance budget. It requires at least ten seconds remaining. Transport failures, cancellation, quota and capacity errors have their own recovery paths.',
     ],
     messageConstruction: {
@@ -95,7 +95,7 @@ export const engineeringContext = {
     statuses: ['confirmed', 'unclear', 'missing', 'context'],
     entities: {
       source: 'id, text, revision and kind form the immutable reference for a review. The shared type anticipates request and reply. The shipping HTTP route constructs request sources, and the workspace validates kind=request.',
-      candidate: 'A proposed record supplies id, type, statement, quote, context, commitment, actor, quantity, phase, guard, field, reason, question, affects and alternatives. Null and empty arrays represent inapplicable values. The structuredOutput schema above gives the exact limits and types.',
+      candidate: 'A proposed record supplies id, type, statement, quote, context, commitment, actor, quantity, phase, guard, field, reason, question, affects and alternatives. Null and empty arrays represent inapplicable values. The structuredOutput schema gives the field types and size limits. The local parser also validates identifiers, quotes and cross-record references.',
       evidence: 'sourceId identifies the immutable source. start/end and clauseStart/clauseEnd are half-open UTF-16 offsets. The invariant is 0 <= clauseStart <= start < end <= clauseEnd <= source.text.length. quote is exactly source.text.slice(start, end). reason records the local verification result. Normalized match text is only a search aid.',
       checkedRecord: 'id, type, statement, status, commitment, actor, quantity, phase, guard, field, reason, evidence and decision. Confirmed and unclear records carry located evidence. A missing record has no evidence and explains the consequence of an unresolved project-specific gap. Context can carry inspected background.',
       decision: 'question, affects, alternatives and excludedAlternatives. A surviving alternative has a title, description and field/value effects. Ruled-out alternatives can cite the source constraint and a reason. The user can give an answer outside the displayed examples.',

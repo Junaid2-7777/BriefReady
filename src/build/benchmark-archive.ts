@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
+import { buildProjectContext, pagePurpose, repositoryUrl } from './project-reference.ts';
 
 export const benchmarkArchivePath = '/benchmarks/agent.json';
 
@@ -54,7 +55,8 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
   const json = async (source: string) => JSON.parse(await read(source)) as Json;
   const publicRuns = 'docs/08-release/evidence/public-runs.json';
   const plainComparison = 'docs/08-release/evidence/validation-plain-comparison.json';
-  const [catalog, guides, historical, browser, summary, caseOutcomes, scoringKeys, websitePurposeRelease, publicLedger, plainScore] = await Promise.all([
+  const [projectContext, catalog, guides, historical, browser, summary, caseOutcomes, scoringKeys, websitePurposeRelease, publicLedger, plainScore] = await Promise.all([
+    buildProjectContext(root),
     json('benchmarks/catalog.json'),
     Promise.all(Object.entries(guideSources).map(async ([id, source]) => [id, { source, markdown: await read(source) }] as const)),
     Promise.all(Object.entries(historicalSources).map(async ([id, source]) => [id, { source, data: await json(source) }] as const)),
@@ -68,11 +70,13 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
   ]);
 
   return JSON.stringify({
+    'what is this page?': pagePurpose,
     schemaVersion: 1,
     format: 'briefready-benchmark-archive',
     humanPage: '/benchmarks',
-    repository: 'https://github.com/Junaid2-7777/BriefReady',
-    scope: 'Measured benchmark history, exact development scoring keys, improvement witnesses, and reproduction methods. Repository-relative paths start at the checkout root. Keep study scope, date, revision, evidence type, and denominator with any result.',
+    repository: repositoryUrl,
+    scope: 'Public project context, implementation, history and source materials, followed by the benchmark catalog, guides, studies and historical evidence. Repository-relative paths start at the checkout root.',
+    projectContext,
     catalog,
     documents: Object.fromEntries(guides),
     studies: { trainedExtractor: { summary, caseOutcomes, scoringKeys }, websitePurposeRelease },
