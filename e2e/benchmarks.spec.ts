@@ -6,6 +6,7 @@ const humanPath = '/benchmarks';
 const agentPath = '/benchmarks/agent.json';
 const benchmarkArchive = '../benchmarks/';
 const modelStudy = `${benchmarkArchive}runs/2026-12-08-adaption/`;
+const auditReceipt = 'benchmarks/runs/2026-12-09-audit/summary.json';
 
 function readFixture(path: string): string {
   return readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\r\n/g, '\n').trimEnd();
@@ -75,6 +76,34 @@ test('comparison charts switch metrics and fit a 320px viewport', async ({ page 
   expect(errors).toEqual([]);
 });
 
+test('the verifier audit links its measurements to the receipt and dates the earlier model comparison', async ({ page }) => {
+  const receipt = JSON.parse(readFixture(`../${auditReceipt}`));
+  const replay = receipt.fixedCandidateReplay;
+  const latest = receipt.livePublicDevelopment.runs.find((run: { revision: string }) => run.revision === receipt.testedRevision);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(humanPath);
+  const contents = page.getByRole('navigation', { name: 'On this page' });
+  await contents.getByRole('link', { name: 'Verifier audit' }).click();
+  await expect(page).toHaveURL(/\/benchmarks#audit$/u);
+  const audit = page.getByRole('region', { name: 'Verifier audit' });
+  await expect(audit).toBeInViewport();
+  await expect(audit.locator('time')).toHaveAttribute('datetime', receipt.dayIST);
+  await expect(audit).toContainText(`byte-identical in ${replay.bothBriefAndChecklistByteIdentical} of ${replay.scheduled} cases`);
+  await expect(audit).toContainText(`All ${replay.evidenceSpansMatchedAndEnclosed} evidence spans matched`);
+  await expect(audit.getByRole('blockquote')).toContainText('two Marathi flyers and four Dutch flyers');
+  const fresh = audit.getByRole('complementary', { name: 'Fresh reviews with GLM' });
+  await expect(fresh).toContainText(`${latest.completed} of ${latest.scheduled} public development requests through the in-process API handler`);
+  await expect(fresh).toContainText(`${latest.matchedEvidenceSpans} of ${latest.inspectedEvidenceSpans} quotes matched`);
+  await expect(fresh).toContainText(`${(latest.latencyMs.p95 / 1000).toFixed(2)} s at the 95th percentile`);
+  await expect(audit.getByRole('link', { name: 'Read the December 9 audit data (JSON)' })).toHaveAttribute('href',
+    `https://github.com/Junaid2-7777/BriefReady/blob/7a36f4e334910cebeb5ea85b6ee93a2395b5232f/${auditReceipt}`);
+  await contents.getByRole('link', { name: 'Model comparison' }).click();
+  await expect(page).toHaveURL(/\/benchmarks#comparison$/u);
+  const comparison = page.getByRole('region', { name: 'Model comparison' });
+  await expect(comparison).toBeInViewport();
+  await expect(comparison.locator('time')).toHaveAttribute('datetime', '2026-12-08');
+});
+
 test('the human report links to the complete agent benchmark archive', async ({ page, request }) => {
   await page.goto(humanPath);
   const archiveLink = page.getByRole('link', { name: 'Open agent benchmark JSON' });
@@ -105,6 +134,7 @@ test('the human report links to the complete agent benchmark archive', async ({ 
   expect(caseOutcomes).toEqual(readJsonFixture(`${modelStudy}cases.json`));
   expect(scoringKeys).toEqual(readJsonFixture(`${modelStudy}scoring-keys.json`));
   expect(archive.studies.websitePurposeRelease).toEqual(readJsonFixture(`${benchmarkArchive}runs/2026-12-08-release/website-purpose.json`));
+  expect(archive.historicalEvidence.round2ProductAudit).toEqual({ source: auditReceipt, data: readJsonFixture(`../${auditReceipt}`) });
   for (const [section, name] of Object.entries({
     injectedFaults: 'mutations.json',
     sealedScoreReceipt: 'sealed-round2-receipt.json',

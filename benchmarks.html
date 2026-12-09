@@ -25,6 +25,7 @@
           <img src="/branding/logos/briefready-reverse.svg" alt="" width="362" height="64" />
         </a>
         <nav class="page-nav" aria-label="On this page">
+          <a href="#audit">Verifier audit</a>
           <a href="#comparison">Model comparison</a>
           <a href="#release">What shipped</a>
           <a href="#history">History</a>
@@ -41,14 +42,44 @@
         </div>
         <aside class="release-decision" aria-labelledby="release-decision">
           <time datetime="2026-12-08">8 December 2026</time>
-          <h2 id="release-decision">GLM stays in production</h2>
+          <h2 id="release-decision">Why we kept GLM</h2>
           <p>Tuning improved review completion over stock Qwen. GLM retained more explicit requirements than either tuned Qwen setup.</p>
         </aside>
       </header>
 
+      <section class="improvement" id="audit" aria-labelledby="audit-heading">
+        <div class="improvement-copy">
+          <header class="section-heading">
+            <div>
+              <time datetime="2026-12-09">9 December 2026</time>
+              <h2 id="audit-heading">Verifier audit</h2>
+              <p>We replayed 36 fictional requests before and after the verifier changes, using the same 34 saved model responses and two local reviews.</p>
+            </div>
+          </header>
+          <div class="witness">
+            <blockquote>“Prepare two Marathi flyers and four Dutch flyers.”</blockquote>
+            <dl>
+              <div><dt>Checklist</dt><dd>The revised checklist gives each language its own task and quantity.</dd></div>
+            </dl>
+          </div>
+          <p class="measurement-note">The brief and checklist were byte-identical in 33 of 36 cases. The other three preserved punctuation in replacement text, tied a deadline to its wireframe milestone, or separated the flyer quantities. All 108 evidence spans matched their source text and fell within their clauses.</p>
+          <p class="measurement-note"><a href="https://github.com/Junaid2-7777/BriefReady/blob/7a36f4e334910cebeb5ea85b6ee93a2395b5232f/benchmarks/runs/2026-12-09-audit/summary.json">Read the December 9 audit data (JSON)</a></p>
+        </div>
+        <aside class="comparison-notes" aria-labelledby="fresh-review-heading">
+          <h3 id="fresh-review-heading">Fresh reviews with GLM</h3>
+          <p>Each of three revisions completed 20 of 20 public development requests through the in-process API handler. On the audited revision, 19 reviews finished on the first model call and one ran locally.</p>
+          <dl class="definition-list">
+            <div><dt>Evidence</dt><dd>All 66 of 66 quotes matched the source on the audited revision.</dd></div>
+            <div><dt>Response time</dt><dd>The 20 reviews took 2.40 s at the median and 4.53 s at the 95th percentile.</dd></div>
+          </dl>
+          <p>These runs measured completion, timing and quote alignment on known examples. Accuracy on unseen requests and first-time user outcomes remain unmeasured.</p>
+        </aside>
+      </section>
+
       <section class="comparison" id="comparison" aria-labelledby="comparison-heading">
         <header class="section-heading">
           <div>
+            <time datetime="2026-12-08">8 December 2026</time>
             <h2 id="comparison-heading">Model comparison</h2>
             <p>First attempts on 34 requests that reached a model. Two additional requests used the same local review path.</p>
           </div>
@@ -90,6 +121,7 @@
         <div class="improvement-copy">
           <header class="section-heading">
             <div>
+              <time datetime="2026-12-08">8 December 2026</time>
               <h2 id="release-heading">What shipped</h2>
               <p>A small verifier change recovered a useful first question for short website requests.</p>
             </div>
@@ -150,6 +182,14 @@
               <p>The verified website-purpose fix passed its paired checks and four signed-out browser tests on the deployed release.</p>
             </div>
             <a href="https://github.com/Junaid2-7777/BriefReady/blob/main/benchmarks/runs/2026-12-08-release/website-purpose.json">See release evidence</a>
+          </li>
+          <li>
+            <time datetime="2026-12-09">9 Dec</time>
+            <div>
+              <h3>Scope and export audit</h3>
+              <p>Three of 36 replayed requests changed their exported wording. Each retained its source evidence, record categories and question order.</p>
+            </div>
+            <a href="#audit">See the audit</a>
           </li>
         </ol>
       </section>
