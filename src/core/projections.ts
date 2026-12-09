@@ -1,5 +1,5 @@
 import type { CheckedRecord, Review } from './model.ts';
-import { normalize, quotedWording, withoutQuotedContent } from './evidence.ts';
+import { normalize, quotedWording, quoteMatches, withoutQuotedContent } from './evidence.ts';
 import { WEBSITE_PURPOSE } from './website-intake.ts';
 
 export const categories = [
@@ -52,22 +52,32 @@ function withGuard(record: CheckedRecord, text: string) {
   return normalize(text).includes(normalize(guard)) ? text : `${text.replace(/\.$/, '')} | Condition: ${guard}`;
 }
 
-function withoutQuantity(record: CheckedRecord): string | null {
-  const quantity = record.quantity?.trim();
-  if (!quantity || !/\d/.test(quantity)) return null;
-  const number = quantity.match(/\b\d[\d,.]*\b/)?.[0];
-  if (!number) return null;
-  const escaped = number.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const mention = new RegExp(`\\b(?:(?:up to|at most|at least|exactly|no (?:more|less|fewer) than|a maximum of|a minimum of|a total of)\\s+)?${escaped}\\b\\s+(?=\\p{L})`, 'iu');
-  const match = mention.exec(withoutQuotedContent(record.statement));
-  if (!match) return null;
-  const before = record.statement.slice(0, match.index);
-  const after = record.statement.slice(match.index + match[0].length);
-  if (/(?:[$€£₹]|\b(?:at|by|on|in|within|to|than|between|from))\s*$/iu.test(before) ||
-    /^(?:to|am|pm|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/iu.test(after)) return null;
-  const base = before + after;
-  if (!/\b\p{L}{3,}\b/u.test(base) || /[\d]/.test(base)) return null;
-  return base;
+const countWord = 'zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen';
+const tens = '(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?';
+const bound = '(?:up to|at most|at least|exactly|no (?:more|less|fewer) than|a maximum of|a minimum of|a total of)';
+const countWithUnit = new RegExp('\\b(?:' + bound + '\\s+)?(?<value>\\d+(?:[,.]\\d+)*|' + tens + '|' + countWord + ')\\b\\s+(?=\\p{L})', 'giu');
+
+function splitQuantity(text: string) {
+  const matches = [...withoutQuotedContent(text).matchAll(countWithUnit)];
+  if (matches.length !== 1) return null;
+  const match = matches[0];
+  const before = text.slice(0, match.index);
+  const after = text.slice(match.index + match[0].length);
+  if (/(?:[$€£₹]|\b(?:at|by|on|in|within|to|than|between|from|phase|version|chapter|room|section|part|model|level))\s*$/iu.test(before) ||
+    /^(?:to|am|pm|hundred|thousand|million|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/iu.test(after)) return null;
+  const value = match.groups!.value;
+  return { before, after, value, bounded: match[0].trim() !== value };
+}
+
+function editedQuantityBase(record: CheckedRecord, edited: string): string | null {
+  const source = splitQuantity(record.statement);
+  const change = splitQuantity(edited.trim());
+  if (!source || !change || (record.guard && quoteMatches(record.guard, source.value).length > 0)) return null;
+  if (!source.bounded && (!record.quantity || quoteMatches(record.quantity, source.value).length === 0)) return null;
+  const base = source.before + source.after;
+  const sameTask = comparableWording(base) === comparableWording(change.before + change.after);
+  const countAndUnitOnly = !change.before && comparableWording(source.after) === comparableWording(change.after);
+  return sameTask || countAndUnitOnly ? base : null;
 }
 
 export function assessEdit(record: CheckedRecord, edit: Edit | undefined, revision: number) {
@@ -97,13 +107,8 @@ export function derive(review: Review, edits: Readonly<Record<string, Edit>>) {
 
     if (edit.state === 'note') {
       append('User notes', edit.text, 'user');
-      const base = category === 'Builder tasks' ? withoutQuantity(record) : null;
-      const sourceNumbers = record.statement.match(/\b\d[\d,.]*\b/g);
-      const editedNumbers = edit.text.match(/\b\d[\d,.]*\b/g);
-      const shape = (text: string) => comparableWording(text).replace(/\b\d[\d,.]*\b/g, '#');
-      const quantityOnly = base && sourceNumbers?.length === 1 && editedNumbers?.length === 1
-        && shape(record.statement) === shape(edit.text);
-      if (quantityOnly && base) {
+      const base = category === 'Builder tasks' ? editedQuantityBase(record, edit.text) : null;
+      if (base) {
         append('Builder tasks', withGuard(record, base), 'source');
         append('To be confirmed', `Quantity for ${base.replace(/[.!]$/, '')}`, 'open');
         active.set(record.id, { ...record, statement: base, quantity: null });
@@ -130,7 +135,12 @@ export function derive(review: Review, edits: Readonly<Record<string, Edit>>) {
       const target = active.get(id);
       return target && categoryOf(target) === 'Builder tasks' ? [target] : [];
     });
-    return [{ record, text: record.decision.question, affected }];
+    if (edit.state === 'note') {
+      return [{ record: { ...record, decision: null }, text: `What wording should we confirm for this ${record.type}?`, affected }];
+    }
+    const examplesSupported = edit.state !== 'held' && affected.length === new Set(record.decision.affects).size;
+    const decision = examplesSupported ? record.decision : { ...record.decision, alternatives: [], excludedAlternatives: [] };
+    return [{ record: { ...record, decision }, text: decision.question, affected }];
   });
 
   questions.sort((a, b) => b.affected.length - a.affected.length

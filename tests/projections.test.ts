@@ -74,6 +74,52 @@ test('quantity-only edit removes an entire old cap and preserves the underlying 
   assert(!/\b(?:12|20)\b/u.test(serializeOutput(lines, 'checklist')));
 });
 
+test('removing a cap or entering only a revised count and unit keeps the underlying task', () => {
+  for (const [original, quantity, edited] of [
+    [pageWork, 'up to 12', 'Build 20 catalogue pages.'],
+    [pageWork, 'up to 12', '20 catalogue pages'],
+    [pageWork, null, 'Build 20 catalogue pages.'],
+    ['Build up to twelve catalogue pages.', 'up to twelve', 'twenty catalogue pages'],
+  ] as const) {
+    const review = verify(sourceOf(original), { records: [candidate({ id: 'pages', statement: original, quote: original, quantity })] });
+    const { lines, questions } = derive(review, { pages: { recordId: 'pages', sourceRevision: 1, text: edited } });
+    assert.equal(lines.find((line) => line.category === 'Builder tasks')?.text, 'Build catalogue pages.');
+    assert.equal(lines.find((line) => line.category === 'User notes')?.text, edited);
+    assert.doesNotMatch(serializeOutput(lines, 'checklist'), /\b(12|20|twelve|twenty)\b/iu);
+    assert.match(serializeQuestions(questions), /quantity/iu);
+  }
+});
+
+test('a changed unit, identifier, date or approval threshold cannot become a quantity-only edit', () => {
+  for (const [original, quantity, edited] of [
+    [pageWork, '12', 'Build 20 hours.'],
+    ['Prepare the room 12 layout.', '12', 'Prepare the room 20 layout.'],
+    ['Prepare the proof by 12 December.', '12', 'Prepare the proof by 20 December.'],
+    ['Print the leaflet if 12 members approve.', '12', 'Print the leaflet if 20 members approve.'],
+  ]) {
+    const review = verify(sourceOf(original), { records: [candidate({ id: 'work', statement: original, quote: original, quantity })] });
+    const edit = { recordId: 'work', sourceRevision: 1, text: edited };
+    const { lines } = derive(review, { work: edit });
+    assert.deepEqual(lines.map((line) => line.category), ['User notes', 'To be confirmed']);
+  }
+});
+
+test('booking examples follow the active decision and its supporting task through edit and restore', () => {
+  const booking = 'Let customers book a class online.';
+  const review = verify(sourceOf(booking), { records: [candidate({ id: 'booking', statement: booking, quote: booking })] });
+  const [original] = derive(review, {}).questions;
+  assert.equal(original.record.decision?.alternatives.length, 2);
+  const id = original.record.id;
+  const held = derive(review, { booking: { recordId: 'booking', sourceRevision: 1, text: booking, status: 'unclear' } });
+  const workflow = held.questions.find(({ record }) => record.id === id);
+  assert.deepEqual(workflow?.affected, []);
+  assert.deepEqual(workflow?.record.decision?.alternatives, []);
+  const revised = derive(review, { [id]: { recordId: id, sourceRevision: 1, text: 'A different booking decision' } });
+  assert.equal(revised.questions[0].record.decision, null);
+  assert.match(revised.questions[0].text, /wording/iu);
+  assert.equal(derive(review, {}).questions[0].record.decision?.alternatives.length, 2);
+});
+
 test('a change to verbatim replacement copy never inherits its original evidence', () => {
   const statement = 'Replace the label with “Spring  Sale”.';
   const review = verify(sourceOf(statement), { records: [candidate({ id: 'label', type: 'deliverable', statement, quote: statement })] });
