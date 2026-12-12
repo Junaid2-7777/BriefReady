@@ -84,6 +84,8 @@ If no provider credential or matching historical endpoint is available, still ch
 
 For paired outcomes give both arm numerators and denominators, net change, gross improvements and gross regressions. Report per-band and family influences even if an aggregate improves. Run leave-one-family-out sensitivity, omitting both members of every pair or sibling group. If useful, report a paired bootstrap range resampling scenario groups with the two outcomes kept together. Treat it as descriptive for the sampled families and use counts if the class is rare or groups are few. Reserve causal claims for the controlled ablation, and make no universal or event-ranking claim from this hand-picked benchmark. [Pairwise evaluation](https://aclanthology.org/2021.acl-long.179/) · [Paired resampling method](https://aclanthology.org/W04-3250/)
 
+The [optional whole-request count](JUDGING-STRATEGY.md#make-every-job-count) combines the existing case grades to show how often all applicable checks pass together. Prespecify it for both arms or leave it out. Keep the [unaided handoff observations](JUDGING-STRATEGY.md#observe-a-first-use-without-coaching) separate from graded model outputs.
+
 ### Qualification gates
 
 These are engineering decisions planned now and recorded before capture. The event’s official scoring is independent. The acceptance rules for a proposed extractor replacement remain more demanding than a feature-level observation. [Benchmark metrics and model gate](../../benchmarks/METRICS.md)

@@ -92,3 +92,15 @@ Prefer observers and structured notes before collecting recordings. A repeatable
 ## Immediately after filing
 
 Preserve the exact submitted source and public release receipt, review known failures and capture the actual organiser result separately. Evaluate whether normal use exposes availability, scope or usability gaps the chosen benchmark missed. Seed the next work cycle with the top reproducible failure and one behaviour goal. Delay feature work that needs a policy or infrastructure decision until the underlying user need and spend are established.
+
+## Which improvements merit an earlier fix?
+
+During F-07, use the [handoff probes](JUDGING-STRATEGY.md#try-to-break-the-handoff) and [unaided first-use exercise](JUDGING-STRATEGY.md#observe-a-first-use-without-coaching) to decide whether a small change belongs in the finalist release. Keep the larger candidates above on the post-event roadmap.
+
+| If a reviewer observes this | Smallest useful response before freeze | Defer |
+| --- | --- | --- |
+| A pending edit disappears or the user copies a version they thought they had changed. | Make the choice to save or cancel visible before the conflicting action. Check keyboard focus and denied clipboard access. | A full revision history. |
+| Two questions make sense on screen but become indistinguishable when pasted separately. | Name the checked item in each question where it is safe to do so. Verify single and bulk copy agree. | A new ranking engine or messaging integration. |
+| An old client’s wording surfaces during a new review. | Isolate the two requests and retest late responses, previous-draft recovery and Back. | Accounts and persistent project storage. |
+
+Record the failing action, affected revision, correction and rerun together. If the evidence points to extraction or verification, repair that layer through F-04 and return to the same user task. Follow the [release rules](EVALUATION-AND-RELEASE.md#release-and-rollback-runbook) for any issue discovered after freeze.

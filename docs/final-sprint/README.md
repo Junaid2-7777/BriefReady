@@ -25,6 +25,7 @@ The first two commitments change the product. The third delivers a reusable corp
 | Start here for | Document | What you can do with it |
 | --- | --- | --- |
 | Sequence, ownership and priorities | [72-hour roadmap](ROADMAP.md) | Choose the next task, check what opens each phase and stop optional work before it displaces filing. |
+| Making the product easy to judge | [Round 3 judging strategy](JUDGING-STRATEGY.md) | Challenge one assumption, check whether copied questions make sense on their own, observe first use and count complete jobs on the paired schedule. |
 | Retaining scope across varied jobs | [01 · Broader accuracy](01-broader-accuracy.md) | Pick the extraction and verification changes, use paired behavioural controls and protect exact evidence. |
 | Handling unrelated and mixed input | [02 · Input relevance](02-input-relevance.md) | Implement the intake decision and review states without losing valid work or the pasted message. |
 | Labelling, splitting and audit | [03 · Auditable dataset](03-auditable-dataset.md) | Create a versioned corpus, seal the holdout and use failure witnesses in the next release. |

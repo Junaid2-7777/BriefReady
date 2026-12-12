@@ -64,6 +64,8 @@ Tasks become actionable when dependencies have evidence. Parallel lanes share th
 
 ## Priority when time is short
 
+Use the [judging strategy](JUDGING-STRATEGY.md#spend-the-remaining-time) inside the existing focus budget. Decide on the optional [whole-request measure](JUDGING-STRATEGY.md#make-every-job-count) before capture. During F-07, test the handoff with the app hidden. A freelancer should be able to act on the copied checklist and a client should understand the first question without seeing the review panel.
+
 1. Save the current live build and make the ordinary paste-to-copy path reproducible. Avoid regressions that produce unsupported scope, overwrite the pasted source or expose private data.
 2. Secure the three demonstrable deltas. Ship the narrower behavior you can verify while preserving the evidence rules and the filed promises. Prioritise reviewed labels with clear provenance and distinct scenario groups.
 3. Protect the comparative study and the public packet. Prefer a smaller, prespecified holdout and complete honest results to rushed ungraded cases. A weak comparison is still evidence and should shape the final report.
