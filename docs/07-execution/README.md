@@ -1,5 +1,7 @@
 # BriefReady competition roadmap
 
+**Round 3 handoff · 12 December 2026 IST.** Use the [final sprint plan](../final-sprint/README.md) and its [task roadmap](../final-sprint/ROADMAP.md) for the three improvements actually filed in Round 2. The dispatcher and extension schedule below preserve the earlier plan. They remain useful as historical context and for inherited product and verification requirements.
+
 **Mission.** Win CodeElitePune with a product a judge can challenge on their own text. Optimise for the moment before a freelancer quotes a job. Let a judge add “Only staff can confirm a place”, watch instant reservation disappear from the possible builds, and find the new staff-only constraint in the export. The capacity, photo ownership and launch payment exclusion should still trace to their original clauses.
 
 **Starting state · 7 December 2026, IST.** The organiser confirmed that Crashout and its sole participant, Junaid Ahamed, qualified for Round 2. The live website is due **10 December at 10:00 IST**. Junaid files one team entry at the link posted in the official group. Every submitted link must open signed out. Product implementation, live inference, comparative performance, user outcomes and Round 3 admission still require their own evidence. The current owner-reported Adaption budget is **US$2,700**. [Selection notice record](../06-sources-and-resources/sources-and-evidence.md#r2-selection-notice) · [Event playbook](event-playbook.md) · [Credit plan](adaption-experiments.md)
