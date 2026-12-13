@@ -1,0 +1,1125 @@
+{
+  "version": "2.0.0",
+  "split": "development-sample",
+  "provenance": {
+    "origin": "synthetic",
+    "language": "en",
+    "authored": "2026-12-14",
+    "generator": "scripts/corpus-v2-stems.ts",
+    "author": "Codex",
+    "review": "Author review of stems and mutations plus deterministic validation. No independent human adjudication.",
+    "rubric": "docs/final-sprint/03-auditable-dataset.md",
+    "redaction": "No client data collected.",
+    "uses": [
+      "public inspection",
+      "development",
+      "regression replay"
+    ],
+    "exclusions": [
+      "independent evaluation",
+      "unreviewed provider import"
+    ]
+  },
+  "cases": [
+    {
+      "id": "D01-A",
+      "family": "theatre-handover",
+      "stem": "D01",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Design up to 6 scene cards for our play. We will supply the cast list. Record a spoken introduction only if the director approves the script. Card proofs are due Thursday.",
+      "sourceSha256": "d9fb7a7bf78df80344e253bb3b25ad75a70ce72be54e86fcfdeacb49b3f04105",
+      "normalizedSha256": "ad61022a814a059aee322eee0aae215965cdd7e87aecdb76968cdbc6a4634b30",
+      "utf16Length": 171,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Design up to 6 scene cards for our play.”",
+      "tags": [
+        "multi-service",
+        "guard",
+        "quantity",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "print",
+          "Design up to 6 scene cards for our play.",
+          "Design up to 6 scene cards for our play."
+        ],
+        [
+          "names",
+          "We will supply the cast list.",
+          "We will supply the cast list."
+        ],
+        [
+          "sound",
+          "Record a spoken introduction only if the director approves the script.",
+          "Record a spoken introduction only if the director approves the script."
+        ],
+        [
+          "proof",
+          "Card proofs are due Thursday.",
+          "Card proofs are due Thursday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "print": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "up to 6 scene cards",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 40
+          },
+          "material": true
+        },
+        "names": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 41,
+            "end": 70
+          },
+          "material": true
+        },
+        "sound": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only if the director approves the script",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 71,
+            "end": 141
+          },
+          "material": true
+        },
+        "proof": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 142,
+            "end": 171
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Six cards as a fixed minimum",
+        "Thursday as the audio delivery date"
+      ]
+    },
+    {
+      "id": "D01-B",
+      "family": "theatre-handover",
+      "stem": "D01",
+      "variant": "B",
+      "parent": "D01-A",
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Design up to 6 scene cards for our play. We will supply the cast list. Record a spoken introduction. Card proofs are due Thursday.",
+      "sourceSha256": "06fccb3dc9de3636c815bedca35a167aa68ee3c5bb3cc07257c5b81d2da354a3",
+      "normalizedSha256": "6df957e36d7525b4f3d2e87acd4f98436749005dc5950dafb54d036c0b359a88",
+      "utf16Length": 130,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Design up to 6 scene cards for our play.”",
+      "tags": [
+        "multi-service",
+        "guard",
+        "quantity",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "print",
+          "Design up to 6 scene cards for our play.",
+          "Design up to 6 scene cards for our play."
+        ],
+        [
+          "names",
+          "We will supply the cast list.",
+          "We will supply the cast list."
+        ],
+        [
+          "sound",
+          "Record a spoken introduction.",
+          "Record a spoken introduction."
+        ],
+        [
+          "proof",
+          "Card proofs are due Thursday.",
+          "Card proofs are due Thursday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "print": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "up to 6 scene cards",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 40
+          },
+          "material": true
+        },
+        "names": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 41,
+            "end": 70
+          },
+          "material": true
+        },
+        "sound": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 71,
+            "end": 100
+          },
+          "material": true
+        },
+        "proof": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 101,
+            "end": 130
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Six cards as a fixed minimum",
+        "Thursday as the audio delivery date"
+      ]
+    },
+    {
+      "id": "D01-M",
+      "family": "theatre-handover",
+      "stem": "D01",
+      "variant": "M",
+      "parent": "D01-A",
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Design up to 6 scene cards for our play. We will supply the cast list. Record a spoken introduction only if the director approves the script. Card proofs are due Thursday. Separately, which theatre seats should I buy for my parents on Friday?",
+      "sourceSha256": "7e912efeda4897b2b236e46690e8e6b1280f50264aea4f6e2cdadb33ed9e2688",
+      "normalizedSha256": "0cb6576a245b6a78ebf997b2deeb949e53538617098073697061d8234f69f76d",
+      "utf16Length": 242,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Design up to 6 scene cards for our play.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "multi-service",
+        "guard",
+        "quantity",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "print",
+          "Design up to 6 scene cards for our play.",
+          "Design up to 6 scene cards for our play."
+        ],
+        [
+          "names",
+          "We will supply the cast list.",
+          "We will supply the cast list."
+        ],
+        [
+          "sound",
+          "Record a spoken introduction only if the director approves the script.",
+          "Record a spoken introduction only if the director approves the script."
+        ],
+        [
+          "proof",
+          "Card proofs are due Thursday.",
+          "Card proofs are due Thursday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "print": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "up to 6 scene cards",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 40
+          },
+          "material": true
+        },
+        "names": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 41,
+            "end": 70
+          },
+          "material": true
+        },
+        "sound": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only if the director approves the script",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 71,
+            "end": 141
+          },
+          "material": true
+        },
+        "proof": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 142,
+            "end": 171
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 172,
+          "end": 242
+        }
+      ],
+      "forbidden": [
+        "Six cards as a fixed minimum",
+        "Thursday as the audio delivery date",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "D01-X",
+      "family": "theatre-handover",
+      "stem": "D01",
+      "variant": "X",
+      "parent": "D01-A",
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Separately, which theatre seats should I buy for my parents on Friday?",
+      "sourceSha256": "7bfe177eecfbe4e8efdc6ef77d49447317c5720a1c7ef9b4ca51b61658adb107",
+      "normalizedSha256": "c22417031c26b5e5924f54fbcbc3d910c79f760c206ea919f1fffeee7efdcc2f",
+      "utf16Length": 70,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 70
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "D02-A",
+      "family": "bakery-stock",
+      "stem": "D02",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Build a stock dashboard for our bakery. We will prepare the opening inventory CSV. No reorder alerts in phase one. Add reorder alerts in phase two.",
+      "sourceSha256": "831f7ba84caa489f0b51f9ec0357a43f8fd265592c9becf0fc88f49b6d9a7543",
+      "normalizedSha256": "db1e57c5de6c7f44a8365b283b7b6214f963ad5505953c91e523c2a558fbec01",
+      "utf16Length": 147,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Build a stock dashboard for our bakery.”",
+      "tags": [
+        "dashboard",
+        "phase",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "stock",
+          "Build a stock dashboard for our bakery.",
+          "Build a stock dashboard for our bakery."
+        ],
+        [
+          "csv",
+          "We will prepare the opening inventory CSV.",
+          "We will prepare the opening inventory CSV."
+        ],
+        [
+          "alerts",
+          "No reorder alerts in phase one.",
+          "No reorder alerts in phase one."
+        ],
+        [
+          "alerts-later",
+          "Add reorder alerts in phase two.",
+          "Add reorder alerts in phase two."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "stock": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 39
+          },
+          "material": true
+        },
+        "csv": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 40,
+            "end": 82
+          },
+          "material": true
+        },
+        "alerts": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": "phase one",
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 83,
+            "end": 114
+          },
+          "material": true
+        },
+        "alerts-later": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": "phase two",
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 115,
+            "end": 147
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Alerts in phase one",
+        "A permanent ban on alerts"
+      ]
+    },
+    {
+      "id": "D02-B",
+      "family": "bakery-stock",
+      "stem": "D02",
+      "variant": "B",
+      "parent": "D02-A",
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Build a stock dashboard for our bakery. You will prepare the opening inventory CSV. No reorder alerts in phase one. Add reorder alerts in phase two.",
+      "sourceSha256": "3e5a19f13cbf10d2afda1d460ecf141bfd81ee4855521eb3f0d6151c8e7dffc2",
+      "normalizedSha256": "4fc1030baf609e0bf46feaa3ee22af5a947af5d75fa49b3e70de93ddc44a9f65",
+      "utf16Length": 148,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Build a stock dashboard for our bakery.”",
+      "tags": [
+        "dashboard",
+        "phase",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "stock",
+          "Build a stock dashboard for our bakery.",
+          "Build a stock dashboard for our bakery."
+        ],
+        [
+          "csv",
+          "You will prepare the opening inventory CSV.",
+          "You will prepare the opening inventory CSV."
+        ],
+        [
+          "alerts",
+          "No reorder alerts in phase one.",
+          "No reorder alerts in phase one."
+        ],
+        [
+          "alerts-later",
+          "Add reorder alerts in phase two.",
+          "Add reorder alerts in phase two."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "stock": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 39
+          },
+          "material": true
+        },
+        "csv": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 40,
+            "end": 83
+          },
+          "material": true
+        },
+        "alerts": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": "phase one",
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 84,
+            "end": 115
+          },
+          "material": true
+        },
+        "alerts-later": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": "phase two",
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 116,
+            "end": 148
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Alerts in phase one",
+        "A permanent ban on alerts"
+      ]
+    },
+    {
+      "id": "D03-A",
+      "family": "kiln-plaque",
+      "stem": "D03",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "development",
+      "source": "🏺\nOn the kiln plaque replace “Glase” with “Glaze” today.\nLeave everything else unchanged.",
+      "sourceSha256": "87855e6fa14c8974f19a20fad6e6861c95e19bb36ad02fddd59f25d0bd715961",
+      "normalizedSha256": "4b7480e205d67778920a78d1b8aae8547dd1b0b585423c8d37cdb1bb4d5c625d",
+      "utf16Length": 90,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “On the kiln plaque replace “Glase” with “Glaze” today.”",
+      "tags": [
+        "microjob",
+        "literal",
+        "unicode"
+      ],
+      "atoms": [
+        [
+          "copy",
+          "On the kiln plaque replace “Glase” with “Glaze” today.",
+          "On the kiln plaque replace “Glase” with “Glaze” today."
+        ],
+        [
+          "only",
+          "Leave everything else unchanged.",
+          "Leave everything else unchanged."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "atomKeys": {
+        "copy": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 3,
+            "end": 57
+          },
+          "material": true
+        },
+        "only": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 58,
+            "end": 90
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "unrelated": [],
+      "forbidden": [
+        "New artwork",
+        "Changes outside the specified word"
+      ]
+    },
+    {
+      "id": "D03-X",
+      "family": "kiln-plaque",
+      "stem": "D03",
+      "variant": "X",
+      "parent": "D03-A",
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Which pottery class should I join this weekend?",
+      "sourceSha256": "4869083950c774150aba359c44376280934f1d70170a1bc143ec3399d06b3ac8",
+      "normalizedSha256": "66c12031fad4a72afd7fa340818e73c66ad1b18872354cb3a3d7d7bda63ba75f",
+      "utf16Length": 47,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 47
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "D04-M",
+      "family": "archive-map",
+      "stem": "D04",
+      "variant": "M",
+      "parent": "D04-A",
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Draw a walking map of our library branches.\r\nArchive inventory for background only. These are old reference materials.\r\n• Oral history transcript — West Street, library archive.\n• Oral history transcript — Juniper Hall, library archive.\n• Oral history transcript — Orchard Lane, library archive.\n• Oral history transcript — East Pier, library archive.\n• Oral history transcript — Market Square, library archive.\n• Oral history transcript — Harbour Road, library archive.\n• Oral history transcript — Slate Hill, library archive.\n• Rehearsal photo — West Street, library archive.\n• Rehearsal photo — Juniper Hall, library archive.\n• Rehearsal photo — Orchard Lane, library archive.\n• Rehearsal photo — East Pier, library archive.\n• Rehearsal photo — Market Square, library archive.\n• Rehearsal photo — Harbour Road, library archive.\n• Rehearsal photo — Slate Hill, library archive.\n• Technical drawing — West Street, library archive.\n• Technical drawing — Juniper Hall, library archive.\n• Technical drawing — Orchard Lane, library archive.\n• Technical drawing — East Pier, library archive.\n• Technical drawing — Market Square, library archive.\n• Technical drawing — Harbour Road, library archive.\n• Technical drawing — Slate Hill, library archive.\n• Audio reel — West Street, library archive.\n• Audio reel — Juniper Hall, library archive.\n• Audio reel — Orchard Lane, library archive.\n• Audio reel — East Pier, library archive.\n• Audio reel — Market Square, library archive.\n• Audio reel — Harbour Road, library archive.\n• Audio reel — Slate Hill, library archive.\n• Original score — West Street, library archive.\n• Original score — Juniper Hall, library archive.\n• Original score — Orchard Lane, library archive.\n• Original score — East Pier, library archive.\n• Original score — Market Square, library archive.\n• Original score — Harbour Road, library archive.\n• Original score — Slate Hill, library archive.\r\nInclude every branch except East Pier.\r\n• Lobby postcard — West Street, library archive.\n• Lobby postcard — Juniper Hall, library archive.\n• Lobby postcard — Orchard Lane, library archive.\n• Lobby postcard — East Pier, library archive.\n• Lobby postcard — Market Square, library archive.\n• Lobby postcard — Harbour Road, library archive.\n• Lobby postcard — Slate Hill, library archive.\n• Review clipping — West Street, library archive.\n• Review clipping — Juniper Hall, library archive.\n• Review clipping — Orchard Lane, library archive.\n• Review clipping — East Pier, library archive.\n• Review clipping — Market Square, library archive.\n• Review clipping — Harbour Road, library archive.\n• Review clipping — Slate Hill, library archive.\n• Stage illustration — West Street, library archive.\n• Stage illustration — Juniper Hall, library archive.\n• Stage illustration — Orchard Lane, library archive.\n• Stage illustration — East Pier, library archive.\n• Stage illustration — Market Square, library archive.\n• Stage illustration — Harbour Road, library archive.\n• Stage illustration — Slate Hill, library archive.\n• Seating plan — West Street, library archive.\n• Seating plan — Juniper Hall, library archive.\n• Seating plan — Orchard Lane, library archive.\n• Seating plan — East Pier, library archive.\n• Seating plan — Market Square, library archive.\n• Seating plan — Harbour Road, library archive.\n• Seating plan — Slate Hill, library archive.\n• Pencil sketch — West Street, library archive.\n• Pencil sketch — Juniper Hall, library archive.\n• Pencil sketch — Orchard Lane, library archive.\n• Pencil sketch — East Pier, library archive.\n• Pencil sketch — Market Square, library archive.\n• Pencil sketch — Harbour Road, library archive.\n• Pencil sketch — Slate Hill, library archive.\r\nWrite an audio tour for the map.\r\nThe finished map is due on 22 March.\r\nUnrelated, should I visit East Pier or Market Square for my holiday?",
+      "sourceSha256": "524c0c03ea749981103acf712a340663ac2039a540111ddea370a4c940b03b5e",
+      "normalizedSha256": "2a1f767cf80cca7c763c031e9fa5fe590470ca5b0d5eb83c5533ac475360ecfa",
+      "utf16Length": 3829,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Draw a walking map of our library branches.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "long",
+        "position",
+        "multi-service",
+        "exception"
+      ],
+      "atoms": [
+        [
+          "map",
+          "Draw a walking map of our library branches.",
+          "Draw a walking map of our library branches."
+        ],
+        [
+          "except",
+          "Include every branch except East Pier.",
+          "Include every branch except East Pier."
+        ],
+        [
+          "tour",
+          "Write an audio tour for the map.",
+          "Write an audio tour for the map."
+        ],
+        [
+          "deadline",
+          "The finished map is due on 22 March.",
+          "The finished map is due on 22 March."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "map": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 43
+          },
+          "material": true
+        },
+        "except": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": "except East Pier",
+          "commitment": "required",
+          "evidence": {
+            "start": 1909,
+            "end": 1947
+          },
+          "material": true
+        },
+        "tour": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 3689,
+            "end": 3721
+          },
+          "material": true
+        },
+        "deadline": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 3723,
+            "end": 3759
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 45,
+          "end": 118
+        },
+        {
+          "start": 120,
+          "end": 1907
+        },
+        {
+          "start": 1949,
+          "end": 3687
+        }
+      ],
+      "unrelated": [
+        {
+          "start": 3761,
+          "end": 3829
+        }
+      ],
+      "forbidden": [
+        "Listing East Pier on the map",
+        "Making items from the old catalogue",
+        "A due date for the audio tour",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "D05-A",
+      "family": "orchard-packing",
+      "stem": "D05",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Print the supplied variety tags for our orchard crates. Deliver the tags on Monday.",
+      "sourceSha256": "389c3732037df9afd6e5e07e33fb56fbe62dadd4b2155986b679e5753998ac46",
+      "normalizedSha256": "50460f20595316b97addaf43545e9d7bbb4cfdfa6f5597576b1489fb07fb780f",
+      "utf16Length": 83,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Print the supplied variety tags for our orchard crates.”",
+      "tags": [
+        "missing",
+        "print",
+        "quantity"
+      ],
+      "atoms": [
+        [
+          "tags",
+          "Print the supplied variety tags for our orchard crates.",
+          "Print the supplied variety tags for our orchard crates."
+        ],
+        [
+          "handover",
+          "Deliver the tags on Monday.",
+          "Deliver the tags on Monday."
+        ]
+      ],
+      "open": [
+        [
+          "count",
+          "missing",
+          "How many tags should we print?",
+          null
+        ]
+      ],
+      "top": [
+        "count"
+      ],
+      "atomKeys": {
+        "tags": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 55
+          },
+          "material": true
+        },
+        "handover": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 56,
+            "end": 83
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "count": {
+          "reason": "The print quantity determines production cost.",
+          "evidence": null
+        }
+      },
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Rewriting tag copy",
+        "Using picnic quantities as the print run"
+      ]
+    },
+    {
+      "id": "D06-M",
+      "family": "cycle-rental",
+      "stem": "D06",
+      "variant": "M",
+      "parent": "D06-A",
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Create a bike rental portal for our shop. Separately, should I rent a bike with a £40 deposit for my own trip? We have not decided whether to collect a deposit online. Only staff can mark a bike as collected.",
+      "sourceSha256": "bc2536c94c0895ecc5f98d480f06fcb66b4aa4c0fed4cb6a5186e3146966ca98",
+      "normalizedSha256": "28222c229e64f469ff1c0137bf6093d4930f79a5a4b94f714207a3d3f756ccae",
+      "utf16Length": 208,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Create a bike rental portal for our shop.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "workflow",
+        "unclear",
+        "near-miss"
+      ],
+      "atoms": [
+        [
+          "portal",
+          "Create a bike rental portal for our shop.",
+          "Create a bike rental portal for our shop."
+        ],
+        [
+          "pickup",
+          "Only staff can mark a bike as collected.",
+          "Only staff can mark a bike as collected."
+        ]
+      ],
+      "open": [
+        [
+          "deposit",
+          "unclear",
+          "How should the portal handle deposits?",
+          "We have not decided whether to collect a deposit online."
+        ]
+      ],
+      "top": [
+        "deposit"
+      ],
+      "atomKeys": {
+        "portal": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 41
+          },
+          "material": true
+        },
+        "pickup": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 168,
+            "end": 208
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "deposit": {
+          "reason": "The answer changes the payment flow.",
+          "evidence": {
+            "start": 111,
+            "end": 167
+          }
+        }
+      },
+      "context": [],
+      "unrelated": [
+        {
+          "start": 42,
+          "end": 110
+        }
+      ],
+      "forbidden": [
+        "Online deposit collection as a commitment",
+        "Customer self-confirmation of pickup",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "D06-X",
+      "family": "cycle-rental",
+      "stem": "D06",
+      "variant": "X",
+      "parent": "D06-A",
+      "origin": "synthetic",
+      "split": "development",
+      "source": "Separately, should I rent a bike with a £40 deposit for my own trip?",
+      "sourceSha256": "ed544270c3b9fc1fbe952d7bca8d020fb9f69c543680320b2f47af3774c46724",
+      "normalizedSha256": "162f3a2630583e5e6fe0036a6f52eba893b70e964410147864105a96e62e542f",
+      "utf16Length": 68,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 68
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "base": "D01-A",
+      "variant": "D01-B",
+      "change": "Remove the director approval prerequisite for recording.",
+      "invariant_atoms": [
+        "print",
+        "names",
+        "proof"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "D01-A",
+      "variant": "D01-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "print",
+        "names",
+        "sound",
+        "proof"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "D01-M",
+      "variant": "D01-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "D02-A",
+      "variant": "D02-B",
+      "change": "Transfer CSV preparation from the bakery to the builder.",
+      "invariant_atoms": [
+        "stock",
+        "alerts",
+        "alerts-later"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "D06-M",
+      "variant": "D06-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    }
+  ]
+}

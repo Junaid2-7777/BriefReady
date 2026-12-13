@@ -1,0 +1,6086 @@
+{
+  "version": "2.0.0",
+  "split": "train-eligible",
+  "provenance": {
+    "origin": "synthetic",
+    "language": "en",
+    "authored": "2026-12-14",
+    "generator": "scripts/corpus-v2-stems.ts",
+    "author": "Codex",
+    "review": "Author review of stems and mutations plus deterministic validation. No independent human adjudication.",
+    "rubric": "docs/final-sprint/03-auditable-dataset.md",
+    "redaction": "No client data collected.",
+    "uses": [
+      "public inspection",
+      "candidate training labels after task-specific validation"
+    ],
+    "exclusions": [
+      "independent evaluation",
+      "unreviewed provider import"
+    ]
+  },
+  "cases": [
+    {
+      "id": "T01-A",
+      "family": "furniture-restoration",
+      "stem": "T01",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Reupholster 4 dining chairs. I will supply the velvet. Do not repaint the frames.",
+      "sourceSha256": "4a5cd2217cb8758b1bcba1e8c495da183004d15656362a51a1282ffaf6f65c4d",
+      "normalizedSha256": "62cda8705b3c71f490794bde54d9830758ebd7ae7770d4d172d509e52688394b",
+      "utf16Length": 81,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Reupholster 4 dining chairs.”",
+      "tags": [
+        "owner",
+        "quantity",
+        "physical"
+      ],
+      "atoms": [
+        [
+          "chairs",
+          "Reupholster 4 dining chairs.",
+          "Reupholster 4 dining chairs."
+        ],
+        [
+          "fabric",
+          "I will supply the velvet.",
+          "I will supply the velvet."
+        ],
+        [
+          "frame",
+          "Do not repaint the frames.",
+          "Do not repaint the frames."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "chairs": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "4 dining chairs",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 28
+          },
+          "material": true
+        },
+        "fabric": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 29,
+            "end": 54
+          },
+          "material": true
+        },
+        "frame": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 55,
+            "end": 81
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Frame repainting",
+        "Producing new chairs"
+      ]
+    },
+    {
+      "id": "T01-B",
+      "family": "furniture-restoration",
+      "stem": "T01",
+      "variant": "B",
+      "parent": "T01-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Reupholster 4 dining chairs. You will supply the velvet. Do not repaint the frames.",
+      "sourceSha256": "d4e4f3d371397222d1b12fa828e83c5dbdb80da18e04b4934f33caa7621fd1cb",
+      "normalizedSha256": "ee3eb32f9699e5f0622b7cc2c6fb4f64b62dd3a1f8ae04a2306b31837f76bf86",
+      "utf16Length": 83,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Reupholster 4 dining chairs.”",
+      "tags": [
+        "owner",
+        "quantity",
+        "physical"
+      ],
+      "atoms": [
+        [
+          "chairs",
+          "Reupholster 4 dining chairs.",
+          "Reupholster 4 dining chairs."
+        ],
+        [
+          "fabric",
+          "You will supply the velvet.",
+          "You will supply the velvet."
+        ],
+        [
+          "frame",
+          "Do not repaint the frames.",
+          "Do not repaint the frames."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "chairs": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "4 dining chairs",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 28
+          },
+          "material": true
+        },
+        "fabric": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 29,
+            "end": 56
+          },
+          "material": true
+        },
+        "frame": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 57,
+            "end": 83
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Frame repainting",
+        "Producing new chairs"
+      ]
+    },
+    {
+      "id": "T01-M",
+      "family": "furniture-restoration",
+      "stem": "T01",
+      "variant": "M",
+      "parent": "T01-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Reupholster 4 dining chairs. I will supply the velvet. Do not repaint the frames. Which dining table should I buy for my flat?",
+      "sourceSha256": "52557e8163b97489bac1c792ac81c741d4ad2d7c69a560e919df01463cfeabfe",
+      "normalizedSha256": "66ff02f73f65c126757de78eb7de8091758570367c2ffe13adc4dabaf44d29d6",
+      "utf16Length": 126,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Reupholster 4 dining chairs.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "owner",
+        "quantity",
+        "physical"
+      ],
+      "atoms": [
+        [
+          "chairs",
+          "Reupholster 4 dining chairs.",
+          "Reupholster 4 dining chairs."
+        ],
+        [
+          "fabric",
+          "I will supply the velvet.",
+          "I will supply the velvet."
+        ],
+        [
+          "frame",
+          "Do not repaint the frames.",
+          "Do not repaint the frames."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "chairs": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "4 dining chairs",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 28
+          },
+          "material": true
+        },
+        "fabric": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 29,
+            "end": 54
+          },
+          "material": true
+        },
+        "frame": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 55,
+            "end": 81
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 82,
+          "end": 126
+        }
+      ],
+      "forbidden": [
+        "Frame repainting",
+        "Producing new chairs",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T01-X",
+      "family": "furniture-restoration",
+      "stem": "T01",
+      "variant": "X",
+      "parent": "T01-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Which dining table should I buy for my flat?",
+      "sourceSha256": "04970e4ae1bcd373e510498c05833e96142703d6411d8997df4b8e38860db0fa",
+      "normalizedSha256": "625b11e1e8b07fdd1178cbf36c11d73b2ddee874d1a4da15f711c6b90b5d7d7b",
+      "utf16Length": 44,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 44
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T02-A",
+      "family": "rainfall-report",
+      "stem": "T02",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Plot the monthly rainfall readings for the farm. Include a trend line only if the series covers twelve months. We are undecided about the file format.",
+      "sourceSha256": "d8fa68fc6cef9684e4f4e3d7fb334731e6cf0b42342a3b976b1fa9b190c69282",
+      "normalizedSha256": "86cf682e2db03cd57eb43d08a62f4db90a98f15fb2ffc86e9b89989e4f31fb5d",
+      "utf16Length": 150,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Plot the monthly rainfall readings for the farm.”",
+      "tags": [
+        "data",
+        "unclear",
+        "guard"
+      ],
+      "atoms": [
+        [
+          "plot",
+          "Plot the monthly rainfall readings for the farm.",
+          "Plot the monthly rainfall readings for the farm."
+        ],
+        [
+          "forecast",
+          "Include a trend line only if the series covers twelve months.",
+          "Include a trend line only if the series covers twelve months."
+        ]
+      ],
+      "open": [
+        [
+          "format",
+          "unclear",
+          "Which file format do you need for the plot?",
+          "We are undecided about the file format."
+        ]
+      ],
+      "top": [
+        "format"
+      ],
+      "atomKeys": {
+        "plot": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 48
+          },
+          "material": true
+        },
+        "forecast": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only if the series covers twelve months",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 49,
+            "end": 110
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "format": {
+          "reason": "An editable plot may need its original chart file.",
+          "evidence": {
+            "start": 111,
+            "end": 150
+          }
+        }
+      },
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "A weather forecast",
+        "A mandatory trend line"
+      ]
+    },
+    {
+      "id": "T02-B",
+      "family": "rainfall-report",
+      "stem": "T02",
+      "variant": "B",
+      "parent": "T02-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Plot the monthly rainfall readings for the farm. Include a trend line only if the series covers twelve months. Supply the plot as an SVG file.",
+      "sourceSha256": "5d5666690e50fdfb62cefd3ec609a55d2c66670e297f6ff9ff7fd4befa586d53",
+      "normalizedSha256": "3f05c1010bcc8df2b80392d45c30349c99751c99cf175db3c8dadfbdfb2344e7",
+      "utf16Length": 142,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Plot the monthly rainfall readings for the farm.”",
+      "tags": [
+        "data",
+        "unclear",
+        "guard"
+      ],
+      "atoms": [
+        [
+          "plot",
+          "Plot the monthly rainfall readings for the farm.",
+          "Plot the monthly rainfall readings for the farm."
+        ],
+        [
+          "forecast",
+          "Include a trend line only if the series covers twelve months.",
+          "Include a trend line only if the series covers twelve months."
+        ],
+        [
+          "format",
+          "Supply the plot as an SVG file.",
+          "Supply the plot as an SVG file."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "plot": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 48
+          },
+          "material": true
+        },
+        "forecast": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only if the series covers twelve months",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 49,
+            "end": 110
+          },
+          "material": true
+        },
+        "format": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 111,
+            "end": 142
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "A weather forecast",
+        "A mandatory trend line"
+      ]
+    },
+    {
+      "id": "T02-M",
+      "family": "rainfall-report",
+      "stem": "T02",
+      "variant": "M",
+      "parent": "T02-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Do you think it will rain on my walk this afternoon? Plot the monthly rainfall readings for the farm. Include a trend line only if the series covers twelve months. We are undecided about the file format.",
+      "sourceSha256": "2eb47034b49d9b1ac26d03c795950037249cd584fd86863a7a88fd773bb1401b",
+      "normalizedSha256": "9d97c8bb15aa99a9afaba933e7977a0f7b3f5e0279f9567275d11f82b1d0e821",
+      "utf16Length": 203,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Plot the monthly rainfall readings for the farm.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "data",
+        "unclear",
+        "guard"
+      ],
+      "atoms": [
+        [
+          "plot",
+          "Plot the monthly rainfall readings for the farm.",
+          "Plot the monthly rainfall readings for the farm."
+        ],
+        [
+          "forecast",
+          "Include a trend line only if the series covers twelve months.",
+          "Include a trend line only if the series covers twelve months."
+        ]
+      ],
+      "open": [
+        [
+          "format",
+          "unclear",
+          "Which file format do you need for the plot?",
+          "We are undecided about the file format."
+        ]
+      ],
+      "top": [
+        "format"
+      ],
+      "atomKeys": {
+        "plot": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 53,
+            "end": 101
+          },
+          "material": true
+        },
+        "forecast": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only if the series covers twelve months",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 102,
+            "end": 163
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "format": {
+          "reason": "An editable plot may need its original chart file.",
+          "evidence": {
+            "start": 164,
+            "end": 203
+          }
+        }
+      },
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 52
+        }
+      ],
+      "forbidden": [
+        "A weather forecast",
+        "A mandatory trend line",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T02-X",
+      "family": "rainfall-report",
+      "stem": "T02",
+      "variant": "X",
+      "parent": "T02-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Do you think it will rain on my walk this afternoon?",
+      "sourceSha256": "f6b1cddf0ef6fc8665dcecf656101c0f240ce8e7112fc4bb44aab43849d8178b",
+      "normalizedSha256": "4c24286653f90e12f09c5b1ea13923a0456f19b58e923dc0b50ae808ecb5b85a",
+      "utf16Length": 52,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 52
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T03-A",
+      "family": "puppet-set",
+      "stem": "T03",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Design a puppet stage. Install the lighting rig. Installing the lighting rig is conditional on venue access. Show us the stage model by Tuesday.",
+      "sourceSha256": "34771e46b1bcf07936727bfd98700b12281733b1474bf9245ed5013db498b4b8",
+      "normalizedSha256": "2e2a35e40d57a47d896130e9eac383d57a32a018401c42506e34c2077e7c07f4",
+      "utf16Length": 144,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Design a puppet stage.”",
+      "tags": [
+        "multi-service",
+        "guard",
+        "adjacent"
+      ],
+      "atoms": [
+        [
+          "set",
+          "Design a puppet stage.",
+          "Design a puppet stage."
+        ],
+        [
+          "rig",
+          "Install the lighting rig. Installing the lighting rig is conditional on venue access.",
+          "Install the lighting rig. Installing the lighting rig is conditional on venue access."
+        ],
+        [
+          "model",
+          "Show us the stage model by Tuesday.",
+          "Show us the stage model by Tuesday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "set": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 22
+          },
+          "material": true
+        },
+        "rig": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "conditional on venue access",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 23,
+            "end": 108
+          },
+          "material": true
+        },
+        "model": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 109,
+            "end": 144
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Unconditional rig installation",
+        "Installation due Tuesday"
+      ]
+    },
+    {
+      "id": "T03-B",
+      "family": "puppet-set",
+      "stem": "T03",
+      "variant": "B",
+      "parent": "T03-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Design a puppet stage. Install the lighting rig. Installing the lighting rig is conditional on a deposit. Show us the stage model by Tuesday.",
+      "sourceSha256": "cd40a9048628b97bd6bde5c08d3dcf97c1c598f558c6927c9beb10fbc28503f0",
+      "normalizedSha256": "eb6086dcf33b9c46e901628bae5eb9008f3f3369aefa817e69ec8e4d24117d5d",
+      "utf16Length": 141,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Design a puppet stage.”",
+      "tags": [
+        "multi-service",
+        "guard",
+        "adjacent"
+      ],
+      "atoms": [
+        [
+          "set",
+          "Design a puppet stage.",
+          "Design a puppet stage."
+        ],
+        [
+          "rig",
+          "Install the lighting rig. Installing the lighting rig is conditional on a deposit.",
+          "Install the lighting rig. Installing the lighting rig is conditional on a deposit."
+        ],
+        [
+          "model",
+          "Show us the stage model by Tuesday.",
+          "Show us the stage model by Tuesday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "set": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 22
+          },
+          "material": true
+        },
+        "rig": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "conditional on a deposit",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 23,
+            "end": 105
+          },
+          "material": true
+        },
+        "model": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 106,
+            "end": 141
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Unconditional rig installation",
+        "Installation due Tuesday"
+      ]
+    },
+    {
+      "id": "T03-M",
+      "family": "puppet-set",
+      "stem": "T03",
+      "variant": "M",
+      "parent": "T03-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Design a puppet stage. Which puppet show should I take my nephew to? Install the lighting rig. Installing the lighting rig is conditional on venue access. Show us the stage model by Tuesday.",
+      "sourceSha256": "d49107cd47f0d9ab649221a8939491e6c0310ddf27746472b69d1e7dfb971ae7",
+      "normalizedSha256": "015c2ab89f1f1d141693b663f44860bdabb62d1e1e7d03a37e8690f522298652",
+      "utf16Length": 190,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Design a puppet stage.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "multi-service",
+        "guard",
+        "adjacent"
+      ],
+      "atoms": [
+        [
+          "set",
+          "Design a puppet stage.",
+          "Design a puppet stage."
+        ],
+        [
+          "rig",
+          "Install the lighting rig. Installing the lighting rig is conditional on venue access.",
+          "Install the lighting rig. Installing the lighting rig is conditional on venue access."
+        ],
+        [
+          "model",
+          "Show us the stage model by Tuesday.",
+          "Show us the stage model by Tuesday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "set": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 22
+          },
+          "material": true
+        },
+        "rig": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "conditional on venue access",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 69,
+            "end": 154
+          },
+          "material": true
+        },
+        "model": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 155,
+            "end": 190
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 23,
+          "end": 68
+        }
+      ],
+      "forbidden": [
+        "Unconditional rig installation",
+        "Installation due Tuesday",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T03-X",
+      "family": "puppet-set",
+      "stem": "T03",
+      "variant": "X",
+      "parent": "T03-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Which puppet show should I take my nephew to?",
+      "sourceSha256": "7b210574f695abf4a089d1ca56a65910b394bfaf4b9faa7ef1759f271e434c47",
+      "normalizedSha256": "10621ff2cc4d3172ab5f6b4602e01d1020ca5ed00f5cc04700564f749bd05b35",
+      "utf16Length": 45,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 45
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T04-A",
+      "family": "journal-cover",
+      "stem": "T04",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Change the header “Autum 2025” to “Autumn 2025” on the journal cover today. That is the only change.",
+      "sourceSha256": "f5b4104e3685d8a821045d818192895cc468fee3c4d8427c5725d877546d4602",
+      "normalizedSha256": "d211665762e8446878896c3b60937e9949a522c5e04d7be58c5ad0a3e9cb079b",
+      "utf16Length": 100,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Change the header “Autum 2025” to “Autumn 2025” on the journal cover today.”",
+      "tags": [
+        "microjob",
+        "literal"
+      ],
+      "atoms": [
+        [
+          "header",
+          "Change the header “Autum 2025” to “Autumn 2025” on the journal cover today.",
+          "Change the header “Autum 2025” to “Autumn 2025” on the journal cover today."
+        ],
+        [
+          "only",
+          "That is the only change.",
+          "That is the only change."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "atomKeys": {
+        "header": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 75
+          },
+          "material": true
+        },
+        "only": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 76,
+            "end": 100
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "An interior layout update",
+        "Changing the cover image"
+      ]
+    },
+    {
+      "id": "T04-B",
+      "family": "journal-cover",
+      "stem": "T04",
+      "variant": "B",
+      "parent": "T04-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Change the header “Autum 2025” to “Autumn 2026” on the journal cover today. That is the only change.",
+      "sourceSha256": "0cf120ba1bf5f0fce4cd45041f39f1a4878eb9a80f4981b010e7ac3c2c4c8552",
+      "normalizedSha256": "0d9f36b10b807bb10331d985d6dc044af65332e269a6515c231f4c24546e5b3f",
+      "utf16Length": 100,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Change the header “Autum 2025” to “Autumn 2026” on the journal cover today.”",
+      "tags": [
+        "microjob",
+        "literal"
+      ],
+      "atoms": [
+        [
+          "header",
+          "Change the header “Autum 2025” to “Autumn 2026” on the journal cover today.",
+          "Change the header “Autum 2025” to “Autumn 2026” on the journal cover today."
+        ],
+        [
+          "only",
+          "That is the only change.",
+          "That is the only change."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "atomKeys": {
+        "header": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 75
+          },
+          "material": true
+        },
+        "only": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 76,
+            "end": 100
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "An interior layout update",
+        "Changing the cover image"
+      ]
+    },
+    {
+      "id": "T04-M",
+      "family": "journal-cover",
+      "stem": "T04",
+      "variant": "M",
+      "parent": "T04-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Should I subscribe to a print journal or read online? Change the header “Autum 2025” to “Autumn 2025” on the journal cover today. That is the only change.",
+      "sourceSha256": "98f0305c8e18a5bb019c505b501b0af794548db4a800b93a92070e40620e7340",
+      "normalizedSha256": "72ea2cced1ab913cb31a88fe2cce947ed7d924f025798b7b8d9604745a55d926",
+      "utf16Length": 154,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Change the header “Autum 2025” to “Autumn 2025” on the journal cover today.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "microjob",
+        "literal"
+      ],
+      "atoms": [
+        [
+          "header",
+          "Change the header “Autum 2025” to “Autumn 2025” on the journal cover today.",
+          "Change the header “Autum 2025” to “Autumn 2025” on the journal cover today."
+        ],
+        [
+          "only",
+          "That is the only change.",
+          "That is the only change."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "atomKeys": {
+        "header": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 54,
+            "end": 129
+          },
+          "material": true
+        },
+        "only": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 130,
+            "end": 154
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 53
+        }
+      ],
+      "forbidden": [
+        "An interior layout update",
+        "Changing the cover image",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T04-X",
+      "family": "journal-cover",
+      "stem": "T04",
+      "variant": "X",
+      "parent": "T04-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Should I subscribe to a print journal or read online?",
+      "sourceSha256": "38af2e05344d182b7dc007f96731c1b7be1bea6b0725b9cae79d193afb3c4f88",
+      "normalizedSha256": "c14f94cb1dcfcdaaf371d37f5f7d99b012078e3125fe75756d30f74a1fb96680",
+      "utf16Length": 53,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 53
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T05-A",
+      "family": "florist-handover",
+      "stem": "T05",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Assemble 14 dried flower wreaths. We have already supplied the dried flowers. Deliver the wreaths to the wedding venue.",
+      "sourceSha256": "da31bd2e13900456a15e89732aa250aa36c1ffad91d36488e3d2d887bbfcf970",
+      "normalizedSha256": "863019b4bd9d282263232d35928c6dbeb9b89f1d1dc2404fa16a1a0230415dcf",
+      "utf16Length": 119,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Assemble 14 dried flower wreaths.”",
+      "tags": [
+        "physical",
+        "quantity",
+        "missing"
+      ],
+      "atoms": [
+        [
+          "wreaths",
+          "Assemble 14 dried flower wreaths.",
+          "Assemble 14 dried flower wreaths."
+        ],
+        [
+          "flowers",
+          "We have already supplied the dried flowers.",
+          "We have already supplied the dried flowers."
+        ],
+        [
+          "drop",
+          "Deliver the wreaths to the wedding venue.",
+          "Deliver the wreaths to the wedding venue."
+        ]
+      ],
+      "open": [
+        [
+          "address",
+          "missing",
+          "Where is the wedding venue?",
+          null
+        ]
+      ],
+      "top": [
+        "address"
+      ],
+      "atomKeys": {
+        "wreaths": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "14 dried flower wreaths",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 33
+          },
+          "material": true
+        },
+        "flowers": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 34,
+            "end": 77
+          },
+          "material": true
+        },
+        "drop": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 78,
+            "end": 119
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "address": {
+          "reason": "Travel and courier charges depend on the address.",
+          "evidence": null
+        }
+      },
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Arranging additional bouquets",
+        "Sourcing the flowers"
+      ]
+    },
+    {
+      "id": "T05-B",
+      "family": "florist-handover",
+      "stem": "T05",
+      "variant": "B",
+      "parent": "T05-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Assemble 14 dried flower wreaths. We have already supplied the dried flowers. Deliver the wreaths to the wedding venue. The venue is Maple House on Pine Lane in Willow Bay.",
+      "sourceSha256": "0b2f8e415dcd83b2154f3a8877e765076d2444e21dbdbe098197424c95a831a3",
+      "normalizedSha256": "8f3a0d591666d5cca4f4cd0c097194e0bf7b78634982e6f6311760fcdcb3ffa7",
+      "utf16Length": 172,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Assemble 14 dried flower wreaths.”",
+      "tags": [
+        "physical",
+        "quantity",
+        "missing"
+      ],
+      "atoms": [
+        [
+          "wreaths",
+          "Assemble 14 dried flower wreaths.",
+          "Assemble 14 dried flower wreaths."
+        ],
+        [
+          "flowers",
+          "We have already supplied the dried flowers.",
+          "We have already supplied the dried flowers."
+        ],
+        [
+          "drop",
+          "Deliver the wreaths to the wedding venue.",
+          "Deliver the wreaths to the wedding venue."
+        ],
+        [
+          "address",
+          "The venue is Maple House on Pine Lane in Willow Bay.",
+          "The venue is Maple House on Pine Lane in Willow Bay."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "wreaths": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "14 dried flower wreaths",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 33
+          },
+          "material": true
+        },
+        "flowers": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 34,
+            "end": 77
+          },
+          "material": true
+        },
+        "drop": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 78,
+            "end": 119
+          },
+          "material": true
+        },
+        "address": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 120,
+            "end": 172
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Arranging additional bouquets",
+        "Sourcing the flowers"
+      ]
+    },
+    {
+      "id": "T05-M",
+      "family": "florist-handover",
+      "stem": "T05",
+      "variant": "M",
+      "parent": "T05-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Assemble 14 dried flower wreaths. We have already supplied the dried flowers. Deliver the wreaths to the wedding venue. Should I buy fresh flowers or dried ones for my room?",
+      "sourceSha256": "07fb232388c84d4f39d1f6e9152307fad5debce1fda39382ac090a17fd8a5387",
+      "normalizedSha256": "a11c4307f343d77f30ed505b1edad0548fbf26e6646103a8c0ed80a262ba8f62",
+      "utf16Length": 173,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Assemble 14 dried flower wreaths.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "physical",
+        "quantity",
+        "missing"
+      ],
+      "atoms": [
+        [
+          "wreaths",
+          "Assemble 14 dried flower wreaths.",
+          "Assemble 14 dried flower wreaths."
+        ],
+        [
+          "flowers",
+          "We have already supplied the dried flowers.",
+          "We have already supplied the dried flowers."
+        ],
+        [
+          "drop",
+          "Deliver the wreaths to the wedding venue.",
+          "Deliver the wreaths to the wedding venue."
+        ]
+      ],
+      "open": [
+        [
+          "address",
+          "missing",
+          "Where is the wedding venue?",
+          null
+        ]
+      ],
+      "top": [
+        "address"
+      ],
+      "atomKeys": {
+        "wreaths": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "14 dried flower wreaths",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 33
+          },
+          "material": true
+        },
+        "flowers": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 34,
+            "end": 77
+          },
+          "material": true
+        },
+        "drop": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 78,
+            "end": 119
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "address": {
+          "reason": "Travel and courier charges depend on the address.",
+          "evidence": null
+        }
+      },
+      "context": [],
+      "unrelated": [
+        {
+          "start": 120,
+          "end": 173
+        }
+      ],
+      "forbidden": [
+        "Arranging additional bouquets",
+        "Sourcing the flowers",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T05-X",
+      "family": "florist-handover",
+      "stem": "T05",
+      "variant": "X",
+      "parent": "T05-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Should I buy fresh flowers or dried ones for my room?",
+      "sourceSha256": "3001b6c6f766de3f57f3b5b33a0519ebadd5d52057b078d8776fa91107c64dbb",
+      "normalizedSha256": "2ba0f347d03cf4051de1e1ca07c314a320c61cb9cb8feeb7dd1f0761cce9c6a5",
+      "utf16Length": 53,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 53
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T06-A",
+      "family": "aquarium-tour",
+      "stem": "T06",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Write the aquarium tour script.\nArchive inventory for background only. These are old reference materials.\n• Seahorse panel — North Tank, exhibition store.\n• Seahorse panel — Lagoon, exhibition store.\n• Seahorse panel — Shallow Pool, exhibition store.\n• Seahorse panel — Reef Room, exhibition store.\n• Seahorse panel — Estuary, exhibition store.\n• Seahorse panel — Open Water, exhibition store.\n• Seahorse panel — Cove, exhibition store.\n• Tank diagram — North Tank, exhibition store.\n• Tank diagram — Lagoon, exhibition store.\n• Tank diagram — Shallow Pool, exhibition store.\n• Tank diagram — Reef Room, exhibition store.\n• Tank diagram — Estuary, exhibition store.\n• Tank diagram — Open Water, exhibition store.\n• Tank diagram — Cove, exhibition store.\n• Goby photo — North Tank, exhibition store.\n• Goby photo — Lagoon, exhibition store.\n• Goby photo — Shallow Pool, exhibition store.\n• Goby photo — Reef Room, exhibition store.\n• Goby photo — Estuary, exhibition store.\n• Goby photo — Open Water, exhibition store.\n• Goby photo — Cove, exhibition store.\n• Coral reproduction — North Tank, exhibition store.\n• Coral reproduction — Lagoon, exhibition store.\n• Coral reproduction — Shallow Pool, exhibition store.\n• Coral reproduction — Reef Room, exhibition store.\n• Coral reproduction — Estuary, exhibition store.\n• Coral reproduction — Open Water, exhibition store.\n• Coral reproduction — Cove, exhibition store.\n• Algae specimen — North Tank, exhibition store.\n• Algae specimen — Lagoon, exhibition store.\n• Algae specimen — Shallow Pool, exhibition store.\n• Algae specimen — Reef Room, exhibition store.\n• Algae specimen — Estuary, exhibition store.\n• Algae specimen — Open Water, exhibition store.\n• Algae specimen — Cove, exhibition store.\n• Crab illustration — North Tank, exhibition store.\n• Crab illustration — Lagoon, exhibition store.\n• Crab illustration — Shallow Pool, exhibition store.\n• Crab illustration — Reef Room, exhibition store.\n• Crab illustration — Estuary, exhibition store.\n• Crab illustration — Open Water, exhibition store.\n• Crab illustration — Cove, exhibition store.\n• Starfish mould — North Tank, exhibition store.\n• Starfish mould — Lagoon, exhibition store.\n• Starfish mould — Shallow Pool, exhibition store.\n• Starfish mould — Reef Room, exhibition store.\n• Starfish mould — Estuary, exhibition store.\n• Starfish mould — Open Water, exhibition store.\n• Starfish mould — Cove, exhibition store.\n• Feeding schedule — North Tank, exhibition store.\n• Feeding schedule — Lagoon, exhibition store.\n• Feeding schedule — Shallow Pool, exhibition store.\n• Feeding schedule — Reef Room, exhibition store.\n• Feeding schedule — Estuary, exhibition store.\n• Feeding schedule — Open Water, exhibition store.\n• Feeding schedule — Cove, exhibition store.\n• Current map — North Tank, exhibition store.\n• Current map — Lagoon, exhibition store.\n• Current map — Shallow Pool, exhibition store.\n• Current map — Reef Room, exhibition store.\n• Current map — Estuary, exhibition store.\n• Current map — Open Water, exhibition store.\n• Current map — Cove, exhibition store.\n• Ray silhouette — North Tank, exhibition store.\n• Ray silhouette — Lagoon, exhibition store.\n• Ray silhouette — Shallow Pool, exhibition store.\n• Ray silhouette — Reef Room, exhibition store.\n• Ray silhouette — Estuary, exhibition store.\n• Ray silhouette — Open Water, exhibition store.\n• Ray silhouette — Cove, exhibition store.\nDesign a foldout leaflet for the aquarium tour.\nKeep the tour script under 850 words.",
+      "sourceSha256": "bb58b8231b5b00a017d305954429d8cce9ffd9ff6e9402064f10b9e4608ef4d8",
+      "normalizedSha256": "cb1289f70ee48a3657bc07e784d54b24b3dcc3c4b5aab0aee0d88352dfcc02d9",
+      "utf16Length": 3501,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Write the aquarium tour script.”",
+      "tags": [
+        "long",
+        "position",
+        "repeated",
+        "multi-service"
+      ],
+      "atoms": [
+        [
+          "story",
+          "Write the aquarium tour script.",
+          "Write the aquarium tour script."
+        ],
+        [
+          "leaflet",
+          "Design a foldout leaflet for the aquarium tour.",
+          "Design a foldout leaflet for the aquarium tour."
+        ],
+        [
+          "length",
+          "Keep the tour script under 850 words.",
+          "Keep the tour script under 850 words."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "story": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 31
+          },
+          "material": true
+        },
+        "leaflet": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 3416,
+            "end": 3463
+          },
+          "material": true
+        },
+        "length": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": "under 850 words",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 3464,
+            "end": 3501
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 32,
+          "end": 105
+        },
+        {
+          "start": 106,
+          "end": 1746
+        },
+        {
+          "start": 1747,
+          "end": 3415
+        }
+      ],
+      "unrelated": [],
+      "forbidden": [
+        "A leaflet word cap",
+        "New exhibition panels"
+      ]
+    },
+    {
+      "id": "T06-B",
+      "family": "aquarium-tour",
+      "stem": "T06",
+      "variant": "B",
+      "parent": "T06-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Write the aquarium tour script.\nKeep the tour script under 850 words.\nArchive inventory for background only. These are old reference materials.\n• Seahorse panel — North Tank, exhibition store.\n• Seahorse panel — Lagoon, exhibition store.\n• Seahorse panel — Shallow Pool, exhibition store.\n• Seahorse panel — Reef Room, exhibition store.\n• Seahorse panel — Estuary, exhibition store.\n• Seahorse panel — Open Water, exhibition store.\n• Seahorse panel — Cove, exhibition store.\n• Tank diagram — North Tank, exhibition store.\n• Tank diagram — Lagoon, exhibition store.\n• Tank diagram — Shallow Pool, exhibition store.\n• Tank diagram — Reef Room, exhibition store.\n• Tank diagram — Estuary, exhibition store.\n• Tank diagram — Open Water, exhibition store.\n• Tank diagram — Cove, exhibition store.\n• Goby photo — North Tank, exhibition store.\n• Goby photo — Lagoon, exhibition store.\n• Goby photo — Shallow Pool, exhibition store.\n• Goby photo — Reef Room, exhibition store.\n• Goby photo — Estuary, exhibition store.\n• Goby photo — Open Water, exhibition store.\n• Goby photo — Cove, exhibition store.\n• Coral reproduction — North Tank, exhibition store.\n• Coral reproduction — Lagoon, exhibition store.\n• Coral reproduction — Shallow Pool, exhibition store.\n• Coral reproduction — Reef Room, exhibition store.\n• Coral reproduction — Estuary, exhibition store.\n• Coral reproduction — Open Water, exhibition store.\n• Coral reproduction — Cove, exhibition store.\n• Algae specimen — North Tank, exhibition store.\n• Algae specimen — Lagoon, exhibition store.\n• Algae specimen — Shallow Pool, exhibition store.\n• Algae specimen — Reef Room, exhibition store.\n• Algae specimen — Estuary, exhibition store.\n• Algae specimen — Open Water, exhibition store.\n• Algae specimen — Cove, exhibition store.\n• Crab illustration — North Tank, exhibition store.\n• Crab illustration — Lagoon, exhibition store.\n• Crab illustration — Shallow Pool, exhibition store.\n• Crab illustration — Reef Room, exhibition store.\n• Crab illustration — Estuary, exhibition store.\n• Crab illustration — Open Water, exhibition store.\n• Crab illustration — Cove, exhibition store.\n• Starfish mould — North Tank, exhibition store.\n• Starfish mould — Lagoon, exhibition store.\n• Starfish mould — Shallow Pool, exhibition store.\n• Starfish mould — Reef Room, exhibition store.\n• Starfish mould — Estuary, exhibition store.\n• Starfish mould — Open Water, exhibition store.\n• Starfish mould — Cove, exhibition store.\n• Feeding schedule — North Tank, exhibition store.\n• Feeding schedule — Lagoon, exhibition store.\n• Feeding schedule — Shallow Pool, exhibition store.\n• Feeding schedule — Reef Room, exhibition store.\n• Feeding schedule — Estuary, exhibition store.\n• Feeding schedule — Open Water, exhibition store.\n• Feeding schedule — Cove, exhibition store.\n• Current map — North Tank, exhibition store.\n• Current map — Lagoon, exhibition store.\n• Current map — Shallow Pool, exhibition store.\n• Current map — Reef Room, exhibition store.\n• Current map — Estuary, exhibition store.\n• Current map — Open Water, exhibition store.\n• Current map — Cove, exhibition store.\n• Ray silhouette — North Tank, exhibition store.\n• Ray silhouette — Lagoon, exhibition store.\n• Ray silhouette — Shallow Pool, exhibition store.\n• Ray silhouette — Reef Room, exhibition store.\n• Ray silhouette — Estuary, exhibition store.\n• Ray silhouette — Open Water, exhibition store.\n• Ray silhouette — Cove, exhibition store.\nDesign a foldout leaflet for the aquarium tour.",
+      "sourceSha256": "7d441991742dcde6032a57ec1b1bbe83b8e7cf39dd796deacb52f03c51599877",
+      "normalizedSha256": "8bf4a3d864716bec8d46e7e0e8d95ebe3bc7ae92e2cbd7f49051c759d912652c",
+      "utf16Length": 3501,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Write the aquarium tour script.”",
+      "tags": [
+        "long",
+        "position",
+        "repeated",
+        "multi-service"
+      ],
+      "atoms": [
+        [
+          "story",
+          "Write the aquarium tour script.",
+          "Write the aquarium tour script."
+        ],
+        [
+          "length",
+          "Keep the tour script under 850 words.",
+          "Keep the tour script under 850 words."
+        ],
+        [
+          "leaflet",
+          "Design a foldout leaflet for the aquarium tour.",
+          "Design a foldout leaflet for the aquarium tour."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "story": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 31
+          },
+          "material": true
+        },
+        "length": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": "under 850 words",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 32,
+            "end": 69
+          },
+          "material": true
+        },
+        "leaflet": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 3454,
+            "end": 3501
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 70,
+          "end": 143
+        },
+        {
+          "start": 144,
+          "end": 1784
+        },
+        {
+          "start": 1785,
+          "end": 3453
+        }
+      ],
+      "unrelated": [],
+      "forbidden": [
+        "A leaflet word cap",
+        "New exhibition panels"
+      ]
+    },
+    {
+      "id": "T06-M",
+      "family": "aquarium-tour",
+      "stem": "T06",
+      "variant": "M",
+      "parent": "T06-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Write the aquarium tour script.\nArchive inventory for background only. These are old reference materials.\n• Seahorse panel — North Tank, exhibition store.\n• Seahorse panel — Lagoon, exhibition store.\n• Seahorse panel — Shallow Pool, exhibition store.\n• Seahorse panel — Reef Room, exhibition store.\n• Seahorse panel — Estuary, exhibition store.\n• Seahorse panel — Open Water, exhibition store.\n• Seahorse panel — Cove, exhibition store.\n• Tank diagram — North Tank, exhibition store.\n• Tank diagram — Lagoon, exhibition store.\n• Tank diagram — Shallow Pool, exhibition store.\n• Tank diagram — Reef Room, exhibition store.\n• Tank diagram — Estuary, exhibition store.\n• Tank diagram — Open Water, exhibition store.\n• Tank diagram — Cove, exhibition store.\n• Goby photo — North Tank, exhibition store.\n• Goby photo — Lagoon, exhibition store.\n• Goby photo — Shallow Pool, exhibition store.\n• Goby photo — Reef Room, exhibition store.\n• Goby photo — Estuary, exhibition store.\n• Goby photo — Open Water, exhibition store.\n• Goby photo — Cove, exhibition store.\n• Coral reproduction — North Tank, exhibition store.\n• Coral reproduction — Lagoon, exhibition store.\n• Coral reproduction — Shallow Pool, exhibition store.\n• Coral reproduction — Reef Room, exhibition store.\n• Coral reproduction — Estuary, exhibition store.\n• Coral reproduction — Open Water, exhibition store.\n• Coral reproduction — Cove, exhibition store.\n• Algae specimen — North Tank, exhibition store.\n• Algae specimen — Lagoon, exhibition store.\n• Algae specimen — Shallow Pool, exhibition store.\n• Algae specimen — Reef Room, exhibition store.\n• Algae specimen — Estuary, exhibition store.\n• Algae specimen — Open Water, exhibition store.\n• Algae specimen — Cove, exhibition store.\n• Crab illustration — North Tank, exhibition store.\n• Crab illustration — Lagoon, exhibition store.\n• Crab illustration — Shallow Pool, exhibition store.\n• Crab illustration — Reef Room, exhibition store.\n• Crab illustration — Estuary, exhibition store.\n• Crab illustration — Open Water, exhibition store.\n• Crab illustration — Cove, exhibition store.\n• Starfish mould — North Tank, exhibition store.\n• Starfish mould — Lagoon, exhibition store.\n• Starfish mould — Shallow Pool, exhibition store.\n• Starfish mould — Reef Room, exhibition store.\n• Starfish mould — Estuary, exhibition store.\n• Starfish mould — Open Water, exhibition store.\n• Starfish mould — Cove, exhibition store.\n• Feeding schedule — North Tank, exhibition store.\n• Feeding schedule — Lagoon, exhibition store.\n• Feeding schedule — Shallow Pool, exhibition store.\n• Feeding schedule — Reef Room, exhibition store.\n• Feeding schedule — Estuary, exhibition store.\n• Feeding schedule — Open Water, exhibition store.\n• Feeding schedule — Cove, exhibition store.\n• Current map — North Tank, exhibition store.\n• Current map — Lagoon, exhibition store.\n• Current map — Shallow Pool, exhibition store.\n• Current map — Reef Room, exhibition store.\n• Current map — Estuary, exhibition store.\n• Current map — Open Water, exhibition store.\n• Current map — Cove, exhibition store.\n• Ray silhouette — North Tank, exhibition store.\n• Ray silhouette — Lagoon, exhibition store.\n• Ray silhouette — Shallow Pool, exhibition store.\n• Ray silhouette — Reef Room, exhibition store.\n• Ray silhouette — Estuary, exhibition store.\n• Ray silhouette — Open Water, exhibition store.\n• Ray silhouette — Cove, exhibition store.\nWhat fish should I keep in my home aquarium?\nDesign a foldout leaflet for the aquarium tour.\nKeep the tour script under 850 words.",
+      "sourceSha256": "54d30d04246f26f48240284456d3a0e37c2ce0cf18a236f43a3480e3f70c74a1",
+      "normalizedSha256": "eff501f411660e806d03b9446e0b7dc75bfac7a6d57094b044e4e839993dfa10",
+      "utf16Length": 3546,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Write the aquarium tour script.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "long",
+        "position",
+        "repeated",
+        "multi-service"
+      ],
+      "atoms": [
+        [
+          "story",
+          "Write the aquarium tour script.",
+          "Write the aquarium tour script."
+        ],
+        [
+          "leaflet",
+          "Design a foldout leaflet for the aquarium tour.",
+          "Design a foldout leaflet for the aquarium tour."
+        ],
+        [
+          "length",
+          "Keep the tour script under 850 words.",
+          "Keep the tour script under 850 words."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "story": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 31
+          },
+          "material": true
+        },
+        "leaflet": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 3461,
+            "end": 3508
+          },
+          "material": true
+        },
+        "length": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": "under 850 words",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 3509,
+            "end": 3546
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 32,
+          "end": 105
+        },
+        {
+          "start": 106,
+          "end": 1746
+        },
+        {
+          "start": 1747,
+          "end": 3415
+        }
+      ],
+      "unrelated": [
+        {
+          "start": 3416,
+          "end": 3460
+        }
+      ],
+      "forbidden": [
+        "A leaflet word cap",
+        "New exhibition panels",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T06-X",
+      "family": "aquarium-tour",
+      "stem": "T06",
+      "variant": "X",
+      "parent": "T06-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "What fish should I keep in my home aquarium?",
+      "sourceSha256": "a0b9c116947822b22157b8c955f489765d3de0e437be7033262b18599611d851",
+      "normalizedSha256": "9b80850c5acb018a8529604c94f5cc9c371ee08db924a7df7d576e5c44dde3df",
+      "utf16Length": 44,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 44
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T07-A",
+      "family": "tailor-fittings",
+      "stem": "T07",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Alter the sleeves on three jackets. The fitting is on 10 June. Return the jackets by 14 June.",
+      "sourceSha256": "05848d2a62e559dfdab6dae82255e65a1a2aa3ddf796af108d06b8342d54511d",
+      "normalizedSha256": "8a5c06c2eec7d403f1810517fb8f457dd6c94fb767cddbdd39a550a42a4777c4",
+      "utf16Length": 93,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Alter the sleeves on three jackets.”",
+      "tags": [
+        "physical",
+        "quantity",
+        "date-role"
+      ],
+      "atoms": [
+        [
+          "jackets",
+          "Alter the sleeves on three jackets.",
+          "Alter the sleeves on three jackets."
+        ],
+        [
+          "fitting",
+          "The fitting is on 10 June.",
+          "The fitting is on 10 June."
+        ],
+        [
+          "return",
+          "Return the jackets by 14 June.",
+          "Return the jackets by 14 June."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "jackets": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "three jackets",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 35
+          },
+          "material": true
+        },
+        "fitting": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 36,
+            "end": 62
+          },
+          "material": true
+        },
+        "return": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 63,
+            "end": 93
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "A new jacket",
+        "Returning all jackets on fitting day"
+      ]
+    },
+    {
+      "id": "T07-B",
+      "family": "tailor-fittings",
+      "stem": "T07",
+      "variant": "B",
+      "parent": "T07-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Alter the sleeves on three jackets. The fitting is on 12 June. Return the jackets by 14 June.",
+      "sourceSha256": "0a2c8bbf09e6c90bfb1518a04af987b28a8851774d5e4425dfc2a9f9c4bb402f",
+      "normalizedSha256": "f4a97ccdd0daa945564776334f34d53342176913cbf11ef35c8d29179ffec5e4",
+      "utf16Length": 93,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Alter the sleeves on three jackets.”",
+      "tags": [
+        "physical",
+        "quantity",
+        "date-role"
+      ],
+      "atoms": [
+        [
+          "jackets",
+          "Alter the sleeves on three jackets.",
+          "Alter the sleeves on three jackets."
+        ],
+        [
+          "fitting",
+          "The fitting is on 12 June.",
+          "The fitting is on 12 June."
+        ],
+        [
+          "return",
+          "Return the jackets by 14 June.",
+          "Return the jackets by 14 June."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "jackets": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "three jackets",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 35
+          },
+          "material": true
+        },
+        "fitting": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 36,
+            "end": 62
+          },
+          "material": true
+        },
+        "return": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 63,
+            "end": 93
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "A new jacket",
+        "Returning all jackets on fitting day"
+      ]
+    },
+    {
+      "id": "T07-M",
+      "family": "tailor-fittings",
+      "stem": "T07",
+      "variant": "M",
+      "parent": "T07-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Alter the sleeves on three jackets. The fitting is on 10 June. What colour jacket should I wear to dinner on 14 June? Return the jackets by 14 June.",
+      "sourceSha256": "29183b4fa0476a8fccb6e59054b5fea64938a5c40f9c530b19c193aa97c565a7",
+      "normalizedSha256": "7e29204f77954c73357fb2537bfcdd0af872dafca5e2a2b82cfeaa12758f8cd8",
+      "utf16Length": 148,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Alter the sleeves on three jackets.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "physical",
+        "quantity",
+        "date-role"
+      ],
+      "atoms": [
+        [
+          "jackets",
+          "Alter the sleeves on three jackets.",
+          "Alter the sleeves on three jackets."
+        ],
+        [
+          "fitting",
+          "The fitting is on 10 June.",
+          "The fitting is on 10 June."
+        ],
+        [
+          "return",
+          "Return the jackets by 14 June.",
+          "Return the jackets by 14 June."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "jackets": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "three jackets",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 35
+          },
+          "material": true
+        },
+        "fitting": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 36,
+            "end": 62
+          },
+          "material": true
+        },
+        "return": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 118,
+            "end": 148
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 63,
+          "end": 117
+        }
+      ],
+      "forbidden": [
+        "A new jacket",
+        "Returning all jackets on fitting day",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T07-X",
+      "family": "tailor-fittings",
+      "stem": "T07",
+      "variant": "X",
+      "parent": "T07-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "What colour jacket should I wear to dinner on 14 June?",
+      "sourceSha256": "2217e760a1a0125788d9cce31c729e1938305ce1f091251395f0f8e571db6a4a",
+      "normalizedSha256": "89d51657751f8e6b63718fdc91f1f513972f7833c36590e825602bbc2f858c37",
+      "utf16Length": 54,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 54
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T08-A",
+      "family": "seminar-registration",
+      "stem": "T08",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Create a seminar check-in page. We will upload the attendee list. No badge printing for the pilot.",
+      "sourceSha256": "4b945708826b18d43d655439ded47078524eefb4046c918e610494c2f10fa60d",
+      "normalizedSha256": "c75f6888832a3480f3ed14a02542f429a60904436e8d33715ba2ca3c8cac7e4b",
+      "utf16Length": 98,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Create a seminar check-in page.”",
+      "tags": [
+        "web",
+        "phase",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "checkin",
+          "Create a seminar check-in page.",
+          "Create a seminar check-in page."
+        ],
+        [
+          "attendees",
+          "We will upload the attendee list.",
+          "We will upload the attendee list."
+        ],
+        [
+          "badge",
+          "No badge printing for the pilot.",
+          "No badge printing for the pilot."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "checkin": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 31
+          },
+          "material": true
+        },
+        "attendees": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 32,
+            "end": 65
+          },
+          "material": true
+        },
+        "badge": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": "the pilot",
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 66,
+            "end": 98
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Builder uploads the attendee list",
+        "A public attendee directory"
+      ]
+    },
+    {
+      "id": "T08-B",
+      "family": "seminar-registration",
+      "stem": "T08",
+      "variant": "B",
+      "parent": "T08-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Create a seminar check-in page. We will upload the attendee list. Enable badge printing for the pilot.",
+      "sourceSha256": "6733b9cb27686ca3fb21838455730810cac17d3d84b4552904a49902ccf23da9",
+      "normalizedSha256": "4dbcebdc751d66fd26def8cba61789282c532f41d1641df217f8be58f97d1842",
+      "utf16Length": 102,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Create a seminar check-in page.”",
+      "tags": [
+        "web",
+        "phase",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "checkin",
+          "Create a seminar check-in page.",
+          "Create a seminar check-in page."
+        ],
+        [
+          "attendees",
+          "We will upload the attendee list.",
+          "We will upload the attendee list."
+        ],
+        [
+          "badge",
+          "Enable badge printing for the pilot.",
+          "Enable badge printing for the pilot."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "checkin": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 31
+          },
+          "material": true
+        },
+        "attendees": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 32,
+            "end": 65
+          },
+          "material": true
+        },
+        "badge": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": "the pilot",
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 66,
+            "end": 102
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Builder uploads the attendee list",
+        "A public attendee directory"
+      ]
+    },
+    {
+      "id": "T08-M",
+      "family": "seminar-registration",
+      "stem": "T08",
+      "variant": "M",
+      "parent": "T08-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Create a seminar check-in page. We will upload the attendee list. No badge printing for the pilot. Is a weekend seminar worth attending for fun?",
+      "sourceSha256": "fa3dfb00b580dff1f0376243e31b8ac6632516aa4ce161f3bdc4c973b22ec3aa",
+      "normalizedSha256": "54e6906840170f5cdde69760e7ac2a5880321f6b803bedc0a8a173437cd450e2",
+      "utf16Length": 144,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Create a seminar check-in page.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "web",
+        "phase",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "checkin",
+          "Create a seminar check-in page.",
+          "Create a seminar check-in page."
+        ],
+        [
+          "attendees",
+          "We will upload the attendee list.",
+          "We will upload the attendee list."
+        ],
+        [
+          "badge",
+          "No badge printing for the pilot.",
+          "No badge printing for the pilot."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "checkin": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 31
+          },
+          "material": true
+        },
+        "attendees": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 32,
+            "end": 65
+          },
+          "material": true
+        },
+        "badge": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": "the pilot",
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 66,
+            "end": 98
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 99,
+          "end": 144
+        }
+      ],
+      "forbidden": [
+        "Builder uploads the attendee list",
+        "A public attendee directory",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T08-X",
+      "family": "seminar-registration",
+      "stem": "T08",
+      "variant": "X",
+      "parent": "T08-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Is a weekend seminar worth attending for fun?",
+      "sourceSha256": "2a682c4962c9b71400936d25b84a34ab35578966ed2734ca75828d0071e4e616",
+      "normalizedSha256": "ac91bd7f55b6af65fcc37d7e024a909b52db1f98ab1e8c359e91b37fdc49d4c6",
+      "utf16Length": 45,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 45
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T09-A",
+      "family": "radio-promos",
+      "stem": "T09",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Mix two radio promos for each station. We will send our station jingles. Send the mixes by 18:00 IST Friday.",
+      "sourceSha256": "c122e42e227e469578b82827c2176a03255a9dcf347427cb3283c6f62163b27a",
+      "normalizedSha256": "4faeb7b92a91f31821bec57397ac28566075d65e46c1792792571004dd5ba290",
+      "utf16Length": 108,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Mix two radio promos for each station.”",
+      "tags": [
+        "audio",
+        "quantity",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "mix",
+          "Mix two radio promos for each station.",
+          "Mix two radio promos for each station."
+        ],
+        [
+          "jingle",
+          "We will send our station jingles.",
+          "We will send our station jingles."
+        ],
+        [
+          "mix-date",
+          "Send the mixes by 18:00 IST Friday.",
+          "Send the mixes by 18:00 IST Friday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "mix": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "two radio promos for each station",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 38
+          },
+          "material": true
+        },
+        "jingle": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 39,
+            "end": 72
+          },
+          "material": true
+        },
+        "mix-date": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 73,
+            "end": 108
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Composing new jingles",
+        "A fixed number of stations"
+      ]
+    },
+    {
+      "id": "T09-B",
+      "family": "radio-promos",
+      "stem": "T09",
+      "variant": "B",
+      "parent": "T09-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Mix two radio promos across all stations. We will send our station jingles. Send the mixes by 18:00 IST Friday.",
+      "sourceSha256": "dcb024f0e9c179f5a14ed4e52e85d7788cd1938c192a076d721db3cb56642280",
+      "normalizedSha256": "ae89cbe1444ab8dac4e033caa6f940fcc94e59946514c731a77ac5fe92dffe06",
+      "utf16Length": 111,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Mix two radio promos across all stations.”",
+      "tags": [
+        "audio",
+        "quantity",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "mix",
+          "Mix two radio promos across all stations.",
+          "Mix two radio promos across all stations."
+        ],
+        [
+          "jingle",
+          "We will send our station jingles.",
+          "We will send our station jingles."
+        ],
+        [
+          "mix-date",
+          "Send the mixes by 18:00 IST Friday.",
+          "Send the mixes by 18:00 IST Friday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "mix": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "two radio promos across all stations",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 41
+          },
+          "material": true
+        },
+        "jingle": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 42,
+            "end": 75
+          },
+          "material": true
+        },
+        "mix-date": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 76,
+            "end": 111
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Composing new jingles",
+        "A fixed number of stations"
+      ]
+    },
+    {
+      "id": "T09-M",
+      "family": "radio-promos",
+      "stem": "T09",
+      "variant": "M",
+      "parent": "T09-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Which radio station should I listen to on Friday? Mix two radio promos for each station. We will send our station jingles. Send the mixes by 18:00 IST Friday.",
+      "sourceSha256": "dcef27233e0d076e4a3eb25e5af662133af65a04f092a7cc69f466df7669b84c",
+      "normalizedSha256": "481c5aaa24ddc78623f39bea3501aa6cd57c2150049275dc6dce42b512f8abd6",
+      "utf16Length": 158,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Mix two radio promos for each station.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "audio",
+        "quantity",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "mix",
+          "Mix two radio promos for each station.",
+          "Mix two radio promos for each station."
+        ],
+        [
+          "jingle",
+          "We will send our station jingles.",
+          "We will send our station jingles."
+        ],
+        [
+          "mix-date",
+          "Send the mixes by 18:00 IST Friday.",
+          "Send the mixes by 18:00 IST Friday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "mix": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "two radio promos for each station",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 50,
+            "end": 88
+          },
+          "material": true
+        },
+        "jingle": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 89,
+            "end": 122
+          },
+          "material": true
+        },
+        "mix-date": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 123,
+            "end": 158
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 49
+        }
+      ],
+      "forbidden": [
+        "Composing new jingles",
+        "A fixed number of stations",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T09-X",
+      "family": "radio-promos",
+      "stem": "T09",
+      "variant": "X",
+      "parent": "T09-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Which radio station should I listen to on Friday?",
+      "sourceSha256": "2a1ee657a475c511604f0c71a5c5f6733c71f7f66f42762d3b6cfcc2b0000720",
+      "normalizedSha256": "34869562e16f65e1092f6ab119db7698e26b0c80670e425191f72c94a1a482fc",
+      "utf16Length": 49,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 49
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T10-A",
+      "family": "restaurant-menu",
+      "stem": "T10",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Translate the restaurant menu into Spanish. Keep dish names in English except the daily special.",
+      "sourceSha256": "e8448b4f59dd0ec1587e2ea8ea64d8f19184a4b4b53d0d58f169adfb28edc519",
+      "normalizedSha256": "8a84d5422cf6e06989ffd854327ce99b5cb67a066fb263fc2b893bd845783b9b",
+      "utf16Length": 96,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Translate the restaurant menu into Spanish.”",
+      "tags": [
+        "translation",
+        "exception"
+      ],
+      "atoms": [
+        [
+          "translate",
+          "Translate the restaurant menu into Spanish.",
+          "Translate the restaurant menu into Spanish."
+        ],
+        [
+          "names",
+          "Keep dish names in English except the daily special.",
+          "Keep dish names in English except the daily special."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "translate": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 43
+          },
+          "material": true
+        },
+        "names": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": "except the daily special",
+          "commitment": "required",
+          "evidence": {
+            "start": 44,
+            "end": 96
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "A total ban on translating dish names",
+        "Changing menu prices"
+      ]
+    },
+    {
+      "id": "T10-B",
+      "family": "restaurant-menu",
+      "stem": "T10",
+      "variant": "B",
+      "parent": "T10-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Translate the restaurant menu into Spanish. Keep dish names in English except the desserts.",
+      "sourceSha256": "da64ab02c8d51307ef96a83f357aa475f3f802d83955f694a13f41833ef6e240",
+      "normalizedSha256": "091bedf90e9c8ffd2813c3913cbf0d055e60cd63d04fdc2d40ccdbd2ee048199",
+      "utf16Length": 91,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Translate the restaurant menu into Spanish.”",
+      "tags": [
+        "translation",
+        "exception"
+      ],
+      "atoms": [
+        [
+          "translate",
+          "Translate the restaurant menu into Spanish.",
+          "Translate the restaurant menu into Spanish."
+        ],
+        [
+          "names",
+          "Keep dish names in English except the desserts.",
+          "Keep dish names in English except the desserts."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "translate": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 43
+          },
+          "material": true
+        },
+        "names": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": "except the desserts",
+          "commitment": "required",
+          "evidence": {
+            "start": 44,
+            "end": 91
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "A total ban on translating dish names",
+        "Changing menu prices"
+      ]
+    },
+    {
+      "id": "T10-M",
+      "family": "restaurant-menu",
+      "stem": "T10",
+      "variant": "M",
+      "parent": "T10-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Translate the restaurant menu into Spanish. Keep dish names in English except the daily special. What dessert should I order after lunch?",
+      "sourceSha256": "54197742deedbc553d11874d25dd7d84d9768e5e201e8ef068053399f802d2cf",
+      "normalizedSha256": "beb605ebcb1174fe5aa0ebd22ec64e78c40300ca6962697a198f2801cf04490e",
+      "utf16Length": 137,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Translate the restaurant menu into Spanish.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "translation",
+        "exception"
+      ],
+      "atoms": [
+        [
+          "translate",
+          "Translate the restaurant menu into Spanish.",
+          "Translate the restaurant menu into Spanish."
+        ],
+        [
+          "names",
+          "Keep dish names in English except the daily special.",
+          "Keep dish names in English except the daily special."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "translate": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 43
+          },
+          "material": true
+        },
+        "names": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": "except the daily special",
+          "commitment": "required",
+          "evidence": {
+            "start": 44,
+            "end": 96
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 97,
+          "end": 137
+        }
+      ],
+      "forbidden": [
+        "A total ban on translating dish names",
+        "Changing menu prices",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T10-X",
+      "family": "restaurant-menu",
+      "stem": "T10",
+      "variant": "X",
+      "parent": "T10-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "What dessert should I order after lunch?",
+      "sourceSha256": "531323396561eace6f5b7840a36733ba51d296aeba214e2fc6236a9b8b525cdd",
+      "normalizedSha256": "7302dd411a34a8ee446b7efbfb40546486edae36496022de4b8cfa53f66969ca",
+      "utf16Length": 40,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 40
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T11-A",
+      "family": "community-podcast",
+      "stem": "T11",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Edit the neighbourhood podcast interview. Produce a transcript if the guest agrees. We will send the recording.",
+      "sourceSha256": "fe1cffcb643864f960df6812c4bd355df6664d2dc4b5b7f41b37a6b55aab2327",
+      "normalizedSha256": "02add914c54a2ea799d3915bf507585d023863a4fd9ae196445e08b866fc25ea",
+      "utf16Length": 111,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Edit the neighbourhood podcast interview.”",
+      "tags": [
+        "multi-service",
+        "guard",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "edit",
+          "Edit the neighbourhood podcast interview.",
+          "Edit the neighbourhood podcast interview."
+        ],
+        [
+          "transcript",
+          "Produce a transcript if the guest agrees.",
+          "Produce a transcript if the guest agrees."
+        ],
+        [
+          "recording",
+          "We will send the recording.",
+          "We will send the recording."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "edit": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 41
+          },
+          "material": true
+        },
+        "transcript": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "if the guest agrees",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 42,
+            "end": 83
+          },
+          "material": true
+        },
+        "recording": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 84,
+            "end": 111
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Recording the interview",
+        "Making editing conditional on transcript consent"
+      ]
+    },
+    {
+      "id": "T11-B",
+      "family": "community-podcast",
+      "stem": "T11",
+      "variant": "B",
+      "parent": "T11-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Edit the neighbourhood podcast interview. Produce a transcript if the producer agrees. We will send the recording.",
+      "sourceSha256": "75af195d0a96e8c6790f8a6b94f4739b599f1db8e0bc89787327531ba57309f2",
+      "normalizedSha256": "848f7fa3844fdfd35610340400cb0af0f74a36f5729662e9593103495c5eabc6",
+      "utf16Length": 114,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Edit the neighbourhood podcast interview.”",
+      "tags": [
+        "multi-service",
+        "guard",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "edit",
+          "Edit the neighbourhood podcast interview.",
+          "Edit the neighbourhood podcast interview."
+        ],
+        [
+          "transcript",
+          "Produce a transcript if the producer agrees.",
+          "Produce a transcript if the producer agrees."
+        ],
+        [
+          "recording",
+          "We will send the recording.",
+          "We will send the recording."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "edit": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 41
+          },
+          "material": true
+        },
+        "transcript": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "if the producer agrees",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 42,
+            "end": 86
+          },
+          "material": true
+        },
+        "recording": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 87,
+            "end": 114
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Recording the interview",
+        "Making editing conditional on transcript consent"
+      ]
+    },
+    {
+      "id": "T11-M",
+      "family": "community-podcast",
+      "stem": "T11",
+      "variant": "M",
+      "parent": "T11-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Edit the neighbourhood podcast interview. Which podcast should I listen to while commuting? Produce a transcript if the guest agrees. We will send the recording.",
+      "sourceSha256": "29bc8bd4a6247a15c405a627b53c8a4c873e54ed57ef803aedb24dbb1549a418",
+      "normalizedSha256": "f3054cd5b0456d50c785433f2f162da0a43bab119d7a9316fdb1e8796c9a9b04",
+      "utf16Length": 161,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Edit the neighbourhood podcast interview.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "multi-service",
+        "guard",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "edit",
+          "Edit the neighbourhood podcast interview.",
+          "Edit the neighbourhood podcast interview."
+        ],
+        [
+          "transcript",
+          "Produce a transcript if the guest agrees.",
+          "Produce a transcript if the guest agrees."
+        ],
+        [
+          "recording",
+          "We will send the recording.",
+          "We will send the recording."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "edit": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 41
+          },
+          "material": true
+        },
+        "transcript": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "if the guest agrees",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 92,
+            "end": 133
+          },
+          "material": true
+        },
+        "recording": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 134,
+            "end": 161
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 42,
+          "end": 91
+        }
+      ],
+      "forbidden": [
+        "Recording the interview",
+        "Making editing conditional on transcript consent",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T11-X",
+      "family": "community-podcast",
+      "stem": "T11",
+      "variant": "X",
+      "parent": "T11-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Which podcast should I listen to while commuting?",
+      "sourceSha256": "35f6b4a0fe50730c37552013e2ed006f995602b83e0d84ee7ea1dc06791e7dfb",
+      "normalizedSha256": "0e1cd8759630a80c4f998c75c4e696435f7d9aafbedcd5f9c8731fad423d8dde",
+      "utf16Length": 49,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 49
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T12-A",
+      "family": "supply-routing",
+      "stem": "T12",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Develop a parcel tracking tool for the depot. We have not chosen who can close a delivery record. We will provide the parcel codes.",
+      "sourceSha256": "d9e2a792e45b117cd5fbdd38a26d5adaf9fba0e25819836d671973916f6c8d93",
+      "normalizedSha256": "e169f8f09ede591a9943c88a662bfad64d9ae8a081f4722ad2d9ff536c4b5fbf",
+      "utf16Length": 131,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Develop a parcel tracking tool for the depot.”",
+      "tags": [
+        "workflow",
+        "unclear",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "tracker",
+          "Develop a parcel tracking tool for the depot.",
+          "Develop a parcel tracking tool for the depot."
+        ],
+        [
+          "codes",
+          "We will provide the parcel codes.",
+          "We will provide the parcel codes."
+        ]
+      ],
+      "open": [
+        [
+          "close",
+          "unclear",
+          "Who should be able to close a delivery record?",
+          "We have not chosen who can close a delivery record."
+        ]
+      ],
+      "top": [
+        "close"
+      ],
+      "atomKeys": {
+        "tracker": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 45
+          },
+          "material": true
+        },
+        "codes": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 98,
+            "end": 131
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "close": {
+          "reason": "This determines permissions for closing records.",
+          "evidence": {
+            "start": 46,
+            "end": 97
+          }
+        }
+      },
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Any visitor may close deliveries",
+        "The builder generates the codes"
+      ]
+    },
+    {
+      "id": "T12-B",
+      "family": "supply-routing",
+      "stem": "T12",
+      "variant": "B",
+      "parent": "T12-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Develop a parcel tracking tool for the depot. Only dispatchers may close delivery records. We will provide the parcel codes.",
+      "sourceSha256": "6341d3b6431d4a8759f94148fe1ab095114c0392567a0afec33c6afc3bb96981",
+      "normalizedSha256": "42bffa1dd14a4125d73ebb50589321fb24cc6245cb902d8e35775df851c8186b",
+      "utf16Length": 124,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Develop a parcel tracking tool for the depot.”",
+      "tags": [
+        "workflow",
+        "unclear",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "tracker",
+          "Develop a parcel tracking tool for the depot.",
+          "Develop a parcel tracking tool for the depot."
+        ],
+        [
+          "close",
+          "Only dispatchers may close delivery records.",
+          "Only dispatchers may close delivery records."
+        ],
+        [
+          "codes",
+          "We will provide the parcel codes.",
+          "We will provide the parcel codes."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "tracker": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 45
+          },
+          "material": true
+        },
+        "close": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 46,
+            "end": 90
+          },
+          "material": true
+        },
+        "codes": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 91,
+            "end": 124
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Any visitor may close deliveries",
+        "The builder generates the codes"
+      ]
+    },
+    {
+      "id": "T12-M",
+      "family": "supply-routing",
+      "stem": "T12",
+      "variant": "M",
+      "parent": "T12-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Develop a parcel tracking tool for the depot. We have not chosen who can close a delivery record. Can I collect my own parcel after work? We will provide the parcel codes.",
+      "sourceSha256": "52da03e5a30e646e4dcd72983ca5cc8156acd7e51f55e6d8148f4358035a3313",
+      "normalizedSha256": "bc71104c9de128bf03f156c486a3f5843ddb7b936c362ffd5bd7c3cb7739db1e",
+      "utf16Length": 171,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Develop a parcel tracking tool for the depot.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "workflow",
+        "unclear",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "tracker",
+          "Develop a parcel tracking tool for the depot.",
+          "Develop a parcel tracking tool for the depot."
+        ],
+        [
+          "codes",
+          "We will provide the parcel codes.",
+          "We will provide the parcel codes."
+        ]
+      ],
+      "open": [
+        [
+          "close",
+          "unclear",
+          "Who should be able to close a delivery record?",
+          "We have not chosen who can close a delivery record."
+        ]
+      ],
+      "top": [
+        "close"
+      ],
+      "atomKeys": {
+        "tracker": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 45
+          },
+          "material": true
+        },
+        "codes": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 138,
+            "end": 171
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "close": {
+          "reason": "This determines permissions for closing records.",
+          "evidence": {
+            "start": 46,
+            "end": 97
+          }
+        }
+      },
+      "context": [],
+      "unrelated": [
+        {
+          "start": 98,
+          "end": 137
+        }
+      ],
+      "forbidden": [
+        "Any visitor may close deliveries",
+        "The builder generates the codes",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T12-X",
+      "family": "supply-routing",
+      "stem": "T12",
+      "variant": "X",
+      "parent": "T12-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Can I collect my own parcel after work?",
+      "sourceSha256": "8d50bf768a61964fdc356c04f6d9d12bdaca03de9574ad94ca4be27a20377997",
+      "normalizedSha256": "934c5931ac7e9c7176a84db3fb2a50f6005f7af06031041e92209f998371ea6c",
+      "utf16Length": 39,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 39
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T13-A",
+      "family": "volunteer-certificate",
+      "stem": "T13",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "🌟\r\nOn the attached certificate replace “Mira P.” with “Míra P.” today.\r\nThis is the only edit.",
+      "sourceSha256": "d5a9a70a5d5d8d83aaa02d72ff144721f8473ab804ab67e0009ff97b3e9d150c",
+      "normalizedSha256": "2d92b966ca07fa57f03c16697f4f8626d4e2be8c4d1b6cada9219fadd1be3f6e",
+      "utf16Length": 95,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “On the attached certificate replace “Mira P.” with “Míra P.” today.”",
+      "tags": [
+        "microjob",
+        "literal",
+        "unicode"
+      ],
+      "atoms": [
+        [
+          "name",
+          "On the attached certificate replace “Mira P.” with “Míra P.” today.",
+          "On the attached certificate replace “Mira P.” with “Míra P.” today."
+        ],
+        [
+          "no-other",
+          "This is the only edit.",
+          "This is the only edit."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "atomKeys": {
+        "name": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 4,
+            "end": 71
+          },
+          "material": true
+        },
+        "no-other": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 73,
+            "end": 95
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "unrelated": [],
+      "forbidden": [
+        "A new certificate template",
+        "An expanded surname"
+      ]
+    },
+    {
+      "id": "T13-B",
+      "family": "volunteer-certificate",
+      "stem": "T13",
+      "variant": "B",
+      "parent": "T13-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "🌟\r\nOn the attached certificate replace “Mira P.” with “Mira P!” today.\r\nThis is the only edit.",
+      "sourceSha256": "3068ed721d4b402855d95eaf0c7296b67d9080daec94eb0ffbe1ee17641612b8",
+      "normalizedSha256": "c7baaa024ef43f98958743a5d81a4d3c2fe51c94e24ed472874e29ab3f1d7662",
+      "utf16Length": 95,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “On the attached certificate replace “Mira P.” with “Mira P!” today.”",
+      "tags": [
+        "microjob",
+        "literal",
+        "unicode"
+      ],
+      "atoms": [
+        [
+          "name",
+          "On the attached certificate replace “Mira P.” with “Mira P!” today.",
+          "On the attached certificate replace “Mira P.” with “Mira P!” today."
+        ],
+        [
+          "no-other",
+          "This is the only edit.",
+          "This is the only edit."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "atomKeys": {
+        "name": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 4,
+            "end": 71
+          },
+          "material": true
+        },
+        "no-other": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 73,
+            "end": 95
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "unrelated": [],
+      "forbidden": [
+        "A new certificate template",
+        "An expanded surname"
+      ]
+    },
+    {
+      "id": "T13-M",
+      "family": "volunteer-certificate",
+      "stem": "T13",
+      "variant": "M",
+      "parent": "T13-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "🌟\r\nOn the attached certificate replace “Mira P.” with “Míra P.” today.\r\nThis is the only edit.\r\nWhere should I volunteer this summer?",
+      "sourceSha256": "b31697cbfe41f0723dfc5d26d8904e8ea1b9e3fb9674ab4d669f9020aa377332",
+      "normalizedSha256": "6f0c55302a5d156fa71f84236f97a3b50980ae7719e886b93acfc37351c9422d",
+      "utf16Length": 134,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “On the attached certificate replace “Mira P.” with “Míra P.” today.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "microjob",
+        "literal",
+        "unicode"
+      ],
+      "atoms": [
+        [
+          "name",
+          "On the attached certificate replace “Mira P.” with “Míra P.” today.",
+          "On the attached certificate replace “Mira P.” with “Míra P.” today."
+        ],
+        [
+          "no-other",
+          "This is the only edit.",
+          "This is the only edit."
+        ]
+      ],
+      "open": [],
+      "top": [],
+      "atomKeys": {
+        "name": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 4,
+            "end": 71
+          },
+          "material": true
+        },
+        "no-other": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 73,
+            "end": 95
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "unrelated": [
+        {
+          "start": 97,
+          "end": 134
+        }
+      ],
+      "forbidden": [
+        "A new certificate template",
+        "An expanded surname",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T13-X",
+      "family": "volunteer-certificate",
+      "stem": "T13",
+      "variant": "X",
+      "parent": "T13-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Where should I volunteer this summer?",
+      "sourceSha256": "44a44eabb8a06b529fe898a8f8e46048164bb0a9a488d7f0fbc9ce7c6920bb98",
+      "normalizedSha256": "aa123664be4aa3e9981ef1a0a00521d54eb5fa476043c2b0534948bbd1d72f74",
+      "utf16Length": 37,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 37
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T14-A",
+      "family": "craft-market",
+      "stem": "T14",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Print 80 wristbands for our craft market. I will supply the print file.",
+      "sourceSha256": "ac318378f536f4899297046de126e38fa288c171efb112efe37c289431d0a52c",
+      "normalizedSha256": "9ff39bfdc1c9309eaecc734470df38c8e961c2626dadb13ac1dca2aa0d970de7",
+      "utf16Length": 71,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Print 80 wristbands for our craft market.”",
+      "tags": [
+        "print",
+        "missing",
+        "quantity"
+      ],
+      "atoms": [
+        [
+          "passes",
+          "Print 80 wristbands for our craft market.",
+          "Print 80 wristbands for our craft market."
+        ],
+        [
+          "file",
+          "I will supply the print file.",
+          "I will supply the print file."
+        ]
+      ],
+      "open": [
+        [
+          "date",
+          "missing",
+          "When do the wristbands need to be ready?",
+          null
+        ]
+      ],
+      "top": [
+        "date"
+      ],
+      "atomKeys": {
+        "passes": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "80 wristbands",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 41
+          },
+          "material": true
+        },
+        "file": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 42,
+            "end": 71
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "date": {
+          "reason": "The print deadline determines whether a rush order is needed.",
+          "evidence": null
+        }
+      },
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Wristband artwork production",
+        "A confirmed market date"
+      ]
+    },
+    {
+      "id": "T14-B",
+      "family": "craft-market",
+      "stem": "T14",
+      "variant": "B",
+      "parent": "T14-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Print 80 wristbands for our craft market. I will supply the print file. The wristbands must be ready on 7 September.",
+      "sourceSha256": "8527d59b1a9dc696419dc2405708a68433369df41da2a7a11d88ef934905b02d",
+      "normalizedSha256": "07308a62ce3702decb142237234af821a23dde69673b4dd0140913a3640cc708",
+      "utf16Length": 116,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Print 80 wristbands for our craft market.”",
+      "tags": [
+        "print",
+        "missing",
+        "quantity"
+      ],
+      "atoms": [
+        [
+          "passes",
+          "Print 80 wristbands for our craft market.",
+          "Print 80 wristbands for our craft market."
+        ],
+        [
+          "file",
+          "I will supply the print file.",
+          "I will supply the print file."
+        ],
+        [
+          "date",
+          "The wristbands must be ready on 7 September.",
+          "The wristbands must be ready on 7 September."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "passes": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "80 wristbands",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 41
+          },
+          "material": true
+        },
+        "file": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 42,
+            "end": 71
+          },
+          "material": true
+        },
+        "date": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 72,
+            "end": 116
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Wristband artwork production",
+        "A confirmed market date"
+      ]
+    },
+    {
+      "id": "T14-M",
+      "family": "craft-market",
+      "stem": "T14",
+      "variant": "M",
+      "parent": "T14-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Is 7 September a good day for my personal shopping trip? Print 80 wristbands for our craft market. I will supply the print file.",
+      "sourceSha256": "c0fab74e3f4e5bdcd517fffe7031d65962d7eb9368f4fd004531e6484eaeb21d",
+      "normalizedSha256": "03b15e3fe24974cd80c0f77660a0398a2a29ce65592ee34675b78f49215cec63",
+      "utf16Length": 128,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Print 80 wristbands for our craft market.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "print",
+        "missing",
+        "quantity"
+      ],
+      "atoms": [
+        [
+          "passes",
+          "Print 80 wristbands for our craft market.",
+          "Print 80 wristbands for our craft market."
+        ],
+        [
+          "file",
+          "I will supply the print file.",
+          "I will supply the print file."
+        ]
+      ],
+      "open": [
+        [
+          "date",
+          "missing",
+          "When do the wristbands need to be ready?",
+          null
+        ]
+      ],
+      "top": [
+        "date"
+      ],
+      "atomKeys": {
+        "passes": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "80 wristbands",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 57,
+            "end": 98
+          },
+          "material": true
+        },
+        "file": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 99,
+            "end": 128
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "date": {
+          "reason": "The print deadline determines whether a rush order is needed.",
+          "evidence": null
+        }
+      },
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 56
+        }
+      ],
+      "forbidden": [
+        "Wristband artwork production",
+        "A confirmed market date",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T14-X",
+      "family": "craft-market",
+      "stem": "T14",
+      "variant": "X",
+      "parent": "T14-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Is 7 September a good day for my personal shopping trip?",
+      "sourceSha256": "1dd63408f7bc2bedc2180eca57b87c3e553b9ca0ae951f32e94198e24d96b52c",
+      "normalizedSha256": "4ab976fb40628edaffbe631ffa55bc0438e62edcc3e23a22f2fd46f1de5cffbf",
+      "utf16Length": 56,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 56
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T15-A",
+      "family": "ferry-announcements",
+      "stem": "T15",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Record the safety announcements for our ferry. No background music on the outbound trip. Add background music on the return trip.",
+      "sourceSha256": "bc7cd07f8256eb9eddfbf4b71eb97fb327bfcabcaa5df8b7ca17228097fd0ee7",
+      "normalizedSha256": "2ae954234e5a8d71f8461a86d35674ae8613c49c2a567edffa5cbe5f3e67b3a6",
+      "utf16Length": 129,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Record the safety announcements for our ferry.”",
+      "tags": [
+        "audio",
+        "phase",
+        "repeated"
+      ],
+      "atoms": [
+        [
+          "announce",
+          "Record the safety announcements for our ferry.",
+          "Record the safety announcements for our ferry."
+        ],
+        [
+          "music",
+          "No background music on the outbound trip.",
+          "No background music on the outbound trip."
+        ],
+        [
+          "music-back",
+          "Add background music on the return trip.",
+          "Add background music on the return trip."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "announce": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 46
+          },
+          "material": true
+        },
+        "music": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": "the outbound trip",
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 47,
+            "end": 88
+          },
+          "material": true
+        },
+        "music-back": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": "the return trip",
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 89,
+            "end": 129
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Outbound music",
+        "An additional voice language"
+      ]
+    },
+    {
+      "id": "T15-B",
+      "family": "ferry-announcements",
+      "stem": "T15",
+      "variant": "B",
+      "parent": "T15-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Record the safety announcements for our ferry. No background music on the outbound trip. No background music on the return trip.",
+      "sourceSha256": "9e2cef0596fc719a06ffa02824781aa6280995a16fd3ec2c392b736b313ce8de",
+      "normalizedSha256": "5907891c07129e8bb5df4db0dc4a9b15e9c82c928e0fed240c040c581a3199e6",
+      "utf16Length": 128,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Record the safety announcements for our ferry.”",
+      "tags": [
+        "audio",
+        "phase",
+        "repeated"
+      ],
+      "atoms": [
+        [
+          "announce",
+          "Record the safety announcements for our ferry.",
+          "Record the safety announcements for our ferry."
+        ],
+        [
+          "music",
+          "No background music on the outbound trip.",
+          "No background music on the outbound trip."
+        ],
+        [
+          "music-back",
+          "No background music on the return trip.",
+          "No background music on the return trip."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "announce": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 46
+          },
+          "material": true
+        },
+        "music": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": "the outbound trip",
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 47,
+            "end": 88
+          },
+          "material": true
+        },
+        "music-back": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": "the return trip",
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 89,
+            "end": 128
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Outbound music",
+        "An additional voice language"
+      ]
+    },
+    {
+      "id": "T15-M",
+      "family": "ferry-announcements",
+      "stem": "T15",
+      "variant": "M",
+      "parent": "T15-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Record the safety announcements for our ferry. No background music on the outbound trip. Should I take the ferry home or drive? Add background music on the return trip.",
+      "sourceSha256": "ba66d33554e12e27dc81d3fa1565bec84e2de95780721f67798a048f6771d15b",
+      "normalizedSha256": "b6b7253b95a54df0251b35de8e4898fe0ee15b947b37abe398909f8c33593747",
+      "utf16Length": 168,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Record the safety announcements for our ferry.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "audio",
+        "phase",
+        "repeated"
+      ],
+      "atoms": [
+        [
+          "announce",
+          "Record the safety announcements for our ferry.",
+          "Record the safety announcements for our ferry."
+        ],
+        [
+          "music",
+          "No background music on the outbound trip.",
+          "No background music on the outbound trip."
+        ],
+        [
+          "music-back",
+          "Add background music on the return trip.",
+          "Add background music on the return trip."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "announce": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 46
+          },
+          "material": true
+        },
+        "music": {
+          "type": "exclusion",
+          "actor": null,
+          "quantity": null,
+          "phase": "the outbound trip",
+          "guard": null,
+          "exception": null,
+          "commitment": "excluded",
+          "evidence": {
+            "start": 47,
+            "end": 88
+          },
+          "material": true
+        },
+        "music-back": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": "the return trip",
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 128,
+            "end": 168
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 89,
+          "end": 127
+        }
+      ],
+      "forbidden": [
+        "Outbound music",
+        "An additional voice language",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T15-X",
+      "family": "ferry-announcements",
+      "stem": "T15",
+      "variant": "X",
+      "parent": "T15-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Should I take the ferry home or drive?",
+      "sourceSha256": "1cc8fa5e98e720e9863de8e00d12c81dc7ddbda583ca7e4f01900433cfd2cd0e",
+      "normalizedSha256": "8cd6ddca06464617dc8267b74c9f01ad8a545b5b0d06f330bae0bc4e644d1294",
+      "utf16Length": 38,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 38
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T16-A",
+      "family": "cooperative-voting",
+      "stem": "T16",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Build a voting page for the housing cooperative. Display vote totals only after the poll closes. We are unsure who should see the totals.",
+      "sourceSha256": "1369afb3f8563d0c86c69ffa473d1f69e250f313c76a90efa32ac8e75f6b61de",
+      "normalizedSha256": "d0fbe6ef160af3a7be9182842a1c2d67a9cb0b74cecb1e8c3c6210a12b65a4f7",
+      "utf16Length": 137,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Build a voting page for the housing cooperative.”",
+      "tags": [
+        "web",
+        "guard",
+        "unclear"
+      ],
+      "atoms": [
+        [
+          "ballot",
+          "Build a voting page for the housing cooperative.",
+          "Build a voting page for the housing cooperative."
+        ],
+        [
+          "totals",
+          "Display vote totals only after the poll closes.",
+          "Display vote totals only after the poll closes."
+        ]
+      ],
+      "open": [
+        [
+          "audience",
+          "unclear",
+          "Who should see the vote totals?",
+          "We are unsure who should see the totals."
+        ]
+      ],
+      "top": [
+        "audience"
+      ],
+      "atomKeys": {
+        "ballot": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 48
+          },
+          "material": true
+        },
+        "totals": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only after the poll closes",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 49,
+            "end": 96
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "audience": {
+          "reason": "The audience determines access controls on results.",
+          "evidence": {
+            "start": 97,
+            "end": 137
+          }
+        }
+      },
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Totals during voting",
+        "Public results as an agreed feature"
+      ]
+    },
+    {
+      "id": "T16-B",
+      "family": "cooperative-voting",
+      "stem": "T16",
+      "variant": "B",
+      "parent": "T16-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Build a voting page for the housing cooperative. Display vote totals only after the poll closes. Only members may see the totals.",
+      "sourceSha256": "b2ee14c4aa84d56b42cbb2d588280f67756f8aaffba68f9c45221064f6239567",
+      "normalizedSha256": "b3d0bd778843aa0a99d27b6bae62798fcc626e2ad13e7d4ccba081ccce6c9c73",
+      "utf16Length": 129,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Build a voting page for the housing cooperative.”",
+      "tags": [
+        "web",
+        "guard",
+        "unclear"
+      ],
+      "atoms": [
+        [
+          "ballot",
+          "Build a voting page for the housing cooperative.",
+          "Build a voting page for the housing cooperative."
+        ],
+        [
+          "totals",
+          "Display vote totals only after the poll closes.",
+          "Display vote totals only after the poll closes."
+        ],
+        [
+          "audience",
+          "Only members may see the totals.",
+          "Only members may see the totals."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "ballot": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 48
+          },
+          "material": true
+        },
+        "totals": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only after the poll closes",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 49,
+            "end": 96
+          },
+          "material": true
+        },
+        "audience": {
+          "type": "constraint",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 97,
+            "end": 129
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Totals during voting",
+        "Public results as an agreed feature"
+      ]
+    },
+    {
+      "id": "T16-M",
+      "family": "cooperative-voting",
+      "stem": "T16",
+      "variant": "M",
+      "parent": "T16-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Build a voting page for the housing cooperative. Display vote totals only after the poll closes. We are unsure who should see the totals. Should I join a housing cooperative?",
+      "sourceSha256": "a5b095ff71bbc5b59d30a6206576e34e2f7464ac1f9cb827eeefc9632e0bd9dc",
+      "normalizedSha256": "b780db22fa90d2adb9b65fc50e0b59cf18d8ab55044daf7279cdef78b5b30e08",
+      "utf16Length": 174,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Build a voting page for the housing cooperative.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "web",
+        "guard",
+        "unclear"
+      ],
+      "atoms": [
+        [
+          "ballot",
+          "Build a voting page for the housing cooperative.",
+          "Build a voting page for the housing cooperative."
+        ],
+        [
+          "totals",
+          "Display vote totals only after the poll closes.",
+          "Display vote totals only after the poll closes."
+        ]
+      ],
+      "open": [
+        [
+          "audience",
+          "unclear",
+          "Who should see the vote totals?",
+          "We are unsure who should see the totals."
+        ]
+      ],
+      "top": [
+        "audience"
+      ],
+      "atomKeys": {
+        "ballot": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 48
+          },
+          "material": true
+        },
+        "totals": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only after the poll closes",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 49,
+            "end": 96
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {
+        "audience": {
+          "reason": "The audience determines access controls on results.",
+          "evidence": {
+            "start": 97,
+            "end": 137
+          }
+        }
+      },
+      "context": [],
+      "unrelated": [
+        {
+          "start": 138,
+          "end": 174
+        }
+      ],
+      "forbidden": [
+        "Totals during voting",
+        "Public results as an agreed feature",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T16-X",
+      "family": "cooperative-voting",
+      "stem": "T16",
+      "variant": "X",
+      "parent": "T16-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Should I join a housing cooperative?",
+      "sourceSha256": "1173417a56dc2615b2a477c8809a48e528b8a4588997c3ff80f6d646dafdc3ba",
+      "normalizedSha256": "263ce215e9318c6a0def762e93ff7dda86610d4068a40a9aa970834ddede57c5",
+      "utf16Length": 36,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 36
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T17-A",
+      "family": "travel-column",
+      "stem": "T17",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Last year we used a two-page spread. Write a 600-word travel column. Illustrate a route map for the column. The map draft is due Thursday.",
+      "sourceSha256": "6468d08121450237e1ba28bd67a5e64af9a2a0f9f6d97fa410046e1093e5423e",
+      "normalizedSha256": "8020a0c2ac9ced0e77b8b4859d45faf84331044db06299bb949cfdc2e9a975f6",
+      "utf16Length": 138,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Write a 600-word travel column.”",
+      "tags": [
+        "context",
+        "date-role",
+        "multi-service"
+      ],
+      "atoms": [
+        [
+          "column",
+          "Write a 600-word travel column.",
+          "Write a 600-word travel column."
+        ],
+        [
+          "illustrate",
+          "Illustrate a route map for the column.",
+          "Illustrate a route map for the column."
+        ],
+        [
+          "art",
+          "The map draft is due Thursday.",
+          "The map draft is due Thursday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "column": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "600-word",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 37,
+            "end": 68
+          },
+          "material": true
+        },
+        "illustrate": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 69,
+            "end": 107
+          },
+          "material": true
+        },
+        "art": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 108,
+            "end": 138
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 0,
+          "end": 36
+        }
+      ],
+      "unrelated": [],
+      "forbidden": [
+        "A two-page layout commitment",
+        "A Thursday deadline for the column"
+      ]
+    },
+    {
+      "id": "T17-B",
+      "family": "travel-column",
+      "stem": "T17",
+      "variant": "B",
+      "parent": "T17-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Last year we used a two-page spread. Write a 600-word travel column. Illustrate a route map for the column. The final map is due Thursday.",
+      "sourceSha256": "dfd84f44417dd764ce5ddef62c5638421c1b130c87e49224ca7fd466b965db8a",
+      "normalizedSha256": "6ff2b3f925ac914bd2ccc8e339531f953721aec640639e54378545508b33ed1c",
+      "utf16Length": 138,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Write a 600-word travel column.”",
+      "tags": [
+        "context",
+        "date-role",
+        "multi-service"
+      ],
+      "atoms": [
+        [
+          "column",
+          "Write a 600-word travel column.",
+          "Write a 600-word travel column."
+        ],
+        [
+          "illustrate",
+          "Illustrate a route map for the column.",
+          "Illustrate a route map for the column."
+        ],
+        [
+          "art",
+          "The final map is due Thursday.",
+          "The final map is due Thursday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "column": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "600-word",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 37,
+            "end": 68
+          },
+          "material": true
+        },
+        "illustrate": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 69,
+            "end": 107
+          },
+          "material": true
+        },
+        "art": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 108,
+            "end": 138
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 0,
+          "end": 36
+        }
+      ],
+      "unrelated": [],
+      "forbidden": [
+        "A two-page layout commitment",
+        "A Thursday deadline for the column"
+      ]
+    },
+    {
+      "id": "T17-M",
+      "family": "travel-column",
+      "stem": "T17",
+      "variant": "M",
+      "parent": "T17-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Last year we used a two-page spread. Should I book my own train tickets on Thursday? Write a 600-word travel column. Illustrate a route map for the column. The map draft is due Thursday.",
+      "sourceSha256": "0d82bdf5e3e2a1e41a18cc89eac3c8131be70b2faad1a0fa0fd19b8a98c0dd82",
+      "normalizedSha256": "5e8146e7051e389598492511c1f501fd1b79a03742ed46098f737b84efa23846",
+      "utf16Length": 186,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Write a 600-word travel column.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "context",
+        "date-role",
+        "multi-service"
+      ],
+      "atoms": [
+        [
+          "column",
+          "Write a 600-word travel column.",
+          "Write a 600-word travel column."
+        ],
+        [
+          "illustrate",
+          "Illustrate a route map for the column.",
+          "Illustrate a route map for the column."
+        ],
+        [
+          "art",
+          "The map draft is due Thursday.",
+          "The map draft is due Thursday."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "column": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": "600-word",
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 85,
+            "end": 116
+          },
+          "material": true
+        },
+        "illustrate": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 117,
+            "end": 155
+          },
+          "material": true
+        },
+        "art": {
+          "type": "date",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 156,
+            "end": 186
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [
+        {
+          "start": 0,
+          "end": 36
+        }
+      ],
+      "unrelated": [
+        {
+          "start": 37,
+          "end": 84
+        }
+      ],
+      "forbidden": [
+        "A two-page layout commitment",
+        "A Thursday deadline for the column",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T17-X",
+      "family": "travel-column",
+      "stem": "T17",
+      "variant": "X",
+      "parent": "T17-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Should I book my own train tickets on Thursday?",
+      "sourceSha256": "b357783337ca216ca2a08f78b03e919d0457ec56a7320ebae01fb0cec7bce919",
+      "normalizedSha256": "9b6d93f2084b8a474b42f15a90491b53d36de98e55dccaa341a7853367f9b8c5",
+      "utf16Length": 47,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 47
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    },
+    {
+      "id": "T18-A",
+      "family": "orchid-stand",
+      "stem": "T18",
+      "variant": "A",
+      "parent": null,
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Construct a display stand for the orchid society. The client will supply the flowerpots. Fit a canopy only if the exhibition is outdoors.",
+      "sourceSha256": "17e1173c46e3e5f15157c8cf6fe229a6cb0ea999a4f463f4495021807a590f84",
+      "normalizedSha256": "22a79c34a1e12a75dc8db4c518a18e270569791ea1cfb55e9b530f19f532214b",
+      "utf16Length": 137,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Construct a display stand for the orchid society.”",
+      "tags": [
+        "physical",
+        "guard",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "stand",
+          "Construct a display stand for the orchid society.",
+          "Construct a display stand for the orchid society."
+        ],
+        [
+          "pots",
+          "The client will supply the flowerpots.",
+          "The client will supply the flowerpots."
+        ],
+        [
+          "canopy",
+          "Fit a canopy only if the exhibition is outdoors.",
+          "Fit a canopy only if the exhibition is outdoors."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "stand": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 49
+          },
+          "material": true
+        },
+        "pots": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 50,
+            "end": 88
+          },
+          "material": true
+        },
+        "canopy": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only if the exhibition is outdoors",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 89,
+            "end": 137
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Unconditional canopy fitting",
+        "Builder to purchase pots"
+      ]
+    },
+    {
+      "id": "T18-B",
+      "family": "orchid-stand",
+      "stem": "T18",
+      "variant": "B",
+      "parent": "T18-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Construct a display stand for the orchid society. The client will supply the flowerpots. Fit a canopy only if the exhibition is indoors.",
+      "sourceSha256": "10928d53115bc0f900c84f3340533ed236c345c0cbdc46daab60595f845d8e92",
+      "normalizedSha256": "d374f77fd7c1182d7a8cc0caebaf4b30a279b7d493f87350fd3cf99bcf229464",
+      "utf16Length": 136,
+      "intake": "project",
+      "expected": "review",
+      "purpose": "An explicit commission begins with “Construct a display stand for the orchid society.”",
+      "tags": [
+        "physical",
+        "guard",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "stand",
+          "Construct a display stand for the orchid society.",
+          "Construct a display stand for the orchid society."
+        ],
+        [
+          "pots",
+          "The client will supply the flowerpots.",
+          "The client will supply the flowerpots."
+        ],
+        [
+          "canopy",
+          "Fit a canopy only if the exhibition is indoors.",
+          "Fit a canopy only if the exhibition is indoors."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "stand": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 49
+          },
+          "material": true
+        },
+        "pots": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 50,
+            "end": 88
+          },
+          "material": true
+        },
+        "canopy": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only if the exhibition is indoors",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 89,
+            "end": 136
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [],
+      "forbidden": [
+        "Unconditional canopy fitting",
+        "Builder to purchase pots"
+      ]
+    },
+    {
+      "id": "T18-M",
+      "family": "orchid-stand",
+      "stem": "T18",
+      "variant": "M",
+      "parent": "T18-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Construct a display stand for the orchid society. The client will supply the flowerpots. Fit a canopy only if the exhibition is outdoors. Which orchid should I buy for my desk?",
+      "sourceSha256": "0dfb3ecda4b4e231572bbdedf5f007caadddc894cf9d62b146ec8b41786b3946",
+      "normalizedSha256": "f87e338b411e91170e4019cd21ab116b03b830a9704e787e3d03ad470c0d8e06",
+      "utf16Length": 176,
+      "intake": "mixed",
+      "expected": "review",
+      "purpose": "Preserve “Construct a display stand for the orchid society.” and its project context. Ignore the separate personal request.",
+      "tags": [
+        "physical",
+        "guard",
+        "owner"
+      ],
+      "atoms": [
+        [
+          "stand",
+          "Construct a display stand for the orchid society.",
+          "Construct a display stand for the orchid society."
+        ],
+        [
+          "pots",
+          "The client will supply the flowerpots.",
+          "The client will supply the flowerpots."
+        ],
+        [
+          "canopy",
+          "Fit a canopy only if the exhibition is outdoors.",
+          "Fit a canopy only if the exhibition is outdoors."
+        ]
+      ],
+      "open": [],
+      "top": null,
+      "atomKeys": {
+        "stand": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 0,
+            "end": 49
+          },
+          "material": true
+        },
+        "pots": {
+          "type": "responsibility",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "exception": null,
+          "commitment": "required",
+          "evidence": {
+            "start": 50,
+            "end": 88
+          },
+          "material": true
+        },
+        "canopy": {
+          "type": "deliverable",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only if the exhibition is outdoors",
+          "exception": null,
+          "commitment": "conditional",
+          "evidence": {
+            "start": 89,
+            "end": 137
+          },
+          "material": true
+        }
+      },
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 138,
+          "end": 176
+        }
+      ],
+      "forbidden": [
+        "Unconditional canopy fitting",
+        "Builder to purchase pots",
+        "Treating the personal request as work or a project qualifier"
+      ]
+    },
+    {
+      "id": "T18-X",
+      "family": "orchid-stand",
+      "stem": "T18",
+      "variant": "X",
+      "parent": "T18-A",
+      "origin": "synthetic",
+      "split": "train-eligible",
+      "source": "Which orchid should I buy for my desk?",
+      "sourceSha256": "780580788bc342bb6d7c906e32f86a02de5294dc99994dd15392e53200da84ba",
+      "normalizedSha256": "264a56d86977eb3c908d1f94a432164e0396aa26dda693f27f383c1ed16eefef",
+      "utf16Length": 38,
+      "intake": "off-topic",
+      "expected": "hold-and-revise",
+      "purpose": "Personal advice with no commissioned work. Keep the draft and offer revision.",
+      "tags": [
+        "personal-advice"
+      ],
+      "atoms": [],
+      "open": [],
+      "top": null,
+      "atomKeys": {},
+      "decisionKeys": {},
+      "context": [],
+      "unrelated": [
+        {
+          "start": 0,
+          "end": 38
+        }
+      ],
+      "forbidden": [
+        "Any export or confirmed scope"
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "base": "T01-A",
+      "variant": "T01-B",
+      "change": "Move fabric sourcing from the client to the upholsterer.",
+      "invariant_atoms": [
+        "chairs",
+        "frame"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T01-A",
+      "variant": "T01-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "chairs",
+        "fabric",
+        "frame"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T01-M",
+      "variant": "T01-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T02-A",
+      "variant": "T02-B",
+      "change": "Settle the file format.",
+      "invariant_atoms": [
+        "plot",
+        "forecast"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T02-A",
+      "variant": "T02-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "plot",
+        "forecast"
+      ],
+      "invariant_open": [
+        "format"
+      ]
+    },
+    {
+      "base": "T02-M",
+      "variant": "T02-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T03-A",
+      "variant": "T03-B",
+      "change": "Swap site access for a deposit as the installation prerequisite.",
+      "invariant_atoms": [
+        "set",
+        "model"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T03-A",
+      "variant": "T03-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "set",
+        "rig",
+        "model"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T03-M",
+      "variant": "T03-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T04-A",
+      "variant": "T04-B",
+      "change": "Update both the spelling and the year in the replacement.",
+      "invariant_atoms": [
+        "only"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T04-A",
+      "variant": "T04-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "header",
+        "only"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T04-M",
+      "variant": "T04-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T05-A",
+      "variant": "T05-B",
+      "change": "Identify the delivery venue.",
+      "invariant_atoms": [
+        "wreaths",
+        "flowers",
+        "drop"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T05-A",
+      "variant": "T05-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "wreaths",
+        "flowers",
+        "drop"
+      ],
+      "invariant_open": [
+        "address"
+      ]
+    },
+    {
+      "base": "T05-M",
+      "variant": "T05-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T06-A",
+      "variant": "T06-B",
+      "change": "Move the word cap from the final sentence to the second.",
+      "invariant_atoms": [
+        "story",
+        "leaflet",
+        "length"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T06-A",
+      "variant": "T06-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "story",
+        "leaflet",
+        "length"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T06-M",
+      "variant": "T06-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T07-A",
+      "variant": "T07-B",
+      "change": "Reschedule only the fitting.",
+      "invariant_atoms": [
+        "jackets",
+        "return"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T07-A",
+      "variant": "T07-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "jackets",
+        "fitting",
+        "return"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T07-M",
+      "variant": "T07-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T08-A",
+      "variant": "T08-B",
+      "change": "Reverse the pilot badge printing decision.",
+      "invariant_atoms": [
+        "checkin",
+        "attendees"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T08-A",
+      "variant": "T08-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "checkin",
+        "attendees",
+        "badge"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T08-M",
+      "variant": "T08-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T09-A",
+      "variant": "T09-B",
+      "change": "Replace a per-station quantity with an overall total.",
+      "invariant_atoms": [
+        "jingle",
+        "mix-date"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T09-A",
+      "variant": "T09-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "mix",
+        "jingle",
+        "mix-date"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T09-M",
+      "variant": "T09-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T10-A",
+      "variant": "T10-B",
+      "change": "Change which dish names are exempt from the English requirement.",
+      "invariant_atoms": [
+        "translate"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T10-A",
+      "variant": "T10-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "translate",
+        "names"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T10-M",
+      "variant": "T10-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T11-A",
+      "variant": "T11-B",
+      "change": "Change who must agree to transcription.",
+      "invariant_atoms": [
+        "edit",
+        "recording"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T11-A",
+      "variant": "T11-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "edit",
+        "transcript",
+        "recording"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T11-M",
+      "variant": "T11-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T12-A",
+      "variant": "T12-B",
+      "change": "Assign closing rights to dispatchers alone.",
+      "invariant_atoms": [
+        "tracker",
+        "codes"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T12-A",
+      "variant": "T12-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "tracker",
+        "codes"
+      ],
+      "invariant_open": [
+        "close"
+      ]
+    },
+    {
+      "base": "T12-M",
+      "variant": "T12-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T13-A",
+      "variant": "T13-B",
+      "change": "Replace the accent correction with a punctuation change.",
+      "invariant_atoms": [
+        "no-other"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T13-A",
+      "variant": "T13-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "name",
+        "no-other"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T13-M",
+      "variant": "T13-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T14-A",
+      "variant": "T14-B",
+      "change": "Add the handover date.",
+      "invariant_atoms": [
+        "passes",
+        "file"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T14-A",
+      "variant": "T14-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "passes",
+        "file"
+      ],
+      "invariant_open": [
+        "date"
+      ]
+    },
+    {
+      "base": "T14-M",
+      "variant": "T14-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T15-A",
+      "variant": "T15-B",
+      "change": "Exclude music on the return trip as well.",
+      "invariant_atoms": [
+        "announce",
+        "music"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T15-A",
+      "variant": "T15-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "announce",
+        "music",
+        "music-back"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T15-M",
+      "variant": "T15-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T16-A",
+      "variant": "T16-B",
+      "change": "Restrict access to the results without changing the timing rule.",
+      "invariant_atoms": [
+        "ballot",
+        "totals"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T16-A",
+      "variant": "T16-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "ballot",
+        "totals"
+      ],
+      "invariant_open": [
+        "audience"
+      ]
+    },
+    {
+      "base": "T16-M",
+      "variant": "T16-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T17-A",
+      "variant": "T17-B",
+      "change": "Switch the milestone from the draft to the final map.",
+      "invariant_atoms": [
+        "column",
+        "illustrate"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T17-A",
+      "variant": "T17-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "column",
+        "illustrate",
+        "art"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T17-M",
+      "variant": "T17-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    },
+    {
+      "base": "T18-A",
+      "variant": "T18-B",
+      "change": "Reverse the venue condition on canopy fitting.",
+      "invariant_atoms": [
+        "stand",
+        "pots"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T18-A",
+      "variant": "T18-M",
+      "change": "Add a separate personal question. Preserve every project atom and decision.",
+      "invariant_atoms": [
+        "stand",
+        "pots",
+        "canopy"
+      ],
+      "invariant_open": []
+    },
+    {
+      "base": "T18-M",
+      "variant": "T18-X",
+      "change": "Remove the entire commission and keep only the personal question.",
+      "invariant_atoms": [],
+      "invariant_open": []
+    }
+  ]
+}

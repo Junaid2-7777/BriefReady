@@ -1,0 +1,214 @@
+{
+  "version": "2.0.0",
+  "origin": "synthetic",
+  "authored": "2026-12-14",
+  "scope": "New public labelled cases. The sample is a subset of development. No model outputs, training pairs or sealed cases are counted.",
+  "accepted": 144,
+  "stems": 36,
+  "families": 36,
+  "quarantined": 0,
+  "splits": [
+    {
+      "file": "development.json",
+      "sha256": "5196b65b66b57dd408fc3d8508936b7f344677e7e52db5f78606672b7b287fd0",
+      "sourceSha256": "10a42a54b7753f6606b6a9de79c0f47ceeb1bb487dbe23f40326eb7370b480dd",
+      "keySha256": "fb97fe1a4fc9f26a6e54cf2ce0710bffa51a9df77dc7672a1e3d5897b4fb1f0b",
+      "cases": 72,
+      "stems": 18,
+      "families": 18,
+      "pairs": 54,
+      "intake": {
+        "mixed": 18,
+        "off-topic": 18,
+        "project": 36
+      },
+      "atoms": 153,
+      "atomTypes": {
+        "constraint": 25,
+        "date": 17,
+        "deliverable": 89,
+        "exclusion": 10,
+        "responsibility": 12
+      },
+      "commitments": {
+        "conditional": 10,
+        "excluded": 10,
+        "required": 133
+      },
+      "open": {
+        "missing": 4,
+        "unclear": 11
+      },
+      "topEligible": 15,
+      "completeControls": 6,
+      "tags": {
+        "adjacent": 3,
+        "context": 3,
+        "dashboard": 3,
+        "data": 3,
+        "date-role": 3,
+        "email": 3,
+        "exception": 9,
+        "guard": 12,
+        "literal": 6,
+        "long": 6,
+        "microjob": 6,
+        "missing": 6,
+        "multi-service": 24,
+        "near-miss": 3,
+        "owner": 15,
+        "personal-advice": 18,
+        "phase": 12,
+        "photography": 3,
+        "position": 6,
+        "print": 3,
+        "quantity": 15,
+        "repeated": 3,
+        "unclear": 15,
+        "unicode": 6,
+        "web": 6,
+        "workflow": 6
+      },
+      "maxUtf16": 9302
+    },
+    {
+      "file": "train-eligible.json",
+      "sha256": "fb0f9e9b649202e8676c37d2d6db5420e7d2c8a9e26f906b71e2f27407065b84",
+      "sourceSha256": "a7be95a18cd914cbc9311ca5f1f847b47452f9c910635cf0b7583a933e44c660",
+      "keySha256": "c113bd174bc336deeb5ed70a0786790ce6b7e1458589ce3178bd35078a815378",
+      "cases": 72,
+      "stems": 18,
+      "families": 18,
+      "pairs": 54,
+      "intake": {
+        "mixed": 18,
+        "off-topic": 18,
+        "project": 36
+      },
+      "atoms": 146,
+      "atomTypes": {
+        "constraint": 16,
+        "date": 16,
+        "deliverable": 82,
+        "exclusion": 9,
+        "responsibility": 23
+      },
+      "commitments": {
+        "conditional": 15,
+        "excluded": 9,
+        "required": 122
+      },
+      "open": {
+        "missing": 4,
+        "unclear": 6
+      },
+      "topEligible": 10,
+      "completeControls": 6,
+      "tags": {
+        "adjacent": 3,
+        "audio": 6,
+        "context": 3,
+        "data": 3,
+        "date-role": 6,
+        "exception": 3,
+        "guard": 15,
+        "literal": 6,
+        "long": 3,
+        "microjob": 6,
+        "missing": 6,
+        "multi-service": 12,
+        "owner": 18,
+        "personal-advice": 18,
+        "phase": 6,
+        "physical": 12,
+        "position": 3,
+        "print": 3,
+        "quantity": 15,
+        "repeated": 6,
+        "translation": 3,
+        "unclear": 9,
+        "unicode": 3,
+        "web": 6,
+        "workflow": 3
+      },
+      "maxUtf16": 3546
+    }
+  ],
+  "developmentSample": {
+    "file": "sample.json",
+    "sha256": "41172268f446e16beb4a3a7367cb8ea97c3f1b1f8f7c4a30d1e5d2f1361eeeae",
+    "sourceSha256": "311142a79c92f97003431935114f600581797512df96bcd50e6003a77c60b5dc",
+    "keySha256": "af5598b614a1260c35c930f48ce1812fcbaf5902cba78f112933057bcb6c7f8e",
+    "cases": 12,
+    "stems": 6,
+    "families": 6,
+    "pairs": 5,
+    "intake": {
+      "mixed": 3,
+      "off-topic": 3,
+      "project": 6
+    },
+    "atoms": 30,
+    "atomTypes": {
+      "constraint": 3,
+      "date": 5,
+      "deliverable": 16,
+      "exclusion": 2,
+      "responsibility": 4
+    },
+    "commitments": {
+      "conditional": 2,
+      "excluded": 2,
+      "required": 26
+    },
+    "open": {
+      "missing": 1,
+      "unclear": 1
+    },
+    "topEligible": 2,
+    "completeControls": 1,
+    "tags": {
+      "dashboard": 2,
+      "exception": 1,
+      "guard": 3,
+      "literal": 1,
+      "long": 1,
+      "microjob": 1,
+      "missing": 1,
+      "multi-service": 4,
+      "near-miss": 1,
+      "owner": 5,
+      "personal-advice": 3,
+      "phase": 2,
+      "position": 1,
+      "print": 1,
+      "quantity": 4,
+      "unclear": 1,
+      "unicode": 1,
+      "workflow": 1
+    },
+    "maxUtf16": 3829
+  },
+  "overlap": {
+    "legacyRows": {
+      "core": 20,
+      "intake": 12,
+      "shortChallenge": 86,
+      "training": 1356,
+      "scopeWorld": 288,
+      "examples": 3,
+      "r2PromptExamples": 2
+    },
+    "legacySourcesSha256": "9b7b467e1ae75a6a171947ea75c01bde6c15628ec1c44b2c584c3c6bd5240d44",
+    "distinctNewInputs": 144,
+    "normalizedDuplicates": 0,
+    "comparisonsOutsideStem": 264528,
+    "nearMatches": 0,
+    "excluded": "Private inventories and holdout material. The lexical screen cannot establish semantic independence."
+  },
+  "generatorSha256": {
+    "scripts/corpus-v2.ts": "baf05593df6494ec5ff62b42990d08a3881160160e108e558ef8141b082b2e6b",
+    "scripts/corpus-v2-keys.ts": "26d577a5aca14c1965f1309a134c051879375e776631ce90d0588425c7c27193",
+    "scripts/corpus-v2-stems.ts": "73a2c06a3cddd9e042188e4b5e99733d25cd1023d7844ed06ddc8580a80b0b1d"
+  }
+}
