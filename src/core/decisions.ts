@@ -9,7 +9,7 @@ const websiteProject = /\b(?:build|create|design|develop|make|need|want|like|red
 const websiteProjectNote = /^(?:a |an )?(?:new )?web ?site (?:for|to|with)\b/iu;
 const websiteGoal = /\b(?:purpose|goal|objective|main aim)\s*(?:is|will be|should be|:)\s*|\b(?:web ?site|site)\b[^.;!?]{0,65}\b(?:so (?:that )?(?:people|visitors|users|customers|clients) can|to\s+(?!be ready\b|be live\b|go live\b|launch\b)\p{L})|\b(?:let|allow|enable) (?:our |the )?(?:visitors|users|customers|guests|clients)\b|\b(?:visitors|users|customers|guests|clients) (?:can|need to|should be able to|must be able to)\b/iu;
 const websiteAudience = /\b(?:audience|intended visitors)\s*(?:is|are|will be|:)\s*|\b(?:web ?site|site)\s+for\s+(?:our\s+)?(?:[\p{L}-]+\s+){0,3}(?:customers|visitors|members|students|parents|staff|clients|patients|guests|tenants|subscribers|carers|managers)\b/iu;
-const inlineDeadline = new RegExp('\\b(?:by|due|no later than)\\s+' + dateValue.source, 'giu');
+const inlineDeadline = new RegExp('\\b(?:by|due|no later than)\\s+' + dateValue.source + '|\\b(?:today|tomorrow)\\b(?=[.!?]*\\s*$)', 'giu');
 const inlineReviewDate = new RegExp('\\bfor\\s+' + dateValue.source, 'giu');
 const shortWebsiteProject = new RegExp([
   String.raw`^(?:(?:please )?(?:build|create|design|develop|make)(?: me| us)?|(?:(?:our|my)(?: +[\p{L}\p{M}-]+){1,3}|i|we) (?:needs?|wants?))`,
@@ -40,7 +40,7 @@ export function inlineDateLabel(phrase: string, clause: string): string | null {
   const reviewDate = reviewDates.length === 1 && milestone ? reviewDates[0][0] : null;
   const date = deadlines.length === 1 ? deadlines[0][0] : reviewDate;
   if (!date) return null;
-  const match = quoteMatches(clause, date);
+  const match = quoteMatches(visibleClause, date);
   if (match.length !== 1 || !/^[\s.!?]*$/u.test(clause.slice(match[0].end))) return null;
   if (!milestone && /\b(?:is|are)\s*$/iu.test(visibleClause.slice(0, match[0].start))) return clause;
   // A standalone milestone label may omit which artifact the date governs.

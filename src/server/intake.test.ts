@@ -19,6 +19,27 @@ function request(text: string, intake: string | null = 'v1') {
     body: JSON.stringify({ text, revision: 7, ...(intake !== null && { intake }) }) });
 }
 
+test('the complete quoted copy edit works without provider access and leaves full briefs on the usual path', async () => {
+  const api = createApiHandler({ env: { BRIEFREADY_INTAKE: 'v1' } });
+  for (const text of [
+    'Please change “Autum menu” to “Autumn menu” in the specials-page headline by Wednesday. Keep the rest of the page as it is.',
+    'In the page headline, replace "today" with "tomorrow" today. Leave the rest unchanged.',
+  ]) {
+    const result = await api(request(text));
+    assert.equal(result.status, 200);
+    const body = await result.json();
+    assert.equal(body.outcome, 'reviewed');
+    assert.deepEqual(body.intake, { kind: 'project', excluded: [] });
+    assert.equal(body.review.source.text, text);
+    assert.equal(body.meta.attempts, 0);
+    assert(body.review.records.every((item: { status: string; decision: unknown }) => item.status === 'confirmed' && !item.decision));
+    assert(body.review.records.some((item: { type: string }) => item.type === 'date'));
+    assert(body.review.records.some((item: { type: string }) => item.type === 'exclusion'));
+    assert.equal((await api(request(text + ' Add a store tab.'))).status, 503);
+    assert.equal((await api(request(text + ' Should I adopt a cat?'))).status, 503);
+  }
+});
+
 test('the bundled format is versioned, bounded and preserves legacy parsing', () => {
   const value = { relevance: [assignment], records: [task] };
   assert.throws(() => parseCandidates(JSON.stringify(value)));

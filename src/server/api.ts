@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { IntakeMode, IntakeResult } from '../core/intake.ts';
+import { exactEditIntake } from '../core/exact-edit-intake.ts';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
 import { reviewIntake } from '../core/relevance.ts';
 import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
@@ -214,9 +215,10 @@ export function createApiHandler({
     }
 
     try {
-      const sparse = verifySparseWebsite(source);
-      if (sparse) {
-        return json({ review: sparse, meta: { ...metadata(), provider: 'BriefReady', model: null },
+      const edit = exactEditIntake(source.text);
+      const local = edit ? verify(source, { records: edit }) : verifySparseWebsite(source);
+      if (local) {
+        return json({ review: local, meta: { ...metadata(), provider: 'BriefReady', model: null },
           ...(mode !== 'off' && { outcome: 'reviewed', intake: { kind: 'project', excluded: [] } }) });
       }
       if (!config.apiKey) {

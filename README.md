@@ -73,7 +73,7 @@ npm ci
 npm run dev
 ```
 
-Open the [local workspace](http://127.0.0.1:5173/app). Try **“I want a good website”** for a review that runs entirely on the local server. For model-backed examples such as class booking, copy `.env.example` to a new `.env`, set `ADAPTION_API_KEY`, and restart the server. [Environment settings](.env.example)
+Open the [local workspace](http://127.0.0.1:5173/app). Try **“I want a good website”** or **A clear microjob** for reviews that run entirely on the local server. For model-backed examples such as class booking, copy `.env.example` to a new `.env`, set `ADAPTION_API_KEY`, and restart the server. [Environment settings](.env.example)
 
 ## Technical reference
 
