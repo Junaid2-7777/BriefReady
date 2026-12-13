@@ -18,7 +18,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OUT = ROOT / 'output/pdf/BriefReady_Round3_Crashout.pdf'
 REPO = 'https://github.com/Junaid2-7777/BriefReady'
-RELEASE = REPO + '/tree/d76f6952a36ceb2f8f537941a06757a76136fa33'
+REVISION = '70f52305a1f061eae715d85e415932b1689693b6'
+RELEASE = REPO + '/tree/' + REVISION
 APP = 'https://briefready.junaidahamed.cv/app'
 REPORT = 'https://briefready.junaidahamed.cv/benchmarks'
 STUDY = 'benchmarks/runs/2026-12-14-round3/'
@@ -156,7 +157,7 @@ def cover():
     rule(668, color='#3A4562')
     for y, name, url in [(697, 'Open the workspace', APP), (728, 'Inspect the source', RELEASE), (759, 'Read the benchmarks', REPORT)]:
         text(M, y, name, 11.5, 'Bold', PAPER)
-        short = REPO.removeprefix('https://') + '  /  d76f695' if url == RELEASE else url.removeprefix('https://')
+        short = REPO.removeprefix('https://') + '  /  ' + REVISION[:7] if url == RELEASE else url.removeprefix('https://')
         link(M+163, y, short, url, LIME, 10.5)
     page.showPage()
 
@@ -245,12 +246,13 @@ def results(info):
         rect(positions[1]+8, 268, .8, len(info['metrics'])*h, RULE)
     y += h + 22
     end = block(M, y, COL, info['limits'], 11.25, 15.9)
-    assert end < 596
-    rule(595)
-    tag(M, 618, 'Workflow checks')
-    end = block(M, 641, COL, info['testing'], 11.25, 15.6)
-    assert end < 721
-    end = block(M, 728, COL, 'The table excludes the slower follow-up run on set B. Local checks do not measure hosted availability or the experience of first-time freelancers.', 10.6, 14.5, MUTED)
+    assert end < 572
+    end = block(M, 579, COL, info['followUp'], 10.6, 14.5, MUTED)
+    assert end < 609
+    rule(615)
+    tag(M, 638, 'Workflow checks')
+    end = block(M, 661, COL, info['testing'], 11.25, 15.6)
+    assert end < 745
     link(M, 774, 'Read the dated evidence and limitations', REPO + '/tree/main/' + STUDY)
     page.showPage()
 
@@ -299,6 +301,7 @@ def verify(path):
         assert heading + '.' in texts[2] and promise in texts[2]
     links = [str(item.get_object()['/A']['/URI']) for p in pdf.pages for item in p.get('/Annots', [])]
     assert {RELEASE, APP, REPORT} <= set(links) and len(links) >= 9
+    assert REVISION[:7] in texts[0]
     for link_target in links:
         if link_target != RELEASE and link_target.startswith(REPO + '/'):
             local_path = re.sub(r'^/(?:tree|blob)/main/', '', link_target[len(REPO):])
