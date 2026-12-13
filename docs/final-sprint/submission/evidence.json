@@ -69,7 +69,7 @@
   ],
   "limits": "Both trials failed the release criteria. Provider and application rate limits disrupted many requests. Some responses also failed verification. A failed review retained no scope and made no promises. On the six usable pairs in A, both builds retained 26/29 items. The two unsupported promises in A affected four copied lines.",
   "testing": "The public app passed 4/4 signed-out journeys. Setup worked from a clean clone. The local release passed 4/4 signed-out journeys, 33/33 controlled Chromium checks and 121/121 unit and service tests. Tests caught 8/8 seeded faults. With scripted inputs, v2 passed 72/72 offline checks. All 18 mixed outputs matched the project alone. These automated checks leave first-time use by freelancers untested.",
-  "followUp": "Paced set B had 0/80 rate limits. Both builds returned 18/28 usable reviews. V2 held 0/12 unrelated inputs and safely handled 2/8 mixed cases. Verification failed on 13/40 (R2) and 17/40 (v2).",
+  "followUp": "Paced set B had 0/80 rate limits and 18/28 usable reviews each. R2 kept 102/163 items and v2 kept 109/163. Both kept 92/101 on matched pairs. V2 held 0/12 unrelated inputs and passed 3/8 mixed cases.",
   "roadmap": [
     [
       "Reliability",
