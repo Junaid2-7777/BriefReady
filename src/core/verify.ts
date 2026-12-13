@@ -190,7 +190,7 @@ function usesExistingInput(value: string): boolean {
 function builderUsesClientAsset(clause: string): boolean {
   const text = normalize(withoutQuotedContent(clause));
   return /^(?:please )?(?:add|build|create|design|draw|edit|make|prepare|print|produce|redesign|update)\b/u.test(text) &&
-    /\b(?:using|with|from)\b[^.;!?]*\b(?:client[- ](?:provided|supplied)|(?:provided|supplied) by (?:us|the client))\b/u.test(text);
+    /\b(?:using|with|from)\b[^.;!?]*\b(?:client[- ](?:provided|supplied)|(?:provided|supplied) by (?:us|the client)|(?:we|the client) (?:will|must) (?:provide|supply|send))\b/u.test(text);
 }
 
 function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: string | null, sourceClause: string): RecordType {

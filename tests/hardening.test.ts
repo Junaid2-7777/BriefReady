@@ -163,7 +163,8 @@ test('precise scope remains independently editable beside named owners, possibil
 });
 
 test('using client assets preserves the builder task and an explicit client promise retains its owner', () => {
-  for (const task of ['Build the homepage using client-provided photos.', 'Design the flyer with the images supplied by the client.']) {
+  for (const task of ['Build the homepage using client-provided photos.', 'Design the flyer with the images supplied by the client.',
+    'Build a catalogue from images the client will supply.']) {
     const logo = 'We will provide the logo.';
     const review = verify(sourceOf(task + ' ' + logo), { records: [
       candidate({ id: 'task', type: 'deliverable', actor: 'client', statement: task, quote: task }),
