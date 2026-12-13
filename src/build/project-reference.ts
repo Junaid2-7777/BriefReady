@@ -94,7 +94,7 @@ export async function buildProjectContext(root: string) {
     provenance: {
       sourceCommit,
       sourceBaseUrl: repositoryUrl + '/blob/' + (sourceCommit ?? 'main') + '/',
-      interpretation: 'A hosted Git build identifies the checkout with sourceCommit when available. A null value means the build did not supply that identifier. Each source-library entry gives its repository path and coverage. For Markdown, code and excerpts, SHA-256 covers the UTF-8 bytes of the published text field with LF line endings. For JSON, it covers the UTF-8 bytes of JSON.stringify(entry.data), using the published property order without indentation or a trailing newline. Benchmark revisions identify their individual studies.',
+      interpretation: 'sourceCommit identifies the hosted Git checkout or the revision supplied to a staged build. A null value means the build supplied neither. Each source-library entry gives its repository path and coverage. For Markdown, code and excerpts, SHA-256 covers the UTF-8 bytes of the published text field with LF line endings. For JSON, it covers the UTF-8 bytes of JSON.stringify(entry.data), using the published property order without indentation or a trailing newline. Benchmark revisions identify their individual studies.',
       authority: [
         'For shipped behavior, use the implementation and its regression tests. For an observation on the public site, use its dated release receipt.',
         'For event rules and eligibility, use the applicable organiser notice. For what the entrant originally promised, use the Round 1 proposal. Planning documents retain the assumptions and future tense of their date.',

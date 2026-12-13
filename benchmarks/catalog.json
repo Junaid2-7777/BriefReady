@@ -19,13 +19,13 @@
     "originalProposal": "docs/02-round-1-proposal/BriefReady_Round1_Crashout.md"
   },
   "latestVerifiedRelease": {
-    "sourceCommit": "b9d4bc4eddfb646e257c28da759895afea1e09ce",
-    "releaseDay": "2026-12-09",
+    "sourceCommit": "70f52305a1f061eae715d85e415932b1689693b6",
+    "releaseDay": "2026-12-14",
     "productionUrl": "https://briefready.junaidahamed.cv",
     "provider": "Adaption",
     "model": "glm-5.3-flash",
-    "extractor": "briefready-r2-v6",
-    "releaseReceipt": "benchmarks/runs/2026-12-09-audit/release.json",
+    "extractor": "briefready-r3-v2",
+    "releaseReceipt": "benchmarks/runs/2026-12-14-round3/release.json",
     "modelSelectionStudy": "2026-12-08-adaption-extractor-comparison"
   },
   "fixtureSets": [

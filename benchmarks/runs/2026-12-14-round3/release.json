@@ -1,0 +1,46 @@
+{
+  "formatVersion": 1,
+  "studyId": "2026-12-14-round3",
+  "observedOn": "2026-12-14",
+  "timezone": "Asia/Calcutta",
+  "release": {
+    "commit": "70f52305a1f061eae715d85e415932b1689693b6",
+    "deployment": "dpl_6Myq8k1mbaMQWomx4C67otHj1K8q",
+    "publicUrl": "https://briefready.junaidahamed.cv",
+    "provider": "Adaption",
+    "model": "glm-5.3-flash",
+    "extractor": "briefready-r3-v2",
+    "intake": "off",
+    "rollbackDeployment": "dpl_EfS3FMiS4gnPNqsvNavYcwQuEfrY"
+  },
+  "configuration": {
+    "scopeVerification": "Round 3 checked review",
+    "negotiatedIntake": "disabled",
+    "hardHolds": "disabled",
+    "mixedFiltering": "disabled",
+    "lookup": "disabled",
+    "modelReplacement": "none"
+  },
+  "checks": {
+    "unitAndService": { "passed": 121, "scheduled": 121, "node": "24.24.0" },
+    "seededVerifierFaults": { "detected": 8, "scheduled": 8 },
+    "controlledBuiltChromium": { "passed": 33, "scheduled": 33 },
+    "signedOutLiveWorkflow": {
+      "passed": 4,
+      "scheduled": 4,
+      "observed": ["Booking before and after staff-only confirmation", "Vague website", "Short website and clipboard", "Exact microjob with zero questions"]
+    },
+    "signedOutBenchmarkBrowser": {
+      "passed": 6,
+      "scheduled": 7,
+      "failed": "The staged deployment's generated vercel.json contained two CLI-added keys. Source normalization was corrected after this capture."
+    },
+    "signedOutApi": { "passed": 4, "scheduled": 4, "observed": ["Expected health", "Round 3 JSON archive", "Oversized request 413", "Blank request 400"] },
+    "publicCleanClone": { "passed": 2, "scheduled": 2, "observed": ["Local website checklist copied", "Local exact copy edit checklist copied"] }
+  },
+  "limits": [
+    "Browser checks were automated. There are no new human freelancer outcomes.",
+    "Earlier on a local v1-mode production build, the two model-backed smoke paths received HTTP 429 during concurrent evaluation traffic. Both local website paths succeeded in that run.",
+    "This receipt identifies the tested runtime and first promotion. A later documentation deployment can use the same production configuration under a new deployment ID."
+  ]
+}

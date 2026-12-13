@@ -13,7 +13,7 @@ Implementation started around 02:40 IST, inside the 72-hour build window. The in
 | F-04 · Scope accuracy | Limited | Scoped controls demonstrate specific repairs to qualifier, owner and date binding. The sealed releases failed the broader coverage and retention gate. |
 | F-05 · Corpus and replay | Passed | 144 public cases across 36 scenario groups. [Fixed-candidate replay](../../benchmarks/corpus/v2/replay.json) retains every scripted verdict and links to the pinned Round 2, initial candidate and v2 checks. |
 | F-06 · Lookup pilot | Passed as an evaluation | The [isolated GOV.UK adapter](../../benchmarks/runs/2026-12-14-round3/holiday-pilot.json) passed its controlled checks and fetched the publisher feed. Browser activation was withheld. |
-| F-07 · Integration and workflow | Passed on the reduced release | Checked source, editing, copy, reset, refresh and retry. Tested in local production and signed-out browser sessions. [Release evidence](../../benchmarks/runs/2026-12-14-round3/README.md) |
+| F-07 · Integration and workflow | Passed on the reduced release | Checked source, editing, copy, reset, refresh and retry. Tested in local production and signed-out browser sessions. [Release receipt](../../benchmarks/runs/2026-12-14-round3/release.json) |
 | F-08 · Paired comparison | Measured, failed qualification | Publish both attempts, preserve scope and intake misses, and record the reduced release. [Round 3 benchmark record](../../benchmarks/runs/2026-12-14-round3/README.md#sealed-release-comparisons) |
 | F-09 · Packet and final entry | Packet ready | [Eight-item filing packet](submission/README.md). Junaid files the single team entry and holds the receipt. |
 

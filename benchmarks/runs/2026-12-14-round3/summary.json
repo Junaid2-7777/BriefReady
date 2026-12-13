@@ -19,7 +19,8 @@
     "sealedV1": "sealed-v1.json",
     "sealedV2": "sealed-v2.json",
     "controlledReplay": "../../corpus/v2/replay.json",
-    "lookup": "holiday-pilot.json"
+    "lookup": "holiday-pilot.json",
+    "release": "release.json"
   },
   "report": {
     "headline": "Round 3 evaluation",

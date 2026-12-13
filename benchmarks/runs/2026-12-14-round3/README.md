@@ -51,6 +51,8 @@ Ship the v2 extractor with the existing Adaption GLM configuration and the intak
 
 The first promise has reproduced checker improvements and an unmet broader accuracy qualification. The second has working candidate code, controlled tests and public examples, with deployment activation withheld. The third ships the v2 corpus and replay and reports the optional lookup decision. [Filed commitments](../../../docs/final-sprint/README.md#what-we-filed)
 
+The first promoted release passed four of four signed-out app workflows, all four API checks and both fresh-clone local exercises. Six of seven signed-out benchmark checks passed. The failure exposed two fields injected by the Vercel CLI into the deployed source archive. The source projection was corrected and checked again on the evidence deployment. [First release receipt](release.json)
+
 ## Optional holiday lookup
 
 The isolated command-line pilot fetched the fixed GOV.UK calendar feed for two explicit selections. Both returned Boxing Day on 28 December 2026, for England and Wales and for Northern Ireland. The checked source date is the event date. Observation times and feed bytes are tracked separately.
