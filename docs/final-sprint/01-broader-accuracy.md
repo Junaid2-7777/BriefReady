@@ -2,7 +2,7 @@
 
 > Broader, more accurate project reviews. I’ll extend extraction and verification to mixed-service briefs, long requests and tricky conditions. I’ll compare the Round 2 and Round 3 builds on the same held-out set and measure how much explicit scope survives, whether the first question is useful, and whether either build adds unsupported commitments.
 
-This is the first improvement filed for Round 3. This plan describes work and evidence to produce during the official build window. Confirm the current organiser notice and seat before implementation. The execution archive lists the window as 13 December 2026 at 23:59 through 16 December 2026 at 23:59 IST. [Final sprint](README.md) · [Round rules](../01-event/rounds-and-rules.md) · [Execution roadmap](../07-execution/README.md)
+This is the first improvement filed for Round 3. The finalist notice sets the build window from 13 December 2026 at 23:59 through 16 December 2026 at 23:59 IST. Follow the [14 December organiser update](README.md#round-3-organiser-update) and [sprint roadmap](ROADMAP.md) for admission checks, implementation and filing.
 
 ## What the finished improvement must do
 

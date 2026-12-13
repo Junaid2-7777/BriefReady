@@ -115,17 +115,30 @@ Record one capability line in the run manifest and the release receipt for each 
 4. **Verify deploy and recovery state.** Pin a known-good release ID and record deployment, build commit, environment-variable names and routing flag state. Keep provider credentials on the server. Preview protections can be useful privately and must not block the submitted route. Run the signed-out smoke against the exact production URL after promotion, including a live provider-backed request and a model-free control. Compare clipboard text and health signature against the candidate receipt.
 5. **Re-check if production moves.** A critical failure in normal use or a material unsupported export triggers rollback to a previously verified release or disabling a proven isolated feature. Confirm the prior deployment is eligible under the project’s Vercel plan. A rollback can restore older environment settings, and promoting a preview can rebuild. Recheck effective settings, deployed identity and public aliases, then run the signed-out suite and update the final packet and measurement labels. Preserve failed release evidence privately and expose an appropriate synthetic witness. [Vercel rollback](https://vercel.com/docs/instant-rollback) · [Deployment promotion](https://vercel.com/docs/deployments/promoting-a-deployment)
 
+### Ordinary-use checks
+
+Run these checks during F-07 and repeat them on the release selected for submission. The [14 December notice](README.md#round-3-organiser-update) names the situations. The expected behaviour below follows BriefReady’s [session and review contract](../07-execution/build-contract.md#interface-and-reliability).
+
+| Try this without a walkthrough | Expected behaviour |
+| --- | --- |
+| Open the blank workspace signed out. Try whitespace, then paste an oversized message over a valid draft. | Empty input cannot start a review. The size warning explains what to change. The existing draft survives without silent truncation. A valid replacement can be submitted. |
+| Refresh while waiting, then repeat after editing a ready review. | A full reload clears the in-memory review and edits. No automatic resubmission, stale export, late result or stuck spinner appears. Start a fresh review successfully. Check the separate in-tab Back behaviour independently. |
+| Double-click Review or press the submit shortcut twice while a review is pending. Then intentionally submit the same text again after completion. | Only one application request starts while pending. Count any bounded server repair separately. A later deliberate review works and binds to the current revision. |
+| Copy twice, edit, then copy again. Interrupt a review, retry, then start a different request. | Every copy reflects the current saved state. On clipboard denial the manual copy text matches. Retry retains the draft. Earlier results and feedback cannot overwrite the next job. |
+
+Record the release, input, steps, expected and actual outcome, and failure count over attempts. Fix a failed journey and rerun it alongside the original paste, evidence, edit, copy and retry controls. Keep the first failure and the retest in the evidence. Remove or disable unfinished paths that cannot be made reliable and disclose each limitation.
+
 ### Judges’ proof map
 
 | Official criterion | Points | Best packet evidence |
 | --- | ---: | --- |
-| Product completeness | 25 | One clear paste-to-export journey and a result that can be edited and copied. Completed-feature inventory and explicit limits. |
+| Completeness of the product | 25 | One clear paste-to-export journey and a result that can be edited and copied. Completed-feature inventory and explicit limits. |
 | Three improvements delivered | 20 | Exact filed declarations, a numbered, dated evidence locator for each, paired before/after behavior and an independently auditable corpus/replay. Show the lookup pilot status with its gate. |
-| Reliability under ordinary use | 20 | Live signed-out request and deterministic typed recovery, validation, input retention, stale revision protection and copy consistency. |
+| Reliability under normal use | 20 | Signed-out results for empty and bad input, refresh, repeated actions, retry, stale responses and copy consistency. |
 | Usability and real-world fit | 20 | Neutral first question and readable evidence, hold-and-revise flow, keyboard/narrow test and, where available, observed unaided outcomes. |
-| Documentation and roadmap | 15 | Source setup, deployment revision, test and data instructions, provenance, due contribution disclosure and a reasoned further-work roadmap. |
+| Documentation and roadmap | 15 | Fresh-clone result using only the README, deployment revision, test and data instructions, provenance, contributions and a reasoned roadmap. |
 
-Weights come from the event materials. Confirm the latest stage-specific instructions when filing. [Event scorecard record](../01-event/rounds-and-rules.md#round-3--the-finish) · [Official event page](https://wecodecoders.in/events/codeelitepune)
+The [14 December organiser update](README.md#round-3-organiser-update) confirms these five weights, totalling 100 points. Follow its leader-only filing rule for Round 3. [Event scorecard record](../01-event/rounds-and-rules.md#round-3--the-finish) · [Official event page](https://wecodecoders.in/events/codeelitepune)
 
 ### Suggested independent walkthrough
 
@@ -136,12 +149,21 @@ Weights come from the event materials. Confirm the latest stage-specific instruc
 
 ## Filing packet and evidence records
 
-| Include | Verify before H70 |
-| --- | --- |
-| Working hosted project and public source | Link goes to an actual usable workflow without sign-in. Repo and pinned commit are public and the project is reproducible using the README. |
-| Updated final PDF and required form fields | Include exact three commitments and outcomes, testing methods and denominators, failed gates/limitations, technology/implementation, contributions and significant AI tools. Use the organiser’s specified PDF format and contents. Confirm link settings and open signed out. |
-| Technical and improvement proof | Stable evidence locators for revision, deployment, before/after, model/extraction decisions, corpus manifest, fit and release risks, privacy and optional pilot. Use labelled approved data and date each proof. |
-| Contribution and ownership | Team Crashout is a solo entry. Junaid owns product choices and the filing. Describe actual implementation, verification and meaningful AI assistance as completed, with reuse and training provenance. |
-| Final receipt | Verify exactly one submission through the route the organiser specifies. Save the official receipt, exact answers, public links, timestamp, final report digest and revision privately. The organiser’s acceptance page or message establishes submission. |
+**One submission for Team Crashout, filed by team leader Junaid Ahamed.** Members do not submit separately. Check all eight items against the official Round 3 filing instructions before sending. Target **16 December 2026 at 21:59 IST** (H70). All eight must arrive before **23:59 IST that day**. A missing item cannot be supplied afterwards.
+
+| # | Required item | Verify before filing |
+| --- | --- | --- |
+| 1 | Final working project link | Open the submitted URL signed out and complete an unfamiliar request without a walkthrough. Match the deployment to the tested revision. |
+| 2 | Final source-code repository | Confirm public access. From a clean clone, use only the README to install, start and review the local example. Verify the provider setup instructions separately without publishing credentials. |
+| 3 | Final product PDF | Open the final file signed out. Check the required format, feature status, limits and evidence links. If any promised improvement is genuinely impossible, name it, explain why and state exactly what was completed. |
+| 4 | Complete list of features built | Match every listed feature to a working action on the release. Separate inherited functionality, completed changes and disabled or unfinished work. |
+| 5 | Technical architecture and implementation summary | Trace a paste through intake, extraction, clause checks, edits and exports. Identify model, services, data sources, privacy boundaries and any lookup decision. |
+| 6 | Improvements completed after Round 2 | Account for each of the [three original declarations](README.md#what-we-filed) with status, before/after evidence and limitations. Report the dataset and pilot outcome separately within the third. List other fixes separately. |
+| 7 | Testing details | Include the tested release, journeys, ordinary-use checks, benchmark denominators, failures, fixes and retests. Distinguish automated results from unaided human observations. |
+| 8 | Product roadmap and future development plan | Link the next priorities to observed problems, describe the next test and explain what remains deferred. Use the [product backlog](FURTHER-IMPROVEMENTS.md) to select credible next steps. |
+
+**Supporting disclosures.** Include Junaid’s actual contribution, reused components, significant AI assistance and training provenance in the PDF and any applicable form fields. Keep the feature list, technical summary and results consistent with the surviving build after any rollback.
+
+**Receipt.** Save the organiser’s acceptance page or message, exact answers, public links, timestamp, PDF digest and release revision privately. A saved draft or seat confirmation does not establish final submission.
 
 Public report locators should expose synthetic or appropriately consented/redacted examples only. Private run receipts can add administrative confirmation and sealed-case assets as needed. A report of a completed technical check, a public artifact, filing acceptance and finalist ranking are separate events.

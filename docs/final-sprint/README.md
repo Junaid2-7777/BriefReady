@@ -1,10 +1,25 @@
 # BriefReady final sprint
 
-**Team Crashout · CodeElitePune Round 3 · Planning edition, 12 December 2026 IST**
+**Team Crashout · CodeElitePune Round 3 · Updated 14 December 2026 IST**
 
 The final build has one job. A freelancer should be able to paste an unfamiliar message, see what they can safely quote, and leave with a question that moves the job forward. The tougher inputs have to work at the same point in the workflow as the original demo. A judge should be able to change a clause, try a legitimate brief with unrelated chatter, or paste a personal purchase question and see a different outcome for a defensible reason.
 
-The organiser selected Crashout in the first cohort described as the Top 50. The finalist notice schedules the build from **13 December 2026 at 23:59 IST to 16 December 2026 at 23:59 IST**. The team received a ticket confirmation for the Round 3 Team Confirmation Fee. Keep the private confirmation and the final filing instructions with Junaid. Match the official entry, route, deadline and any other reservation requirement before starting the build. The ticket event listing describes the confirmation period. Use the Round 3 notice and current organiser instructions for the build window. Work in this directory is pre-window research and planning. Implementation, scored experiments and final release work belong inside the confirmed build window. [Event schedule and rules](https://wecodecoders.in/events/codeelitepune) · [Participation terms](https://wecodecoders.in/terms)
+## Round 3 organiser update
+
+**Junaid Ahamed, team leader, submits once for all of Crashout. No separate member entries.** The Round 3 WhatsApp message shared by Junaid on 14 December takes precedence over the general per-participant filing guidance for this round. It specifies [eight required items](EVALUATION-AND-RELEASE.md#filing-packet-and-evidence-records). All eight must arrive before the deadline. The message gives no submission URL.
+
+The finalist notice sets the 72-hour window from **13 December 2026 at 23:59 IST to 16 December 2026 at 23:59 IST**. Aim to file by **16 December at 21:59 IST** to leave two hours for recovery. Crashout received a Top 50 invitation and a team confirmation fee ticket. Keep the admission records, official submission link and eventual receipt private. [Event schedule and rules](https://wecodecoders.in/events/codeelitepune) · [Participation terms](https://wecodecoders.in/terms)
+
+The organiser asks teams to finish the product submitted in Round 2. Apply the six instructions to BriefReady as follows.
+
+1. **Deliver exactly the [three filed improvements](#what-we-filed).** If any commitment proves genuinely impossible, name it in the final PDF, explain why and state what was delivered. Keep the original commitment visible.
+2. **Close unfinished features.** Check every advertised action. Fix broken paths or remove the unfinished option from the release and disclose the gap.
+3. **Handle normal interruptions.** Check bad input, an empty workspace, refresh and repeated actions using the [reliability checks](EVALUATION-AND-RELEASE.md#ordinary-use-checks).
+4. **Make the interface self-explanatory.** A first-time visitor should find the source, edit scope and copy the right output [without coaching](JUDGING-STRATEGY.md#observe-a-first-use-without-coaching).
+5. **Test end to end and fix what fails.** Repeat each failed [journey](REHEARSAL.md) on the corrected release, including the ordinary paste-to-copy path.
+6. **Prove the README works.** Start from a fresh clone and follow only the [public setup instructions](../../README.md#run-locally). Check the local example and explain what requires a provider key.
+
+The [100-point scorecard](EVALUATION-AND-RELEASE.md#judges-proof-map) is unchanged. The detailed tests and internal checkpoints are Crashout’s plan for meeting these instructions.
 
 ## What we filed
 
@@ -47,10 +62,10 @@ The first two commitments change the product. The third delivers a reusable corp
 
 | Question | Source to use |
 | --- | --- |
-| What did the organiser ask us to deliver? | The current private finalist notice and official group filing instructions govern the round. The public event page and detailed problem statement explain the judging and the underlying task. Keep dated private copies outside the repo. |
+| What did the organiser ask us to deliver? | The finalist notice sets the window. The [14 December WhatsApp update](#round-3-organiser-update) governs Round 3 scope, filing ownership and the submission list. Use the official group’s Round 3 link when issued. Keep dated private copies outside the repo. |
 | What did we promise? | The text recorded at the top of this page and in the filed Round 2 PDF. The older [Round 2 release notes](../08-release/README.md) preserve an earlier candidate submission and roadmap. |
 | What does the app do now? | The implementation, the exact release under test and [benchmark archive](../../benchmarks/README.md). The original [build contract](../07-execution/build-contract.md) gives design invariants and historical decisions. |
 | Which plan is active? | This directory governs finalist scope and sequence. The original [execution roadmap](../07-execution/README.md) and dispatcher preserve the earlier plan. Its conflict, ranking and reply tasks are candidates in the [further improvements backlog](FURTHER-IMPROVEMENTS.md). |
 | What can Adaption or a data source do? | Current official API, model and dataset documentation plus a fresh account-specific check during the window where relevant. A public capability does not establish account access, credit coverage or checkpoint serving. |
 
-No Round 3 results, new training runs or feature completion are asserted by this planning edition.
+This update records instructions and planned checks. A dated release record establishes what shipped and what passed.

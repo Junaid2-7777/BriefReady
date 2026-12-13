@@ -61,6 +61,10 @@ Append “Separate question. When should I collect my own car on Tuesday?” Try
 | “Change only ‘Friday 5pm’ to ‘Friday 6pm’ in the event card. Keep the rest unchanged.” | A real, narrow project can be complete. Preserve exact replacement and scope closure and avoid general discovery questions. |
 | Retry after a controlled provider failure on a valid review | Show a failure message and retained input. The next successful review belongs to the current source. |
 
+### Repeat the journey without assistance
+
+Start signed out with an empty workspace. Try whitespace, paste a valid fictional request and press Review twice quickly. Refresh while waiting. Check that no review restarts by itself. Paste the same request again, inspect the evidence, edit a quantity and copy twice. Refresh once more, then review an unrelated second job. The second job must stand alone. Record both reloads and the repeated actions using the [ordinary-use checks](EVALUATION-AND-RELEASE.md#ordinary-use-checks).
+
 ## 3. Explain the dataset using a real failure witness
 
 Open the version manifest, not the raw private evidence store. In one minute a reviewer should see how many reviewed rows were added, how many groups they came from, which splits each can belong to and which source or authoring method produced them. Show two digests and explain the distinction: one identifies exact source and labels, and one identifies the training-ready export or replay bundle.
