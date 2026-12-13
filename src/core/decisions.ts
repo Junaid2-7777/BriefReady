@@ -42,6 +42,11 @@ export function inlineDateLabel(phrase: string, clause: string): string | null {
   if (!date) return null;
   const match = quoteMatches(clause, date);
   if (match.length !== 1 || !/^[\s.!?]*$/u.test(clause.slice(match[0].end))) return null;
+  // A standalone milestone label may omit which artifact the date governs.
+  const namedArtifact = milestone && visibleClause.slice(0, milestone.index).trim()
+    .replace(/^(?:the|a|an)\b/iu, '').trim();
+  if (namedArtifact && /\p{L}/u.test(namedArtifact) &&
+    !/^(?:please )?(?:send|provide|prepare|deliver|share|submit|show)\b/iu.test(namedArtifact)) return clause;
   if (milestone && !/^\s*(?:is\s+)?$/iu.test(visibleClause.slice(milestone.index + milestone[0].length, match[0].start))) return null;
   const label = milestone ? milestone[0] + ' ' + date : date;
   return label.replace(/^\p{L}/u, (letter) => letter.toUpperCase());

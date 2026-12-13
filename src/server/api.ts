@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import type { IntakeMode, IntakeResult } from '../core/intake.ts';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
+import { reviewIntake } from '../core/relevance.ts';
 import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
 import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
 import { EXTRACTOR_VERSION, extractAdaption, type RepairReason } from './extract.ts';
@@ -95,6 +97,8 @@ export function createApiHandler({
   allowRepair?: boolean;
 } = {}): (request: Request, peer?: RequestPeer) => Promise<Response> {
   const config = adaptionConfig(env);
+  const preference = env.BRIEFREADY_INTAKE ?? (env.VERCEL_ENV === 'production' ? 'off' : 'v1');
+  const intakeMode: IntakeMode = preference === 'v1' || preference === 'mixed' || preference === 'review' ? preference : 'off';
   const maxConcurrent = boundedInteger(env.BRIEFREADY_MAX_CONCURRENT_REVIEWS, 8, 1, 24);
   const startsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_MINUTE, 180, 1, 600);
   const clientStartsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_CLIENT_PER_MINUTE, 30, 1, 240);
@@ -111,6 +115,7 @@ export function createApiHandler({
         provider: 'Adaption',
         model: config.model,
         configuration: EXTRACTOR_VERSION,
+        intake: intakeMode,
       }, config.apiKey ? 200 : 503);
     }
     if (pathname !== '/api/reviews') {
@@ -150,6 +155,10 @@ export function createApiHandler({
       return failure(400, { code: 'invalid_request', message: 'Paste a client request before starting a review.', retryable: false });
     }
     if (body.text.length > MAX_SOURCE_LENGTH) return tooLarge();
+    if (body.intake !== undefined && body.intake !== 'v1') {
+      return failure(400, { code: 'invalid_intake', message: 'This review format isn’t supported. Reload the workspace and try again.', retryable: false });
+    }
+    const mode = body.intake === 'v1' ? intakeMode : 'off';
     if (request.signal.aborted) {
       const error = new AdaptionError('cancelled');
       return failure(error.status, { code: error.code, message: error.message, retryable: true });
@@ -170,7 +179,7 @@ export function createApiHandler({
     let attempts = 0;
     let firstFailure: RepairReason | undefined;
     const metadata = (): ReviewMetadata => ({
-      provider: 'Adaption', model, extractor: EXTRACTOR_VERSION,
+      provider: 'Adaption', model, extractor: mode === 'off' ? EXTRACTOR_VERSION : `${EXTRACTOR_VERSION}-intake-v1`,
       durationMs: Math.round(now() - startedAt), sourceCodeUnits: source.text.length, usage, attempts,
       ...(firstFailure ? { firstFailure } : {}),
     });
@@ -182,13 +191,15 @@ export function createApiHandler({
     };
     const recordUsage = (value: AdaptionUsage | null) => { usage = attempts === 1 ? value : combinedUsage(usage, value); };
 
-    async function attempt(repairReason?: RepairReason): Promise<Review> {
+    async function attempt(repairReason?: RepairReason): Promise<IntakeResult | { review: Review }> {
       requireAvailableTime();
       attempts += 1;
       if (repairReason) firstFailure = repairReason;
       let extracted: Awaited<ReturnType<typeof extractAdaption>>;
       try {
-        extracted = await extract(source.text, config, { signal, ...(repairReason && { repairReason }) });
+        extracted = await extract(source.text, config, {
+          signal, ...(repairReason && { repairReason }), ...(mode !== 'off' && { intake: 'v1' }),
+        });
       } catch (error) {
         if (error instanceof AdaptionError) recordUsage(error.usage);
         throw error;
@@ -196,30 +207,32 @@ export function createApiHandler({
       model = extracted.model;
       recordUsage(extracted.usage);
       requireAvailableTime();
-      const review = verify(source, extracted.candidates);
+      const result = mode === 'off' ? { review: verify(source, extracted.candidates) }
+        : reviewIntake(source, extracted.candidates, extracted.relevance ?? [], mode);
       requireAvailableTime();
-      return review;
+      return result;
     }
 
     try {
       const sparse = verifySparseWebsite(source);
       if (sparse) {
-        return json({ review: sparse, meta: { ...metadata(), provider: 'BriefReady', model: null } });
+        return json({ review: sparse, meta: { ...metadata(), provider: 'BriefReady', model: null },
+          ...(mode !== 'off' && { outcome: 'reviewed', intake: { kind: 'project', excluded: [] } }) });
       }
       if (!config.apiKey) {
         const error = new AdaptionError('not_configured');
         return failure(error.status, { code: error.code, message: error.message, retryable: true });
       }
-      let review: Review;
+      let result: Awaited<ReturnType<typeof attempt>>;
       try {
-        review = await attempt();
+        result = await attempt();
       } catch (error) {
         const reason = recoverableReason(error);
         const retryAt = now();
         if (!allowRepair || !reason || signal.aborted || deadlineAt - retryAt < MIN_REPAIR_BUDGET_MS || reserve(null, retryAt)) throw error;
-        review = await attempt(reason);
+        result = await attempt(reason);
       }
-      return json({ review, meta: metadata() });
+      return json({ ...result, meta: metadata() });
     } catch (caught) {
       const error = deadlineError() ?? caught;
       if (error instanceof AdaptionError) {

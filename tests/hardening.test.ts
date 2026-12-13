@@ -16,6 +16,65 @@ test('preserves the requested field order when the candidate swaps it', () => {
   assert.equal(checked.statement, source);
 });
 
+test('retains a named adjacent prerequisite on its task, regardless of source position', () => {
+  const task = 'Print 40 sponsor cards.';
+  const taskEvidence = 'Printing the sponsor cards is conditional on venue approval.';
+  const control = 'Design two posters.';
+  for (const text of [
+    `${task} ${taskEvidence} ${control}`,
+    `📎 Production notes\r\n${control}\r\n${task}\r\n${taskEvidence}`,
+  ]) {
+    const review = verify(sourceOf(text), { records: [
+      candidate({ id: 'print', statement: task, quote: task }),
+      candidate({ id: 'design', statement: control, quote: control }),
+    ] });
+    const [print, design] = review.records;
+    assert.equal(print.commitment, 'conditional');
+    assert.equal(print.guard, 'conditional on venue approval');
+    assert.equal(text.slice(print.evidence!.start, print.evidence!.end), task);
+    assert(text.slice(print.evidence!.clauseStart, print.evidence!.clauseEnd).includes(taskEvidence));
+    for (const view of ['brief', 'checklist'] as const) {
+      const output = serializeOutput(derive(review, {}).lines, view);
+      assert.match(output, /Print 40 sponsor cards.*conditional on venue approval/);
+    }
+    assert.equal(design.guard, null);
+    assert.equal(design.statement, control);
+  }
+  for (const following of [
+    'Designing the sponsor cards is conditional on venue approval.',
+    'Printing the posters is conditional on venue approval.',
+    'Printing the sponsor cards is independent of venue approval.',
+  ]) assert.equal(read(`${task} ${following}`, { statement: task, quote: task }).guard, null);
+});
+
+test('an explicitly unpicked launch date stays open beside a fixed preview', () => {
+  const quote = 'We haven’t picked a date for launch.';
+  const proof = 'Send the website preview Friday.';
+  const review = verify(sourceOf(`Build a booking website. ${proof} ${quote}`), { records: [
+    candidate({ id: 'proof', statement: proof, quote: proof }),
+    candidate({ id: 'launch', type: 'date', commitment: 'undecided', statement: 'Launch date is undecided.',
+      quote, field: 'schedule.launch', question: 'When should the website launch?' }),
+  ] });
+  assert.equal(review.records.find((record) => record.id === 'launch')?.status, 'unclear');
+  assert.equal(derive(review, {}).questions[0]?.text, 'What is the target launch date?');
+  assert(serializeOutput(derive(review, {}).lines, 'checklist').includes(proof));
+});
+
+test('a contemplated replay and client consent work stay out of builder tasks', () => {
+  const task = 'Set up a livestream of our choir rehearsal.';
+  const replay = 'We are still deciding whether to publish a replay.';
+  const consent = 'We will collect the singers’ consent forms.';
+  const source = sourceOf(`${task} ${replay} ${consent}`);
+  const review = verify(source, { records: [
+    candidate({ id: 'stream', statement: task, quote: task }),
+    candidate({ id: 'replay', type: 'feature', statement: 'Publish a replay.', quote: 'publish a replay' }),
+    candidate({ id: 'consent', statement: 'Collect consent forms.', quote: consent }),
+  ] });
+  assert.equal(review.records.find((record) => record.id === 'replay')?.status, 'unclear');
+  assert.equal(review.records.find((record) => record.id === 'consent')?.actor, 'client');
+  assert.deepEqual(derive(review, {}).lines.filter((line) => line.category === 'Builder tasks').map((line) => line.text), [task]);
+});
+
 test('copied commitments preserve literal replacements, quantity bindings, destinations and deadlines', () => {
   for (const [source, proposed] of [
     ['Replace “Contact us” with “Reserve now”.', 'Replace “Reserve now” with “Contact us”.'],
@@ -109,6 +168,7 @@ test('a fronted condition stays with each coordinated promise and its own actor'
 test('abbreviated deadlines preserve their governing milestone and multi-date clauses', () => {
   for (const [scope, quote, label] of [
     ['Proof due Tuesday.', 'due Tuesday', 'Proof due Tuesday'],
+    ['The poster proof is due Friday.', 'due Friday', 'The poster proof is due Friday.'],
     ['Final delivery is due Friday.', 'due Friday', 'Final delivery due Friday'],
     ['Event on Tuesday and proof due Friday.', 'due Friday', 'Event on Tuesday and proof due Friday.'],
   ]) {

@@ -39,7 +39,26 @@ function countedTask(clause: string, proposed: string): string | null {
   return selected ? list.verb + selected + (clause.match(/[.!]$/u)?.[0] ?? '') : null;
 }
 
-function locate(source: Source, candidate: CandidateRecord, index: ReturnType<typeof indexEvidence>): { evidence: Evidence; focused: string; wide: string } {
+const continuedTaskActions: Record<string, string> = {
+  designing: 'design', printing: 'print', publishing: 'publish',
+  delivering: 'deliver', shipping: 'ship', installing: 'install',
+};
+
+function adjacentTaskCondition(source: string, clause: string, end: number, index: ReturnType<typeof indexEvidence>) {
+  if (modality(clause) !== null) return null;
+  const next = index.passages.find((span) => span.start >= end);
+  if (!next || !/^ *(?:\r?\n *)?$/u.test(source.slice(end, next.start))) return null;
+  const wording = source.slice(next.start, next.end);
+  const continuation = /^(\p{L}+) (?:the )?([\p{L}\p{M}-]+(?: [\p{L}\p{M}-]+){0,4}) is ((?:conditional on|contingent on|subject to) [^.!?;]+)[.!]?$/iu.exec(wording);
+  if (!continuation) return null;
+  const action = continuedTaskActions[continuation[1].toLowerCase()];
+  const task = /^(?:please )?(\p{L}+) (?:the |an? )?(?:(?:up to |at most |at least |exactly )?(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|forty) )?([\p{L}\p{M}-]+(?: [\p{L}\p{M}-]+){0,4})[.!]?$/iu.exec(clause);
+  if (!action || !task || normalize(task[1]) !== action || normalize(task[2]) !== normalize(continuation[2])) return null;
+  const guard = continuation[3].trim();
+  return { end: next.end, focused: clause.replace(/[.!]$/u, '') + ', ' + guard };
+}
+
+export function locate(source: Source, candidate: CandidateRecord, index: ReturnType<typeof indexEvidence>): { evidence: Evidence; focused: string; wide: string } {
   let matches = index.find(candidate.quote ?? '');
   if (matches.length === 0) throw new VerificationError('quote-not-found');
 
@@ -66,11 +85,13 @@ function locate(source: Source, candidate: CandidateRecord, index: ReturnType<ty
         focused = guard + ', ' + focused;
       }
     }
-    focused = countedTask(focused, candidate.statement) ?? focused;
-    const governing = context && (context.start < sentence.start || context.end > sentence.end) ? {
-      start: Math.min(sentence.start, context.start),
-      end: Math.max(sentence.end, context.end),
-    } : sentence;
+    const continuation = scoped.start === sentence.start && scoped.end === sentence.end
+      ? adjacentTaskCondition(source.text, focused, sentence.end, index) : null;
+    focused = continuation?.focused ?? countedTask(focused, candidate.statement) ?? focused;
+    const governing = {
+      start: Math.min(sentence.start, context?.start ?? sentence.start),
+      end: Math.max(continuation?.end ?? sentence.end, context?.end ?? sentence.end),
+    };
     const exact = source.text.slice(quote.start, quote.end);
     const score = (context ? 10 : 0) + compareWithRole(proposedActor, proposedPhase, focused);
     return { quote, governing, exact, focused, score };
@@ -178,7 +199,7 @@ function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: 
   const guard = commitment === 'conditional' ? guardOf(sourceClause) : null;
   if (guard && modality(sourceClause.replace(guard, ' ')) === 'excluded') return 'exclusion';
   if (actor === 'builder' && usesExistingInput(mainClause(sourceClause))) return 'constraint';
-  if (actor === 'client' && /\b(?:provid\w*|suppl\w*|send|sent|writ\w*|upload\w*|shar\w*|giv\w*)\b/iu.test(sourceClause) &&
+  if (actor === 'client' && /\b(?:provid\w*|suppl\w*|send|sent|writ\w*|upload\w*|shar\w*|giv\w*|prepar\w*|collect\w*)\b/iu.test(sourceClause) &&
     candidate.type !== 'date' && (candidate.type !== 'constraint' || explicitFutureSupply.test(normalize(mainClause(sourceClause))))) return 'responsibility';
   if (commitment === 'required' && /\b(?:only\s+(?:the )?(?:staff|system|client|builder|customer|owner|admin)\s+(?:can|may|will|must)|(?:keep|leave)\b.{0,80}\b(?:unchanged|as is|as it is)|(?:each|every) \w+\s+has\s+\d+|the entire job|the whole job)\b/iu.test(sourceClause)) return 'constraint';
   if (actor === 'builder' && candidate.type === 'responsibility' &&
