@@ -8,7 +8,7 @@
   "fileSha256": {
     "scripts/corpus-v2-replay.ts": "65052e59ca9e5d3d7ef4fb2bc7e19d9b32c6c27d5118c7d4e4b0f57570b26c09",
     "src/server/extract.ts": "7456a92b81ead2a3f769261b8eabf747f3a2c9a33d52804e20a5f072eb635e04",
-    "src/core/decisions.ts": "445ac18b32741003e6ff90aa13a6dc430c19352690b7c0ebfbc26652f53952d0",
+    "src/core/decisions.ts": "247375309f2c6a8b86ff1052b21b1358c8ff99d1cb2a744ff1d2466c406511b9",
     "src/core/evidence.ts": "58ed8a77e4a4ca6586fc781540b82a49f5c124b4893994ed2001cd901dcf89cf",
     "src/core/meaning.ts": "9cfc4c4c91e993879caf8c45511687ef0d7a76dd41b08d6683db05def55edc43",
     "src/core/verify.ts": "3562028cf96aaf36f205f2b3262ca1c365f0e1ea7d83aea8284752d32e60265a",
