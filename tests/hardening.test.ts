@@ -80,6 +80,7 @@ test('a linked print count stays open only while its quantity is absent', () => 
     ['Print the supplied variety tags for our orchard crates.', 1],
     ['Print 12 variety tags for our orchard crates.', 0],
     ['Print the supplied variety tags for our orchard crates. Each crate needs one tag.', 0],
+    ['Print the supplied variety tags for our orchard crates. We need 240 tags.', 0],
   ] as const) {
     const quote = task.split('. ')[0].replace(/\.$/u, '') + '.';
     const review = verify(sourceOf(task + ' Deliver the tags on Monday.'), { records: [

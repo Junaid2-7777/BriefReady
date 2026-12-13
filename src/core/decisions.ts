@@ -138,7 +138,14 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
     if (linked.length === 1 && overlap(candidate.question, linked[0].statement) > 0 &&
       !linked[0].quantity && numericValues(linked[0].statement).size === 0 &&
       !/\b(?:each|every|all|single|one per|copies|quantity|count|total)\b/u.test(text.replace(normalize(linked[0].statement), ''))) {
-      return true;
+      const item = linked[0].statement.split(/\b(?:for|on|from|using)\b/iu, 1)[0];
+      return !sentences(source).some(({ start, end }) => {
+        const clause = source.slice(start, end);
+        if (modality(clause) !== null) return false;
+        const wording = normalize(withoutQuotedContent(clause)).replace(new RegExp(dateValue.source, 'gu'), '');
+        return [...wording.matchAll(/\b(\d+(?:,\d+)*|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\s+([\p{L}\p{M}-]+(?: [\p{L}\p{M}-]+)?)/gu)]
+          .some((match) => overlap(match[2], item) > 0);
+      });
     }
   }
   if (/\b(?:author|owner|suppl\w*|provid\w*)\b/u.test(field) &&
