@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "observedOn": "2026-12-14",
+  "timezone": "Asia/Calcutta",
+  "publicUrl": "https://briefready.junaidahamed.cv",
+  "sourceCommit": "af2659f0cbe3639fcddbd4255b60679189cbcd0c",
+  "deployment": "dpl_6ZcTWzKcFFMijYBMEhJixNfBQ1Ph",
+  "previousDeployment": "dpl_6Myq8k1mbaMQWomx4C67otHj1K8q",
+  "configuration": {
+    "provider": "Adaption",
+    "model": "glm-5.3-flash",
+    "extractor": "briefready-r3-v2",
+    "intake": "off",
+    "lookup": "disabled"
+  },
+  "signedOutChecks": {
+    "application": { "passed": 4, "scheduled": 4 },
+    "benchmarkAndNavigation": { "passed": 7, "scheduled": 7 },
+    "apiConfigurationAndArchive": { "passed": 2, "scheduled": 2 },
+    "publicPdf": {
+      "path": "output/pdf/BriefReady_Round3_Crashout.pdf",
+      "sha256": "785c66d14b1009e5a22202ae127e4fbae96d2c2579c78f4268a9bbe551db3da3",
+      "pages": 5,
+      "downloadVerified": true
+    }
+  },
+  "deltaFromFirstRelease": "Publishes the paced evaluation. Excludes deployment-injected name and version metadata from the source archive so that the canonical checked configuration matches the repository.",
+  "limits": ["Automated signed-out Chromium checks. No new human usability observations."]
+}
