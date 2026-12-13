@@ -18,16 +18,18 @@
     "development": "public-pairs-v2.json",
     "sealedV1": "sealed-v1.json",
     "sealedV2": "sealed-v2.json",
+    "pacedV2": "paced-v2.json",
     "controlledReplay": "../../corpus/v2/replay.json",
     "lookup": "holiday-pilot.json",
     "release": "release.json"
   },
   "report": {
     "headline": "Round 3 evaluation",
-    "description": "The public replay improved. Neither blind cohort qualified the tested candidate. Provider and app rate limits removed many reviews from grading, and those failures are counted.",
+    "description": "The public replay improved. Neither blind cohort qualified the tested candidate. Pacing removed rate limits on the repeated cohort. Coverage, unrelated holds and mixed review still missed their gates.",
     "rows": [
       { "metric": "Sealed v1 usable reviews", "value": "R2 8/28 · R3 6/28" },
       { "metric": "Sealed v2 usable reviews", "value": "R2 2/28 · R3 2/28" },
+      { "metric": "Paced v2 usable reviews", "value": "R2 18/28 · R3 18/28" },
       { "metric": "Public scripted replay", "value": "R2 29/72 · R3 v2 72/72" },
       { "metric": "Public synthetic corpus additions", "value": "144 cases across 36 scenario groups" },
       { "metric": "Publisher lookup pilot", "value": "6/6 controlled context checks, runtime disabled" },

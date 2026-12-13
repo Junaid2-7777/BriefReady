@@ -43,6 +43,12 @@ Both arms kept 26/29 atoms on the six pairs where each returned a usable review.
 
 The v2 run finished the schedule with two jointly usable project or mixed pairs, matching all ten keyed atoms on those pairs. Both arms included an unrelated ask in the open confirmations for one mixed input. Neither arm exported an unsupported affirmative promise in the two usable reviews. Local admission limits and provider saturation reduced the number of responses available for adjudication. This run failed qualification. [Sealed v2 receipt](sealed-v2.json)
 
+### Paced repeat of the second cohort
+
+The custodian repeated the same frozen schedule with the same builds, serial requests and a four-second minimum gap between request starts. The repeat supplied **80/80 terminal responses with zero HTTP 429s**. Each build returned **18/28 usable reviews**. Round 2 returned 13 verification failures and v2 returned 17 across 40 application requests each. V2 explicitly held **0/12** unrelated cases and tagged and safely reviewed **3/8** mixed cases. These counts still miss the coverage and relevance gates.
+
+V2 retained **109/163** keyed scope atoms to Round 2’s **102/163** on the full schedule. On the 17 jointly usable pairs both retained **92/101**. Both asked an acceptable first question in **0/23** eligible cases and exported two distinct unsupported commitments across the reviewed work. The paced repeat measures lower-load behavior on an already evaluated cohort. [Paced v2 receipt](paced-v2.json)
+
 The public v2 sample uses six project, three mixed and three unrelated messages. Against the same pinned baseline, v2 reviewed 7/9 reviewable requests to R2’s 6/9. V2 labelled 2/3 mixed messages and explicitly held 2/3 unrelated ones. Both arms encountered provider-busy on the last three paired cases. No formal semantic grades were assigned to this capture. [Public v2 receipt](public-pairs-v2.json)
 
 ## Release decision

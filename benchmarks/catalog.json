@@ -120,7 +120,7 @@
       "status": "see dated comparison and release decisions",
       "fixtures": ["round3-public-corpus-v2", "round3-public-paired-sample-v2"],
       "reports": ["benchmarks/runs/2026-12-14-round3/README.md"],
-      "data": ["benchmarks/runs/2026-12-14-round3/summary.json", "benchmarks/runs/2026-12-14-round3/sealed-v1.json", "benchmarks/runs/2026-12-14-round3/sealed-v2.json", "benchmarks/runs/2026-12-14-round3/public-pairs-v2.json", "benchmarks/runs/2026-12-14-round3/holiday-pilot.json", "benchmarks/corpus/v2/manifest.json", "benchmarks/corpus/v2/replay.json"],
+      "data": ["benchmarks/runs/2026-12-14-round3/summary.json", "benchmarks/runs/2026-12-14-round3/sealed-v1.json", "benchmarks/runs/2026-12-14-round3/sealed-v2.json", "benchmarks/runs/2026-12-14-round3/paced-v2.json", "benchmarks/runs/2026-12-14-round3/public-pairs-v2.json", "benchmarks/runs/2026-12-14-round3/holiday-pilot.json", "benchmarks/runs/2026-12-14-round3/release.json", "benchmarks/corpus/v2/manifest.json", "benchmarks/corpus/v2/replay.json"],
       "runners": ["scripts/evaluate-round3.ts", "scripts/corpus-v2-replay.ts", "scripts/pilot-holidays.ts"],
       "decision": "Use the release receipt for enabled capabilities and retain candidate outcomes separately."
     },
