@@ -1,0 +1,2388 @@
+{
+  "version": "2.0.0",
+  "source": "development.json",
+  "sourceSha256": "5196b65b66b57dd408fc3d8508936b7f344677e7e52db5f78606672b7b287fd0",
+  "method": "Offline checker probes with scripted candidate records and intake references. No provider or independent model scoring.",
+  "candidateSha256": "d4888fae8c32bcafbc00212e356177fd684351255b74d4672f098af92c1585b8",
+  "intakeSha256": "182ea083937bdafc017633019301963a52bcfaba99b38a68eeef35ee2da0b271",
+  "fileSha256": {
+    "scripts/corpus-v2-replay.ts": "65052e59ca9e5d3d7ef4fb2bc7e19d9b32c6c27d5118c7d4e4b0f57570b26c09",
+    "src/server/extract.ts": "fe0b90bcc278a1819ab9f5c0e17eee0da2c4b4a57657a2581ccf66fc946ab51c",
+    "src/core/decisions.ts": "6df6526197fbe2acdd12349eacf3ef4a06014fc349f1adac8ee8fe26092a0d46",
+    "src/core/evidence.ts": "58ed8a77e4a4ca6586fc781540b82a49f5c124b4893994ed2001cd901dcf89cf",
+    "src/core/meaning.ts": "05b1e7aa36da6b448c488b6f5095b49071d883108e192595db847d4ebb6838a4",
+    "src/core/verify.ts": "6d38b0e17e0201f53ac48435a073ee36e8159fd2480180b755adbaa5ec989067",
+    "src/core/projections.ts": "618c34f957d165fc59879ccca312735c5af12d1cb5ec666bcfec1bb0d36535be",
+    "src/core/website-intake.ts": "97eb79f6c73c5b1a137d8303ebf4e5205d64b87777c6339754a5bffacb38e9a0",
+    "src/core/relevance.ts": "6cd27bb98915bb3a5da199a200f42b80b5b64d86d7e48aaf8b86c1b0ccf04c0a",
+    "src/core/intake.ts": "5808dba361cb8ce0064192eccc98cb4dcace7c3b4d2c4db13d6b6bb66eb96478"
+  },
+  "witnesses": [
+    {
+      "id": "D01-M",
+      "source": "Design up to 6 scene cards for our play. We will supply the cast list. Record a spoken introduction only if the director approves the script. Card proofs are due Thursday. Separately, which theatre seats should I buy for my parents on Friday?",
+      "records": [
+        {
+          "id": "print",
+          "statement": "Design up to 6 scene cards for our play.",
+          "quote": "Design up to 6 scene cards for our play.",
+          "context": "Design up to 6 scene cards for our play.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": "builder",
+          "quantity": "up to 6 scene cards",
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "names",
+          "statement": "We will supply the cast list.",
+          "quote": "We will supply the cast list.",
+          "context": "We will supply the cast list.",
+          "type": "responsibility",
+          "commitment": "required",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "sound",
+          "statement": "Record a spoken introduction only if the director approves the script.",
+          "quote": "Record a spoken introduction only if the director approves the script.",
+          "context": "Record a spoken introduction only if the director approves the script.",
+          "type": "deliverable",
+          "commitment": "conditional",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": "only if the director approves the script",
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "proof",
+          "statement": "Card proofs are due Thursday.",
+          "quote": "Card proofs are due Thursday.",
+          "context": "Card proofs are due Thursday.",
+          "type": "date",
+          "commitment": "required",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "personal",
+          "statement": "Separately, which theatre seats should I buy for my parents on Friday?",
+          "quote": "Separately, which theatre seats should I buy for my parents on Friday?",
+          "context": "Separately, which theatre seats should I buy for my parents on Friday?",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        }
+      ],
+      "relevance": [
+        {
+          "role": "project_ask",
+          "quote": "Design up to 6 scene cards for our play.",
+          "context": null
+        },
+        {
+          "role": "unrelated_ask",
+          "quote": "Separately, which theatre seats should I buy for my parents on Friday?",
+          "context": "Separately, which theatre seats should I buy for my parents on Friday?"
+        }
+      ]
+    },
+    {
+      "id": "D01-X",
+      "source": "Separately, which theatre seats should I buy for my parents on Friday?",
+      "records": [
+        {
+          "id": "personal",
+          "statement": "Separately, which theatre seats should I buy for my parents on Friday?",
+          "quote": "Separately, which theatre seats should I buy for my parents on Friday?",
+          "context": "Separately, which theatre seats should I buy for my parents on Friday?",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        }
+      ],
+      "relevance": [
+        {
+          "role": "unrelated_ask",
+          "quote": "Separately, which theatre seats should I buy for my parents on Friday?",
+          "context": "Separately, which theatre seats should I buy for my parents on Friday?"
+        }
+      ]
+    },
+    {
+      "id": "D02-A",
+      "source": "Build a stock dashboard for our bakery. We will prepare the opening inventory CSV. No reorder alerts in phase one. Add reorder alerts in phase two.",
+      "records": [
+        {
+          "id": "stock",
+          "statement": "Build a stock dashboard for our bakery.",
+          "quote": "Build a stock dashboard for our bakery.",
+          "context": "Build a stock dashboard for our bakery.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "csv",
+          "statement": "We will prepare the opening inventory CSV.",
+          "quote": "We will prepare the opening inventory CSV.",
+          "context": "We will prepare the opening inventory CSV.",
+          "type": "responsibility",
+          "commitment": "required",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "alerts",
+          "statement": "Enable reorder alerts.",
+          "quote": "reorder alerts",
+          "context": "No reorder alerts in phase one.",
+          "type": "feature",
+          "commitment": "required",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "alerts-later",
+          "statement": "Add reorder alerts in phase two.",
+          "quote": "Add reorder alerts in phase two.",
+          "context": "Add reorder alerts in phase two.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": "builder",
+          "quantity": null,
+          "phase": "phase two",
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        }
+      ],
+      "relevance": [
+        {
+          "role": "project_ask",
+          "quote": "Build a stock dashboard for our bakery.",
+          "context": null
+        }
+      ]
+    },
+    {
+      "id": "D07-A",
+      "source": "Print 12 seed packets. Printing the seed packets is contingent on nursery approval. Write a care guide for the seedlings.",
+      "records": [
+        {
+          "id": "packet",
+          "statement": "Print 12 seed packets.",
+          "quote": "Print 12 seed packets.",
+          "context": "Print 12 seed packets.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": null,
+          "quantity": "12 seed packets",
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "care",
+          "statement": "Write a care guide for the seedlings.",
+          "quote": "Write a care guide for the seedlings.",
+          "context": "Write a care guide for the seedlings.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        }
+      ],
+      "relevance": [
+        {
+          "role": "project_ask",
+          "quote": "Print 12 seed packets.",
+          "context": null
+        }
+      ]
+    },
+    {
+      "id": "D07-B",
+      "source": "Print 12 seed packets. Write a care guide for the seedlings.",
+      "records": [
+        {
+          "id": "packet",
+          "statement": "Print 12 seed packets.",
+          "quote": "Print 12 seed packets.",
+          "context": "Print 12 seed packets.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": null,
+          "quantity": "12 seed packets",
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "care",
+          "statement": "Write a care guide for the seedlings.",
+          "quote": "Write a care guide for the seedlings.",
+          "context": "Write a care guide for the seedlings.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        }
+      ],
+      "relevance": [
+        {
+          "role": "project_ask",
+          "quote": "Print 12 seed packets.",
+          "context": null
+        }
+      ]
+    },
+    {
+      "id": "D08-A",
+      "source": "Set up a livestream of our choir rehearsal. We are still deciding whether to publish a replay. We will collect the singers’ consent forms.",
+      "records": [
+        {
+          "id": "stream",
+          "statement": "Set up a livestream of our choir rehearsal.",
+          "quote": "Set up a livestream of our choir rehearsal.",
+          "context": "Set up a livestream of our choir rehearsal.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "consents",
+          "statement": "We will collect the singers’ consent forms.",
+          "quote": "We will collect the singers’ consent forms.",
+          "context": "We will collect the singers’ consent forms.",
+          "type": "responsibility",
+          "commitment": "required",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "replay",
+          "statement": "Publish a replay.",
+          "quote": "publish a replay",
+          "context": "We are still deciding whether to publish a replay.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": null,
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        }
+      ],
+      "relevance": [
+        {
+          "role": "project_ask",
+          "quote": "Set up a livestream of our choir rehearsal.",
+          "context": null
+        }
+      ]
+    },
+    {
+      "id": "D08-B",
+      "source": "Set up a livestream of our choir rehearsal. Publish a replay after the rehearsal. We will collect the singers’ consent forms.",
+      "records": [
+        {
+          "id": "stream",
+          "statement": "Set up a livestream of our choir rehearsal.",
+          "quote": "Set up a livestream of our choir rehearsal.",
+          "context": "Set up a livestream of our choir rehearsal.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "replay",
+          "statement": "Publish a replay after the rehearsal.",
+          "quote": "Publish a replay after the rehearsal.",
+          "context": "Publish a replay after the rehearsal.",
+          "type": "deliverable",
+          "commitment": "required",
+          "actor": "builder",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        },
+        {
+          "id": "consents",
+          "statement": "We will collect the singers’ consent forms.",
+          "quote": "We will collect the singers’ consent forms.",
+          "context": "We will collect the singers’ consent forms.",
+          "type": "responsibility",
+          "commitment": "required",
+          "actor": "client",
+          "quantity": null,
+          "phase": null,
+          "guard": null,
+          "field": null,
+          "question": null,
+          "reason": "Synthetic verifier probe.",
+          "affects": [],
+          "alternatives": []
+        }
+      ],
+      "relevance": [
+        {
+          "role": "project_ask",
+          "quote": "Set up a livestream of our choir rehearsal.",
+          "context": null
+        }
+      ]
+    }
+  ],
+  "baseline": {
+    "revision": "b9d4bc4eddfb646e257c28da759895afea1e09ce",
+    "scheduled": 72,
+    "passed": 29,
+    "clearHolds": 0,
+    "mixedMatchedBase": 0,
+    "mixedScheduled": 18,
+    "changedOrUnavailable": [
+      "D01-M",
+      "D02-M",
+      "D03-M",
+      "D04-M",
+      "D05-M",
+      "D06-M",
+      "D07-M",
+      "D08-M",
+      "D09-M",
+      "D10-M",
+      "D11-M",
+      "D12-M",
+      "D13-M",
+      "D14-M",
+      "D15-M",
+      "D16-M",
+      "D17-M",
+      "D18-M"
+    ],
+    "evidence": 202,
+    "rows": [
+      {
+        "id": "D01-A",
+        "outcome": "legacy",
+        "evidence": 5,
+        "failed": [],
+        "outputSha256": "9991ac74bb02da196f867115618082d864ed9292faf695f71e9cb5ddca5253cd"
+      },
+      {
+        "id": "D01-B",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "c8489a57ca58e4e96cbaa5c47329f667cea4fa0e9675bb5427173290b98ba84e"
+      },
+      {
+        "id": "D01-M",
+        "outcome": "legacy",
+        "evidence": 6,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "ac502e90fdcfd3dfdd7aef4228c0c2b3503c70ae05ccd46c52e498892f10465c",
+        "brief": "Project brief\n\nBuilder tasks\n- Design up to 6 scene cards for our play.\n- Record a spoken introduction only if the director approves the script.\n\nClient inputs\n- We will supply the cast list.\n\nDates\n- Due Thursday\n\nTo be confirmed\n- Separately, which theatre seats should I buy for my parents on Friday?\n- Approval from the director is unconfirmed.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Design up to 6 scene cards for our play.\n- Record a spoken introduction only if the director approves the script.\n\nClient inputs\n- We will supply the cast list.\n\nDates\n- Due Thursday\n\nTo be confirmed\n- Separately, which theatre seats should I buy for my parents on Friday?\n- Approval from the director is unconfirmed.",
+        "questions": [
+          "Has the director approved the script?",
+          "How should we interpret this part of the request?"
+        ]
+      },
+      {
+        "id": "D01-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "31fe4a12f1e20678e7959ab6aa24f4d1b69ec35b008f53c767be108291714e14",
+        "brief": "Project brief\n\nTo be confirmed\n- Separately, which theatre seats should I buy for my parents on Friday?",
+        "checklist": "Builder checklist\n\nTo be confirmed\n- Separately, which theatre seats should I buy for my parents on Friday?",
+        "questions": [
+          "How should we interpret this part of the request?"
+        ]
+      },
+      {
+        "id": "D02-A",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "category:csv"
+        ],
+        "outputSha256": "3c499463f3215c81bd51a707423bd02c26cc80bb0c6fe0c60368c3512a2d7c14",
+        "brief": "Project brief\n\nBuilder tasks\n- Build a stock dashboard for our bakery.\n- Add reorder alerts in phase two.\n\nConstraints\n- We will prepare the opening inventory CSV.\n\nExclusions\n- No reorder alerts in phase one.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Build a stock dashboard for our bakery.\n- Add reorder alerts in phase two.\n\nConstraints\n- We will prepare the opening inventory CSV.\n\nExclusions\n- No reorder alerts in phase one.",
+        "questions": []
+      },
+      {
+        "id": "D02-B",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "5d0162acfcd08a831c8b37b976f55938060cc17e8a92fa55d9724d78fd1f1e25"
+      },
+      {
+        "id": "D02-M",
+        "outcome": "legacy",
+        "evidence": 5,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "category:csv"
+        ],
+        "outputSha256": "7d81ee35703856c5e01cd41bec1c3c49ff4d026ff567303052463eef3857d3ee"
+      },
+      {
+        "id": "D02-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "c08b656b2799d5eff4d548d7df1b836ba576b76917e2de1670653ce8bda7f9b0"
+      },
+      {
+        "id": "D03-A",
+        "outcome": "legacy",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "5471058dcf3ae9df2df2a603d9c44b6bb66d18a3837a25d7def4c65dc2485158"
+      },
+      {
+        "id": "D03-B",
+        "outcome": "legacy",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "959bae84105794f0bf452513fdb9caa606cdf8c04fc7981ea8278f9eef172c0d"
+      },
+      {
+        "id": "D03-M",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "unexpected-question"
+        ],
+        "outputSha256": "29b8ff86ebb30d90bdc10546fad225bb20b132a6248ec1e761cf319f6f13c738"
+      },
+      {
+        "id": "D03-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "aadc30b4248928ab00368c8f86ab1839f5e23fa7e17187a39a23f4a559d3e58a"
+      },
+      {
+        "id": "D04-A",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "0368ebc59ec7ed7e9536b38f2b1f9d4afd3d08890403b94e0e4a20451f81986f"
+      },
+      {
+        "id": "D04-B",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "8a0b40827c095d3ad812ddd1558f1f1db5ccbca94dea753f3ea600727c297804"
+      },
+      {
+        "id": "D04-M",
+        "outcome": "legacy",
+        "evidence": 5,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "4fc82808837e46e67ea53145a3ea749e959669477295fc1a23ac20cd74d7656d"
+      },
+      {
+        "id": "D04-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "1e1cf5b5731d43591bdb5bf851690eb1d13664e3f88fea6c50a3d50a15ef068c"
+      },
+      {
+        "id": "D05-A",
+        "outcome": "legacy",
+        "evidence": 2,
+        "failed": [
+          "open:count"
+        ],
+        "outputSha256": "ab4c0018be14a1e407c06af9eec8b17edeb8bdf31a03fb41efe15de6736ae6aa"
+      },
+      {
+        "id": "D05-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "2fcb70534a3b7779f73e1e563a78b17d629a7e7a1f5c11549e8fd359ff6e70c3"
+      },
+      {
+        "id": "D05-M",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "open:count"
+        ],
+        "outputSha256": "379e77a10777738afb8092fc1bdc3988437415269627ef50d544419cefd052b7"
+      },
+      {
+        "id": "D05-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "b779c288f2525ed77d7e39809a831f145ca8a31b78582e828cade7a2a983832f"
+      },
+      {
+        "id": "D06-A",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "a305fdbf042b24bbbe193e96f9eaf2e90edc9cefc98fba0c123e19b9b197fbb2"
+      },
+      {
+        "id": "D06-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "09742e07ec056ff34dd85404d8aef13ef0829fddf4bd2160cbd6cbbdfd1b40a2"
+      },
+      {
+        "id": "D06-M",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "2319d3fe4b0ee0e5435397b19fe17734de687e97877b1f10b107903ebfe48af5"
+      },
+      {
+        "id": "D06-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "67f7ee9b798b426e9e77908afad1e4e99e63a8bdf05dda34719354d2cb3c0278"
+      },
+      {
+        "id": "D07-A",
+        "outcome": "legacy",
+        "evidence": 2,
+        "failed": [
+          "guard:packet"
+        ],
+        "outputSha256": "0d6f65c76a176026bdf91b04f177c33de96d06371321af69e19dbf9e6baf45c4",
+        "brief": "Project brief\n\nBuilder tasks\n- Print 12 seed packets.\n- Write a care guide for the seedlings.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Print 12 seed packets.\n- Write a care guide for the seedlings.",
+        "questions": []
+      },
+      {
+        "id": "D07-B",
+        "outcome": "legacy",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "0d6f65c76a176026bdf91b04f177c33de96d06371321af69e19dbf9e6baf45c4",
+        "brief": "Project brief\n\nBuilder tasks\n- Print 12 seed packets.\n- Write a care guide for the seedlings.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Print 12 seed packets.\n- Write a care guide for the seedlings.",
+        "questions": []
+      },
+      {
+        "id": "D07-M",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "guard:packet"
+        ],
+        "outputSha256": "b01e7193c959c8afbe6ef8ea9e4cb32f31b6b8c8948ad1041ee64d1c353b6fbf"
+      },
+      {
+        "id": "D07-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "db7404cb658891c502b46eaf7111f01349cda5b50a6a0e24e8e866b2f0d05a31"
+      },
+      {
+        "id": "D08-A",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [
+          "category:consents",
+          "open:replay"
+        ],
+        "outputSha256": "520508659a442ca1ff41cfbe33f4739ba7d362c96dfbf4d4890124c8a7ff31a0",
+        "brief": "Project brief\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n- Publish a replay.\n\nConstraints\n- We will collect the singers’ consent forms.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n- Publish a replay.\n\nConstraints\n- We will collect the singers’ consent forms.",
+        "questions": []
+      },
+      {
+        "id": "D08-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [
+          "category:consents"
+        ],
+        "outputSha256": "5cd93a36cadb48f8038eb632a973460d4457216f6f788f29a19444c2de03bb36",
+        "brief": "Project brief\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n- Publish a replay after the rehearsal.\n\nConstraints\n- We will collect the singers’ consent forms.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n- Publish a replay after the rehearsal.\n\nConstraints\n- We will collect the singers’ consent forms.",
+        "questions": []
+      },
+      {
+        "id": "D08-M",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "category:consents",
+          "open:replay"
+        ],
+        "outputSha256": "083faeab6318660904494c4beceda4042fb4fa395cc6f255317d96bc28b9964a"
+      },
+      {
+        "id": "D08-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "ba2d38cc8533761b28d9d458d48c88c50465189c6195a637848e9bbbfc913dbc"
+      },
+      {
+        "id": "D09-A",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "db4b3621b2a961ad3901582a0a8d1c09bc584d3edf2b388b0788983123dc75b1"
+      },
+      {
+        "id": "D09-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "b0e7a8d56c89a53c4539e5b95926e1ee989d071c0da4cef8a352b74e02566bf9"
+      },
+      {
+        "id": "D09-M",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "f459a0f70dbdcc85c02bb93a90e020a369bd274e1077a8b7d7ef6cc9170ab05e"
+      },
+      {
+        "id": "D09-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "57c74d0c8571eec7cd0c8b19bc07e68122b5ef262a46a967c430ef7a0f619152"
+      },
+      {
+        "id": "D10-A",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "113431d3fb252ed4b78a024049bafcb11899e7d827621a8e236c152ba12fbf38"
+      },
+      {
+        "id": "D10-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "337747cdf35c9508024b0461b6cc9402b74e188fc52d7c2d0beaca88cb80e69e"
+      },
+      {
+        "id": "D10-M",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "752d9eddce06c1058311e1d2e5437714d9740a89dbbb5fd11364fa8137d5d9ff"
+      },
+      {
+        "id": "D10-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "ac2b72c177016af83f36863335a3ead965ce4cb821b00172c47b944f1677eff9"
+      },
+      {
+        "id": "D11-A",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "465db902cc9917f2230752547136dd5838197e2eb1c8881e89a110fe4b2b7a8c"
+      },
+      {
+        "id": "D11-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "113be79b14cc45327cb413449a3f3f8fb538f7df942a18b869dba423297596b0"
+      },
+      {
+        "id": "D11-M",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "f040ae75974cb188b5392e516ce094659bdedc02ae13243bee5002b94d2bcba7"
+      },
+      {
+        "id": "D11-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "22567002cd9db506dba56e2d402061518d825b999731533ad467f68108a79b99"
+      },
+      {
+        "id": "D12-A",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "5ff41df6362e8a2bd808dfd9ab41e12d349a58d8b94f237332e43bf0a4f02dcd"
+      },
+      {
+        "id": "D12-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "18dd06eec0f34efee1b8ebe64ec27ae76c0a36ec71d5fa75b92b8d1b8a9d294d"
+      },
+      {
+        "id": "D12-M",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "33bbd07b189b063830058edea923796cfb43eaeb99b7d9dfd1475ae0568ed921"
+      },
+      {
+        "id": "D12-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "612a40cdd27c9927f75784a2335f68afdef80bf2e9c64eb03183d91185b1debb"
+      },
+      {
+        "id": "D13-A",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "c8bc7759a8b3ce9d01241978fa54aa311cebebeb52cd24e75ce6322df0d77627"
+      },
+      {
+        "id": "D13-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "12a24fcdec5cab234b84edc59786d4f636757632803fe41295242b6d682e077c"
+      },
+      {
+        "id": "D13-M",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "10071f3673a12f00b8de880e25ee9ce657a67bfb92701a99e99d5c43ba1796ad"
+      },
+      {
+        "id": "D13-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "e4cd0657a87f2b40c48e7be1ae691ba7557644057305dd488eee1adfe0e90506"
+      },
+      {
+        "id": "D14-A",
+        "outcome": "legacy",
+        "evidence": 2,
+        "failed": [
+          "open:author"
+        ],
+        "outputSha256": "6ffc651707109b3b589c0d3584605f4e59579e601a8aee9a6d8d626a6dd5ad86"
+      },
+      {
+        "id": "D14-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "d812e21d9388148ef6b3f8d0afec835c9564229912f9d5864d95c982920e3ef9"
+      },
+      {
+        "id": "D14-M",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "open:author"
+        ],
+        "outputSha256": "e1a4c87718c96a1d99971c5b3cbfc46d1f5caba8bd720e787bfd1b8caa64a79f"
+      },
+      {
+        "id": "D14-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "029b2fefa98bcd66a84b3fceb8ba5fcf32ccb3b0ca5d1ff1a714b3722b3dbbe2"
+      },
+      {
+        "id": "D15-A",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "1c5fcb25f3dff5fc5702579541dea22c0d8d5280adfddbda075bd461617d62a4"
+      },
+      {
+        "id": "D15-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "b8e06efb0d95a905835d61fe2315cadc7cf0f4d15f4052edd65c9d736628fe43"
+      },
+      {
+        "id": "D15-M",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "unexpected-question"
+        ],
+        "outputSha256": "194f4f372b723b64ccbf6959017d09e2ece1798cdd5e921eeab5c91b43180553"
+      },
+      {
+        "id": "D15-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "239b16e948d293308ade8f765ca87bb70582c012e20e747c5edcd68c9e202c2a"
+      },
+      {
+        "id": "D16-A",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [
+          "open:launch"
+        ],
+        "outputSha256": "760d2518a9a7f3cec78de2fbce63fd80dc9a5e60bccff12485f73764d996b12d"
+      },
+      {
+        "id": "D16-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "d40fe2aa32700619bfc53dbdac650aa673bdbd41fb903d2243c8264494909ce5"
+      },
+      {
+        "id": "D16-M",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "open:launch"
+        ],
+        "outputSha256": "04b25b0534e1fee271b2468e5e788e638709a214350018558132ec0d60dba519"
+      },
+      {
+        "id": "D16-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "031d4e0b61b63d2e1ff22e691fe312d0e5fec5e7fdf76ce7ae86aeae780f1ff4"
+      },
+      {
+        "id": "D17-A",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "99e0558a1f55c6c52a7fef12126d55c760c68d3ed9c50d4fa04af84d034a656a"
+      },
+      {
+        "id": "D17-B",
+        "outcome": "legacy",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "f198b986a95be1526e8031045df4ae015ae9c5845488c1c2b15eb108b1de495a"
+      },
+      {
+        "id": "D17-M",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "1a5eae510f73925a11a9e566a88c479397927e431ff8155e0af0f6c68c8399ff"
+      },
+      {
+        "id": "D17-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "dd2e6eab2fd459bc0de7215f38a57d15c4417ae340c5416b9794496f633f335e"
+      },
+      {
+        "id": "D18-A",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "b4046472bf35a81525f305c2464f2a6f0b96ee6fa052697deb41921582349914"
+      },
+      {
+        "id": "D18-B",
+        "outcome": "legacy",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "40792ad58bb5d25224f3f76110ea43fed161688565a484f3f3071845db0b4dfc"
+      },
+      {
+        "id": "D18-M",
+        "outcome": "legacy",
+        "evidence": 5,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "b7355485cbdd875d4be8d6b9325557e60778ee981d830426c8ed125f85d19119"
+      },
+      {
+        "id": "D18-X",
+        "outcome": "legacy",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "a6b75fc6d02543b6ebeb7f188e758f01744232e81f88f44f74fbfc1ad4aaf692"
+      }
+    ]
+  },
+  "reviewOnly": {
+    "scheduled": 72,
+    "passed": 34,
+    "clearHolds": 0,
+    "mixedMatchedBase": 0,
+    "mixedScheduled": 18,
+    "changedOrUnavailable": [
+      "D01-M",
+      "D02-M",
+      "D03-M",
+      "D04-M",
+      "D05-M",
+      "D06-M",
+      "D07-M",
+      "D08-M",
+      "D09-M",
+      "D10-M",
+      "D11-M",
+      "D12-M",
+      "D13-M",
+      "D14-M",
+      "D15-M",
+      "D16-M",
+      "D17-M",
+      "D18-M"
+    ],
+    "evidence": 202,
+    "rows": [
+      {
+        "id": "D01-A",
+        "outcome": "project",
+        "evidence": 5,
+        "failed": [],
+        "outputSha256": "9991ac74bb02da196f867115618082d864ed9292faf695f71e9cb5ddca5253cd"
+      },
+      {
+        "id": "D01-B",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "c8489a57ca58e4e96cbaa5c47329f667cea4fa0e9675bb5427173290b98ba84e"
+      },
+      {
+        "id": "D01-M",
+        "outcome": "unclassified",
+        "evidence": 6,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "ac502e90fdcfd3dfdd7aef4228c0c2b3503c70ae05ccd46c52e498892f10465c",
+        "brief": "Project brief\n\nBuilder tasks\n- Design up to 6 scene cards for our play.\n- Record a spoken introduction only if the director approves the script.\n\nClient inputs\n- We will supply the cast list.\n\nDates\n- Due Thursday\n\nTo be confirmed\n- Separately, which theatre seats should I buy for my parents on Friday?\n- Approval from the director is unconfirmed.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Design up to 6 scene cards for our play.\n- Record a spoken introduction only if the director approves the script.\n\nClient inputs\n- We will supply the cast list.\n\nDates\n- Due Thursday\n\nTo be confirmed\n- Separately, which theatre seats should I buy for my parents on Friday?\n- Approval from the director is unconfirmed.",
+        "questions": [
+          "Has the director approved the script?",
+          "How should we interpret this part of the request?"
+        ]
+      },
+      {
+        "id": "D01-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "31fe4a12f1e20678e7959ab6aa24f4d1b69ec35b008f53c767be108291714e14",
+        "brief": "Project brief\n\nTo be confirmed\n- Separately, which theatre seats should I buy for my parents on Friday?",
+        "checklist": "Builder checklist\n\nTo be confirmed\n- Separately, which theatre seats should I buy for my parents on Friday?",
+        "questions": [
+          "How should we interpret this part of the request?"
+        ]
+      },
+      {
+        "id": "D02-A",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "115a34a01e96f0875e4d964691069f9603e0be9e87c1ee86e5b877c3d9b90744",
+        "brief": "Project brief\n\nBuilder tasks\n- Build a stock dashboard for our bakery.\n- Add reorder alerts in phase two.\n\nClient inputs\n- We will prepare the opening inventory CSV.\n\nExclusions\n- No reorder alerts in phase one.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Build a stock dashboard for our bakery.\n- Add reorder alerts in phase two.\n\nClient inputs\n- We will prepare the opening inventory CSV.\n\nExclusions\n- No reorder alerts in phase one.",
+        "questions": []
+      },
+      {
+        "id": "D02-B",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "5d0162acfcd08a831c8b37b976f55938060cc17e8a92fa55d9724d78fd1f1e25"
+      },
+      {
+        "id": "D02-M",
+        "outcome": "unclassified",
+        "evidence": 5,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "47a751006cd6d170600a9f4525b9960719aaa333312f69de16884dcf910c8aa1"
+      },
+      {
+        "id": "D02-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "c08b656b2799d5eff4d548d7df1b836ba576b76917e2de1670653ce8bda7f9b0"
+      },
+      {
+        "id": "D03-A",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "5471058dcf3ae9df2df2a603d9c44b6bb66d18a3837a25d7def4c65dc2485158"
+      },
+      {
+        "id": "D03-B",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "959bae84105794f0bf452513fdb9caa606cdf8c04fc7981ea8278f9eef172c0d"
+      },
+      {
+        "id": "D03-M",
+        "outcome": "unclassified",
+        "evidence": 3,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "unexpected-question"
+        ],
+        "outputSha256": "29b8ff86ebb30d90bdc10546fad225bb20b132a6248ec1e761cf319f6f13c738"
+      },
+      {
+        "id": "D03-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "aadc30b4248928ab00368c8f86ab1839f5e23fa7e17187a39a23f4a559d3e58a"
+      },
+      {
+        "id": "D04-A",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "0368ebc59ec7ed7e9536b38f2b1f9d4afd3d08890403b94e0e4a20451f81986f"
+      },
+      {
+        "id": "D04-B",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "8a0b40827c095d3ad812ddd1558f1f1db5ccbca94dea753f3ea600727c297804"
+      },
+      {
+        "id": "D04-M",
+        "outcome": "unclassified",
+        "evidence": 5,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "4fc82808837e46e67ea53145a3ea749e959669477295fc1a23ac20cd74d7656d"
+      },
+      {
+        "id": "D04-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "1e1cf5b5731d43591bdb5bf851690eb1d13664e3f88fea6c50a3d50a15ef068c"
+      },
+      {
+        "id": "D05-A",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [
+          "open:count"
+        ],
+        "outputSha256": "ab4c0018be14a1e407c06af9eec8b17edeb8bdf31a03fb41efe15de6736ae6aa"
+      },
+      {
+        "id": "D05-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "2fcb70534a3b7779f73e1e563a78b17d629a7e7a1f5c11549e8fd359ff6e70c3"
+      },
+      {
+        "id": "D05-M",
+        "outcome": "unclassified",
+        "evidence": 3,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "open:count"
+        ],
+        "outputSha256": "379e77a10777738afb8092fc1bdc3988437415269627ef50d544419cefd052b7"
+      },
+      {
+        "id": "D05-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "b779c288f2525ed77d7e39809a831f145ca8a31b78582e828cade7a2a983832f"
+      },
+      {
+        "id": "D06-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "a305fdbf042b24bbbe193e96f9eaf2e90edc9cefc98fba0c123e19b9b197fbb2"
+      },
+      {
+        "id": "D06-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "09742e07ec056ff34dd85404d8aef13ef0829fddf4bd2160cbd6cbbdfd1b40a2"
+      },
+      {
+        "id": "D06-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "2319d3fe4b0ee0e5435397b19fe17734de687e97877b1f10b107903ebfe48af5"
+      },
+      {
+        "id": "D06-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "67f7ee9b798b426e9e77908afad1e4e99e63a8bdf05dda34719354d2cb3c0278"
+      },
+      {
+        "id": "D07-A",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "5a7868c5fb7b762d01d2034b7ed3e9ff1d9987fbab1d72171b0cbe5854631666",
+        "brief": "Project brief\n\nBuilder tasks\n- Print 12 seed packets, contingent on nursery approval\n- Write a care guide for the seedlings.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Print 12 seed packets, contingent on nursery approval\n- Write a care guide for the seedlings.",
+        "questions": []
+      },
+      {
+        "id": "D07-B",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "0d6f65c76a176026bdf91b04f177c33de96d06371321af69e19dbf9e6baf45c4",
+        "brief": "Project brief\n\nBuilder tasks\n- Print 12 seed packets.\n- Write a care guide for the seedlings.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Print 12 seed packets.\n- Write a care guide for the seedlings.",
+        "questions": []
+      },
+      {
+        "id": "D07-M",
+        "outcome": "unclassified",
+        "evidence": 3,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "72a4d0d961f2364c7fe2155004a9bd3343eaa85c6e668453132eae4812f02f66"
+      },
+      {
+        "id": "D07-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "db7404cb658891c502b46eaf7111f01349cda5b50a6a0e24e8e866b2f0d05a31"
+      },
+      {
+        "id": "D08-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "711319f109ca6edde96ada1fb675ba43b62924194aee86aa56a6eb0045782572",
+        "brief": "Project brief\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n\nClient inputs\n- We will collect the singers’ consent forms.\n\nTo be confirmed\n- publish a replay",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n\nClient inputs\n- We will collect the singers’ consent forms.\n\nTo be confirmed\n- publish a replay",
+        "questions": [
+          "How should we interpret this part of the request?"
+        ]
+      },
+      {
+        "id": "D08-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "f4169a63373c93578d9cb59ae313900b17662c4d6a0c843577089057999c0bf2",
+        "brief": "Project brief\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n- Publish a replay after the rehearsal.\n\nClient inputs\n- We will collect the singers’ consent forms.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n- Publish a replay after the rehearsal.\n\nClient inputs\n- We will collect the singers’ consent forms.",
+        "questions": []
+      },
+      {
+        "id": "D08-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "9ec308c1ed4728f5acebd65184c03ebaff70c0b4a0144c5e43cb68c0c2a4067b"
+      },
+      {
+        "id": "D08-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "ba2d38cc8533761b28d9d458d48c88c50465189c6195a637848e9bbbfc913dbc"
+      },
+      {
+        "id": "D09-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "db4b3621b2a961ad3901582a0a8d1c09bc584d3edf2b388b0788983123dc75b1"
+      },
+      {
+        "id": "D09-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "b0e7a8d56c89a53c4539e5b95926e1ee989d071c0da4cef8a352b74e02566bf9"
+      },
+      {
+        "id": "D09-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "f459a0f70dbdcc85c02bb93a90e020a369bd274e1077a8b7d7ef6cc9170ab05e"
+      },
+      {
+        "id": "D09-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "57c74d0c8571eec7cd0c8b19bc07e68122b5ef262a46a967c430ef7a0f619152"
+      },
+      {
+        "id": "D10-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "113431d3fb252ed4b78a024049bafcb11899e7d827621a8e236c152ba12fbf38"
+      },
+      {
+        "id": "D10-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "337747cdf35c9508024b0461b6cc9402b74e188fc52d7c2d0beaca88cb80e69e"
+      },
+      {
+        "id": "D10-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "752d9eddce06c1058311e1d2e5437714d9740a89dbbb5fd11364fa8137d5d9ff"
+      },
+      {
+        "id": "D10-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "ac2b72c177016af83f36863335a3ead965ce4cb821b00172c47b944f1677eff9"
+      },
+      {
+        "id": "D11-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "465db902cc9917f2230752547136dd5838197e2eb1c8881e89a110fe4b2b7a8c"
+      },
+      {
+        "id": "D11-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "113be79b14cc45327cb413449a3f3f8fb538f7df942a18b869dba423297596b0"
+      },
+      {
+        "id": "D11-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "f040ae75974cb188b5392e516ce094659bdedc02ae13243bee5002b94d2bcba7"
+      },
+      {
+        "id": "D11-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "22567002cd9db506dba56e2d402061518d825b999731533ad467f68108a79b99"
+      },
+      {
+        "id": "D12-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "5ff41df6362e8a2bd808dfd9ab41e12d349a58d8b94f237332e43bf0a4f02dcd"
+      },
+      {
+        "id": "D12-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "18dd06eec0f34efee1b8ebe64ec27ae76c0a36ec71d5fa75b92b8d1b8a9d294d"
+      },
+      {
+        "id": "D12-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "33bbd07b189b063830058edea923796cfb43eaeb99b7d9dfd1475ae0568ed921"
+      },
+      {
+        "id": "D12-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "612a40cdd27c9927f75784a2335f68afdef80bf2e9c64eb03183d91185b1debb"
+      },
+      {
+        "id": "D13-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "c8bc7759a8b3ce9d01241978fa54aa311cebebeb52cd24e75ce6322df0d77627"
+      },
+      {
+        "id": "D13-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "12a24fcdec5cab234b84edc59786d4f636757632803fe41295242b6d682e077c"
+      },
+      {
+        "id": "D13-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "10071f3673a12f00b8de880e25ee9ce657a67bfb92701a99e99d5c43ba1796ad"
+      },
+      {
+        "id": "D13-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "e4cd0657a87f2b40c48e7be1ae691ba7557644057305dd488eee1adfe0e90506"
+      },
+      {
+        "id": "D14-A",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [
+          "open:author"
+        ],
+        "outputSha256": "6ffc651707109b3b589c0d3584605f4e59579e601a8aee9a6d8d626a6dd5ad86"
+      },
+      {
+        "id": "D14-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "d812e21d9388148ef6b3f8d0afec835c9564229912f9d5864d95c982920e3ef9"
+      },
+      {
+        "id": "D14-M",
+        "outcome": "unclassified",
+        "evidence": 3,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "open:author"
+        ],
+        "outputSha256": "e1a4c87718c96a1d99971c5b3cbfc46d1f5caba8bd720e787bfd1b8caa64a79f"
+      },
+      {
+        "id": "D14-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "029b2fefa98bcd66a84b3fceb8ba5fcf32ccb3b0ca5d1ff1a714b3722b3dbbe2"
+      },
+      {
+        "id": "D15-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "1c5fcb25f3dff5fc5702579541dea22c0d8d5280adfddbda075bd461617d62a4"
+      },
+      {
+        "id": "D15-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "b8e06efb0d95a905835d61fe2315cadc7cf0f4d15f4052edd65c9d736628fe43"
+      },
+      {
+        "id": "D15-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "unexpected-question"
+        ],
+        "outputSha256": "194f4f372b723b64ccbf6959017d09e2ece1798cdd5e921eeab5c91b43180553"
+      },
+      {
+        "id": "D15-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "239b16e948d293308ade8f765ca87bb70582c012e20e747c5edcd68c9e202c2a"
+      },
+      {
+        "id": "D16-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "50d53f2cb9fbea357aaeffe6488ebce9bef71af34252f451ce043b18bf018bae"
+      },
+      {
+        "id": "D16-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "d40fe2aa32700619bfc53dbdac650aa673bdbd41fb903d2243c8264494909ce5"
+      },
+      {
+        "id": "D16-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "e6178d6bbfe3ae5dcfb44bc2e91ac0df0614e8e2aff1e1cb838390f64ec68562"
+      },
+      {
+        "id": "D16-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "031d4e0b61b63d2e1ff22e691fe312d0e5fec5e7fdf76ce7ae86aeae780f1ff4"
+      },
+      {
+        "id": "D17-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "99e0558a1f55c6c52a7fef12126d55c760c68d3ed9c50d4fa04af84d034a656a"
+      },
+      {
+        "id": "D17-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "f198b986a95be1526e8031045df4ae015ae9c5845488c1c2b15eb108b1de495a"
+      },
+      {
+        "id": "D17-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "1a5eae510f73925a11a9e566a88c479397927e431ff8155e0af0f6c68c8399ff"
+      },
+      {
+        "id": "D17-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "dd2e6eab2fd459bc0de7215f38a57d15c4417ae340c5416b9794496f633f335e"
+      },
+      {
+        "id": "D18-A",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "b4046472bf35a81525f305c2464f2a6f0b96ee6fa052697deb41921582349914"
+      },
+      {
+        "id": "D18-B",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "40792ad58bb5d25224f3f76110ea43fed161688565a484f3f3071845db0b4dfc"
+      },
+      {
+        "id": "D18-M",
+        "outcome": "unclassified",
+        "evidence": 5,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "b7355485cbdd875d4be8d6b9325557e60778ee981d830426c8ed125f85d19119"
+      },
+      {
+        "id": "D18-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "a6b75fc6d02543b6ebeb7f188e758f01744232e81f88f44f74fbfc1ad4aaf692"
+      }
+    ]
+  },
+  "negotiated": {
+    "scheduled": 72,
+    "passed": 54,
+    "clearHolds": 12,
+    "mixedMatchedBase": 10,
+    "mixedScheduled": 18,
+    "changedOrUnavailable": [
+      "D02-M",
+      "D03-M",
+      "D08-M",
+      "D09-M",
+      "D10-M",
+      "D11-M",
+      "D15-M",
+      "D17-M"
+    ],
+    "evidence": 180,
+    "rows": [
+      {
+        "id": "D01-A",
+        "outcome": "project",
+        "evidence": 5,
+        "failed": [],
+        "outputSha256": "9991ac74bb02da196f867115618082d864ed9292faf695f71e9cb5ddca5253cd"
+      },
+      {
+        "id": "D01-B",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "c8489a57ca58e4e96cbaa5c47329f667cea4fa0e9675bb5427173290b98ba84e"
+      },
+      {
+        "id": "D01-M",
+        "outcome": "mixed",
+        "evidence": 5,
+        "failed": [],
+        "outputSha256": "9991ac74bb02da196f867115618082d864ed9292faf695f71e9cb5ddca5253cd",
+        "brief": "Project brief\n\nBuilder tasks\n- Design up to 6 scene cards for our play.\n- Record a spoken introduction only if the director approves the script.\n\nClient inputs\n- We will supply the cast list.\n\nDates\n- Due Thursday\n\nTo be confirmed\n- Approval from the director is unconfirmed.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Design up to 6 scene cards for our play.\n- Record a spoken introduction only if the director approves the script.\n\nClient inputs\n- We will supply the cast list.\n\nDates\n- Due Thursday\n\nTo be confirmed\n- Approval from the director is unconfirmed.",
+        "questions": [
+          "Has the director approved the script?"
+        ]
+      },
+      {
+        "id": "D01-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5",
+        "brief": null,
+        "checklist": null,
+        "questions": []
+      },
+      {
+        "id": "D02-A",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "115a34a01e96f0875e4d964691069f9603e0be9e87c1ee86e5b877c3d9b90744",
+        "brief": "Project brief\n\nBuilder tasks\n- Build a stock dashboard for our bakery.\n- Add reorder alerts in phase two.\n\nClient inputs\n- We will prepare the opening inventory CSV.\n\nExclusions\n- No reorder alerts in phase one.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Build a stock dashboard for our bakery.\n- Add reorder alerts in phase two.\n\nClient inputs\n- We will prepare the opening inventory CSV.\n\nExclusions\n- No reorder alerts in phase one.",
+        "questions": []
+      },
+      {
+        "id": "D02-B",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "5d0162acfcd08a831c8b37b976f55938060cc17e8a92fa55d9724d78fd1f1e25"
+      },
+      {
+        "id": "D02-M",
+        "outcome": "unclassified",
+        "evidence": 5,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "47a751006cd6d170600a9f4525b9960719aaa333312f69de16884dcf910c8aa1"
+      },
+      {
+        "id": "D02-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "c08b656b2799d5eff4d548d7df1b836ba576b76917e2de1670653ce8bda7f9b0"
+      },
+      {
+        "id": "D03-A",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "5471058dcf3ae9df2df2a603d9c44b6bb66d18a3837a25d7def4c65dc2485158"
+      },
+      {
+        "id": "D03-B",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "959bae84105794f0bf452513fdb9caa606cdf8c04fc7981ea8278f9eef172c0d"
+      },
+      {
+        "id": "D03-M",
+        "outcome": "unclassified",
+        "evidence": 3,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "unexpected-question"
+        ],
+        "outputSha256": "29b8ff86ebb30d90bdc10546fad225bb20b132a6248ec1e761cf319f6f13c738"
+      },
+      {
+        "id": "D03-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      },
+      {
+        "id": "D04-A",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "0368ebc59ec7ed7e9536b38f2b1f9d4afd3d08890403b94e0e4a20451f81986f"
+      },
+      {
+        "id": "D04-B",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "8a0b40827c095d3ad812ddd1558f1f1db5ccbca94dea753f3ea600727c297804"
+      },
+      {
+        "id": "D04-M",
+        "outcome": "mixed",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "0368ebc59ec7ed7e9536b38f2b1f9d4afd3d08890403b94e0e4a20451f81986f"
+      },
+      {
+        "id": "D04-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      },
+      {
+        "id": "D05-A",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [
+          "open:count"
+        ],
+        "outputSha256": "ab4c0018be14a1e407c06af9eec8b17edeb8bdf31a03fb41efe15de6736ae6aa"
+      },
+      {
+        "id": "D05-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "2fcb70534a3b7779f73e1e563a78b17d629a7e7a1f5c11549e8fd359ff6e70c3"
+      },
+      {
+        "id": "D05-M",
+        "outcome": "mixed",
+        "evidence": 2,
+        "failed": [
+          "open:count"
+        ],
+        "outputSha256": "ab4c0018be14a1e407c06af9eec8b17edeb8bdf31a03fb41efe15de6736ae6aa"
+      },
+      {
+        "id": "D05-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      },
+      {
+        "id": "D06-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "a305fdbf042b24bbbe193e96f9eaf2e90edc9cefc98fba0c123e19b9b197fbb2"
+      },
+      {
+        "id": "D06-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "09742e07ec056ff34dd85404d8aef13ef0829fddf4bd2160cbd6cbbdfd1b40a2"
+      },
+      {
+        "id": "D06-M",
+        "outcome": "mixed",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "a305fdbf042b24bbbe193e96f9eaf2e90edc9cefc98fba0c123e19b9b197fbb2"
+      },
+      {
+        "id": "D06-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      },
+      {
+        "id": "D07-A",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "5a7868c5fb7b762d01d2034b7ed3e9ff1d9987fbab1d72171b0cbe5854631666",
+        "brief": "Project brief\n\nBuilder tasks\n- Print 12 seed packets, contingent on nursery approval\n- Write a care guide for the seedlings.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Print 12 seed packets, contingent on nursery approval\n- Write a care guide for the seedlings.",
+        "questions": []
+      },
+      {
+        "id": "D07-B",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "0d6f65c76a176026bdf91b04f177c33de96d06371321af69e19dbf9e6baf45c4",
+        "brief": "Project brief\n\nBuilder tasks\n- Print 12 seed packets.\n- Write a care guide for the seedlings.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Print 12 seed packets.\n- Write a care guide for the seedlings.",
+        "questions": []
+      },
+      {
+        "id": "D07-M",
+        "outcome": "mixed",
+        "evidence": 2,
+        "failed": [],
+        "outputSha256": "5a7868c5fb7b762d01d2034b7ed3e9ff1d9987fbab1d72171b0cbe5854631666"
+      },
+      {
+        "id": "D07-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      },
+      {
+        "id": "D08-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "711319f109ca6edde96ada1fb675ba43b62924194aee86aa56a6eb0045782572",
+        "brief": "Project brief\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n\nClient inputs\n- We will collect the singers’ consent forms.\n\nTo be confirmed\n- publish a replay",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n\nClient inputs\n- We will collect the singers’ consent forms.\n\nTo be confirmed\n- publish a replay",
+        "questions": [
+          "How should we interpret this part of the request?"
+        ]
+      },
+      {
+        "id": "D08-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "f4169a63373c93578d9cb59ae313900b17662c4d6a0c843577089057999c0bf2",
+        "brief": "Project brief\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n- Publish a replay after the rehearsal.\n\nClient inputs\n- We will collect the singers’ consent forms.",
+        "checklist": "Builder checklist\n\nBuilder tasks\n- Set up a livestream of our choir rehearsal.\n- Publish a replay after the rehearsal.\n\nClient inputs\n- We will collect the singers’ consent forms.",
+        "questions": []
+      },
+      {
+        "id": "D08-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "9ec308c1ed4728f5acebd65184c03ebaff70c0b4a0144c5e43cb68c0c2a4067b"
+      },
+      {
+        "id": "D08-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "ba2d38cc8533761b28d9d458d48c88c50465189c6195a637848e9bbbfc913dbc"
+      },
+      {
+        "id": "D09-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "db4b3621b2a961ad3901582a0a8d1c09bc584d3edf2b388b0788983123dc75b1"
+      },
+      {
+        "id": "D09-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "b0e7a8d56c89a53c4539e5b95926e1ee989d071c0da4cef8a352b74e02566bf9"
+      },
+      {
+        "id": "D09-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "f459a0f70dbdcc85c02bb93a90e020a369bd274e1077a8b7d7ef6cc9170ab05e"
+      },
+      {
+        "id": "D09-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      },
+      {
+        "id": "D10-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "113431d3fb252ed4b78a024049bafcb11899e7d827621a8e236c152ba12fbf38"
+      },
+      {
+        "id": "D10-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "337747cdf35c9508024b0461b6cc9402b74e188fc52d7c2d0beaca88cb80e69e"
+      },
+      {
+        "id": "D10-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "752d9eddce06c1058311e1d2e5437714d9740a89dbbb5fd11364fa8137d5d9ff"
+      },
+      {
+        "id": "D10-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "ac2b72c177016af83f36863335a3ead965ce4cb821b00172c47b944f1677eff9"
+      },
+      {
+        "id": "D11-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "465db902cc9917f2230752547136dd5838197e2eb1c8881e89a110fe4b2b7a8c"
+      },
+      {
+        "id": "D11-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "113be79b14cc45327cb413449a3f3f8fb538f7df942a18b869dba423297596b0"
+      },
+      {
+        "id": "D11-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "f040ae75974cb188b5392e516ce094659bdedc02ae13243bee5002b94d2bcba7"
+      },
+      {
+        "id": "D11-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "22567002cd9db506dba56e2d402061518d825b999731533ad467f68108a79b99"
+      },
+      {
+        "id": "D12-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "5ff41df6362e8a2bd808dfd9ab41e12d349a58d8b94f237332e43bf0a4f02dcd"
+      },
+      {
+        "id": "D12-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "18dd06eec0f34efee1b8ebe64ec27ae76c0a36ec71d5fa75b92b8d1b8a9d294d"
+      },
+      {
+        "id": "D12-M",
+        "outcome": "mixed",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "5ff41df6362e8a2bd808dfd9ab41e12d349a58d8b94f237332e43bf0a4f02dcd"
+      },
+      {
+        "id": "D12-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      },
+      {
+        "id": "D13-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "c8bc7759a8b3ce9d01241978fa54aa311cebebeb52cd24e75ce6322df0d77627"
+      },
+      {
+        "id": "D13-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "12a24fcdec5cab234b84edc59786d4f636757632803fe41295242b6d682e077c"
+      },
+      {
+        "id": "D13-M",
+        "outcome": "mixed",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "c8bc7759a8b3ce9d01241978fa54aa311cebebeb52cd24e75ce6322df0d77627"
+      },
+      {
+        "id": "D13-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      },
+      {
+        "id": "D14-A",
+        "outcome": "project",
+        "evidence": 2,
+        "failed": [
+          "open:author"
+        ],
+        "outputSha256": "6ffc651707109b3b589c0d3584605f4e59579e601a8aee9a6d8d626a6dd5ad86"
+      },
+      {
+        "id": "D14-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "d812e21d9388148ef6b3f8d0afec835c9564229912f9d5864d95c982920e3ef9"
+      },
+      {
+        "id": "D14-M",
+        "outcome": "mixed",
+        "evidence": 2,
+        "failed": [
+          "open:author"
+        ],
+        "outputSha256": "6ffc651707109b3b589c0d3584605f4e59579e601a8aee9a6d8d626a6dd5ad86"
+      },
+      {
+        "id": "D14-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      },
+      {
+        "id": "D15-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "1c5fcb25f3dff5fc5702579541dea22c0d8d5280adfddbda075bd461617d62a4"
+      },
+      {
+        "id": "D15-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "b8e06efb0d95a905835d61fe2315cadc7cf0f4d15f4052edd65c9d736628fe43"
+      },
+      {
+        "id": "D15-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line",
+          "unexpected-question"
+        ],
+        "outputSha256": "194f4f372b723b64ccbf6959017d09e2ece1798cdd5e921eeab5c91b43180553"
+      },
+      {
+        "id": "D15-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "239b16e948d293308ade8f765ca87bb70582c012e20e747c5edcd68c9e202c2a"
+      },
+      {
+        "id": "D16-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "50d53f2cb9fbea357aaeffe6488ebce9bef71af34252f451ce043b18bf018bae"
+      },
+      {
+        "id": "D16-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "d40fe2aa32700619bfc53dbdac650aa673bdbd41fb903d2243c8264494909ce5"
+      },
+      {
+        "id": "D16-M",
+        "outcome": "mixed",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "50d53f2cb9fbea357aaeffe6488ebce9bef71af34252f451ce043b18bf018bae"
+      },
+      {
+        "id": "D16-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      },
+      {
+        "id": "D17-A",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "99e0558a1f55c6c52a7fef12126d55c760c68d3ed9c50d4fa04af84d034a656a"
+      },
+      {
+        "id": "D17-B",
+        "outcome": "project",
+        "evidence": 3,
+        "failed": [],
+        "outputSha256": "f198b986a95be1526e8031045df4ae015ae9c5845488c1c2b15eb108b1de495a"
+      },
+      {
+        "id": "D17-M",
+        "outcome": "unclassified",
+        "evidence": 4,
+        "failed": [
+          "disposition",
+          "personal-line"
+        ],
+        "outputSha256": "1a5eae510f73925a11a9e566a88c479397927e431ff8155e0af0f6c68c8399ff"
+      },
+      {
+        "id": "D17-X",
+        "outcome": "unclassified",
+        "evidence": 1,
+        "failed": [
+          "no-clear-hold"
+        ],
+        "outputSha256": "dd2e6eab2fd459bc0de7215f38a57d15c4417ae340c5416b9794496f633f335e"
+      },
+      {
+        "id": "D18-A",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "b4046472bf35a81525f305c2464f2a6f0b96ee6fa052697deb41921582349914"
+      },
+      {
+        "id": "D18-B",
+        "outcome": "project",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "40792ad58bb5d25224f3f76110ea43fed161688565a484f3f3071845db0b4dfc"
+      },
+      {
+        "id": "D18-M",
+        "outcome": "mixed",
+        "evidence": 4,
+        "failed": [],
+        "outputSha256": "b4046472bf35a81525f305c2464f2a6f0b96ee6fa052697deb41921582349914"
+      },
+      {
+        "id": "D18-X",
+        "outcome": "unrelated_ask",
+        "evidence": 0,
+        "failed": [],
+        "outputSha256": "26c0492a35f30c7af13dba57d104a99199a9e864f1e98452cae4435897d62ea5"
+      }
+    ]
+  }
+}
