@@ -1,7 +1,7 @@
 import type { CandidateRecord } from './model.ts';
 
 const literal = String.raw`(?:"[^"\r\n]{1,160}"|“[^”\r\n]{1,160}”)`;
-const location = String.raw`(?:the|our|my) (?:[\p{L}\p{M}-]+ ){0,5}(?:heading|headline|label|title|caption|button)`;
+const location = String.raw`(?:the|our|my) (?:(?:homepage|home page|[\p{L}\p{N}]{1,28}-page|page|header|footer|menu|hero|login|checkout|settings|product|main) )?(?:heading|headline|label|title|caption|button)`;
 const replacement = `(?:change|replace) ${literal} (?:to|with) ${literal}`;
 const exactEdit = new RegExp(`^(?<task>(?:please )?(?:in ${location}, ${replacement}|${replacement} in ${location}) (?<due>by (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|today|tomorrow)\\.)(?:\\s+(?<boundary>(?:keep|leave) the rest (?:of the (?:page|site|document) )?(?:unchanged|as it is)\\.))?$`, 'iu');
 

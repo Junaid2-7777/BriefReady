@@ -38,6 +38,10 @@ test('the complete quoted copy edit works without provider access and leaves ful
     assert.equal((await api(request(text + ' Add a store tab.'))).status, 503);
     assert.equal((await api(request(text + ' Should I adopt a cat?'))).status, 503);
   }
+  for (const other of [
+    'Change "old" to "new" in the no payment title today.',
+    'Change "old" to "new" in the heading and add new button today.',
+  ]) assert.equal((await api(request(other))).status, 503);
 });
 
 test('the bundled format is versioned, bounded and preserves legacy parsing', () => {

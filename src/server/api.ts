@@ -216,7 +216,16 @@ export function createApiHandler({
 
     try {
       const edit = exactEditIntake(source.text);
-      const local = edit ? verify(source, { records: edit }) : verifySparseWebsite(source);
+      let local = verifySparseWebsite(source);
+      if (!local && edit) {
+        try {
+          const checked = verify(source, { records: edit });
+          if (edit.every((candidate) => checked.records.some((record) =>
+            record.id === candidate.id && record.type === candidate.type && record.status === 'confirmed'))) local = checked;
+        } catch (error) {
+          if (!(error instanceof VerificationError)) throw error;
+        }
+      }
       if (local) {
         return json({ review: local, meta: { ...metadata(), provider: 'BriefReady', model: null },
           ...(mode !== 'off' && { outcome: 'reviewed', intake: { kind: 'project', excluded: [] } }) });
