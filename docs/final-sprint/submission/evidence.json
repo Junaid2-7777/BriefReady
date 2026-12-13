@@ -1,0 +1,86 @@
+{
+  "intake": "Short website requests and tightly specified edits to quoted text can run without a model. For other requests the server sends the full message to Adaption. Automatic holds and mixed filtering are disabled in production.",
+  "accuracy": "The checker recovered the condition on page 1. The first held-out test retained fewer requirements overall, so a broader accuracy gain remains unproven.",
+  "relevance": "The v2 public trial held 2/3 unrelated messages and identified 2/3 mixed ones. Both blind trials scored 0/12 and 0/8. The release disables both actions.",
+  "method": "Two separate sets of 40 fictional messages each included 20 projects, 8 mixed inputs and 12 unrelated questions. Masked AI grading compared Round 2 (b9d4bc4) with Round 3 v1 (cdee691) on set A and v2 (159eacb) on set B.",
+  "columns": [
+    "A / R2",
+    "A / v1",
+    "B / R2",
+    "B / v2"
+  ],
+  "metrics": [
+    [
+      "Usable project or mixed reviews",
+      "8 / 28",
+      "6 / 28",
+      "2 / 28",
+      "2 / 28"
+    ],
+    [
+      "Explicit requirements retained",
+      "37 / 151",
+      "26 / 151",
+      "10 / 163",
+      "10 / 163"
+    ],
+    [
+      "Accepted first questions",
+      "1 / 17",
+      "1 / 17",
+      "0 / 23",
+      "0 / 23"
+    ],
+    [
+      "Complete requests passing",
+      "1 / 11",
+      "0 / 11",
+      "0 / 5",
+      "0 / 5"
+    ],
+    [
+      "Unsupported promises in 28 cases",
+      "2",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "Evidence spans matching the source",
+      "81 / 81",
+      "45 / 45",
+      "14 / 14",
+      "11 / 11"
+    ],
+    [
+      "Unrelated messages held",
+      "0 / 12",
+      "0 / 12",
+      "0 / 12",
+      "0 / 12"
+    ],
+    [
+      "Mixed cases labelled and usable",
+      "0 / 8",
+      "0 / 8",
+      "0 / 8",
+      "0 / 8"
+    ]
+  ],
+  "limits": "Both trials failed the release criteria. Provider and application rate limits disrupted many requests. Some responses also failed verification. A failed review retained no scope and made no promises. On the six usable pairs in A, both builds retained 26/29 items. The two unsupported promises in A affected four copied lines.",
+  "testing": "Setup worked from a clean clone. The local build passed 33/33 Chromium journeys and 121/121 unit and service checks. Tests caught 8/8 seeded faults. With scripted records and relevance labels, v2 passed 72/72 offline checks. All 18 mixed outputs matched the project alone.",
+  "roadmap": [
+    [
+      "Reliability",
+      "Pace provider calls and track missed requirements by service. Repeat the full comparison when neither arm competes for quota."
+    ],
+    [
+      "Relevance",
+      "Retest holds on fresh, independently labelled messages. Require zero rejected projects and verify each retained qualifier."
+    ],
+    [
+      "First use",
+      "Observe freelancers quoting an unfamiliar job without coaching. Check whether they can find the first decision and its source."
+    ]
+  ]
+}
