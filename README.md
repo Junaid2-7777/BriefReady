@@ -41,6 +41,8 @@ All three outputs are ready when the review opens. Select a quoted item to see t
 
 ## Benchmarks
 
+The Round 3 evidence includes a paired comparison against the filed Round 2 release, a versioned synthetic corpus and an isolated publisher lookup pilot. Use the dated receipts to distinguish tested candidate behavior from what is enabled on the live release. [Round 3 evidence](benchmarks/runs/2026-12-14-round3/README.md) · [Try a mixed project request](https://briefready.junaidahamed.cv/app#event-site-and-print)
+
 ### Does a request make it through with its evidence intact?
 
 The **9 December 2026 product audit** ran 20 public, fictional client requests through the application’s review handler. On the final tested revision, 19 used Adaption and one used the local website-intake path.
@@ -146,6 +148,8 @@ For a fresh provider run, configure `ADAPTION_API_KEY` and run `npm run eval:pub
 ```
 
 A success returns `review.source`, `review.records`, and operational `meta`, including the route used, attempt count, and duration. Model-backed reviews include the configured model name. Local intake reports `provider: "BriefReady"` and `model: null`. The browser validates record structure, quote offsets, and the submitted text and revision before accepting a response. Failures return a typed `error` with a retryability flag. `GET /api/health` reports provider configuration without making an inference call. [API handler](src/server/api.ts) · [Browser response validation](src/ui/reviewRequest.ts)
+
+The workspace requests the negotiated format with `intake: "v1"`. When enabled, a reviewed response adds `outcome: "reviewed"` and an intake classification. A held response has `outcome: "held"`, the unchanged source and a checked reason. The workspace offers revision directly from that response. The legacy shape remains available. Check the `intake` field in health for the effective capability mode. [Intake modes](.env.example) · [Review outcomes](docs/final-sprint/02-input-relevance.md#integrate-through-the-ordinary-review-route)
 
 Review text and edits live in tab memory. Refreshing the page clears the working review. On the model-backed path, the server sends the submitted text to Adaption and requests `store: false`. The provider key stays server-side. BriefReady keeps request text and model response bodies out of its application logs. Use client text you are authorised to share with that processor. [Provider request](src/server/adaption.ts) · [Workspace state](src/ui/App.tsx)
 

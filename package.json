@@ -16,6 +16,10 @@
     "test:mutations": "node scripts/mutation-test.ts",
     "test:replay": "node scripts/replay.ts",
     "eval:public": "node --env-file-if-exists=.env scripts/evaluate-public.ts",
+    "eval:round3": "node scripts/evaluate-round3.ts",
+    "corpus:v2": "node scripts/corpus-v2.ts",
+    "replay:v2": "node scripts/corpus-v2-replay.ts",
+    "pilot:holidays": "node scripts/pilot-holidays.ts",
     "train:seed": "node scripts/export-adaption-seed.ts",
     "train:corpus": "node scripts/export-adaption-seed.ts --expanded"
   },

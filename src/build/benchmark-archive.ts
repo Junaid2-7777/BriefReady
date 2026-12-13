@@ -34,7 +34,8 @@ const browserSources = {
 
 const trainedExtractor = 'benchmarks/runs/2026-12-08-adaption';
 const websiteRelease = 'benchmarks/runs/2026-12-08-release/website-purpose.json';
-const benchmarkModulePaths = new Set([`/${trainedExtractor}/summary.json`, `/${websiteRelease}`]);
+const round3 = 'benchmarks/runs/2026-12-14-round3';
+const benchmarkModulePaths = new Set([`/${trainedExtractor}/summary.json`, `/${websiteRelease}`, `/${round3}/summary.json`]);
 
 type Json = null | boolean | string | number | Json[] | { [key: string]: Json };
 type PublicRun = { checks: Record<string, Json>[] } & Record<string, Json>;
@@ -55,6 +56,11 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
   const json = async (source: string) => JSON.parse(await read(source)) as Json;
   const publicRuns = 'docs/08-release/evidence/public-runs.json';
   const plainComparison = 'docs/08-release/evidence/validation-plain-comparison.json';
+  const [round3Summary, holidayPilot, round3Corpus] = await Promise.all([
+    json(`${round3}/summary.json`),
+    json(`${round3}/holiday-pilot.json`),
+    json('benchmarks/corpus/v2/manifest.json'),
+  ]);
   const [projectContext, catalog, guides, historical, browser, summary, caseOutcomes, scoringKeys, websitePurposeRelease, publicLedger, plainScore] = await Promise.all([
     buildProjectContext(root),
     json('benchmarks/catalog.json'),
@@ -79,7 +85,9 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     projectContext,
     catalog,
     documents: Object.fromEntries(guides),
-    studies: { trainedExtractor: { summary, caseOutcomes, scoringKeys }, websitePurposeRelease },
+    studies: { trainedExtractor: { summary, caseOutcomes, scoringKeys }, websitePurposeRelease, round3: {
+      summary: round3Summary, holidayPilot, corpus: round3Corpus,
+    } },
     historicalEvidence: {
       ...Object.fromEntries(historical),
       browserChecks: Object.fromEntries(browser),

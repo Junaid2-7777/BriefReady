@@ -4,6 +4,8 @@ BriefReady takes one immutable client request and returns a checked brief, build
 
 ## Accumulate the right denominators
 
+For Round 3, keep checked reviews and explicit holds separate. A hold on valid or mixed work counts as a missed review. The off-topic catch rate uses every scheduled unrelated case, including technical errors. An explicit unrelated hold earns catch credit. Mechanical evidence checks and controlled candidate replay have their own denominators. [Round 3 qualification rules](../docs/final-sprint/EVALUATION-AND-RELEASE.md#qualification-gates)
+
 | Measure | Numerator and denominator | Failure and interpretation |
 | --- | --- | --- |
 | Usable first attempts | Usable first responses divided by scheduled first attempts | Check actual terminal product state. A valid provider HTTP response can still fail the app schema or evidence checker. For an ordinary prose baseline, substantive text may be usable even if it reaches the length cap. Apply the declared baseline rule consistently. |

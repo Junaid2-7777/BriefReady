@@ -2,6 +2,10 @@
 
 This ledger includes the 9 December 2026 product audit. Dates and clock times use IST. The original files hold the detailed protocols, frozen manifests, grades and screenshots. A source revision identifies the exact build only when the receipt identifies a clean checkout or a deployed commit. The development manifests below record worktree changes alongside their base revisions.
 
+## 14 December 2026 · Round 3
+
+Two independently authored paired schedules compare BriefReady to its filed Round 2 product. The public v2 corpus and fixed-candidate replay separately test how the checker and intake policy handle changed conditions and unrelated text. The public-source pilot used explicit selections and stayed outside the product. [Round 3 results and release decisions](runs/2026-12-14-round3/README.md)
+
 ## Evidence before the first application build
 
 The Round 1 proposal defined the workflow and planned to measure unsupported promises, missed explicit requirements, first-question quality, question-free controls, sensitivity to a one-phrase change and evidence integrity. Its booking and payment examples were authored illustrations. “Build a modern website quickly” came from the organiser and became a known regression case. External requirements research informed problem selection. The paper's population was 228 software organisations across 10 countries. The project archive reports zero first-party interviews or surveys and no measured freelancer time savings at this stage. [Round 1 proposal](../docs/02-round-1-proposal/BriefReady_Round1_Crashout.md) · [Original evaluation plan](../docs/04-delivery/evaluation.md) · [Evidence provenance](../docs/06-sources-and-resources/sources-and-evidence.md)

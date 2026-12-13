@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "study": "2026-12-14-round3",
+  "observedOn": "2026-12-14",
+  "timezone": "Asia/Calcutta",
+  "round2Reference": "b9d4bc4eddfb646e257c28da759895afea1e09ce",
+  "report": {
+    "headline": "Round 3 evaluation",
+    "description": "Fictional project requests, mixed messages and unrelated requests exercise the same review workflow. The corpus, paired comparison and lookup pilot have separate receipts.",
+    "rows": [
+      { "metric": "Public synthetic corpus additions", "value": "144 cases across 36 scenario groups" },
+      { "metric": "Publisher lookup pilot", "value": "6/6 controlled context checks, runtime disabled" }
+    ]
+  }
+}

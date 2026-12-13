@@ -75,4 +75,6 @@ Freeze one supported intent and the adapter configuration before looking at resu
 
 ## Time box and decision
 
+On 14 December IST, the isolated opt-in pilot passed six controlled relevance and freshness checks, four suppressed actions, four source faults and nine scope-isolation comparisons. Two independent fetches returned the same calendar bytes for explicit region/date selections. Deployment activation was deferred because the experiment ran outside the browser workflow. [Pilot results and limitations](../../benchmarks/runs/2026-12-14-round3/README.md#optional-holiday-lookup)
+
 Allocate up to **2.5 of the roadmap's 29 focused hours inside H16–H46**, including the source review, one adapter or fixture test and evidence. If the filing path or core workflow loses its buffer, finish only the reproducible offline and permitted live evaluation and record its scope. When testing is incomplete, say which acceptance evidence remained unavailable. Preserve the verified exports throughout the pilot.

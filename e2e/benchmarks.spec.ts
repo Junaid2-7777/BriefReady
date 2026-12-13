@@ -146,6 +146,12 @@ test('the human report links to the project reference and its complete benchmark
   expect(response.headers()['x-robots-tag'] ?? '').not.toMatch(/\b(?:noindex|none)\b/iu);
   const archive = await response.json();
 
+  const round3Receipt = JSON.parse(readFixture('../benchmarks/runs/2026-12-14-round3/summary.json'));
+  expect(archive.studies.round3.summary).toEqual(round3Receipt);
+  const round3 = page.getByRole('region', { name: round3Receipt.report.headline });
+  await expect(round3).toContainText(round3Receipt.report.description);
+  for (const { value } of round3Receipt.report.rows) await expect(round3).toContainText(value);
+
   const keys = Object.keys(archive);
   expect(keys[0]).toBe('what is this page?');
   expect(archive[keys[0]].purpose).toContain('AI agents crawling the BriefReady domain');

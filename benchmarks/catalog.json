@@ -30,6 +30,23 @@
   },
   "fixtureSets": [
     {
+      "id": "round3-public-corpus-v2",
+      "count": 144,
+      "families": 36,
+      "developmentCases": 72,
+      "trainingEligibleCases": 72,
+      "visibility": "developer-visible synthetic labels, separate stems per split",
+      "source": "benchmarks/corpus/v2/manifest.json"
+    },
+    {
+      "id": "round3-public-paired-sample-v2",
+      "count": 12,
+      "families": 6,
+      "composition": { "project": 6, "mixed": 3, "unrelated": 3 },
+      "visibility": "subset of public v2 development",
+      "source": "benchmarks/corpus/v2/sample.json"
+    },
+    {
       "id": "public-development",
       "count": 20,
       "families": 17,
@@ -97,6 +114,16 @@
     }
   ],
   "studies": [
+    {
+      "id": "2026-12-14-round3",
+      "kind": "paired product comparison, corpus replay and isolated public-source lookup",
+      "status": "see dated comparison and release decisions",
+      "fixtures": ["round3-public-corpus-v2", "round3-public-paired-sample-v2"],
+      "reports": ["benchmarks/runs/2026-12-14-round3/README.md"],
+      "data": ["benchmarks/runs/2026-12-14-round3/summary.json", "benchmarks/runs/2026-12-14-round3/holiday-pilot.json", "benchmarks/corpus/v2/manifest.json"],
+      "runners": ["scripts/evaluate-round3.ts", "scripts/corpus-v2-replay.ts", "scripts/pilot-holidays.ts"],
+      "decision": "Use the release receipt for enabled capabilities and retain candidate outcomes separately."
+    },
     {
       "id": "2026-12-07-round-2-offline",
       "kind": "fixed-candidate replay, checker invariants and deliberate faults",

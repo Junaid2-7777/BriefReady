@@ -294,6 +294,11 @@ time {
 .witness dt { color: var(--muted); font-size: .83rem; font-weight: 630; }
 .witness dd { color: #dce0ec; font-size: .91rem; line-height: 1.45; }
 .witness dl div:last-child dd { color: var(--lime); }
+#round3-metrics div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+#round3-metrics dd { margin-inline-start: 0; }
 .release-chart { --bar: var(--lime); }
 .release-chart p { margin-top: .4rem; }
 #release-chart-values { margin-top: .85rem; }

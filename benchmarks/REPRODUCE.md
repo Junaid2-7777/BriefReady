@@ -229,3 +229,16 @@ Each result needs the revision, exact fixture set and experiment type. An offlin
 2. In the summary record numerator and denominator for scheduled, attempted and completed results, true provider calls, local bypasses, errors, repaired failures and unavailable or excluded cases. Provide misses, distinct/material unsupported claims and affected lines, accepted first questions, open decision coverage, evidence defects, complete controls and pair verdicts. Report matched-success-only deltas beside the whole planned schedule. Include representative failures and any family sensitivity that changes a decision.
 3. Attach sanitized evidence, grade provenance, used model names, available token/credit measurements with units, and incomplete checks. Memory that the app dropped an export does not supply a measured row. Preserve historical outcomes, especially failed comparisons, changed definitions and invalidated measurements. Add fresh execution results as new records tied to their own config and timestamps.
 4. Write the resulting decision in concrete terms, including what improved, which gate still failed and the evidence supporting the selected production configuration. Verify the normal paste, evidence, edit, copy and retry flow whenever the change affects it. For public claims, report held-out synthetic, truly independent sealed, local and deployed results at their actual scope. [Reporting contract](../docs/07-execution/benchmark-protocol.md#6-record-replay-and-report)
+
+## Round 3 commands
+
+Use Node 24 and install with `npm ci` before running these commands from the root.
+
+| Command | What it checks |
+| --- | --- |
+| `npm run corpus:v2` | Rebuild and compare the committed labels, split manifest, overlap audit and digests. |
+| `npm run replay:v2 -- --r2 <absolute R2 checkout path>` | Apply fixed development candidates to the current verifier and optional pinned Round 2 verifier. Run with no provider key. See the [corpus runbook](corpus/v2/README.md) for flags. |
+| `npm run eval:round3 -- <absolute R2 checkout path> <new output path>` | Capture the frozen 12-case public development subset over the R2 and R3 handlers on ports 4173 and 4174. Both servers need the configured Adaption key. The output includes native reviews and timed terminal dispositions for semantic adjudication. |
+| `npm run pilot:holidays -- <new JSON path>` | Run the isolated controlled GOV.UK calendar pilot. Add `--live` for two explicit publisher requests. |
+
+See the [Round 3 record](runs/2026-12-14-round3/README.md) for the exact comparator, outcomes and restrictions on sealed inputs.
