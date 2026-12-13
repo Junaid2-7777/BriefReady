@@ -22,7 +22,7 @@ export function actorInClause(clause: string): string | null {
   if (/\b(?:we|i)(?:'ll|\s+(?:will|can|have|are|am|shall))?\s+(?:be\s+)?(?:provid|suppl|send|writ|upload|deliver|written|sent|giv(?:e|en)\b|share|submit|prepar|collect)/u.test(text) ||
     /\b(?:client[- ](?:provided|supplied)|(?:provided|supplied) by (?:us|the client)|our (?:supplied|provided))\b/u.test(text) ||
     /\b(?:the )?client\s+(?:(?:will|can|must|should|may)\s+)?(?:provid|suppl|send|writ|upload|deliver|giv(?:e|en)\b|shar|prepar|collect)/u.test(text)) return 'client';
-  if (/\b(?:you(?:'ll|\s+(?:will|can|must|should|shall))?|\b(?:the )?(?:builder|designer|developer)(?:\s+(?:will|must|should|can))?)\s+(?:provid|suppl|send|writ|upload|deliver|giv(?:e|en)\b|shar|choos|pick|decid|select)/u.test(text)) return 'builder';
+  if (/\b(?:you(?:'ll|\s+(?:will|can|must|should|shall))?|\b(?:the )?(?:builder|designer|developer)(?:\s+(?:will|must|should|can))?)\s+(?:provid|suppl|send|writ|upload|deliver|giv(?:e|en)\b|shar|choos|pick|decid|select|prepar|collect)/u.test(text)) return 'builder';
   if (/\b(?:customers?|users?|clients)\s+(?:can|may|must|will|should|could|might|cannot)\b/u.test(text) ||
     /\blet (?:customers?|users?|clients)\b/u.test(text)) return 'customer';
   return null;
@@ -87,7 +87,8 @@ export function mainClause(raw: string): string {
 
 export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' | 'context' | null {
   const clause = normalize(withoutQuotedContent(raw));
-  if (historic.test(clause) || /^(?:as a |for )?(?:reference|example|inspiration)\b|^(?:for example|for instance|such as)\b|^e\.g\./u.test(clause)) return 'context';
+  if (historic.test(clause) || /^(?:as a |for )?(?:reference|example|inspiration)\b|^(?:for example|for instance|such as)\b|^e\.g\./u.test(clause) ||
+    /\bfor background only[.!]*$/u.test(clause) && !/^(?:please )?(?:include|use|add|insert|show|print|place)\b/u.test(clause)) return 'context';
   const { main, guard } = clauseParts(raw);
   const directive = guard ? normalize(withoutQuotedContent(main)) : clause;
   const politeCommand = directWorkRequest.test(directive) && !/\b(?:or|versus)\b/u.test(directive);

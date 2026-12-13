@@ -58,11 +58,13 @@ test('A schema failure retries with the unchanged request, strict schema and onl
 
 test('Failed evidence verification gets one repair without charging a second client review', async () => {
   const reasons: (RepairReason | undefined)[] = [];
+  const hints: (string | undefined)[] = [];
   const api = createApiHandler({
     env: { ...env, BRIEFREADY_MAX_REVIEWS_PER_CLIENT_PER_MINUTE: '1' },
     extract: async (source, _config, options) => {
       assert.equal(source, text);
       reasons.push(options?.repairReason);
+      hints.push(options?.repairHint);
       return { model, usage, candidates: { records: [options?.repairReason ? good : bad] } };
     },
   });
@@ -70,6 +72,7 @@ test('Failed evidence verification gets one repair without charging a second cli
   const recovered = await api(request(), peer);
   assert.equal(recovered.status, 200);
   assert.deepEqual(reasons, [undefined, 'verification_failed']);
+  assert.deepEqual(hints, [undefined, 'quote-not-found']);
   const { review, meta } = await recovered.json();
   assert.equal(review.records[0].evidence.quote, text);
   assert.equal(meta.attempts, 2);

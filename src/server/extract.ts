@@ -10,11 +10,21 @@ import {
   type CompletionFormat,
 } from './adaption.ts';
 
-export const EXTRACTOR_VERSION = 'briefready-r3-v1';
+export const EXTRACTOR_VERSION = 'briefready-r3-v2';
 
 export type RepairReason = 'verification_failed' | 'provider_invalid_output';
 
 const REPAIR_INSTRUCTION = 'Start a fresh, compact extraction from the clientRequest below. Copy exact source text, including original spelling, spaces and punctuation. Use the full supporting sentence for context when phrases repeat, and preserve any qualifier. A null quote is allowed only for commitment missing. Every undecided workflow, including what happens after online booking, must repeat a verbatim quote from the request. Omit any candidate you cannot anchor. Retain separately supported explicit work, ownership and constraints. Return only complete valid schema output with valid record references.';
+
+export const verificationRepairHints = {
+  'quote-not-found': 'Copy supporting clauses verbatim, even when the client used unusual punctuation or spacing. Use context to locate a repeated phrase.',
+  'quote-occurrence-ambiguous': 'When source wording repeats, use a distinct adjacent phrase in both the quote and context to locate the correct occurrence.',
+  'claim-does-not-match-clause': 'Keep claims close to their own evidence. Do not combine distinct dates, artifacts or actors under one quote.',
+  'prerequisite-not-supported': 'Check conditional wording against the named action it governs. Keep an unmet or unspecified condition open.',
+  'exclusion-not-supported': 'Return exclusions only where exact wording states what is out of scope. Historical behavior and silence are different.',
+  'no-checkable-records': 'Look again for each explicit assignment, including non-software work or a small edit. For a clearly unrelated message, give the intake result with whole-message evidence.',
+} as const;
+export type VerificationRepairHint = keyof typeof verificationRepairHints;
 
 type JsonSchema =
   | { type: 'string' | ['string', 'null']; minLength?: number; maxLength?: number; enum?: readonly string[] }
@@ -154,11 +164,13 @@ export function parseIntake(raw: string): { candidates: CandidateBatch; relevanc
 export async function extractAdaption(
   sourceText: string,
   config: AdaptionConfig,
-  { repairReason, intake, ...options }: Omit<CompletionOptions, 'format'> & { repairReason?: RepairReason; intake?: 'v1' } = {},
+  { repairReason, repairHint, intake, ...options }: Omit<CompletionOptions, 'format'> & {
+    repairReason?: RepairReason; repairHint?: VerificationRepairHint; intake?: 'v1';
+  } = {},
 ): Promise<Pick<Completion, 'model' | 'usage'> & { candidates: CandidateBatch; relevance?: RelevanceRef[] }> {
   const prompt = intake ? INTAKE_PROMPT : EXTRACTOR_PROMPT;
   const instruction = repairReason
-    ? `${prompt}\n\nAutomated check result: ${repairReason}. ${REPAIR_INSTRUCTION}`
+    ? `${prompt}\n\nAutomated check result: ${repairReason}. ${REPAIR_INSTRUCTION}${repairHint ? ` ${verificationRepairHints[repairHint]}` : ''}`
     : prompt;
   const { content, model, usage } = await completeAdaption([
     { role: 'system', content: instruction },

@@ -16,7 +16,7 @@ const shortWebsiteProject = new RegExp([
   String.raw` (?:a|an) (?:new )?(?:(?:good|great|nice|decent|modern|stylish|clean|beautiful|professional|simple|polished|[\p{L}\p{M}-]+'s) )?web ?site`,
   '(?: (?:by|before) ' + dateValue.source + ')?[.!]*$',
 ].join(''), 'iu');
-const reviewMilestone = /\b(?:proof|review|draft|wireframe|mockup)\b/iu;
+const reviewMilestone = /\b(?:proofs?|previews?|review|drafts?|wireframes?|mockups?)\b/iu;
 export const vagueDeadline = /\b(quickly|as soon as possible|asap|soon)[.!]?\s*$/iu;
 
 export function isCalendarDate(value: string): boolean {
@@ -35,13 +35,14 @@ export function inlineDateLabel(phrase: string, clause: string): string | null {
   const dates = [...normalize(visibleClause).matchAll(new RegExp(dateValue.source, 'gu'))];
   if (dates.length !== 1) return null;
   const deadlines = [...wording.matchAll(inlineDeadline)];
-  const milestone = /\b(?:(?:first|initial|final|client|design) )?(?:proof|review|draft|wireframe|mockup|launch|event|delivery|handoff)\b/iu.exec(visibleClause);
+  const milestone = /\b(?:(?:first|initial|final|client|design) )?(?:proofs?|previews?|review|drafts?|wireframes?|mockups?|launch|event|delivery|handoff)\b/iu.exec(visibleClause);
   const reviewDates = [...wording.matchAll(inlineReviewDate)];
   const reviewDate = reviewDates.length === 1 && milestone ? reviewDates[0][0] : null;
   const date = deadlines.length === 1 ? deadlines[0][0] : reviewDate;
   if (!date) return null;
   const match = quoteMatches(clause, date);
   if (match.length !== 1 || !/^[\s.!?]*$/u.test(clause.slice(match[0].end))) return null;
+  if (!milestone && /\b(?:is|are)\s*$/iu.test(visibleClause.slice(0, match[0].start))) return clause;
   // A standalone milestone label may omit which artifact the date governs.
   const namedArtifact = milestone && visibleClause.slice(0, milestone.index).trim()
     .replace(/^(?:the|a|an)\b/iu, '').trim();
@@ -132,6 +133,18 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
     return false;
   }
   if (microjob.test(text)) return false;
+  if (/\b(?:count|quantity)\b/u.test(field) && /^how many\b/iu.test(candidate.question)) {
+    const linked = confirmed.filter((record) => candidate.affects.includes(record.id) && /^print\b/iu.test(record.statement));
+    if (linked.length === 1 && overlap(candidate.question, linked[0].statement) > 0 &&
+      !linked[0].quantity && numericValues(linked[0].statement).size === 0 &&
+      !/\b(?:each|every|all|single|one per|copies|quantity|count|total)\b/u.test(text.replace(normalize(linked[0].statement), ''))) {
+      return true;
+    }
+  }
+  if (/\b(?:author|owner|suppl\w*|provid\w*)\b/u.test(field) &&
+    /^who\b[^?]*\b(?:quiz )?(?:questions|answers)\b/iu.test(candidate.question) &&
+    confirmed.some((record) => candidate.affects.includes(record.id) && /\bquiz\b/iu.test(record.statement)) &&
+    !/\b(?:questions?|answers?|question bank)\b/iu.test(text)) return true;
   if ([WEBSITE_PURPOSE, 'website audience', 'pages', 'functions', 'content owner'].includes(field)) {
     const wholeSite = confirmed.some((record) => {
       if (record.type !== 'deliverable' || !record.evidence) return false;
@@ -296,7 +309,10 @@ function questionFor(candidate: CandidateRecord, field: string, clause: string, 
     const approval = approvalTerms(quote) ?? approvalTerms(clause);
     if (approval) return `Has ${approval.approver} approved ${approval.action}?`;
   }
-  if (field === 'payment' && modality(clause) === 'undecided') return 'Will customers be able to pay online?';
+  if (field === 'payment' && modality(clause) === 'undecided') {
+    if (/\bdeposits?\b/iu.test(clause) && /\bonline\b/iu.test(clause)) return 'Should customers pay a deposit online?';
+    return 'Will customers be able to pay online?';
+  }
   if (field === 'launch date') return 'What is the target launch date?';
   if (field === 'delivery date') return 'What is the final delivery deadline?';
   if (field === 'review date') return 'When is the review or proof due?';

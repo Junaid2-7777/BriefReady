@@ -75,6 +75,37 @@ test('a contemplated replay and client consent work stay out of builder tasks', 
   assert.deepEqual(derive(review, {}).lines.filter((line) => line.category === 'Builder tasks').map((line) => line.text), [task]);
 });
 
+test('a linked print count stays open only while its quantity is absent', () => {
+  for (const [task, expected] of [
+    ['Print the supplied variety tags for our orchard crates.', 1],
+    ['Print 12 variety tags for our orchard crates.', 0],
+    ['Print the supplied variety tags for our orchard crates. Each crate needs one tag.', 0],
+  ] as const) {
+    const quote = task.split('. ')[0].replace(/\.$/u, '') + '.';
+    const review = verify(sourceOf(task + ' Deliver the tags on Monday.'), { records: [
+      candidate({ id: 'tags', type: 'deliverable', statement: quote, quote }),
+      candidate({ id: 'count', type: 'workflow', statement: 'Tag count', commitment: 'missing', quote: null,
+        field: 'count', affects: ['tags'], question: 'How many tags should we print?' }),
+    ] });
+    assert.equal(derive(review, {}).questions.length, expected);
+  }
+});
+
+test('a quiz input question can stand independently and is suppressed by supplied quiz materials', () => {
+  const work = 'Create a quiz for the museum touchscreen.';
+  for (const [tail, expected] of [
+    ['', 'Who will supply the quiz questions and answers?'],
+    [' We will supply the quiz questions and answers.', undefined],
+  ] as const) {
+    const review = verify(sourceOf(work + tail), { records: [
+      candidate({ id: 'quiz', type: 'deliverable', statement: work, quote: work }),
+      candidate({ id: 'author', type: 'workflow', commitment: 'missing', quote: null, statement: 'Quiz author',
+        field: 'author', affects: ['quiz'], question: 'Who will supply the quiz questions and answers?' }),
+    ] });
+    assert.equal(derive(review, {}).questions[0]?.text, expected);
+  }
+});
+
 test('copied commitments preserve literal replacements, quantity bindings, destinations and deadlines', () => {
   for (const [source, proposed] of [
     ['Replace “Contact us” with “Reserve now”.', 'Replace “Reserve now” with “Contact us”.'],
@@ -169,6 +200,9 @@ test('abbreviated deadlines preserve their governing milestone and multi-date cl
   for (const [scope, quote, label] of [
     ['Proof due Tuesday.', 'due Tuesday', 'Proof due Tuesday'],
     ['The poster proof is due Friday.', 'due Friday', 'The poster proof is due Friday.'],
+    ['Card proofs are due Thursday.', 'due Thursday', 'Card proofs are due Thursday.'],
+    ['The template preview is due Wednesday.', 'due Wednesday', 'The template preview is due Wednesday.'],
+    ['The finished billing guide is due Saturday.', 'due Saturday', 'The finished billing guide is due Saturday.'],
     ['Final delivery is due Friday.', 'due Friday', 'Final delivery due Friday'],
     ['Event on Tuesday and proof due Friday.', 'due Friday', 'Event on Tuesday and proof due Friday.'],
   ]) {

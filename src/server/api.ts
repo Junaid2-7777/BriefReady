@@ -4,7 +4,7 @@ import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '.
 import { reviewIntake } from '../core/relevance.ts';
 import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
 import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
-import { EXTRACTOR_VERSION, extractAdaption, type RepairReason } from './extract.ts';
+import { EXTRACTOR_VERSION, extractAdaption, verificationRepairHints, type RepairReason, type VerificationRepairHint } from './extract.ts';
 import { BodyTooLargeError, readJson } from './json.ts';
 import { createReviewLimiter } from './rate-limit.ts';
 import { productionSecurityHeaders } from './security-headers.ts';
@@ -191,14 +191,14 @@ export function createApiHandler({
     };
     const recordUsage = (value: AdaptionUsage | null) => { usage = attempts === 1 ? value : combinedUsage(usage, value); };
 
-    async function attempt(repairReason?: RepairReason): Promise<IntakeResult | { review: Review }> {
+    async function attempt(repairReason?: RepairReason, repairHint?: VerificationRepairHint): Promise<IntakeResult | { review: Review }> {
       requireAvailableTime();
       attempts += 1;
       if (repairReason) firstFailure = repairReason;
       let extracted: Awaited<ReturnType<typeof extractAdaption>>;
       try {
         extracted = await extract(source.text, config, {
-          signal, ...(repairReason && { repairReason }), ...(mode !== 'off' && { intake: 'v1' }),
+          signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }), ...(mode !== 'off' && { intake: 'v1' }),
         });
       } catch (error) {
         if (error instanceof AdaptionError) recordUsage(error.usage);
@@ -230,7 +230,9 @@ export function createApiHandler({
         const reason = recoverableReason(error);
         const retryAt = now();
         if (!allowRepair || !reason || signal.aborted || deadlineAt - retryAt < MIN_REPAIR_BUDGET_MS || reserve(null, retryAt)) throw error;
-        result = await attempt(reason);
+        const hint = error instanceof VerificationError && Object.hasOwn(verificationRepairHints, error.message)
+          ? error.message as VerificationRepairHint : undefined;
+        result = await attempt(reason, hint);
       }
       return json({ ...result, meta: metadata() });
     } catch (caught) {

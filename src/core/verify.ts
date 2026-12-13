@@ -203,7 +203,7 @@ function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: 
     candidate.type !== 'date' && (candidate.type !== 'constraint' || explicitFutureSupply.test(normalize(mainClause(sourceClause))))) return 'responsibility';
   if (commitment === 'required' && /\b(?:only\s+(?:the )?(?:staff|system|client|builder|customer|owner|admin)\s+(?:can|may|will|must)|(?:keep|leave)\b.{0,80}\b(?:unchanged|as is|as it is)|(?:each|every) \w+\s+has\s+\d+|the entire job|the whole job)\b/iu.test(sourceClause)) return 'constraint';
   if (actor === 'builder' && candidate.type === 'responsibility' &&
-    /\b(?:writ\w*|design|build|create|produce|install|publish|draw|compose|shoot|edit|supply|choose|pick|select)\b/iu.test(sourceClause)) return 'deliverable';
+    /\b(?:writ\w*|design|build|create|produce|install|publish|draw|compose|shoot|edit|supply|choose|pick|select|prepare|collect)\b/iu.test(sourceClause)) return 'deliverable';
   if (candidate.type === 'exclusion') return commitment === 'undecided' ? 'feature' : 'constraint';
   return candidate.type;
 }
