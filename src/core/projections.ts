@@ -127,7 +127,7 @@ export function derive(review: Review, edits: Readonly<Record<string, Edit>>) {
     const edit = assessEdit(record, edits[record.id], review.source.revision);
     if ((edit.state === 'note' || edit.state === 'held') && record.status === 'confirmed') {
       const retained = active.get(record.id);
-      return [{ record, text: retained ? `What quantity should the brief specify for this ${record.type}?`
+      return [{ record, text: retained ? `What quantity should the brief specify for “${retained.statement.replace(/[.!]$/u, '')}”?`
         : `What wording should we confirm for this ${record.type}?`, affected: retained ? [retained] : [] }];
     }
     if (!record.decision) return [];

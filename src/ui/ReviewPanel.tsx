@@ -38,6 +38,7 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
   const [view, setView] = useState<View>('scope');
   const [edits, setEdits] = useState<Record<string, Edit>>({});
   const [editing, setEditing] = useState<{ id: string; text: string; hold: boolean } | null>(null);
+  const [editReminder, setEditReminder] = useState(false);
   const [lastJump, setLastJump] = useState(0);
   const { lines, questions } = useMemo(() => derive(review, edits), [review, edits]);
   const recordById = useMemo(() => new Map(review.records.map((record) => [record.id, record])), [review]);
@@ -50,8 +51,16 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
     setView('scope');
   }
 
+  function keepEditVisible() {
+    if (!editing) return false;
+    setEditReminder(true);
+    document.getElementById(`edit-${editing.id}`)?.focus();
+    return true;
+  }
+
   function selectView(nextView: View) {
     if (nextView === view) return;
+    if (keepEditVisible()) return;
     setView(nextView);
     const body = viewBody.current;
     const toolbar = tools.current;
@@ -65,6 +74,7 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
       Home: 0, End: views.length - 1 }[event.key];
     if (next === undefined) return;
     event.preventDefault();
+    if (next !== index && keepEditVisible()) return;
     selectView(views[next].id);
     tabs.current[next]?.focus({ preventScroll: true });
   }
@@ -82,6 +92,7 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
       return next;
     });
     setEditing(null);
+    setEditReminder(false);
     focusRecord(id);
   }
 
@@ -104,7 +115,7 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
     </div>
     <div className="review-body" id="review-view" role="tabpanel" aria-labelledby={`tab-${view}`} tabIndex={0} ref={viewBody}>
       {view === 'scope' && <>
-        {first && <QuestionCard primary scopeLead item={first} copy={copy} onEvidence={onEvidence} />}
+        {first && <QuestionCard primary scopeLead item={first} copy={(...args) => { if (!keepEditVisible()) copy(...args); }} onEvidence={onEvidence} />}
         <div className="subheading">
           <h3>Scope records</h3><span>{review.records.length} {review.records.length === 1 ? 'record' : 'records'}</span>
         </div>
@@ -132,9 +143,10 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
                   onChange={(event) => setEditing({ ...draft, text: event.target.value })} />
                 {record.status === 'confirmed' && <label className="hold-label"><input type="checkbox" checked={draft.hold}
                   onChange={(event) => setEditing({ ...draft, hold: event.target.checked })} /> Mark scope to be confirmed</label>}
+                {editReminder && <p className="edit-note" role="status">Save or cancel this edit to continue.</p>}
                 <div className="button-row">
                   <button className="button small primary" type="submit" disabled={!draft.text.trim()}>Save edit</button>
-                  <button className="button small outlined" type="button" onClick={() => { setEditing(null); focusRecord(record.id); }}>Cancel</button>
+                  <button className="button small outlined" type="button" onClick={() => { setEditing(null); setEditReminder(false); focusRecord(record.id); }}>Cancel</button>
                 </div>
               </form> : <>
                 <h4 id={`record-${record.id}`} tabIndex={-1}>{assessed.text}</h4>
@@ -147,10 +159,14 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
                   {record.evidence && <button className="text-button evidence-link" type="button"
                     onClick={() => onEvidence(record.id)}><ArrowDownLeft size={15} aria-hidden="true" /> View source</button>}
                   <button className="text-button edit-button" type="button" aria-label={`Edit ${assessed.text}`}
-                    onClick={() => setEditing({ id: record.id, text: assessed.text, hold: assessed.state === 'held' })}>
+                    onClick={() => {
+                      if (keepEditVisible()) return;
+                      onEdit();
+                      setEditing({ id: record.id, text: assessed.text, hold: assessed.state === 'held' });
+                    }}>
                     <PencilLine size={15} aria-hidden="true" /> Edit
                   </button>
-                  {assessed.state !== 'original' && <button className="text-button" type="button" onClick={() => applyEdit(record.id)}>
+                  {assessed.state !== 'original' && <button className="text-button" type="button" onClick={() => { if (!keepEditVisible()) applyEdit(record.id); }}>
                     <RotateCcw size={13} aria-hidden="true" /> Restore wording</button>}
                 </div>
               </>}
