@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { candidate } from '../../tests/fixtures/candidates.ts';
+import { createApiHandler } from './api.ts';
+import { extractAdaption, INTAKE_FORMAT, INTAKE_PROMPT, parseCandidates, parseIntake } from './extract.ts';
+import { parseReviewResponse } from '../ui/reviewRequest.ts';
+
+const env = { ADAPTION_API_KEY: 'synthetic-test-key', BRIEFREADY_INTAKE: 'v1' };
+const job = 'Build a dealership booking site.';
+const side = 'Should I buy a new car for my commute?';
+const assignment = { role: 'project_ask', quote: job, context: null } as const;
+const personal = { role: 'unrelated_ask', quote: side, context: null } as const;
+const task = candidate({ id: 'site', type: 'deliverable', quote: job, statement: job });
+const model = 'glm-5.3-flash';
+
+function request(text: string, intake: string | null = 'v1') {
+  return new Request('https://briefready.example/api/reviews', { method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, revision: 7, ...(intake !== null && { intake }) }) });
+}
+
+test('the bundled format is versioned, bounded and preserves legacy parsing', () => {
+  const value = { relevance: [assignment], records: [task] };
+  assert.throws(() => parseCandidates(JSON.stringify(value)));
+  assert.deepEqual(parseCandidates(JSON.stringify({ records: [task] })), { records: [task] });
+  assert.deepEqual(parseIntake(JSON.stringify(value)), { relevance: [assignment], candidates: { records: [task] } });
+  for (const invalid of [
+    { records: [task] }, { ...value, unknown: true }, { ...value, records: [task, task] },
+    { ...value, records: [{ ...task, affects: ['unknown'] }] }, { ...value, relevance: Array(9).fill(assignment) },
+    ...[{ role: 'unrelated' }, { quote: '🚙'.repeat(121) }, { quote: ' ' }, { context: 'x'.repeat(601) }, { start: 0 }]
+      .map(invalid => ({ ...value, relevance: [{ ...assignment, ...invalid }] })),
+  ]) assert.throws(() => parseIntake(JSON.stringify(invalid)), TypeError);
+});
+
+test('negotiation rejects unknown formats, keeps the exact legacy body and fast-paths the complete website message', async () => {
+  const calls: (string | undefined)[] = [];
+  const api = createApiHandler({ env, extract: async (_text, _config, options) => {
+    calls.push(options?.intake);
+    return { model, usage: null, candidates: { records: [task] }, relevance: [assignment] };
+  } });
+  assert.equal((await api(request(job, 'v2'))).status, 400);
+  const local = await (await api(request('I want a good website'))).json();
+  assert.equal(local.outcome, 'reviewed');
+  assert.deepEqual(local.intake, { kind: 'project', excluded: [] });
+  assert.equal(local.meta.attempts, 0);
+  assert.deepEqual(calls, []);
+  const legacy = await (await api(request(job, null))).json();
+  assert.deepEqual(Object.keys(legacy).sort(), ['meta', 'review']);
+  assert.equal(parseReviewResponse(legacy, job, 7).outcome, 'reviewed');
+  const modern = await (await api(request(job))).json();
+  assert.deepEqual(modern.intake, { kind: 'project', excluded: [] });
+  assert.deepEqual(calls, [undefined, 'v1']);
+});
+
+test('one ordinary provider call returns an explicit hold or a mixed review with the complete input', async () => {
+  for (const mixed of [false, true]) {
+    const text = mixed ? job + '\r\n' + side : side;
+    let calls = 0;
+    const api = createApiHandler({ env, extract: (source, config, options) => extractAdaption(source, config, {
+      ...options, fetchImpl: async (_url, init) => {
+        calls++;
+        const payload = JSON.parse(String(init?.body));
+        assert.equal(payload.store, false);
+        assert.equal(payload.messages[0].content, INTAKE_PROMPT);
+        assert.deepEqual(payload.response_format, INTAKE_FORMAT);
+        assert.deepEqual(JSON.parse(payload.messages[1].content), { clientRequest: text });
+        const content = JSON.stringify(mixed ? { records: [task], relevance: [assignment, personal] }
+          : { records: [], relevance: [personal] });
+        return Response.json({ model, choices: [{ finish_reason: 'stop', message: { content } }] });
+      },
+    }) });
+    const response = await api(request(text));
+    assert.equal(response.status, 200);
+    assert.equal(calls, 1);
+    const body = await response.json();
+    assert.equal(body.meta.attempts, 1);
+    assert.equal(body.meta.sourceCodeUnits, text.length);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    const result = parseReviewResponse(body, text, 7);
+    if (mixed) {
+      assert.equal(result.outcome, 'reviewed');
+      assert.equal(result.intake.kind, 'mixed');
+      assert.equal(result.intake.excluded[0].start, job.length + 2);
+      assert.equal(result.review.source.text, text);
+      assert.doesNotMatch(JSON.stringify(result.review.records), /commute/);
+    } else {
+      assert.equal(result.outcome, 'held');
+      assert.equal(result.intake.reason, 'unrelated_ask');
+      assert.equal(result.source.text, text);
+      assert.ok(!('review' in body));
+    }
+  }
+});
+
+test('mode fallback keeps negotiated reviews distinct from disabled and invalid capabilities', async () => {
+  for (const intake of ['off', 'unknown', 'review', 'mixed']) {
+    const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: intake }, allowRepair: false,
+      extract: async (text, _config, options) => {
+        const active = intake === 'review' || intake === 'mixed';
+        assert.equal(options?.intake, active ? 'v1' : undefined);
+        return { model, usage: null, candidates: { records: text === side ? [] : [task] },
+          relevance: text === side ? [personal] : [assignment, personal] };
+      } });
+    const result = await (await api(request(job + ' ' + side))).json();
+    assert.equal(result.intake?.kind, intake === 'mixed' ? 'mixed' : intake === 'review' ? 'unclassified' : undefined);
+    const failure = await api(request(side));
+    assert.equal(failure.status, 422);
+    assert.doesNotMatch(await failure.text(), /commute|held/);
+  }
+});
+
+test('a malformed relevance envelope gets bounded repair, never a hold', async () => {
+  let attempts = 0;
+  const api = createApiHandler({ env, extract: (source, config, options) => extractAdaption(source, config, {
+    ...options, fetchImpl: async () => {
+      attempts++;
+      const content = JSON.stringify({ records: [], relevance: [{ ...personal, role: 'unsafe-value' }] });
+      return Response.json({ model, choices: [{ finish_reason: 'stop', message: { content } }] });
+    },
+  }) });
+  const response = await api(request(side));
+  const result = await response.json();
+  assert.equal(attempts, 2);
+  assert.equal(response.status, 502);
+  assert.equal(result.error.code, 'provider_invalid_output');
+  assert.equal(result.meta.firstFailure, 'provider_invalid_output');
+  assert.doesNotMatch(JSON.stringify(result), /unsafe-value|commute|held/);
+});

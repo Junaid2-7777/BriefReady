@@ -1,5 +1,6 @@
 import { commitments, recordTypes } from '../core/model.ts';
-import type { Review, ReviewError } from '../core/model.ts';
+import { holdReasons, type HoldReason, type IntakeResult, type IntakeSpan } from '../core/intake.ts';
+import type { Review, ReviewError, Source } from '../core/model.ts';
 import { retryAfterSeconds } from '../retry-after.ts';
 
 const statuses = new Set(['confirmed', 'unclear', 'missing', 'context']);
@@ -7,9 +8,13 @@ const types = new Set<string>(recordTypes);
 const modes = new Set<string>(commitments);
 
 export class ReviewRequestError extends Error {
-  constructor(readonly detail: ReviewError, readonly retryAt: number | null = null) {
+  readonly detail: ReviewError;
+  readonly retryAt: number | null;
+  constructor(detail: ReviewError, retryAt: number | null = null) {
     super(detail.message);
     this.name = 'ReviewRequestError';
+    this.detail = detail;
+    this.retryAt = retryAt;
   }
 }
 
@@ -21,13 +26,28 @@ function nullableString(value: unknown) {
   return value === null || typeof value === 'string';
 }
 
-function hasEvidence(value: unknown, sourceId: string, text: string) {
-  if (!object(value) || value.sourceId !== sourceId || typeof value.reason !== 'string') return false;
+function hasSpan(value: unknown, sourceId: string, text: string): value is IntakeSpan {
+  if (!object(value) || value.sourceId !== sourceId) return false;
   const { start, end, clauseStart, clauseEnd } = value;
   return typeof start === 'number' && Number.isInteger(start) && typeof end === 'number' && Number.isInteger(end)
     && typeof clauseStart === 'number' && Number.isInteger(clauseStart) && typeof clauseEnd === 'number' && Number.isInteger(clauseEnd)
     && 0 <= clauseStart && clauseStart <= start && start < end && end <= clauseEnd && clauseEnd <= text.length
     && value.quote === text.slice(start, end);
+}
+
+function hasEvidence(value: unknown, sourceId: string, text: string) {
+  return object(value) && typeof value.reason === 'string' && hasSpan(value, sourceId, text);
+}
+
+function spans(value: unknown, source: Source): value is IntakeSpan[] {
+  if (!Array.isArray(value) || value.length > 8) return false;
+  let previous = 0;
+  for (const span of value) {
+    if (!hasSpan(span, source.id, source.text) || span.clauseStart < previous || span.quote.length > 240
+      || span.clauseEnd - span.clauseStart > 600 || !span.quote.trim()) return false;
+    previous = span.clauseEnd;
+  }
+  return true;
 }
 
 function hasDecision(value: unknown, sourceId: string, text: string) {
@@ -42,10 +62,14 @@ function hasDecision(value: unknown, sourceId: string, text: string) {
       && (item.evidence === null || hasEvidence(item.evidence, sourceId, text)));
 }
 
+function checkedSource(value: unknown): value is Source {
+  return object(value) && typeof value.id === 'string' && !!value.id.trim() && typeof value.text === 'string'
+    && Number.isSafeInteger(value.revision) && value.kind === 'request';
+}
+
 function checkedReview(value: unknown): value is Review {
-  if (!object(value) || !object(value.source) || !Array.isArray(value.records)) return false;
-  const { id, text, revision, kind } = value.source;
-  if (typeof id !== 'string' || typeof text !== 'string' || !Number.isSafeInteger(revision) || kind !== 'request') return false;
+  if (!object(value) || !checkedSource(value.source) || !Array.isArray(value.records)) return false;
+  const { id, text } = value.source;
   const ids = new Set<string>();
   return value.records.every((record: unknown) => {
     if (!object(record) || typeof record.id !== 'string' || !record.id || ids.has(record.id)) return false;
@@ -73,11 +97,54 @@ function responseError(status: number, value: unknown): ReviewError {
   return { code: 'response', message: 'The review service couldn’t finish this request. Try again in a moment.', retryable: true };
 }
 
-export async function requestReview(text: string, revision: number, signal: AbortSignal): Promise<Review> {
+function invalidResult(): never {
+  throw new ReviewRequestError({ code: 'invalid_result', message: 'The review service returned an unreadable result. Your request is ready to retry.', retryable: true });
+}
+
+export function parseReviewResponse(body: unknown, text: string, revision: number): IntakeResult {
+  if (!object(body) || 'error' in body) invalidResult();
+  function requireSource(source: Source) {
+    if (source.text !== text || source.revision !== revision) {
+      throw new ReviewRequestError({ code: 'source', message: 'This result didn’t match the submitted message. Try again.', retryable: true });
+    }
+  }
+  if (body.outcome === 'held') {
+    if ('review' in body || 'records' in body || !checkedSource(body.source) || !object(body.intake)
+      || 'kind' in body.intake || 'excluded' in body.intake) invalidResult();
+    requireSource(body.source);
+    const { reason, evidence } = body.intake;
+    if (!holdReasons.includes(reason as HoldReason) || !spans(evidence, body.source)
+      || (!evidence.length && reason !== 'needs_context')) invalidResult();
+    return { outcome: 'held', source: body.source, intake: { reason: reason as HoldReason, evidence } };
+  }
+  if ('source' in body || !checkedReview(body.review)) invalidResult();
+  const { review } = body;
+  requireSource(review.source);
+  // An already-open workspace can still use the server after rollback.
+  if (!('outcome' in body) && !('intake' in body)) {
+    return { outcome: 'reviewed', review, intake: { kind: 'unclassified', excluded: [] } };
+  }
+  if (body.outcome !== 'reviewed' || !object(body.intake) || 'reason' in body.intake || 'evidence' in body.intake
+    || !review.records.length) invalidResult();
+  const { kind, excluded } = body.intake;
+  if ((kind !== 'project' && kind !== 'mixed' && kind !== 'unclassified') || !spans(excluded, review.source)
+    || (kind === 'mixed') !== (excluded.length > 0)) invalidResult();
+  if (kind === 'mixed') {
+    if (!review.records.some(record => record.evidence && record.status !== 'context')) invalidResult();
+    for (const record of review.records) {
+      const proof = [record.evidence, ...(record.decision?.excludedAlternatives.map(item => item.evidence) ?? [])];
+      if (proof.some(item => item && excluded.some(span =>
+        span.clauseStart < item.clauseEnd && item.clauseStart < span.clauseEnd))) invalidResult();
+    }
+  }
+  return { outcome: 'reviewed', review, intake: { kind, excluded } };
+}
+
+export async function requestReview(text: string, revision: number, signal: AbortSignal): Promise<IntakeResult> {
   const response = await fetch('/api/reviews', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, revision }),
+    body: JSON.stringify({ text, revision, intake: 'v1' }),
     signal,
   });
   const body: unknown = response.headers.get('content-type')?.toLowerCase().includes('application/json')
@@ -90,11 +157,5 @@ export async function requestReview(text: string, revision: number, signal: Abor
     throw new ReviewRequestError(response.status === 429 ? { ...detail, code: 'review_rate_limited' } : detail,
       wait ? now + wait * 1_000 : null);
   }
-  if (!object(body) || !checkedReview(body.review)) {
-    throw new ReviewRequestError({ code: 'invalid_result', message: 'The review service returned an unreadable result. Your request is ready to retry.', retryable: true });
-  }
-  if (body.review.source.text !== text || body.review.source.revision !== revision) {
-    throw new ReviewRequestError({ code: 'source', message: 'This result didn’t match the submitted message. Try again.', retryable: true });
-  }
-  return body.review;
+  return parseReviewResponse(body, text, revision);
 }

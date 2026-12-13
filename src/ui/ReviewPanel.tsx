@@ -29,7 +29,7 @@ interface PanelProps {
   review: Review;
   selectedId: string | null;
   onEvidence: (id: string, evidence?: Evidence) => void;
-  onEdit: () => void;
+  onEdit: (pendingId: string | null, hasChanges: boolean) => void;
   copy: (text: string, label: string, trigger: HTMLButtonElement) => void;
   requestedRecord: { id: string; nonce: number } | null;
 }
@@ -84,13 +84,11 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
   }
 
   function applyEdit(id: string, edit?: Edit) {
-    onEdit();
-    setEdits((prior) => {
-      if (edit) return { ...prior, [id]: edit };
-      const next = { ...prior };
-      delete next[id];
-      return next;
-    });
+    const next = { ...edits };
+    if (edit) next[id] = edit;
+    else delete next[id];
+    setEdits(next);
+    onEdit(null, Object.keys(next).length > 0);
     setEditing(null);
     setEditReminder(false);
     focusRecord(id);
@@ -146,7 +144,12 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
                 {editReminder && <p className="edit-note" role="status">Save or cancel this edit to continue.</p>}
                 <div className="button-row">
                   <button className="button small primary" type="submit" disabled={!draft.text.trim()}>Save edit</button>
-                  <button className="button small outlined" type="button" onClick={() => { setEditing(null); setEditReminder(false); focusRecord(record.id); }}>Cancel</button>
+                  <button className="button small outlined" type="button" onClick={() => {
+                    setEditing(null);
+                    setEditReminder(false);
+                    onEdit(null, Object.keys(edits).length > 0);
+                    focusRecord(record.id);
+                  }}>Cancel</button>
                 </div>
               </form> : <>
                 <h4 id={`record-${record.id}`} tabIndex={-1}>{assessed.text}</h4>
@@ -161,7 +164,7 @@ export function ReviewPanel({ review, onEvidence, onEdit, selectedId, copy, requ
                   <button className="text-button edit-button" type="button" aria-label={`Edit ${assessed.text}`}
                     onClick={() => {
                       if (keepEditVisible()) return;
-                      onEdit();
+                      onEdit(record.id, Object.keys(edits).length > 0);
                       setEditing({ id: record.id, text: assessed.text, hold: assessed.state === 'held' });
                     }}>
                     <PencilLine size={15} aria-hidden="true" /> Edit

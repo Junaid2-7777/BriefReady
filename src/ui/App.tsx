@@ -5,12 +5,27 @@ import { flushSync } from 'react-dom';
 import primaryLogo from '../../branding/logos/briefready-primary.svg?url';
 import reverseLogo from '../../branding/logos/briefready-reverse.svg?url';
 import { MAX_SOURCE_LENGTH } from '../core/model.ts';
+import type { HoldReason, IntakeResult, IntakeSpan } from '../core/intake.ts';
 import type { Evidence, Review, ReviewError } from '../core/model.ts';
 import { examples } from './examples.ts';
 import { ReviewPanel, Status } from './ReviewPanel.tsx';
 import { requestReview, ReviewRequestError } from './reviewRequest.ts';
 
-type Phase = 'draft' | 'submitting' | 'ready' | 'failed';
+type Phase = 'draft' | 'submitting' | 'ready' | 'held' | 'failed';
+const guidance: Record<HoldReason, { title: string; message: string }> = {
+  unrelated_ask: {
+    title: 'This looks like a separate question.',
+    message: 'BriefReady reviews project work. Add the client’s request or describe what someone needs you to make or change.',
+  },
+  social_only: {
+    title: 'What work are you reviewing?',
+    message: 'This looks like a greeting. Add the work someone wants you to deliver.',
+  },
+  needs_context: {
+    title: 'What work are you reviewing?',
+    message: 'Your message is still here. Add what the client wants to achieve, even if the details are rough.',
+  },
+};
 const repository = 'https://github.com/Junaid2-7777/BriefReady';
 const clientDeadlineMs = 55_000;
 const lightForcedColors = '(forced-colors: active) and (prefers-color-scheme: light)';
@@ -35,11 +50,16 @@ export function App() {
   const [error, setError] = useState<ReviewError | null>(null);
   const [inputOverflow, setInputOverflow] = useState<'paste' | 'drop' | null>(null);
   const [previousDraft, setPreviousDraft] = useState<string | null>(null);
+  const [pendingEdit, setPendingEdit] = useState<string | null>(null);
+  const [hasEdits, setHasEdits] = useState(false);
   const [retryAt, setRetryAt] = useState<number | null>(null);
   const [clock, setClock] = useState(Date.now);
-  const [review, setReview] = useState<Review | null>(null);
+  const [result, setResult] = useState<IntakeResult | null>(null);
+  const review = result?.outcome === 'reviewed' ? result.review : null;
+  const excluded = result?.outcome === 'reviewed' ? result.intake.excluded : [];
+  const hold = result?.outcome === 'held' ? guidance[result.intake.reason] : null;
   const [pane, setPane] = useState<'review' | 'source'>('review');
-  const [selection, setSelection] = useState<{ id: string; evidence: Evidence; fromSource: boolean } | null>(null);
+  const [selection, setSelection] = useState<{ id: string | null; evidence: Evidence; fromSource: boolean } | null>(null);
   const [recordJump, setRecordJump] = useState<{ id: string; nonce: number } | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [clipboard, setClipboard] = useState<{ text: string; label: string } | null>(null);
@@ -48,6 +68,8 @@ export function App() {
   const cancelButton = useRef<HTMLButtonElement>(null);
   const sourceHeading = useRef<HTMLHeadingElement>(null);
   const reviewHeading = useRef<HTMLHeadingElement>(null);
+  const heldHeading = useRef<HTMLHeadingElement>(null);
+  const separateTrigger = useRef<HTMLButtonElement>(null);
   const sourceCard = useRef<HTMLElement>(null);
   const sourcePaper = useRef<HTMLDivElement>(null);
   const copyTrigger = useRef<HTMLElement | null>(null);
@@ -92,7 +114,8 @@ export function App() {
 
   useLayoutEffect(() => {
     if (review) reviewHeading.current?.focus();
-  }, [review]);
+    if (hold) heldHeading.current?.focus();
+  }, [review, hold]);
 
   function clearCopy() {
     copySequence.current += 1;
@@ -109,7 +132,10 @@ export function App() {
     setText(value);
     setError(null);
     setInputOverflow(null);
-    setReview(null);
+    setResult(null);
+    setPendingEdit(null);
+    setHasEdits(false);
+    separateTrigger.current = null;
     setPane('review');
     setSelection(null);
     setRecordJump(null);
@@ -133,7 +159,20 @@ export function App() {
   }
 
   function editSource() {
+    if (pendingEdit) {
+      flushSync(() => setPane('review'));
+      document.getElementById(`edit-${pendingEdit}`)?.focus();
+      setAnnouncement('Save or cancel this edit to continue.');
+      return;
+    }
     changeDraft(text);
+    requestAnimationFrame(() => textarea.current?.focus());
+  }
+
+  function startNewRequest() {
+    if (!window.confirm('Clear the current request, edits and any previous draft from this workspace?')) return;
+    setPreviousDraft(null);
+    changeDraft('');
     requestAnimationFrame(() => textarea.current?.focus());
   }
 
@@ -153,6 +192,10 @@ export function App() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (hold) {
+      textarea.current?.focus();
+      return;
+    }
     if (!text.trim() || pending.current || (retryAt && retryAt > Date.now())
       || (phase === 'failed' && error?.retryable === false)) return;
     // Read the DOM value to preserve the exact submitted textarea snapshot.
@@ -160,7 +203,8 @@ export function App() {
     const sentRevision = ++revision.current;
     const controller = new AbortController();
     pending.current = controller;
-    setReview(null);
+    setResult(null);
+    clearCopy();
     setSelection(null);
     setError(null);
     setAnnouncement('Review started.');
@@ -179,9 +223,10 @@ export function App() {
     try {
       const result = await Promise.race([requestReview(snapshot, sentRevision, controller.signal), cancelled]);
       if (revision.current !== sentRevision) return;
-      setReview(result);
-      setPhase('ready');
-      setAnnouncement('Review ready.');
+      setResult(result);
+      setPhase(result.outcome === 'held' ? 'held' : 'ready');
+      setAnnouncement(result.outcome === 'held' ? '' : result.intake.kind === 'mixed'
+        ? 'Review ready. A separate question was left out of the project scope.' : 'Review ready.');
     } catch (failure) {
       if (revision.current !== sentRevision) return;
       if (failure instanceof ReviewRequestError) {
@@ -216,6 +261,25 @@ export function App() {
       setRecordJump({ id, nonce: ++jumpCount.current });
     });
     (document.getElementById(`record-${id}`) ?? document.getElementById(`edit-${id}`) ?? reviewHeading.current)?.focus();
+  }
+
+  function showSeparate(span: IntakeSpan, trigger: HTMLButtonElement) {
+    separateTrigger.current = trigger;
+    flushSync(() => {
+      setSelection({ id: null, fromSource: false, evidence: {
+        ...span, reason: 'This question is separate from the project. It was left out of the brief, checklist and client questions.',
+      } });
+      setPane('source');
+    });
+    focusSource();
+  }
+
+  function returnToReview() {
+    flushSync(() => {
+      setSelection(null);
+      setPane('review');
+    });
+    separateTrigger.current?.focus();
   }
 
   async function copy(value: string, label: string, trigger: HTMLButtonElement) {
@@ -286,13 +350,17 @@ export function App() {
         <section className="panel source-panel" id="source-panel" ref={sourceCard} aria-labelledby="source-title">
           <div className="panel-heading"><div className="panel-title">
             <h2 id="source-title" tabIndex={-1} ref={sourceHeading}>Client request</h2>
-          </div>{review ? <button type="button" className="button small outlined" onClick={editSource}>Edit request</button>
+          </div>{review ? <button type="button" className="button small outlined" onClick={editSource}
+            aria-describedby={pendingEdit || hasEdits ? 'edit-warning' : undefined}>Edit request</button>
             : <span id="request-length" className={`char-count${text.length === MAX_SOURCE_LENGTH ? ' at-limit' : ''}`}>
               {text.length.toLocaleString('en-US')} / {MAX_SOURCE_LENGTH.toLocaleString('en-US')}<span className="sr-only"> characters</span>
             </span>}</div>
           {review ? <div className="source-review">
+            {(pendingEdit || hasEdits) && <p id="edit-warning" className="edit-note">
+              {pendingEdit ? 'Save or cancel the open edit before changing the request.' : 'Editing the request clears your changes to this review.'}
+            </p>}
             {current && <div className="evidence-details">
-              <div className="evidence-heading"><h3>Selected evidence</h3></div>
+              <div className="evidence-heading"><h3>{selection?.id === null ? 'Separate question' : 'Selected evidence'}</h3></div>
               <blockquote>“{current.quote}”</blockquote>
               <p>{current.reason}</p>
               {related.length > 1 && <details open={selection?.fromSource || undefined}><summary>Scope linked to this clause ({related.length})</summary>
@@ -301,12 +369,12 @@ export function App() {
                 </li>)}</ul>
               </details>}
               <div className="button-row">
-                {selection && <button className="text-button" type="button" onClick={() => returnToRecord(selection.id)}><ArrowLeft size={15} aria-hidden="true" />
-                  {selection.fromSource ? 'View record' : 'Back to record'}</button>}
+                {selection && <button className="text-button" type="button" onClick={() => selection.id === null ? returnToReview() : returnToRecord(selection.id)}><ArrowLeft size={15} aria-hidden="true" />
+                  {selection.id === null ? 'Back to review' : selection.fromSource ? 'View record' : 'Back to record'}</button>}
                 <button className="text-button" type="button" onClick={() => {
                   setSelection(null);
                   requestAnimationFrame(() => {
-                    const link = selection && document.getElementById(`evidence-link-${selection.id}`);
+                    const link = selection?.id ? document.getElementById(`evidence-link-${selection.id}`) : null;
                     (link ?? sourcePaper.current)?.focus();
                   });
                 }}>Show all evidence</button>
@@ -317,6 +385,7 @@ export function App() {
               {current ? <>{original.slice(0, current.clauseStart)}<span className="source-clause">{original.slice(current.clauseStart, current.start)}<mark>{original.slice(current.start, current.end)}</mark>{original.slice(current.end, current.clauseEnd)}</span>{original.slice(current.clauseEnd)}</>
                 : <LinkedSource review={review} select={(id) => onEvidence(id, undefined, true)} />}
             </div>
+            <button className="text-button start-new" type="button" onClick={startNewRequest}>Start new request</button>
           </div> : <form className="intake" onSubmit={submit}>
             <label className="sr-only" htmlFor="client-message">Paste your client’s message</label>
             <textarea id="client-message" className="input-paper" ref={textarea} value={text}
@@ -354,7 +423,7 @@ export function App() {
                 : 'The request has reached the character limit.'}
             </p>}
             <div className="intake-footer">
-              <button className="button primary analyze" type="submit" aria-keyshortcuts="Control+Enter Meta+Enter" disabled={!text.trim() || phase === 'submitting' || retrySeconds > 0 || (phase === 'failed' && error?.retryable === false)}>
+              <button className="button primary analyze" type="submit" aria-keyshortcuts="Control+Enter Meta+Enter" disabled={!text.trim() || phase === 'held' || phase === 'submitting' || retrySeconds > 0 || (phase === 'failed' && error?.retryable === false)}>
                 {retrySeconds > 0 ? <>Retry in {retrySeconds}s</>
                   : phase === 'submitting' ? <>Reviewing request<span aria-hidden="true">…</span></>
                   : phase === 'failed' ? <><RotateCcw size={16} aria-hidden="true" /> Retry review</>
@@ -372,6 +441,7 @@ export function App() {
             {previousDraft !== null && <button className="text-button" type="button" onClick={restorePreviousDraft}>
               <RotateCcw size={13} aria-hidden="true" /> Restore previous draft
             </button>}
+            {(text || previousDraft) && <button className="text-button start-new" type="button" onClick={startNewRequest}>Start new request</button>}
           </form>}
         </section>
 
@@ -379,9 +449,28 @@ export function App() {
           {!review && <div className="panel-heading"><div className="panel-title">
             <h2 id="output-title" tabIndex={-1} ref={reviewHeading}>Scope review</h2>
           </div></div>}
+          {excluded.length > 0 && <div className="mixed-notice">
+            <p>{excluded.length === 1 ? 'A separate question was left out of the project scope.' : 'Separate questions were left out of the project scope.'}</p>
+            {excluded.map((span, index) => <button key={span.start} className="text-button" type="button"
+              onClick={event => showSeparate(span, event.currentTarget)}>
+              <ArrowUpRight size={15} aria-hidden="true" />Show separate ask{excluded.length > 1 ? ` ${index + 1}` : ''}
+            </button>)}
+          </div>}
           {review && <ReviewPanel key={review.source.id} review={review} selectedId={selection?.id ?? null}
-            onEvidence={onEvidence} onEdit={clearCopy} copy={copy} requestedRecord={recordJump} />}
+            onEvidence={onEvidence} onEdit={(id, changed) => {
+              setPendingEdit(id);
+              setHasEdits(changed);
+              clearCopy();
+            }} copy={copy} requestedRecord={recordJump} />}
           {phase === 'draft' && <EmptyReview />}
+          {hold && <div className="held-review">
+            <ScanText className="held-icon" size={28} aria-hidden="true" />
+            <h3 tabIndex={-1} ref={heldHeading} aria-describedby="hold-message">{hold.title}</h3>
+            <p id="hold-message">{hold.message}</p>
+            <button className="button outlined small" type="button" onClick={() => textarea.current?.focus()}>
+              <ArrowLeft size={15} aria-hidden="true" /> Edit request
+            </button>
+          </div>}
           {phase === 'submitting' && <div className="loading" role="status"><p>Reading the request and checking its evidence…</p>
             <div className="skeleton" aria-hidden="true"><span /><span /><span /></div>
           </div>}
