@@ -19,22 +19,29 @@ function bind(index: Index, ref: RelevanceRef) {
 }
 
 // The model can point at a direct question. It cannot decide that it is safe to remove it.
-const aside = /^(?:(?:unrelated|separate|personal|random|quick|off[- ]topic)(?: personal)? (?:question|ask|note|aside)|separately|unrelated|by the way|btw|on another note|off[- ]topic|p\.?s\.?)[\s:.,!-]*/u;
+const aside = /^(?:(?:unrelated|separate|personal|random|quick|off[- ]topic)(?: personal)? (?:question|ask|note|aside)|separately|unrelated|by the way|btw|on (?:another|a personal|an unrelated) note|off[- ]topic|p\.?s\.?)(?:[\s:.,!-]+|$)/u;
+// Strip decorative prefixes only from the intent check, never from the quoted span.
+const leadIn = /^(?:[\p{Extended_Pictographic}\uFE0F\u200D\p{Emoji_Modifier}]+\s*)+/u;
 const greeting = /^(?:(?:hi|hello|hey|hiya|greetings|good (?:morning|evening|afternoon|night)|thanks?|thank you|cheers|bye|goodbye|how are you|how's it going|hope you're (?:doing )?well)(?: there| team| everyone| so much| today| again)?[\s!,?.…👋🙂😊😀]*)+$/u;
 const work = /\b(?:create|build|install|redesign|design|implement|prepare|develop|edit|change|update|rewrite|add|remove|replace|fix|write|draft|translate|deliver|publish|send|print|record|produce|proofread|schedule|launch|supply|approve|include|exclude|make|set up|set this|configure|research|revise|summari[sz]e|review|automate|manage|attach|organise|organize|format|provide|track|report|compare and|i need you|we need|we want|for (?:our|the) (?:team|client|project)|if|unless|only after|provided that)\b/u;
 const projectReferent = /\b(?:we|our|us|the client|client's|project|brief|copy|content|artwork|headline|deadline|delivery|logo|flyer|brochure|poster|layout|proof|site|website|page|dashboard|form|booking|app|spreadsheet|proposal|presentation|postcard|print|file|staff|visitors?|customers?|users?)\b/u;
-const advice = /^(?:(?:what|which|where|when|how|why) (?:\S+ ){0,4})?(?:should|could|can|would|do|am|will|did) i\b/u;
+const advice = /^(?:(?:what|which|where|when|how|why) (?:\S+ ){0,4})?(?:should|could|can|would|do|am|will|did) i\b|^(?:do|would) you (?:think|say) i (?:should|could|can|need to)\b/u;
+const personalChoice = /^(?:(?:is|are|would)\b.{1,80}\b(?:worth|better|right|good|suitable)\b|(?:which|what)\b.{1,55}\b(?:is|would be|works?)\b).{0,80}\bfor (?:me|my|myself)\b/u;
+const pointer = /\b(?:this(?! (?:weekend|week|month|year|summer|winter|morning|afternoon|evening)\b)|that|it|these|those|them|same|above|below)\b/u;
 const personal = /\b(?:i|my|mine|myself|me|personal(?:ly)?|commute)\b/u;
 const purchase = /\b(?:buy(?:ing)?|bought|shopping|purchase|purchasing|rent|lease|choos(?:e|ing)|pick|adopt|recommend)\b/u;
 const information = /^(?:(?:what|who|where|when|why)(?:'s| (?:is|are|was|were|do|does|did|won|invented|wrote|discovered))|how (?:many|much|far|long|old|tall|fast|high|big|does|do|is|are)|is (?:there|it)|will it|can you (?:tell me|recommend|explain|suggest)|tell me|explain|recommend|suggest|give me (?:a joke|tips|advice)|what if|what time|what day|which (?:one|is|has))\b/u;
 
 function independentAsk(raw: string, mixed: boolean): boolean {
-  const text = normalize(withoutQuotedContent(raw)).replace(aside, '').replace(/^(?:please|also|hi|hey|hello)[\s,]+/u, '');
-  if (!text || work.test(text.replace(/^what if /u, ''))) return false;
+  const unit = normalize(withoutQuotedContent(raw)).replace(leadIn, '');
+  const text = unit.replace(aside, '').replace(/^(?:please|also|hi|hey|hello)[\s,]+/u, '');
+  // A noun following a determiner ("a record") is distinct from a request to record something.
+  const directive = text.replace(/^what if /u, '').replace(/\b(?:a|my|the) record\b/gu, '');
+  if (!text || work.test(directive) || /\b(?:can|could|may) i have\b|\b(?:you (?:need to|must|should)|i need (?:a|an|the))\b/u.test(text)) return false;
   // Product vocabulary in personal shopping advice does not commission the work.
   if (projectReferent.test(text) && !(personal.test(text) && purchase.test(text) && !mixed)) return false;
-  if (mixed && /\b(?:this|that|it|these|those|them|same|above|below)\b/u.test(text) && !aside.test(normalize(raw))) return false;
-  return advice.test(text) || information.test(text)
+  if (mixed && pointer.test(text) && !aside.test(unit)) return false;
+  return advice.test(text) || personalChoice.test(text) || information.test(text)
     || (personal.test(text) && purchase.test(text))
     || /^help me (?:decide|choose|pick)\b/u.test(text)
     || /^\d+(?:\s*[-+*/×÷]\s*\d+)+[?!.]*$/u.test(text);

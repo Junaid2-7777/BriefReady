@@ -108,6 +108,51 @@ test('a governing reference across a proposed cut keeps the full project eligibl
   }
 });
 
+test('personal preferences remain independent with leading emoji, dates or a noun that can also be a task', () => {
+  const project = verify(sourceOf(task), { records: [record(task)] });
+  for (const text of [
+    'On a personal note, is a sleeper train worth the extra money for me?',
+    'Which timetable is easiest for me to follow on holiday?',
+    'Do you think I should go hiking this weekend?',
+    'By the way, should I get a record player for home?',
+    '☕ Which café should I visit for lunch today?',
+  ]) {
+    const held = reviewIntake(sourceOf(text), empty, [ref(text)]);
+    assert.equal(held.outcome, 'held', text);
+    assert.equal(held.intake.reason, 'unrelated_ask');
+    const source = sourceOf(task + '\r\n' + text);
+    const mixed = reviewIntake(source, { records: [record(task), record(text, 'stray')] },
+      [ref(task, 'project_ask'), ref(text)]);
+    assert.equal(mixed.outcome, 'reviewed');
+    assert.equal(mixed.intake.kind, 'mixed');
+    assert.equal(mixed.intake.excluded[0].quote, text);
+    assert.deepEqual(mixed.review.records, project.records);
+  }
+});
+
+test('a personal-sounding line can still specify copy or a second requested job', () => {
+  const title = 'Should I go hiking this weekend?';
+  const instruction = 'Use this exact headline on every card.';
+  const source = sourceOf(instruction + ' ' + title);
+  const records = [record(source.text)];
+  const result = reviewIntake(source, { records }, [ref(instruction, 'project_ask'), ref(title)]);
+  assert.equal(result.outcome, 'reviewed');
+  assert.deepEqual(result.intake.excluded, []);
+  assert.deepEqual(result.review, verify(source, { records }));
+  assert.equal(result.review.records[0].evidence?.quote, source.text);
+
+  const separateWork = 'By the way, record the client interview this weekend.';
+  const jobs = reviewIntake(sourceOf(task + ' ' + separateWork),
+    { records: [record(task), record(separateWork, 'recording')] }, [ref(task, 'project_ask'), ref(separateWork)]);
+  assert.equal(jobs.outcome, 'reviewed');
+  assert.deepEqual(jobs.intake.excluded, []);
+  assert.deepEqual(jobs.review.records.map(item => item.evidence?.quote), [task, separateWork]);
+  for (const plausible of ['Can I have a menu card for my café?', 'Which colour is best for my logo?',
+    'Do you think I should add a deposit option to our booking form?']) {
+    assert.throws(() => reviewIntake(sourceOf(plausible), empty, [ref(plausible)]), /no-checkable-records/);
+  }
+});
+
 test('browser rejects contradictory successes and damaged original, span or disposition before showing export', () => {
   const source = sourceOf(task + ' ' + ask);
   const review = verify(source, { records: [record(task)] });
