@@ -29,6 +29,9 @@ const implementationSources = [
   ['src/core/decisions.ts', 'Open decisions, candidate alternatives and constraint-aware resolution.'],
   ['src/core/projections.ts', 'User edits, review categories, affected work, ranking, brief and checklist text.'],
   ['src/core/website-intake.ts', 'Deterministic short-website intake and the cases eligible for this path.'],
+  ['src/core/exact-edit-intake.ts', 'Deterministic intake for an exact copy edit with a supported location and date.'],
+  ['src/core/intake.ts', 'Negotiated intake outcomes and evidence spans.'],
+  ['src/core/relevance.ts', 'Checking relevance evidence and isolating independent asks in the candidate intake route.'],
   ['src/ui/examples.ts', 'Exact fictional client requests available from the workspace.'],
   ['src/ui/App.tsx', 'Browser session, draft handling, submission and cancellation, original-source pane, evidence focus and recovery.'],
   ['src/ui/ReviewPanel.tsx', 'Scope, brief, checklist and questions views, user edits and copy controls.'],
@@ -59,12 +62,23 @@ const sourceEntries = [
 ];
 const excerptPaths = new Set<string>(excerptSources.map(source => source.path));
 
+function sourceData(path: string, text: string): unknown {
+  const data = JSON.parse(text);
+  // Vercel CLI injects these transport fields when uploading a staged build.
+  // Publish the same project settings as a clean checkout.
+  if (path === 'vercel.json' && data?.name === 'briefready' && data?.version === 2) {
+    delete data.name;
+    delete data.version;
+  }
+  return data;
+}
+
 export async function buildProjectContext(root: string) {
   const entries = await Promise.all(sourceEntries.map(async ({ path, topic, description }) => {
     const original = (await readFile(resolve(root, path), 'utf8')).replace(/\r\n/g, '\n');
     const excerpt = excerptPaths.has(path);
     const text = excerpt ? projectExcerpt(path, original) : original;
-    const content = path.endsWith('.json') ? { format: 'json', data: JSON.parse(text) as unknown }
+    const content = path.endsWith('.json') ? { format: 'json', data: sourceData(path, text) }
       : { format: path.endsWith('.md') ? 'markdown' : 'text', text };
     const digestInput = content.format === 'json' ? JSON.stringify(content.data) : text;
     return [path, {
@@ -72,7 +86,7 @@ export async function buildProjectContext(root: string) {
       sha256: createHash('sha256').update(digestInput).digest('hex'), ...content,
     }] as const;
   }));
-  const revision = process.env.VERCEL_GIT_COMMIT_SHA;
+  const revision = process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.BRIEFREADY_SOURCE_COMMIT;
   const sourceCommit = revision && /^[0-9a-f]{40}$/u.test(revision) ? revision : null;
 
   return {
