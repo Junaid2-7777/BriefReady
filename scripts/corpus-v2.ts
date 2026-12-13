@@ -3,7 +3,6 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { MAX_SOURCE_LENGTH } from '../src/core/model.ts';
-import { examples } from '../src/ui/examples.ts';
 import { scopedWorld } from '../tests/fixtures/scoped-world.ts';
 import { buildAdvancedIntakeCases } from './advanced-intake-cases.ts';
 import { buildStructuredIntakeCases } from './structured-intake-cases.ts';
@@ -101,7 +100,12 @@ function legacySources() {
       ...buildStructuredIntakeCases().map(row => row.source), ...buildAdvancedIntakeCases().map(row => row.source),
     ],
     scopeWorld: Array.from(scopedWorld(), row => row.source),
-    examples: examples.map(row => row.text),
+    // Pin the filed b9d4bc4 UI and prompt examples. New workspace demos must not rewrite this dated receipt.
+    examples: [
+      'Let customers book a class online. Each class has 12 places. We’ll supply the photos. No payments at launch.',
+      'Build a modern website quickly.',
+      'In the homepage headline, change “Sumner hours” to “Summer hours” by Friday. Leave the rest of the page as it is.',
+    ],
     r2PromptExamples: ['We need a professional site soon.', "Change the event heading from 'Summer sale' to 'Winter sale' today. This is the whole job."],
   };
 }
