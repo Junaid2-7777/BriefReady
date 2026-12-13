@@ -120,7 +120,7 @@
       "status": "see dated comparison and release decisions",
       "fixtures": ["round3-public-corpus-v2", "round3-public-paired-sample-v2"],
       "reports": ["benchmarks/runs/2026-12-14-round3/README.md"],
-      "data": ["benchmarks/runs/2026-12-14-round3/summary.json", "benchmarks/runs/2026-12-14-round3/holiday-pilot.json", "benchmarks/corpus/v2/manifest.json"],
+      "data": ["benchmarks/runs/2026-12-14-round3/summary.json", "benchmarks/runs/2026-12-14-round3/sealed-v1.json", "benchmarks/runs/2026-12-14-round3/sealed-v2.json", "benchmarks/runs/2026-12-14-round3/public-pairs-v2.json", "benchmarks/runs/2026-12-14-round3/holiday-pilot.json", "benchmarks/corpus/v2/manifest.json", "benchmarks/corpus/v2/replay.json"],
       "runners": ["scripts/evaluate-round3.ts", "scripts/corpus-v2-replay.ts", "scripts/pilot-holidays.ts"],
       "decision": "Use the release receipt for enabled capabilities and retain candidate outcomes separately."
     },
@@ -224,9 +224,9 @@
     }
   ],
   "outstandingEvidence": [
-    { "status": "outstanding", "target": "Fresh independent sealed comparison on a newer release", "plan": "docs/07-execution/benchmark-protocol.md" },
+    { "status": "outstanding", "target": "Qualification of broader accuracy and relevance on an independent schedule without severe provider contention", "plan": "docs/final-sprint/EVALUATION-AND-RELEASE.md" },
     { "status": "outstanding", "target": "Matched live load qualification, sequential and concurrency two", "plan": "docs/07-execution/adaption-experiments.md" },
     { "status": "outstanding", "target": "Participant workflow and observed customer time savings", "plan": "docs/04-delivery/evaluation.md" },
-    { "status": "planned", "target": "Round 3 positive and near-miss comparisons, subject to entry and build window", "plan": "docs/08-release/README.md" }
+    { "status": "outstanding", "target": "Signed-out in-app activation check for the contextual lookup pilot", "plan": "docs/final-sprint/05-public-source-pilot.md" }
   ]
 }

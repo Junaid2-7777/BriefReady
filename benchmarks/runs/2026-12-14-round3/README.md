@@ -10,6 +10,47 @@ Corpus v2 adds **144 fictional cases across 36 scenario groups**. The public dev
 
 [Corpus manifest](../../corpus/v2/manifest.json) · [Reproduction](../../REPRODUCE.md#round-3-commands)
 
+The v2 checker passed **72/72** controlled checks on known development records versus **54/72** on the first Round 3 candidate and **29/72** on Round 2. In the v2 run **18/18** mixed fixtures kept the exact same output as their project-only counterpart. Scripted records include deliberately misleading candidates. Results exercise the checker and intake policy without a provider call. [Fixed-candidate replay](../../corpus/v2/README.md#replay-failures-without-inference)
+
+## Sealed release comparisons
+
+Each cohort froze its own fictional inputs, key and order before generation. Each arm made 40 application requests with the regular bounded repair policy. Masked AI grading accounts for failed reviews in the scheduled denominator. The first candidate and the hardened candidate used different case cohorts.
+
+| First sealed cohort | Round 2 | Round 3 v1 |
+| --- | ---: | ---: |
+| Usable reviewable requests | 8/28 | 6/28 |
+| Explicit scope atoms retained | 37/151 | 26/151 |
+| Accepted first questions | 1/17 | 1/17 |
+| Complete controls passed | 1/11 | 0/11 |
+| Distinct unsupported commitments on reviewable requests | 2 | 0 |
+| Affected copied lines on reviewable requests | 4 | 0 |
+| Exact native evidence spans on returned reviews | 81/81 | 45/45 |
+| Unrelated holds | 0/12 | 0/12 |
+| Usable correctly labelled mixed reviews | 0/8 | 0/8 |
+
+Both arms kept 26/29 atoms on the six pairs where each returned a usable review. Round 2 hit 13 application rate limits. Round 3 hit 15 provider-busy responses. Both had verification failures. The coverage and scope gates failed. The rate-limit imbalance and small number of usable pairs limit attribution. [Sealed v1 receipt](sealed-v1.json)
+
+| Second sealed cohort | Round 2 | Round 3 v2 |
+| --- | ---: | ---: |
+| Usable reviewable requests | 2/28 | 2/28 |
+| Explicit scope atoms retained | 10/163 | 10/163 |
+| Accepted first questions | 0/23 | 0/23 |
+| Complete controls passed | 0/5 | 0/5 |
+| Exact native evidence spans on returned reviews | 14/14 | 11/11 |
+| Provider busy / local admission rate limit | 16 / 19 | 19 / 18 |
+| Unrelated holds | 0/12 | 0/12 |
+| Usable correctly labelled mixed reviews | 0/8 | 0/8 |
+
+The v2 run finished the schedule with two jointly usable project or mixed pairs, matching all ten keyed atoms on those pairs. Both arms included an unrelated ask in the open confirmations for one mixed input. Neither arm exported an unsupported affirmative promise in the two usable reviews. Local admission limits and provider saturation reduced the number of responses available for adjudication. This run failed qualification. [Sealed v2 receipt](sealed-v2.json)
+
+The public v2 sample uses six project, three mixed and three unrelated messages. Against the same pinned baseline, v2 reviewed 7/9 reviewable requests to R2’s 6/9. V2 labelled 2/3 mixed messages and explicitly held 2/3 unrelated ones. Both arms encountered provider-busy on the last three paired cases. No formal semantic grades were assigned to this capture. [Public v2 receipt](public-pairs-v2.json)
+
+## Release decision
+
+Ship the v2 extractor with the existing Adaption GLM configuration and the intake capability off. The reviewer still uses the stricter verifier, attached approval conditions, explicit milestone roles and edited outputs. Supported short website requests and exact copy edits use checked local intake. Automatic holds and mixed filtering remain disabled in production. The browser handles those outcomes when explicitly testing `BRIEFREADY_INTAKE=v1`.
+
+The first promise has reproduced checker improvements and an unmet broader accuracy qualification. The second has working candidate code, controlled tests and public examples, with deployment activation withheld. The third ships the v2 corpus and replay and reports the optional lookup decision. [Filed commitments](../../../docs/final-sprint/README.md#what-we-filed)
+
 ## Optional holiday lookup
 
 The isolated command-line pilot fetched the fixed GOV.UK calendar feed for two explicit selections. Both returned Boxing Day on 28 December 2026, for England and Wales and for Northern Ireland. The checked source date is the event date. Observation times and feed bytes are tracked separately.

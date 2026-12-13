@@ -4,12 +4,33 @@
   "observedOn": "2026-12-14",
   "timezone": "Asia/Calcutta",
   "round2Reference": "b9d4bc4eddfb646e257c28da759895afea1e09ce",
+  "releaseDecision": {
+    "provider": "Adaption",
+    "model": "glm-5.3-flash",
+    "extractor": "briefready-r3-v2",
+    "intakeMode": "off",
+    "hardHolds": "disabled after qualification failure",
+    "mixedFiltering": "disabled after qualification failure",
+    "lookup": "evaluated in isolation, disabled",
+    "training": "no Round 3 model training or replacement"
+  },
+  "receipts": {
+    "development": "public-pairs-v2.json",
+    "sealedV1": "sealed-v1.json",
+    "sealedV2": "sealed-v2.json",
+    "controlledReplay": "../../corpus/v2/replay.json",
+    "lookup": "holiday-pilot.json"
+  },
   "report": {
     "headline": "Round 3 evaluation",
-    "description": "Fictional project requests, mixed messages and unrelated requests exercise the same review workflow. The corpus, paired comparison and lookup pilot have separate receipts.",
+    "description": "The public replay improved. Neither blind cohort qualified the tested candidate. Provider and app rate limits removed many reviews from grading, and those failures are counted.",
     "rows": [
+      { "metric": "Sealed v1 usable reviews", "value": "R2 8/28 · R3 6/28" },
+      { "metric": "Sealed v2 usable reviews", "value": "R2 2/28 · R3 2/28" },
+      { "metric": "Public scripted replay", "value": "R2 29/72 · R3 v2 72/72" },
       { "metric": "Public synthetic corpus additions", "value": "144 cases across 36 scenario groups" },
-      { "metric": "Publisher lookup pilot", "value": "6/6 controlled context checks, runtime disabled" }
+      { "metric": "Publisher lookup pilot", "value": "6/6 controlled context checks, runtime disabled" },
+      { "metric": "Release configuration", "value": "Checked review, automated holds and mixed filtering disabled" }
     ]
   }
 }

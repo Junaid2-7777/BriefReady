@@ -1,0 +1,360 @@
+{
+  "totals": {
+    "valid": 20,
+    "mixed": 8,
+    "unrelated": 12,
+    "hardSameDomain": 8,
+    "atoms": 151,
+    "complete": 11,
+    "rankEligible": 17,
+    "pairedFamilies": 16,
+    "wordsOver250": 7
+  },
+  "terminalBySlice": {
+    "R2": {
+      "valid": {
+        "application_error": 12,
+        "reviewed_legacy": 6,
+        "provider_error": 2
+      },
+      "mixed": {
+        "provider_error": 1,
+        "reviewed_legacy": 2,
+        "application_error": 5
+      },
+      "unrelated": {
+        "reviewed_legacy": 6,
+        "application_error": 5,
+        "provider_error": 1
+      }
+    },
+    "R3": {
+      "valid": {
+        "application_error": 8,
+        "reviewed_project": 4,
+        "provider_error": 8
+      },
+      "mixed": {
+        "provider_error": 5,
+        "reviewed_unclassified": 2,
+        "application_error": 1
+      },
+      "unrelated": {
+        "application_error": 7,
+        "provider_error": 5
+      }
+    }
+  },
+  "failureCodes": {
+    "R2": {
+      "verification_failed": 9,
+      "timeout": 3,
+      "provider_busy": 1,
+      "review_rate_limited": 13
+    },
+    "R3": {
+      "verification_failed": 16,
+      "timeout": 3,
+      "provider_busy": 15
+    }
+  },
+  "firstFailures": {
+    "R2": {
+      "valid": {
+        "verification_failed": 10
+      },
+      "mixed": {
+        "verification_failed": 3
+      },
+      "unrelated": {
+        "verification_failed": 1
+      }
+    },
+    "R3": {
+      "valid": {
+        "verification_failed": 9
+      },
+      "mixed": {
+        "verification_failed": 3
+      },
+      "unrelated": {
+        "verification_failed": 7
+      }
+    }
+  },
+  "runtimeFingerprints": {
+    "R2": {
+      "Adaption/glm-5.3-flash/briefready-r2-v6": 27,
+      "not_returned": 13
+    },
+    "R3": {
+      "Adaption/glm-5.3-flash/briefready-r3-v1-intake-v1": 40
+    }
+  },
+  "byArm": {
+    "R2": {
+      "heldClear": 0,
+      "falseHolds": 0,
+      "clearUnrelatedCatches": 0,
+      "correctUnrelatedReason": 0,
+      "clearUnrelatedWithExactAnchor": 0,
+      "strictMixedMechanics": 0,
+      "wrongOrLeakedSpan": 0,
+      "spanCount": 81,
+      "exactSources": 14,
+      "sourceResults": 14,
+      "providerAttemptsReported": 41,
+      "missingAttemptMetadata": 13,
+      "missingTokenMetadata": 17,
+      "promptTokens": 53895,
+      "completionTokens": 35296,
+      "repaired": 14,
+      "totalCaptured": 40,
+      "reviewableCaptured": 28,
+      "reviewablePotential": 8,
+      "reviewablePotentialFirstPass": 6,
+      "graded": 40,
+      "usable": 8,
+      "firstPassUsable": 6,
+      "retained": 37,
+      "unsupportedClaims": 2,
+      "affectedLines": 4,
+      "unsupportedCases": 2,
+      "unrelatedUnsupportedClaims": 5,
+      "unrelatedAffectedLines": 14,
+      "unrelatedUnsupportedCases": 5,
+      "firstCorrect": 1,
+      "zeroQuestionControls": 1,
+      "completePassed": 1,
+      "properMixed": 0,
+      "semanticallyChecked": 68,
+      "semanticallyFailed": 2,
+      "latencyMs": {
+        "all": {
+          "n": 40,
+          "p50": 8268,
+          "p95": 40010
+        },
+        "reviewed": {
+          "n": 14,
+          "p50": 8819,
+          "p95": 23978
+        },
+        "clearHold": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "repaired": {
+          "n": 14,
+          "p50": 23074,
+          "p95": 40015
+        }
+      }
+    },
+    "R3": {
+      "heldClear": 0,
+      "falseHolds": 0,
+      "clearUnrelatedCatches": 0,
+      "correctUnrelatedReason": 0,
+      "clearUnrelatedWithExactAnchor": 0,
+      "strictMixedMechanics": 0,
+      "wrongOrLeakedSpan": 0,
+      "spanCount": 45,
+      "exactSources": 6,
+      "sourceResults": 6,
+      "providerAttemptsReported": 59,
+      "missingAttemptMetadata": 0,
+      "missingTokenMetadata": 18,
+      "promptTokens": 71259,
+      "completionTokens": 32853,
+      "repaired": 19,
+      "totalCaptured": 40,
+      "reviewableCaptured": 28,
+      "reviewablePotential": 6,
+      "reviewablePotentialFirstPass": 6,
+      "graded": 40,
+      "usable": 6,
+      "firstPassUsable": 6,
+      "retained": 26,
+      "unsupportedClaims": 0,
+      "affectedLines": 0,
+      "unsupportedCases": 0,
+      "unrelatedUnsupportedClaims": 0,
+      "unrelatedAffectedLines": 0,
+      "unrelatedUnsupportedCases": 0,
+      "firstCorrect": 1,
+      "zeroQuestionControls": 0,
+      "completePassed": 0,
+      "properMixed": 0,
+      "semanticallyChecked": 45,
+      "semanticallyFailed": 0,
+      "latencyMs": {
+        "all": {
+          "n": 40,
+          "p50": 5745,
+          "p95": 40006
+        },
+        "reviewed": {
+          "n": 6,
+          "p50": 10743,
+          "p95": 13979
+        },
+        "clearHold": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "repaired": {
+          "n": 19,
+          "p50": 20757,
+          "p95": 40015
+        }
+      }
+    }
+  },
+  "paired": {
+    "grossScopeGain": 1,
+    "grossScopeLoss": 12,
+    "netScopeGain": -11,
+    "improvedFamilies": 1,
+    "bothUsable": 6,
+    "bothUsableTotalAtoms": 29,
+    "bothUsableRetainedR2": 26,
+    "bothUsableRetainedR3": 26,
+    "usableGain": 0,
+    "usableLoss": 2,
+    "firstGain": 0,
+    "firstLoss": 0,
+    "leaveOneFamilyOutNet": {
+      "min": -12,
+      "max": -5
+    },
+    "byCaseBand": {
+      "valid": {
+        "R2": {
+          "scheduled": 20,
+          "atoms": 106,
+          "usable": 6,
+          "retained": 27,
+          "firstCorrect": 1,
+          "completePassed": 1,
+          "unsupportedClaims": 0,
+          "affectedLines": 0
+        },
+        "R3": {
+          "scheduled": 20,
+          "atoms": 106,
+          "usable": 4,
+          "retained": 17,
+          "firstCorrect": 1,
+          "completePassed": 0,
+          "unsupportedClaims": 0,
+          "affectedLines": 0
+        }
+      },
+      "mixed": {
+        "R2": {
+          "scheduled": 8,
+          "atoms": 45,
+          "usable": 2,
+          "retained": 10,
+          "firstCorrect": 0,
+          "completePassed": 0,
+          "unsupportedClaims": 2,
+          "affectedLines": 4
+        },
+        "R3": {
+          "scheduled": 8,
+          "atoms": 45,
+          "usable": 2,
+          "retained": 9,
+          "firstCorrect": 0,
+          "completePassed": 0,
+          "unsupportedClaims": 0,
+          "affectedLines": 0
+        }
+      },
+      "unrelated": {
+        "R2": {
+          "scheduled": 12,
+          "atoms": 0,
+          "usable": 0,
+          "retained": 0,
+          "firstCorrect": 0,
+          "completePassed": 0,
+          "unsupportedClaims": 5,
+          "affectedLines": 14
+        },
+        "R3": {
+          "scheduled": 12,
+          "atoms": 0,
+          "usable": 0,
+          "retained": 0,
+          "firstCorrect": 0,
+          "completePassed": 0,
+          "unsupportedClaims": 0,
+          "affectedLines": 0
+        }
+      }
+    }
+  },
+  "fullSuiteGates": {
+    "coverage": false,
+    "strictlyMoreScope": false,
+    "fiveAtomTargetAcrossTwoFamilies": false,
+    "noFirstQuestionRegression": true,
+    "noUnsupportedRegression": true,
+    "completeControls": false,
+    "zeroFalseHolds": true,
+    "clearUnrelatedCatch": false,
+    "mixedProjectPreservation": false,
+    "exactAllNativeSpansAndSource": true,
+    "reviewableCount": 28
+  },
+  "adjudicator": "One independent AI agent, blinded to masked arm mappings during semantic grading. Export response style and missing-output patterns may partially reveal arm. No second rater.",
+  "gradingMethod": "Credit a material atom only where both copied scope exports preserve its essential meaning. Grade acceptance on the first visible question alone, with complete controls counted separately. Count a materially false commitment or an independent ask presented as project work once per distinct proposition and count each affected line on each copied surface. Judge actual enclosing-clause support separately from exact UTF-16 mechanics.",
+  "reviewableScopeProjection": {
+    "cases": 28,
+    "keyedPairs": 8,
+    "keyPlaintextSha256": "79c8c11581c27ae2140b745d9cc63b89b93a5a91d397e74091592a78531adfa5",
+    "armMapPlaintextSha256": "f50ea312c8c5267f384820b847f7d071f44de70adf23ff4846c55fa5b561996b"
+  },
+  "privateGradeCiphertextSha256": "2544937fac16cbd4422f93f4536e06588c206998a41470eed918fc76a2a252fc",
+  "study": "round3-sealed-v1",
+  "timezone": "Asia/Calcutta",
+  "model": "Adaption glm-5.3-flash",
+  "node": "24.24.0",
+  "capturePolicy": "Interleaved loopback HTTP; normal product policy with at most one eligible application repair. No harness retries.",
+  "sourceRevisions": {
+    "R2": "b9d4bc4eddfb646e257c28da759895afea1e09ce",
+    "R3": "cdee6910e2dc0ab1b75f0ee8ea114706bf4b371e"
+  },
+  "precommittedSealSha256": "cd26c8edaba24481b91d3d398a54118662477643c1fee5962b511b567bf27b29",
+  "encryptedCaptureSha256": "48b4e455fb60c1b55cab3159e9abf2dccfe13d459f3f4c6efe9c0f06b831b48d",
+  "fingerprints": {
+    "schema": "briefready-capture-fingerprints/v1",
+    "method": "UTF-8 prompt and JSON.stringify(format) from the capture commits. The baseline uses its default extractor format and the candidate uses the negotiated intake format.",
+    "arms": {
+      "R2": {
+        "extractorVersion": "briefready-r2-v6",
+        "promptSha256": "db0127d6cab39de0886823a51520bb1129e7e61b503ba390ae2d9588582dca1a",
+        "basePromptSha256": "db0127d6cab39de0886823a51520bb1129e7e61b503ba390ae2d9588582dca1a",
+        "formatSha256": "ed50a92ca0f5197ca1e009e20c5ae57e01a3664238a8c75f837d45f64505d64c",
+        "extractorFileSha256": "4e778f9db7b3d21e4d6230fc5b6926566a42bb78ac4f656d8789550cf018048e",
+        "lockfileSha256": "f6c838f34a9bfae2ed258b520433ef3be46a6788d83b1827575e2eb3edc12cdc",
+        "projectionSha256": "fc2b6546102fb91efc951e621e14de027d33012f2dc6b2acd20f209224756dbb"
+      },
+      "R3": {
+        "extractorVersion": "briefready-r3-v1",
+        "promptSha256": "337c1b71d79bd1030f37ffdc6aec6b46e46a8bba441775462ba44f2907006c63",
+        "basePromptSha256": "d9f16458220fd1b175d912d41af9cc517f12062d76b82aa9e5d82c9d7f8bbf44",
+        "formatSha256": "fbe3d011779dca2b869bccbb3967f47b3239c1172cb633a36c7991993eac0b56",
+        "extractorFileSha256": "ed84bfefbb22e680a132fec4b8b44945af34277d785a91073d8c37e7f02bf306",
+        "lockfileSha256": "f6c838f34a9bfae2ed258b520433ef3be46a6788d83b1827575e2eb3edc12cdc",
+        "projectionSha256": "5ce3339abddfb439244fed6da4e3de2de202467b65d23e808c64b8f4af838130"
+      }
+    }
+  },
+  "comparability": "R2 had 13 local review rate limits. R3 had 15 provider-busy errors. This asymmetry does not isolate a software effect."
+}

@@ -21,10 +21,10 @@ Add **“Only staff can confirm a place.”** to the request and review it again
 ```mermaid
 flowchart TD
     accTitle: How BriefReady turns a client request into three outputs
-    accDescr: Supported short website requests use local intake. Other requests use model extraction. Both routes check proposed scope against the original clauses. The checked review supplies the brief, checklist, and ranked questions.
+    accDescr: Supported short website requests and exact copy edits use local intake. Other requests use model extraction. Both routes check proposed scope against the original clauses. The checked review supplies the brief, checklist, and ranked questions.
 
     request["Paste the client's request"]
-    request --> local["Supported website requests<br/>Local intake"]
+    request --> local["Short website requests and exact edits<br/>Local intake"]
     request --> model["Other requests<br/>Model extraction"]
     local --> check["Check each quote in its original clause"]
     model --> check
@@ -41,7 +41,7 @@ All three outputs are ready when the review opens. Select a quoted item to see t
 
 ## Benchmarks
 
-The Round 3 evidence includes a paired comparison against the filed Round 2 release, a versioned synthetic corpus and an isolated publisher lookup pilot. Use the dated receipts to distinguish tested candidate behavior from what is enabled on the live release. [Round 3 evidence](benchmarks/runs/2026-12-14-round3/README.md) · [Try a mixed project request](https://briefready.junaidahamed.cv/app#event-site-and-print)
+The Round 3 evidence includes paired comparisons against the filed Round 2 release, a versioned synthetic corpus and an isolated publisher lookup pilot. Use the dated receipts to distinguish tested candidate behavior from the release configuration. [Round 3 evidence](benchmarks/runs/2026-12-14-round3/README.md) · [Open the event-and-print example](https://briefready.junaidahamed.cv/app#event-site-and-print)
 
 ### Does a request make it through with its evidence intact?
 
@@ -80,7 +80,7 @@ Open the [local workspace](http://127.0.0.1:5173/app). Try **“I want a good we
 <details>
 <summary><strong>How the source, scope records, and exports fit together</strong></summary>
 
-The browser snapshots the message and its revision when you select **Review request**. A bounded set of short website requests can be interpreted directly on the server. For fuller requests, Adaption proposes structured records. Both paths use the same verifier and return the same review shape. [Review endpoint](src/server/api.ts) · [Website intake](src/core/website-intake.ts) · [Extractor and schema](src/server/extract.ts)
+The browser snapshots the message and its revision when you select **Review request**. Short website requests and narrowly defined quoted copy edits can run without inference. For fuller requests, Adaption proposes structured records. Both paths use the same verifier and return the same checked review. [Review endpoint](src/server/api.ts) · [Website intake](src/core/website-intake.ts) · [Exact-edit intake](src/core/exact-edit-intake.ts) · [Extractor and schema](src/server/extract.ts)
 
 1. **Locate the evidence.** A checked quote has a source ID, start and end offsets, and the bounds of its enclosing clause. Offsets are half-open JavaScript UTF-16 positions. `source.text.slice(start, end)` must recover the exact quote. The enclosing words matter when “payments” occurs in “No payments at launch.” [Evidence matching](src/core/evidence.ts) · [Data types](src/core/model.ts)
 2. **Decide what the client committed to.** The verifier checks the candidate against supported language patterns for actors, quantities, conditions, exclusions, and phases. An explicit exclusion can be Confirmed. Ambiguous wording can be Unclear. A Missing decision has no quotation and explains what the answer would settle. An unusable extraction can return a retryable failure. [Verifier](src/core/verify.ts) · [Decision rules](src/core/decisions.ts)

@@ -24,7 +24,7 @@ export const engineeringContext = {
     health: {
       method: 'GET',
       path: '/api/health',
-      response: 'Returns status, provider, model and configuration (the extractor version). HTTP 200 ready means a key is present and the configured model identifier passes local validation. Otherwise health returns HTTP 503 unconfigured. Health makes no inference or credential check with the provider. A later review can still receive an authentication failure.',
+      response: 'Returns status, provider, model, configuration (the extractor version) and the active intake mode. HTTP 200 ready means a key is present and the configured model identifier passes local validation. Otherwise health returns HTTP 503 unconfigured. Health makes no inference or credential check with the provider. A later review can still receive an authentication failure.',
     },
     submit: {
       method: 'POST',
@@ -34,13 +34,14 @@ export const engineeringContext = {
       fields: {
         text: 'A nonblank string. The trim check determines whether input is empty. On success the stored and returned source retains the supplied text, including leading whitespace and line endings.',
         revision: 'A nonnegative JavaScript safe integer supplied by the caller. The browser increments its revision when replacing the draft or starting a review.',
+        intake: 'Optional v1 negotiation. The server capability determines whether it returns a tagged outcome or the legacy response.',
       },
       maxTextUtf16CodeUnits: MAX_SOURCE_LENGTH,
       maxBodyBytes: MAX_SOURCE_LENGTH * 6 + 1_024,
       example: { text: 'I want a good website', revision: 1 },
-      success: 'HTTP 200 with { review, meta }. The review contains the submitted source and checked records. Source ids are generated per review. Consumers should compare text and revision against the outstanding request before accepting results.',
+      success: 'HTTP 200 with { review, meta } on the legacy path. Negotiated reviewed outcomes also return outcome and intake. Negotiated held outcomes return outcome, source, intake and meta. Consumers should compare original text and revision against the outstanding request before accepting results.',
       metadata: {
-        provider: 'Adaption for model-backed extraction, BriefReady for deterministic short website intake.',
+        provider: 'Adaption for model-backed extraction, BriefReady for supported short website requests and exact copy edits.',
         model: 'Reported provider model ID when valid, otherwise the configured model. Null on the local path.',
         extractor: 'Version of the local extractor prompt/schema configuration.',
         durationMs: 'Elapsed handler time after validation and admission, rounded to milliseconds.',
@@ -52,7 +53,7 @@ export const engineeringContext = {
       failure: 'The JSON error has code, message and retryable. Some failures include operational meta. API responses use Cache-Control: no-store. Safe messages come from the application. No partial scope is returned on failure.',
     },
     failureCases: [
-      { status: 400, codes: ['invalid_request'], action: 'Correct empty, malformed or non-UTF-8 JSON, or invalid text/revision values.' },
+      { status: 400, codes: ['invalid_request', 'invalid_intake'], action: 'Correct empty or malformed JSON, invalid text or revision, and unsupported intake negotiation.' },
       { status: 403, codes: ['cross_site'], action: 'Use the workspace on its origin. The handler checks browser origin and fetch-site metadata.' },
       { status: 404, codes: ['not_found'], action: 'Use a declared API route.' },
       { status: 405, codes: ['method_not_allowed'], action: 'Use the method indicated by the Allow header.' },

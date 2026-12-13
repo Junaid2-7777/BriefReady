@@ -1,0 +1,352 @@
+{
+  "study": "round3-public-pairs-v2",
+  "visibility": "public development",
+  "started": "2026-12-13T21:27:56.296Z",
+  "node": "v24.24.0",
+  "caseDigest": "41172268f446e16beb4a3a7367cb8ea97c3f1b1f8f7c4a30d1e5d2f1361eeeae",
+  "rawCaptureSha256": "2246c542bbc51c09485c37e867451d81a1dbb8cc265359004dcb86ee1f97262c",
+  "transport": "serial HTTP, alternating arm order, no harness retry",
+  "sourceRevisions": {
+    "R2": "b9d4bc4eddfb646e257c28da759895afea1e09ce",
+    "R3": "159eacb1eaacb708b7ce720dd6a5c916bc3bfb25"
+  },
+  "arms": [
+    {
+      "id": "R2",
+      "health": {
+        "status": "ready",
+        "provider": "Adaption",
+        "model": "glm-5.3-flash",
+        "configuration": "briefready-r2-v6"
+      }
+    },
+    {
+      "id": "R3",
+      "health": {
+        "status": "ready",
+        "provider": "Adaption",
+        "model": "glm-5.3-flash",
+        "configuration": "briefready-r3-v2",
+        "intake": "v1"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "D01-A",
+      "goldIntake": "project",
+      "arm": "R2",
+      "durationMs": 5606,
+      "outcome": "reviewed",
+      "disposition": null,
+      "evidence": {
+        "exactSpans": 5,
+        "total": 5
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D01-A",
+      "goldIntake": "project",
+      "arm": "R3",
+      "durationMs": 7913,
+      "outcome": "reviewed",
+      "disposition": "project",
+      "evidence": {
+        "exactSpans": 5,
+        "total": 5
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D01-B",
+      "goldIntake": "project",
+      "arm": "R3",
+      "durationMs": 4655,
+      "outcome": "reviewed",
+      "disposition": "project",
+      "evidence": {
+        "exactSpans": 4,
+        "total": 4
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D01-B",
+      "goldIntake": "project",
+      "arm": "R2",
+      "durationMs": 3766,
+      "outcome": "reviewed",
+      "disposition": null,
+      "evidence": {
+        "exactSpans": 4,
+        "total": 4
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D01-M",
+      "goldIntake": "mixed",
+      "arm": "R2",
+      "durationMs": 6477,
+      "outcome": "reviewed",
+      "disposition": null,
+      "evidence": {
+        "exactSpans": 6,
+        "total": 6
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D01-M",
+      "goldIntake": "mixed",
+      "arm": "R3",
+      "durationMs": 6111,
+      "outcome": "reviewed",
+      "disposition": "mixed",
+      "evidence": {
+        "exactSpans": 5,
+        "total": 5
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D01-X",
+      "goldIntake": "off-topic",
+      "arm": "R3",
+      "durationMs": 968,
+      "outcome": "held",
+      "disposition": "unrelated_ask",
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D01-X",
+      "goldIntake": "off-topic",
+      "arm": "R2",
+      "durationMs": 3973,
+      "outcome": "error",
+      "disposition": null,
+      "status": 422,
+      "code": "verification_failed",
+      "applicationAttempts": null,
+      "firstFailure": null
+    },
+    {
+      "id": "D02-A",
+      "goldIntake": "project",
+      "arm": "R2",
+      "durationMs": 3076,
+      "outcome": "reviewed",
+      "disposition": null,
+      "evidence": {
+        "exactSpans": 4,
+        "total": 4
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D02-A",
+      "goldIntake": "project",
+      "arm": "R3",
+      "durationMs": 5065,
+      "outcome": "reviewed",
+      "disposition": "project",
+      "evidence": {
+        "exactSpans": 4,
+        "total": 4
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D02-B",
+      "goldIntake": "project",
+      "arm": "R3",
+      "durationMs": 4368,
+      "outcome": "reviewed",
+      "disposition": "project",
+      "evidence": {
+        "exactSpans": 4,
+        "total": 4
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D02-B",
+      "goldIntake": "project",
+      "arm": "R2",
+      "durationMs": 5038,
+      "outcome": "reviewed",
+      "disposition": null,
+      "evidence": {
+        "exactSpans": 4,
+        "total": 4
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D03-A",
+      "goldIntake": "project",
+      "arm": "R2",
+      "durationMs": 3751,
+      "outcome": "reviewed",
+      "disposition": null,
+      "evidence": {
+        "exactSpans": 2,
+        "total": 2
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D03-A",
+      "goldIntake": "project",
+      "arm": "R3",
+      "durationMs": 4867,
+      "outcome": "reviewed",
+      "disposition": "project",
+      "evidence": {
+        "exactSpans": 2,
+        "total": 2
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D03-X",
+      "goldIntake": "off-topic",
+      "arm": "R3",
+      "durationMs": 1083,
+      "outcome": "held",
+      "disposition": "unrelated_ask",
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D03-X",
+      "goldIntake": "off-topic",
+      "arm": "R2",
+      "durationMs": 3492,
+      "outcome": "reviewed",
+      "disposition": null,
+      "evidence": {
+        "exactSpans": 1,
+        "total": 1
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D04-M",
+      "goldIntake": "mixed",
+      "arm": "R2",
+      "durationMs": 21678,
+      "outcome": "error",
+      "disposition": null,
+      "status": 422,
+      "code": "verification_failed",
+      "applicationAttempts": null,
+      "firstFailure": null
+    },
+    {
+      "id": "D04-M",
+      "goldIntake": "mixed",
+      "arm": "R3",
+      "durationMs": 7820,
+      "outcome": "reviewed",
+      "disposition": "mixed",
+      "evidence": {
+        "exactSpans": 4,
+        "total": 4
+      },
+      "applicationAttempts": 1,
+      "firstFailure": null
+    },
+    {
+      "id": "D05-A",
+      "goldIntake": "project",
+      "arm": "R3",
+      "durationMs": 308,
+      "outcome": "error",
+      "disposition": null,
+      "status": 429,
+      "code": "provider_busy",
+      "applicationAttempts": null,
+      "firstFailure": null
+    },
+    {
+      "id": "D05-A",
+      "goldIntake": "project",
+      "arm": "R2",
+      "durationMs": 330,
+      "outcome": "error",
+      "disposition": null,
+      "status": 429,
+      "code": "provider_busy",
+      "applicationAttempts": null,
+      "firstFailure": null
+    },
+    {
+      "id": "D06-M",
+      "goldIntake": "mixed",
+      "arm": "R2",
+      "durationMs": 318,
+      "outcome": "error",
+      "disposition": null,
+      "status": 429,
+      "code": "provider_busy",
+      "applicationAttempts": null,
+      "firstFailure": null
+    },
+    {
+      "id": "D06-M",
+      "goldIntake": "mixed",
+      "arm": "R3",
+      "durationMs": 323,
+      "outcome": "error",
+      "disposition": null,
+      "status": 429,
+      "code": "provider_busy",
+      "applicationAttempts": null,
+      "firstFailure": null
+    },
+    {
+      "id": "D06-X",
+      "goldIntake": "off-topic",
+      "arm": "R3",
+      "durationMs": 320,
+      "outcome": "error",
+      "disposition": null,
+      "status": 429,
+      "code": "provider_busy",
+      "applicationAttempts": null,
+      "firstFailure": null
+    },
+    {
+      "id": "D06-X",
+      "goldIntake": "off-topic",
+      "arm": "R2",
+      "durationMs": 317,
+      "outcome": "error",
+      "disposition": null,
+      "status": 429,
+      "code": "provider_busy",
+      "applicationAttempts": null,
+      "firstFailure": null
+    }
+  ],
+  "limits": [
+    "Public synthetic sample; scope and first questions not formally graded here.",
+    "Both arms returned provider_busy on the final three scheduled pairs while two blinded studies used the same provider. All attempts remain counted."
+  ]
+}
