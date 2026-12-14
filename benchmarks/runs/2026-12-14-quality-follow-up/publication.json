@@ -1,8 +1,8 @@
 {
   "date": "2026-12-14",
   "timezone": "Asia/Calcutta",
-  "applicationCommit": "f9310eb6ffbc9406f8dde165c4f41a057c3359c6",
-  "previousApplicationCommit": "008899b9e33b4d9cab1dc4733ca8ee410882bd49",
+  "applicationCommit": "93b91efd573c8c0e39f5d3c37b512261eace8a9b",
+  "previousApplicationCommit": "f9310eb6ffbc9406f8dde165c4f41a057c3359c6",
   "productionUrl": "https://briefready.junaidahamed.cv",
   "active": {
     "intake": "guarded",
@@ -14,8 +14,8 @@
     "automaticMixedFiltering": true
   },
   "verification": {
-    "testedApplicationCommit": "f9310eb6ffbc9406f8dde165c4f41a057c3359c6",
-    "unitAndApiPassed": 178,
+    "testedApplicationCommit": "4bcc769b3130b62194e353186f76db1c4a468041",
+    "unitAndApiPassed": 180,
     "controlledChromiumPassed": 46,
     "seededFaults": { "detected": 8, "scheduled": 8 },
     "hostedChecks": {
@@ -53,7 +53,7 @@
       "publicReceiptsVerified": 25,
       "verificationNote": "Two browser checks were rerun in isolated artifact directories after overlapping Playwright processes collided during trace cleanup."
     },
-    "previousHostedChecks": {
+    "mixedHostedChecks": {
       "applicationCommit": "008899b9e33b4d9cab1dc4733ca8ee410882bd49",
       "publicationCommit": "338a0c44a90fb44db5f89ac531f8519c005005c6",
       "deployment": "dpl_vxGTFFE9rtvxFBeXFdHq8QtgJMwx",
@@ -65,7 +65,7 @@
       "totalScheduled": 22,
       "publicReceiptsVerified": 27
     },
-    "currentHostedChecks": {
+    "previousHostedChecks": {
       "applicationCommit": "f9310eb6ffbc9406f8dde165c4f41a057c3359c6",
       "publicationCommit": "2e43f0367c4d4a4e3fdea2d28c7c54721a54ef83",
       "deployment": "dpl_EfwBcY47TbKT3fJvPhuhXXV4gWfm",
@@ -77,6 +77,19 @@
       "totalScheduled": 24,
       "publicReceiptsVerified": 28,
       "verificationNote": "The first indirect-advice browser check reached the correct hold after one bounded repair. It passed a rerun with the documented one-or-two-attempt contract."
+    },
+    "currentHostedChecks": {
+      "applicationCommit": "93b91efd573c8c0e39f5d3c37b512261eace8a9b",
+      "publicationCommit": "93b91efd573c8c0e39f5d3c37b512261eace8a9b",
+      "deployment": "dpl_8MawtGjnpCXKQBKnBS4v7z6ZSnv1",
+      "ci": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49240471161",
+      "applicationPassed": 14,
+      "calendarPassed": 1,
+      "benchmarkPagesPassed": 9,
+      "totalPassed": 24,
+      "totalScheduled": 24,
+      "publicReceiptsVerified": 30,
+      "verificationNote": "The listed CI run includes the local development receipt import correction. The 24 signed-out browser checks passed on the pinned hosted build."
     }
   },
   "evidence": {
@@ -90,6 +103,8 @@
     "fallbackRelevanceHoldout": "benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-fallback-holdout.json",
     "mixedRelevanceQualification": "benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json",
     "standaloneBypassQualification": "benchmarks/runs/2026-12-14-quality-follow-up/standalone-bypass-holdout.json",
+    "mixedContextRecoveryTrial": "benchmarks/runs/2026-12-14-quality-follow-up/mixed-context-recovery-holdout.json",
+    "linearIntakeRoutingControls": "benchmarks/runs/2026-12-14-quality-follow-up/linear-intake-routing-controls.json",
     "guardedThroughput": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-throughput-controls.json",
     "datedDeliveries": "benchmarks/runs/2026-12-14-quality-follow-up/dated-delivery-controls.json",
     "verifierControls": "benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json",
@@ -98,5 +113,5 @@
     "guardedControls": "tests/request-intake.test.ts",
     "browserControls": "e2e/live.spec.ts"
   },
-  "decision": "Enable the qualified standalone fragment screening and publish the revised benchmark navigation. The standalone screening implementation matches trial source 485ddd8c5c274e28fd2aa69a4787cb963bc7729f. Keep the qualified mixed intake and the checked question, launch-date and affirmative grant fixes."
+  "decision": "Release the equivalent linear routing scan and the ranked benchmark highlights. Keep the qualified guarded intake settings. The mixed-context recovery candidate stays in evaluation under its preregistered gates."
 }
