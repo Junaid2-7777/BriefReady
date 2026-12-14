@@ -17,3 +17,9 @@ The [GOV.UK calendar](https://www.gov.uk/bank-holidays) and [terms](https://www.
 | Access, provenance and rollback | Check a disabled review baseline. Exercise a production build without authentication, independently corroborate a returned date with the publisher page and record two live observations if possible. Check source and time, cancel, change selection and edit the draft. Reject incorrect facts, misleading dates or a stale result. |
 
 The opt-in feature defaults to disabled. Setting `BRIEFREADY_BANK_HOLIDAYS=1` on the server enables a calendar action after review. Remove the variable or set it to `0` and restart or redeploy to turn it off. The ordinary review endpoint never waits for the calendar.
+
+## Outcome on 14 December 2026 IST
+
+**Passed on the signed-out local production build at [3b2f00e](https://github.com/Junaid2-7777/BriefReady/tree/3b2f00e8722ffc149fae1af299314f78cda13c3f).** The adapter passed 6/6 calendar checks, 4/4 suppressed actions, 4/4 controlled faults and 9/9 scope comparisons. A 320 px accessibility scan found no violations under the tested axe rules. The workspace discarded late responses after cancellation, selection changes and request edits. The disabled baseline showed no calendar control and made no lookup.
+
+Two fresh server processes returned Boxing Day as a substitute bank holiday in England and Wales on Monday 28 December 2026. The publisher's HTML calendar corroborated the JSON response. Both observations were taken within seconds of one another. They verify access on that build for one date and region. They cannot predict calendar availability, staff attendance or a project deadline. [Full receipt and reproduction](../../benchmarks/runs/2026-12-14-bank-holidays/README.md)

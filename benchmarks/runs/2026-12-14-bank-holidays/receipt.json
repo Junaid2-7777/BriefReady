@@ -1,0 +1,172 @@
+{
+  "study": "2026-12-14-bank-holidays",
+  "testedRevision": "3b2f00e8722ffc149fae1af299314f78cda13c3f",
+  "featureRevision": "10cf975",
+  "status": "passed signed-out local production checks",
+  "protocol": "docs/final-sprint/LOOKUP-INTEGRATION.md",
+  "runtime": {
+    "node": "v26.8.1",
+    "browser": "Playwright Chromium",
+    "intake": "guarded",
+    "apiKeyConfigured": false,
+    "hosting": "Local production build from a Git archive under three separate Node processes"
+  },
+  "source": {
+    "publisher": "GOV.UK",
+    "title": "UK bank holidays",
+    "calendar": "https://www.gov.uk/bank-holidays",
+    "feed": "https://www.gov.uk/bank-holidays.json",
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "corroboration": "On 14 December 2026 the publisher HTML calendar listed Monday 28 December 2026 in England and Wales as Boxing Day (substitute day). This corroborates the JSON result using a second publication format from the same authority."
+  },
+  "policy": {
+    "enabledBy": "BRIEFREADY_BANK_HOLIDAYS=1",
+    "browserFields": [
+      "region",
+      "date"
+    ],
+    "outboundSelectionFields": [],
+    "timeoutMs": 3000,
+    "maxDecodedBytes": 262144,
+    "publicCacheTtlMs": 900000,
+    "followRedirects": false,
+    "automaticRetries": 0
+  },
+  "controlled": {
+    "fixture": "tests/fixtures/bank-holidays.ts",
+    "fixtureSha256": "7afffb06c34a6bf720723f8cbba9037e4f49bef7582263e0c362f6652d4bd264",
+    "fixtureEncoding": "UTF-8, LF",
+    "tests": [
+      "tests/bank-holidays.test.ts",
+      "e2e/bank-holidays.spec.ts"
+    ],
+    "supported": {
+      "passed": 6,
+      "scheduled": 6,
+      "checks": [
+        "England and Wales, 2026-12-28, substitute day",
+        "Scotland, 2026-01-02, match",
+        "England and Wales, 2026-01-02, no listed match",
+        "Northern Ireland, 2026-03-17, match",
+        "Date outside the fixture year withheld",
+        "Expired cache with failed revalidation withheld"
+      ]
+    },
+    "suppressed": {
+      "passed": 4,
+      "scheduled": 4,
+      "checks": [
+        "held",
+        "pending",
+        "ready without consent",
+        "unsupported topic or region"
+      ]
+    },
+    "faults": {
+      "passed": 4,
+      "scheduled": 4,
+      "checks": [
+        "service unavailable",
+        "timeout",
+        "malformed response",
+        "stale cache"
+      ],
+      "method": "Controlled browser responses. Separate transport tests exercised a stalled response body, oversized data, redirects and invalid fields."
+    },
+    "scopeIsolation": {
+      "passed": 9,
+      "scheduled": 9,
+      "fixtures": [
+        "mixed",
+        "conditional",
+        "owner"
+      ],
+      "outcomes": [
+        "match",
+        "no listed match",
+        "unavailable"
+      ],
+      "method": "Compared actual clipboard contents and rendered tab text for the brief, checklist and questions at the same revision, using injected checked review fixtures."
+    },
+    "additional": [
+      "Selection changes and cancellation discard late results",
+      "An edited request unmounts context",
+      "An on-screen answer expires after 15 minutes",
+      "Mismatched dates withheld",
+      "320px axe accessibility scan"
+    ]
+  },
+  "syntheticReview": "I want a good website",
+  "outputDigest": "SHA-256 of UTF-8 JSON array of rendered and copied brief, checklist and question text, in that order.",
+  "baseline": {
+    "at": "2026-12-14T03:26:38.780Z",
+    "mode": "disabled",
+    "modelAttempts": 0,
+    "requests": [],
+    "result": null,
+    "outputSha256": "cc4d9c4e2025a82db13b72d84d3a9679838af85c57b61bf6c9401c5ae058d95a",
+    "renderedAndCopiedUnchanged": true
+  },
+  "live": [
+    {
+      "at": "2026-12-14T03:26:43.044Z",
+      "mode": "enabled",
+      "modelAttempts": 0,
+      "requests": [
+        {
+          "region": "england-and-wales",
+          "date": "2026-12-28"
+        }
+      ],
+      "result": {
+        "region": "england-and-wales",
+        "date": "2026-12-28",
+        "matches": [
+          {
+            "title": "Boxing Day",
+            "substitute": true
+          }
+        ],
+        "status": "found",
+        "source": {
+          "publisher": "GOV.UK",
+          "url": "https://www.gov.uk/bank-holidays",
+          "observedAt": "2026-12-14T03:26:42.525Z"
+        }
+      },
+      "outputSha256": "cc4d9c4e2025a82db13b72d84d3a9679838af85c57b61bf6c9401c5ae058d95a",
+      "renderedAndCopiedUnchanged": true
+    },
+    {
+      "at": "2026-12-14T03:26:46.212Z",
+      "mode": "enabled",
+      "modelAttempts": 0,
+      "requests": [
+        {
+          "region": "england-and-wales",
+          "date": "2026-12-28"
+        }
+      ],
+      "result": {
+        "region": "england-and-wales",
+        "date": "2026-12-28",
+        "matches": [
+          {
+            "title": "Boxing Day",
+            "substitute": true
+          }
+        ],
+        "status": "found",
+        "source": {
+          "publisher": "GOV.UK",
+          "url": "https://www.gov.uk/bank-holidays",
+          "observedAt": "2026-12-14T03:26:45.777Z"
+        }
+      },
+      "outputSha256": "cc4d9c4e2025a82db13b72d84d3a9679838af85c57b61bf6c9401c5ae058d95a",
+      "renderedAndCopiedUnchanged": true
+    }
+  ],
+  "limits": "One region and date observed twice within seconds. This measures access from a local production build and does not guarantee hosted availability, future coverage or scheduling decisions."
+}
