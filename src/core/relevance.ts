@@ -131,7 +131,7 @@ const vague = /^(?:please(?: help(?: me)?)?|help(?: me)?|can you help(?: me)?|wh
 
 /** One decision for API responses, controlled replay and the interactive workspace. */
 export function reviewIntake(
-  source: Source, candidates: CandidateBatch, relevance: RelevanceRef[], mode: Exclude<IntakeMode, 'off'> = 'v1',
+  source: Source, candidates: CandidateBatch, relevance: RelevanceRef[], mode: Extract<IntakeMode, 'v1' | 'mixed' | 'review'> = 'v1',
 ): IntakeResult {
   const index = indexEvidence(source.text);
   const checked = inspect(source, index, relevance);

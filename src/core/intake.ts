@@ -10,8 +10,9 @@ export interface RelevanceRef {
 }
 
 export type IntakeSpan = Omit<Evidence, 'reason'>;
-export type IntakeMode = 'v1' | 'mixed' | 'review' | 'off';
-export const holdReasons = ['unrelated_ask', 'social_only', 'needs_context'] as const;
+export type IntakeMode = 'v1' | 'v2' | 'screen' | 'guarded' | 'mixed' | 'review' | 'off';
+export const holdReasons = ['unrelated_ask', 'social_only', 'needs_context', 'arithmetic_question',
+  'personal_request', 'general_question', 'unreadable_input'] as const;
 export type HoldReason = typeof holdReasons[number];
 export type IntakeResult =
   | { outcome: 'reviewed'; review: Review; intake: { kind: 'project' | 'mixed' | 'unclassified'; excluded: IntakeSpan[] } }

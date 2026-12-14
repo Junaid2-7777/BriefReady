@@ -3,6 +3,8 @@ import type { IntakeMode, IntakeResult } from '../core/intake.ts';
 import { exactEditIntake } from '../core/exact-edit-intake.ts';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
 import { reviewIntake } from '../core/relevance.ts';
+import { assessRequest, maskExcluded, restoreProjectSource, supportedByGuardedIntake } from '../core/request-intake.ts';
+import { sparseProjectIntake } from '../core/sparse-project-intake.ts';
 import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
 import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
 import { EXTRACTOR_VERSION, extractAdaption, verificationRepairHints, type RepairReason, type VerificationRepairHint } from './extract.ts';
@@ -99,7 +101,8 @@ export function createApiHandler({
 } = {}): (request: Request, peer?: RequestPeer) => Promise<Response> {
   const config = adaptionConfig(env);
   const preference = env.BRIEFREADY_INTAKE ?? (env.VERCEL_ENV === 'production' ? 'off' : 'v1');
-  const intakeMode: IntakeMode = preference === 'v1' || preference === 'mixed' || preference === 'review' ? preference : 'off';
+  const intakeMode: IntakeMode = preference === 'v1' || preference === 'v2' || preference === 'screen' || preference === 'guarded' ||
+    preference === 'mixed' || preference === 'review' ? preference : 'off';
   const maxConcurrent = boundedInteger(env.BRIEFREADY_MAX_CONCURRENT_REVIEWS, 8, 1, 24);
   const startsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_MINUTE, 180, 1, 600);
   const clientStartsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_CLIENT_PER_MINUTE, 30, 1, 240);
@@ -172,6 +175,11 @@ export function createApiHandler({
 
     active += 1;
     const source: Source = { id: randomUUID(), text: body.text, revision: body.revision, kind: 'request' };
+    const modern = mode === 'v2' || mode === 'screen' || mode === 'guarded';
+    const legacyIntake = mode === 'v1' || mode === 'mixed' || mode === 'review';
+    const intake = modern ? assessRequest(source, mode === 'v2') : { excluded: [] };
+    const excluded = 'excluded' in intake ? intake.excluded : [];
+    const project = maskExcluded(source, excluded);
     const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
     const modelDeadline = AbortSignal.timeout(Math.max(0, Math.ceil(deadlineAt - now())));
     const signal = AbortSignal.any([request.signal, modelDeadline]);
@@ -180,7 +188,7 @@ export function createApiHandler({
     let attempts = 0;
     let firstFailure: RepairReason | undefined;
     const metadata = (): ReviewMetadata => ({
-      provider: 'Adaption', model, extractor: mode === 'off' ? EXTRACTOR_VERSION : `${EXTRACTOR_VERSION}-intake-v1`,
+      provider: 'Adaption', model, extractor: `${EXTRACTOR_VERSION}${mode === 'v2' ? '-scope-v2' : legacyIntake ? '-intake-v1' : ''}`,
       durationMs: Math.round(now() - startedAt), sourceCodeUnits: source.text.length, usage, attempts,
       ...(firstFailure ? { firstFailure } : {}),
     });
@@ -191,6 +199,11 @@ export function createApiHandler({
       if (error) throw error;
     };
     const recordUsage = (value: AdaptionUsage | null) => { usage = attempts === 1 ? value : combinedUsage(usage, value); };
+    const checkedProject = (review: Review): IntakeResult | { review: Review } => {
+      if (mode === 'off') return { review };
+      return { outcome: 'reviewed', review: restoreProjectSource(review, source, excluded),
+        intake: { kind: excluded.length ? 'mixed' : 'project', excluded } };
+    };
 
     async function attempt(repairReason?: RepairReason, repairHint?: VerificationRepairHint): Promise<IntakeResult | { review: Review }> {
       requireAvailableTime();
@@ -198,8 +211,9 @@ export function createApiHandler({
       if (repairReason) firstFailure = repairReason;
       let extracted: Awaited<ReturnType<typeof extractAdaption>>;
       try {
-        extracted = await extract(source.text, config, {
-          signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }), ...(mode !== 'off' && { intake: 'v1' }),
+        extracted = await extract(project.text, config, {
+          signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }),
+          ...(legacyIntake && { intake: 'v1' }), ...(mode === 'v2' && { scopeOnly: true }),
         });
       } catch (error) {
         if (error instanceof AdaptionError) recordUsage(error.usage);
@@ -208,18 +222,21 @@ export function createApiHandler({
       model = extracted.model;
       recordUsage(extracted.usage);
       requireAvailableTime();
-      const result = mode === 'off' ? { review: verify(source, extracted.candidates) }
-        : reviewIntake(source, extracted.candidates, extracted.relevance ?? [], mode);
+      const result = legacyIntake ? reviewIntake(source, extracted.candidates, extracted.relevance ?? [], mode)
+        : checkedProject(verify(project, extracted.candidates));
       requireAvailableTime();
       return result;
     }
 
     try {
-      const edit = exactEditIntake(source.text);
-      let local = verifySparseWebsite(source);
+      if ('outcome' in intake && (mode !== 'guarded' || supportedByGuardedIntake(intake))) {
+        return json({ ...intake, meta: { ...metadata(), provider: 'BriefReady', model: null } });
+      }
+      const edit = exactEditIntake(project.text);
+      let local = verifySparseWebsite(project) ?? (modern ? sparseProjectIntake(project) : null);
       if (!local && edit) {
         try {
-          const checked = verify(source, { records: edit });
+          const checked = verify(project, { records: edit });
           if (edit.every((candidate) => checked.records.some((record) =>
             record.id === candidate.id && record.type === candidate.type && record.status === 'confirmed'))) local = checked;
         } catch (error) {
@@ -227,8 +244,7 @@ export function createApiHandler({
         }
       }
       if (local) {
-        return json({ review: local, meta: { ...metadata(), provider: 'BriefReady', model: null },
-          ...(mode !== 'off' && { outcome: 'reviewed', intake: { kind: 'project', excluded: [] } }) });
+        return json({ ...checkedProject(local), meta: { ...metadata(), provider: 'BriefReady', model: null } });
       }
       if (!config.apiKey) {
         const error = new AdaptionError('not_configured');
@@ -253,6 +269,11 @@ export function createApiHandler({
         return failure(error.status, { code: error.code, message: error.message, retryable: true }, headers, metadata());
       }
       if (error instanceof VerificationError) {
+        if (modern && error.message === 'no-checkable-records') return failure(422, {
+          code: 'needs_project_details',
+          message: 'We couldn’t find work to put in a project brief. Add what you want someone to do, and include a goal, deliverable or constraint.',
+          retryable: false,
+        }, undefined, metadata());
         return failure(422, {
           code: 'verification_failed',
           message: 'Some model suggestions could not be matched to the request. Your text is ready to retry.',

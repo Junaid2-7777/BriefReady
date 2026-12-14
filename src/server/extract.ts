@@ -110,6 +110,10 @@ Also return a compact relevance array. Each reference uses role, a contiguous ve
 - Cite each separate personal, conversational or factual request unrelated to the assignment as unrelated_ask. Include its full sentence and any explicit introduction. Omit unrelated facts and dates from ALL project records, questions and alternatives. Keep every part of the project. More than one deliverable is still a project.
 - If the message contains only unrelated asks or greetings, cover all its sentences with unrelated_ask or social references and return records=[]. Use uncertain for unclear intent. Preserve plausible assignments and governing_context even when unrelated content is present. Use at most eight references, prioritizing independent asks over background.`;
 
+export const SCOPED_PROMPT = `${EXTRACTOR_PROMPT}
+
+The application may have removed complete unrelated sentences before this call. Review every remaining project sentence, preserving original wording and qualifiers. A person's wish for a physical item, personal buying advice, a standalone calculation or a general information question supplies no builder work. Return records=[] for messages with no concrete assignment or requested artifact. A short request for a project artifact is valid even when its purpose is missing. For distinct requirements, copy the short enclosing source clause exactly whenever it fits. Prefer few well-grounded records over generic speculative entries. Ask about an explicit open issue before a broader design preference. Use the same project entity, phase and owner in each affected record and question.`;
+
 function matchesSchema(value: unknown, schema: JsonSchema): boolean {
   if (schema.type === 'object') {
     return isObject(value)
@@ -164,11 +168,11 @@ export function parseIntake(raw: string): { candidates: CandidateBatch; relevanc
 export async function extractAdaption(
   sourceText: string,
   config: AdaptionConfig,
-  { repairReason, repairHint, intake, ...options }: Omit<CompletionOptions, 'format'> & {
-    repairReason?: RepairReason; repairHint?: VerificationRepairHint; intake?: 'v1';
+  { repairReason, repairHint, intake, scopeOnly, ...options }: Omit<CompletionOptions, 'format'> & {
+    repairReason?: RepairReason; repairHint?: VerificationRepairHint; intake?: 'v1'; scopeOnly?: boolean;
   } = {},
 ): Promise<Pick<Completion, 'model' | 'usage'> & { candidates: CandidateBatch; relevance?: RelevanceRef[] }> {
-  const prompt = intake ? INTAKE_PROMPT : EXTRACTOR_PROMPT;
+  const prompt = intake ? INTAKE_PROMPT : scopeOnly ? SCOPED_PROMPT : EXTRACTOR_PROMPT;
   const instruction = repairReason
     ? `${prompt}\n\nAutomated check result: ${repairReason}. ${REPAIR_INSTRUCTION}${repairHint ? ` ${verificationRepairHints[repairHint]}` : ''}`
     : prompt;
