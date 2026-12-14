@@ -1,6 +1,6 @@
 # BriefReady benchmarks
 
-[Try the signed-out app](https://briefready.junaidahamed.cv/app#class-booking) · [Judge guide](../docs/final-sprint/JUDGE-GUIDE.md) · [Product PDF](../docs/final-sprint/submission/README.md) · [Interactive results](https://briefready.junaidahamed.cv/benchmarks#qualification) · [Reproduce](REPRODUCE.md)
+[Try the signed-out app](https://briefready.junaidahamed.cv/app#class-booking) · [Judge guide](../docs/final-sprint/JUDGE-GUIDE.md) · [Product PDF](../docs/final-sprint/submission/README.md) · [Interactive results](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up) · [Reproduce](REPRODUCE.md)
 
 ## Start here
 
@@ -8,7 +8,7 @@
 
 | Question | Result | Inspect |
 | --- | --- | --- |
-| Can someone complete a review signed out? | 20/20 checks passed on the live app, calendar and scorecard. The app checks covered exact closed jobs and verified mixed review. | [Current release receipt](runs/2026-12-14-quality-follow-up/publication.json) · [Live scenarios](../e2e/live.spec.ts) |
+| Can someone complete a review signed out? | 21/21 checks passed on publication `6227d00` from application source `8eba5fe`. Twelve app checks included closed jobs, mixed review and a qualified grant. Eight scorecard checks included verification of 24 published files. One check covered the live calendar. | [Current release receipt](runs/2026-12-14-quality-follow-up/publication.json) · [Live scenarios](../e2e/live.spec.ts) · [Scorecard checks](../e2e/benchmarks.spec.ts) |
 | Does the workflow recover from interruptions? | 172 unit and service tests and 45 controlled Chromium checks passed. The tests caught all 8 deliberately seeded faults. Coverage includes retries, stale responses and denied clipboard access. | [Current release checks](runs/2026-12-14-quality-follow-up/publication.json) · [Browser controls](../e2e/review.spec.ts) · [Faults](../scripts/mutation-test.ts) |
 | What can guarded intake recognise? | After repairs, 22/22 known examples passed. It held 12/12 standalone messages, held 0/10 genuine projects and asked a tailored question on 4/4 sparse projects. | [Original 20/22 and replay](runs/2026-12-14-request-intake/targeted-b-README.md) |
 | Did the calendar change any scope? | All 9/9 controlled comparisons preserved rendered and copied outputs. The hosted check used one date in England and Wales and made zero model calls. | [Fixtures and counts](runs/2026-12-14-bank-holidays/receipt.json) · [Hosted check](runs/2026-12-14-bank-holidays/release.json) |
@@ -17,7 +17,7 @@ These are application and browser checks. Unaided first-time use by freelancers 
 
 ## Current scorecard
 
-The released contextual intake passed **18/18** frozen gates on 14 fresh messages. It kept all **33/33** explicit requirements and raised correct standalone holds from **0/6 to 5/6** and exact safe mixed reviews from **0/4 to 2/4**. The separate closed-work panel passed **13/13** gates. [Latest follow-up](runs/2026-12-14-quality-follow-up/README.md) · [Website scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
+The released contextual intake passed **18/18** frozen gates on 14 fresh messages. It kept all **33/33** explicit requirements and raised correct standalone holds from **0/6 to 5/6** and exact safe mixed reviews from **0/4 to 2/4**. The separate closed-work panel passed **13/13** gates. The current release also includes the affirmative-grant fix, which passed **15/15** gates on a five-case panel. All four matched usable pairs retained the same scope. The candidate recovered the remaining baseline failure with one additional extraction call. [Latest follow-up](runs/2026-12-14-quality-follow-up/README.md) · [Website scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
 
 ## Scope retention and intake follow-up
 

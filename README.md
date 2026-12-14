@@ -33,11 +33,11 @@ Team Crashout · Junaid Ahamed · 14 December 2026. The points below are the [or
 | --- | ---: | --- |
 | Completeness of the product | 25 | [Review a request](https://briefready.junaidahamed.cv/app), inspect a quote, edit or restore it, then copy any of the three outputs. [Tested interactions](e2e/review.spec.ts) |
 | The three improvements delivered | 20 | [Filed wording and outcomes](docs/final-sprint/FILING-AUDIT.md) cover scope accuracy, input relevance and the dataset with calendar lookup. |
-| Reliability under normal use | 20 | The guarded release passed 172 unit and API tests and 45 controlled Chromium checks. All 8 seeded faults were caught. The guarded workflow, contextual intake and narrow grant releases passed their independent preregistered gates. [Verified release receipt](benchmarks/runs/2026-12-14-quality-follow-up/publication.json) |
+| Reliability under normal use | 20 | The guarded release passed 21 signed-out checks, 172 unit and API tests and 45 controlled Chromium checks. All 8 seeded faults were caught. The guarded workflow, contextual intake and narrow grant releases passed their independent preregistered gates. [Verified release receipt](benchmarks/runs/2026-12-14-quality-follow-up/publication.json) |
 | Usability and real-world fit | 20 | [Mobile and recovery checks](e2e/review.spec.ts) cover 320-pixel screens, interrupted reviews and blocked clipboard access. First-time freelancer outcomes remain unmeasured. |
 | Documentation and roadmap | 15 | [Run locally](#run-locally), [reproduce the benchmarks](benchmarks/REPRODUCE.md) or [inspect the next tests](#roadmap). |
 
-The 15 signed-out checks comprise 14 app and benchmark checks plus one live calendar check. The [release receipt](benchmarks/runs/2026-12-14-routed-qualification/release.json) also verifies the five-page PDF download.
+The 21 signed-out checks cover 12 app workflows, eight scorecard and archive checks, and one live calendar lookup. The [earlier Round 3 release receipt](benchmarks/runs/2026-12-14-routed-qualification/release.json) verifies the five-page PDF download.
 
 ## Benchmarks
 

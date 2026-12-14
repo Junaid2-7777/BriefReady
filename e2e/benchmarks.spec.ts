@@ -276,7 +276,20 @@ test('the human report links to the project reference and its complete benchmark
     publicWitnesses: readJsonFixture(`../${qualityFollowUpStudy}/public-witnesses.json`),
     publication: readJsonFixture(`../${qualityFollowUpStudy}/publication.json`),
   });
-  expect(archive.catalog.latestVerifiedRelease.sourceCommit).toBe(archive.studies.qualityFollowUp.publication.applicationCommit);
+  const activeRelease = archive.catalog.latestVerifiedRelease;
+  const currentPublication = archive.studies.qualityFollowUp.publication;
+  const { hostedChecks: previousHosted, currentHostedChecks: currentHosted } = currentPublication.verification;
+  expect(activeRelease.sourceCommit).toBe(currentPublication.applicationCommit);
+  expect(currentHosted.applicationCommit).toBe(activeRelease.sourceCommit);
+  expect(currentHosted.publicationCommit).toBe(activeRelease.publicationCommit);
+  expect(previousHosted.applicationCommit).toBe(currentPublication.previousApplicationCommit);
+  expect(previousHosted.publicationCommit).not.toBe(currentHosted.publicationCommit);
+  expect(previousHosted.applicationPassed + previousHosted.calendarPassed + previousHosted.benchmarkPagesPassed)
+    .toBe(previousHosted.totalScheduled);
+  expect(currentHosted.applicationPassed + currentHosted.calendarPassed + currentHosted.benchmarkPagesPassed)
+    .toBe(currentHosted.totalPassed);
+  expect(currentHosted.totalPassed).toBe(currentHosted.totalScheduled);
+  expect(Object.keys(archive.studies.qualityFollowUp)).toHaveLength(currentHosted.publicReceiptsVerified);
   const { summary: scopeReport, initialHoldout, semanticHoldout, controlledVerifier } = archive.studies.scopeRetention;
   const scopeValues = Object.fromEntries(scopeReport.report.rows.map(({ metric, value }: { metric: string; value: string }) => [metric, value]));
   const comparison = (arms: { baseline: Record<string, { kept?: number; count?: number; denom: number }>;

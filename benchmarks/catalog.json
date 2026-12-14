@@ -25,6 +25,7 @@
   },
   "latestVerifiedRelease": {
     "sourceCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
+    "publicationCommit": "6227d005e36a1383d0effe022439a5bef48cd75d",
     "releaseDay": "2026-12-14",
     "productionUrl": "https://briefready.junaidahamed.cv",
     "provider": "Adaption",

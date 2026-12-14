@@ -25,6 +25,18 @@
       "calendarPassed": 1,
       "benchmarkPagesPassed": 8,
       "totalScheduled": 20
+    },
+    "currentHostedChecks": {
+      "applicationCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
+      "publicationCommit": "6227d005e36a1383d0effe022439a5bef48cd75d",
+      "deployment": "dpl_EsvQmYaeaPQQ14r8bGAAG9EHond9",
+      "ci": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49231245143",
+      "applicationPassed": 12,
+      "calendarPassed": 1,
+      "benchmarkPagesPassed": 8,
+      "totalPassed": 21,
+      "totalScheduled": 21,
+      "publicReceiptsVerified": 24
     }
   },
   "evidence": {
