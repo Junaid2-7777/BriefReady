@@ -1,0 +1,14 @@
+.holiday-lookup { border-top: 1px solid var(--line); padding-inline: var(--panel-gutter); }
+.holiday-lookup :is(button, input, select, a) { scroll-margin-top: calc(var(--review-tabs-height) + var(--mobile-workbar-height, 0px) + 15px); }
+.holiday-toggle { width: 100%; display: flex; gap: .6rem; align-items: center; text-align: left; min-height: 56px; border: 0; background: transparent; padding: 0; font-size: .93rem; font-weight: 560; }
+.holiday-toggle svg { flex: none; color: var(--blue); }
+.holiday-toggle svg:last-child { margin-inline-start: auto; }
+.holiday-toggle[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+.holiday-form { color: var(--muted); font-size: .9rem; line-height: 1.55; padding-bottom: var(--panel-gutter); }
+.holiday-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: .9rem; margin-block: 1rem; color: var(--ink); }
+.holiday-fields label { display: grid; gap: .35rem; min-width: 0; }
+.holiday-fields :is(select, input) { width: 100%; min-width: 0; min-height: 44px; padding: .4rem .55rem; border-radius: 6px; border: 1px solid var(--control-border); background: var(--muted-surface); color: var(--ink); font: inherit; font-size: 1rem; }
+.holiday-form [role=status]:not(:empty) { margin-top: 1rem; color: var(--ink); }
+.holiday-context { border-left: 2px solid var(--blue); padding-inline-start: .9rem; display: grid; gap: .4rem; }
+.holiday-context a { color: var(--blue); text-underline-offset: .15rem; }
+.holiday-credit { font-size: .79rem; color: var(--muted); }

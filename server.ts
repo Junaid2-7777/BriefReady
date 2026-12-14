@@ -7,6 +7,7 @@ import { extname, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
 import type { ReadableStream as NodeReadableStream } from 'node:stream/web';
 import { handleApi } from './src/server/api.ts';
+import { handleBankHolidays } from './src/server/bankHolidays.ts';
 import { productionSecurityHeaders } from './src/server/security-headers.ts';
 
 const dev = process.argv.includes('--dev');
@@ -89,7 +90,7 @@ const app = createServer({ headersTimeout: 15_000, requestTimeout: 45_000 }, asy
     const method = incoming.method ?? 'GET';
     if (url.pathname.startsWith('/api/')) {
       if (method === 'TRACE' || method === 'TRACK' || method === 'CONNECT') {
-        outgoing.writeHead(405, { Allow: url.pathname === '/api/reviews' ? 'POST' : 'GET', Connection: 'close' }).end();
+        outgoing.writeHead(405, { Allow: ['/api/reviews', '/api/bank-holidays'].includes(url.pathname) ? 'POST' : 'GET', Connection: 'close' }).end();
         return;
       }
       const abort = new AbortController();
@@ -102,7 +103,8 @@ const app = createServer({ headersTimeout: 15_000, requestTimeout: 45_000 }, asy
         signal: abort.signal,
         ...(hasBody && { body: requestBody(incoming), duplex: 'half' }),
       });
-      const result = await handleApi(request, { address: incoming.socket.remoteAddress });
+      const handler = url.pathname === '/api/bank-holidays' ? handleBankHolidays : handleApi;
+      const result = await handler(request, { address: incoming.socket.remoteAddress });
       if (outgoing.destroyed) return;
       const headers = Object.fromEntries(result.headers);
       if (hasBody && !incoming.complete) headers.connection = 'close';

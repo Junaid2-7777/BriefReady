@@ -5,6 +5,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
+    "api/bank-holidays.ts": {
+      "maxDuration": 10,
+      "supportsCancellation": true
+    },
     "api/reviews.ts": {
       "maxDuration": 60,
       "supportsCancellation": true
