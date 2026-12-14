@@ -33,7 +33,7 @@ Team Crashout · Junaid Ahamed · 14 December 2026. The points below are the [or
 | --- | ---: | --- |
 | Completeness of the product | 25 | [Review a request](https://briefready.junaidahamed.cv/app), inspect a quote, edit or restore it, then copy any of the three outputs. [Tested interactions](e2e/review.spec.ts) |
 | The three improvements delivered | 20 | [Filed wording and outcomes](docs/final-sprint/FILING-AUDIT.md) cover scope accuracy, input relevance and the dataset with calendar lookup. |
-| Reliability under normal use | 20 | The guarded release passed 171 unit and API tests and 45 controlled Chromium checks. All 8 seeded faults were caught. Both independent release panels passed their preregistered gates. [Verified release receipt](benchmarks/runs/2026-12-14-quality-follow-up/publication.json) |
+| Reliability under normal use | 20 | The guarded release passed 172 unit and API tests and 45 controlled Chromium checks. All 8 seeded faults were caught. The guarded workflow, contextual intake and narrow grant releases passed their independent preregistered gates. [Verified release receipt](benchmarks/runs/2026-12-14-quality-follow-up/publication.json) |
 | Usability and real-world fit | 20 | [Mobile and recovery checks](e2e/review.spec.ts) cover 320-pixel screens, interrupted reviews and blocked clipboard access. First-time freelancer outcomes remain unmeasured. |
 | Documentation and roadmap | 15 | [Run locally](#run-locally), [reproduce the benchmarks](benchmarks/REPRODUCE.md) or [inspect the next tests](#roadmap). |
 
@@ -43,7 +43,11 @@ The 15 signed-out checks comprise 14 app and benchmark checks plus one live cale
 
 Guarded contextual intake passed **18/18** frozen gates. It retained **33/33** explicit obligations and produced **8/8** usable reviews. Correct off-topic holds improved from **0/6 to 5/6**, safe mixed reviews from **0/4 to 2/4**, and useful first questions from **3/4 to 4/4**. The contextual candidate had zero false holds, wrong masks, evidence defects and provider repairs on that panel. [Fresh blind confirmation](benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json)
 
+The narrow release for affirmative grants with inline restrictions passed **15/15** gates. Its fresh panel retained **16/16** obligations and returned **5/5** usable reviews. One repaired review accounts for the aggregate gains over baseline. The fixed-candidate polarity comparison improved from **0/4 to 4/4**. [Narrow release holdout](benchmarks/runs/2026-12-14-quality-follow-up/imperative-polarity-holdout.json) · [Grant controls](benchmarks/runs/2026-12-14-quality-follow-up/qualified-grant-controls.json)
+
 An independent closed-work qualification passed **13/13** gates, with scope up from **28/37 to 32/37** and extraction calls down from **10 to 9**. In fixed provider replays, six supported exact jobs ran locally with **zero calls**, and the three advisory-ID faults used half as many calls while preserving both exports. [Closed-work holdout](benchmarks/runs/2026-12-14-quality-follow-up/guarded-closed-job-holdout.json) · [Controlled throughput](benchmarks/runs/2026-12-14-quality-follow-up/guarded-throughput-controls.json)
+
+A subsequent precision experiment passed **20/20** fixed role-capability controls and improved exact public nominations from **18/36 to 30/36**. The next structural variant passed **16/16** imperative controls and produced one exact zero-call job on a fresh panel. That panel tied the active release on total extraction calls and retained scope. [Controlled evidence and blind gates](benchmarks/runs/2026-12-14-quality-follow-up/README.md#further-precision-experiment)
 
 The guarded release passed an independent eight-case audit. Typed holds rose from **0/4 to 3/4**, with **16/17** requirements and **3/3** useful first questions on each arm. There were **0 false holds** on four reviewable requests per arm. [Blind guarded-release receipt](benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.md)
 

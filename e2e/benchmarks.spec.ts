@@ -267,6 +267,12 @@ test('the human report links to the project reference and its complete benchmark
     guardedThroughput: readJsonFixture(`../${qualityFollowUpStudy}/guarded-throughput-controls.json`),
     closedJobHoldout: readJsonFixture(`../${qualityFollowUpStudy}/guarded-closed-job-holdout.json`),
     contextualConfirmation: readJsonFixture(`../${qualityFollowUpStudy}/contextual-intake-confirmatory-holdout.json`),
+    precisionControls: readJsonFixture(`../${qualityFollowUpStudy}/guarded-precision-controls.json`),
+    targetedFollowUp: readJsonFixture(`../${qualityFollowUpStudy}/release-follow-up-targeted-holdout.json`),
+    structuralControls: readJsonFixture(`../${qualityFollowUpStudy}/guarded-structural-controls.json`),
+    structuralHoldout: readJsonFixture(`../${qualityFollowUpStudy}/structural-follow-up-holdout.json`),
+    qualifiedGrantControls: readJsonFixture(`../${qualityFollowUpStudy}/qualified-grant-controls.json`),
+    qualifiedGrantHoldout: readJsonFixture(`../${qualityFollowUpStudy}/imperative-polarity-holdout.json`),
     publicWitnesses: readJsonFixture(`../${qualityFollowUpStudy}/public-witnesses.json`),
     publication: readJsonFixture(`../${qualityFollowUpStudy}/publication.json`),
   });
@@ -292,6 +298,12 @@ test('the human report links to the project reference and its complete benchmark
   expect(qualityValues['Guarded scope qualification · higher is better']).toContain(comparison(quality.closedJobHoldout.arms, 'explicit_scope'));
   expect(qualityValues['Released contextual scope retained · higher is better']).toContain(comparison(quality.contextualConfirmation.arms, 'explicit_scope'));
   expect(qualityValues['Released contextual safe mixed reviews · higher is better']).toContain(comparison(quality.contextualConfirmation.arms, 'safe_mixed'));
+  expect(qualityValues['Targeted follow-up scope retained · higher is better']).toContain(comparison(quality.targetedFollowUp.arms, 'explicit_scope'));
+  expect(qualityValues['Structural follow-up scope retained · higher is better']).toContain(comparison(quality.structuralHoldout.arms, 'explicit_scope'));
+  expect(qualityValues['Released grant holdout scope retained · higher is better']).toContain(comparison(quality.qualifiedGrantHoldout.arms, 'explicit_scope'));
+  const { baseline: earlierStructure, candidate: laterStructure } = quality.structuralControls.arms;
+  expect(qualityValues['Imperative capability controls · higher is better']).toContain([earlierStructure, laterStructure]
+    .map(arm => arm.imperativeGrants.fullContract.join('/')).join(' → '));
   const { baseline: earlierThroughput, candidate: laterThroughput } = quality.guardedThroughput.arms;
   expect(qualityValues['Closed-job control provider calls · lower is better']).toContain(
     `${earlierThroughput.closedExtractionCalls} → ${laterThroughput.closedExtractionCalls}`);

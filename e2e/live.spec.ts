@@ -259,6 +259,22 @@ test.describe('signed-out guarded intake', () => {
     expect(copy).not.toContain('sundials');
   });
 
+  test('copies a requested capability with its inline restriction under builder work', async ({ page, context }) => {
+    test.skip(!process.env.BRIEFREADY_VERIFY_QUALIFIED_GRANT, 'Enable for the qualified grant release.');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/app');
+    const grant = 'Give reception staff a check-in link without collecting personal phone numbers.';
+    const text = `Create a reception check-in form. ${grant} No public attendee directory.`;
+    await page.getByRole('textbox', { name: 'Paste your client’s message' }).fill(text);
+    const { body } = await generate(page);
+    expect(body.review.records.some(record => record.commitment === 'required' && record.statement.includes(grant))).toBeTruthy();
+    await page.getByRole('tab', { name: 'Checklist' }).click();
+    await page.getByRole('button', { name: 'Copy checklist' }).click();
+    const copy = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n');
+    expect(copy).toMatch(/Builder tasks\n(?:- [^\n]*\n)*- Give reception staff a check-in link without collecting personal phone numbers/i);
+    expect(copy).toMatch(/Exclusions\n(?:- [^\n]*\n)*- [^\n]*public attendee directory/i);
+  });
+
   test('holds a standalone fact and keeps the same words when the client requests a title edit', async ({ page }) => {
     await page.goto('/app');
     const input = page.getByRole('textbox', { name: 'Paste your client’s message' });

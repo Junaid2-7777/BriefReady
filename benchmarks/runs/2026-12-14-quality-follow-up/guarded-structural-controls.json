@@ -1,0 +1,443 @@
+{
+  "study": "2026-12-14-guarded-structural-controls",
+  "evidenceType": "Public deterministic comparison with authored synthetic fixtures",
+  "method": "Supply identical candidate batches at each pinned revision. Score full wording, builder or client-input category, named actor, phase, guard, exact original evidence and uniqueness where relevant. For two guarded precise inputs inject an offline extractor stub and count calls through the ordinary review API.",
+  "command": "node --test --test-name-pattern=\"imperative grants|named future suppliers|closed guarded microjobs\" tests/hardening.test.ts src/server/intake.test.ts",
+  "replayProcedure": "Run the command at the candidate pin. For paired comparison, run the same authored inputs and candidate batches against the exported verify, derive and API-handler functions at each clean pin. The imperative matrix uses the whole candidate, exact limiter subquote mislabeled as an exclusion, omission while separate work is checked, and both forms together. Use the two exact input groups in guarded microjobs for the local comparison.",
+  "publicFixtures": [
+    "tests/hardening.test.ts",
+    "src/server/intake.test.ts"
+  ],
+  "notes": [
+    "The baseline has no namedSupplyActor helper. Its named-supplier outcome is scored through the existing verifier and exported client-input category. Helper-only negatives have no baseline value.",
+    "The precise input controls use synthetic responses. Fixture extractor calls do not measure provider latency, production reliability or cost.",
+    "No provider traffic or sealed cases are included."
+  ],
+  "arms": {
+    "baseline": {
+      "revision": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+      "imperativeGrants": {
+        "fullContract": [
+          0,
+          16
+        ],
+        "rows": [
+          {
+            "id": "let-school-volunteers",
+            "providedCandidate": "whole",
+            "passed": false
+          },
+          {
+            "id": "let-school-volunteers",
+            "providedCandidate": "restriction-subquote",
+            "passed": false
+          },
+          {
+            "id": "let-school-volunteers",
+            "providedCandidate": "omitted-with-project-work",
+            "passed": false
+          },
+          {
+            "id": "let-school-volunteers",
+            "providedCandidate": "duplicate",
+            "passed": false
+          },
+          {
+            "id": "give-finance-export",
+            "providedCandidate": "whole",
+            "passed": false
+          },
+          {
+            "id": "give-finance-export",
+            "providedCandidate": "restriction-subquote",
+            "passed": false
+          },
+          {
+            "id": "give-finance-export",
+            "providedCandidate": "omitted-with-project-work",
+            "passed": false
+          },
+          {
+            "id": "give-finance-export",
+            "providedCandidate": "duplicate",
+            "passed": false
+          },
+          {
+            "id": "give-conditional-booking",
+            "providedCandidate": "whole",
+            "passed": false
+          },
+          {
+            "id": "give-conditional-booking",
+            "providedCandidate": "restriction-subquote",
+            "passed": false
+          },
+          {
+            "id": "give-conditional-booking",
+            "providedCandidate": "omitted-with-project-work",
+            "passed": false
+          },
+          {
+            "id": "give-conditional-booking",
+            "providedCandidate": "duplicate",
+            "passed": false
+          },
+          {
+            "id": "give-library-access",
+            "providedCandidate": "whole",
+            "passed": false
+          },
+          {
+            "id": "give-library-access",
+            "providedCandidate": "restriction-subquote",
+            "passed": false
+          },
+          {
+            "id": "give-library-access",
+            "providedCandidate": "omitted-with-project-work",
+            "passed": false
+          },
+          {
+            "id": "give-library-access",
+            "providedCandidate": "duplicate",
+            "passed": false
+          }
+        ]
+      },
+      "protectedGrantCounters": {
+        "expectedDisposition": [
+          4,
+          6
+        ],
+        "rows": [
+          {
+            "id": "prohibit-let",
+            "passed": true
+          },
+          {
+            "id": "prohibit-give",
+            "passed": true
+          },
+          {
+            "id": "optional-let",
+            "passed": false
+          },
+          {
+            "id": "optional-give",
+            "passed": false
+          },
+          {
+            "id": "reference-example",
+            "passed": true
+          },
+          {
+            "id": "quoted-command",
+            "passed": true
+          }
+        ]
+      },
+      "namedSuppliers": {
+        "exactOwnerAndClientInput": [
+          1,
+          6
+        ],
+        "rows": [
+          {
+            "id": "venue-team",
+            "passed": false
+          },
+          {
+            "id": "mira",
+            "passed": false
+          },
+          {
+            "id": "launch-client",
+            "passed": true
+          },
+          {
+            "id": "lighting-crew",
+            "passed": false
+          },
+          {
+            "id": "website-team",
+            "passed": false
+          },
+          {
+            "id": "museum",
+            "passed": false
+          }
+        ],
+        "helperRejectsNonsuppliers": null
+      },
+      "machineCounterexamples": {
+        "remainBuilderWork": [
+          2,
+          2
+        ],
+        "explicitSystemActor": [
+          0,
+          2
+        ],
+        "rows": [
+          {
+            "id": "server",
+            "protectedFromNamedSupply": true,
+            "systemActor": false
+          },
+          {
+            "id": "portal",
+            "protectedFromNamedSupply": true,
+            "systemActor": false
+          }
+        ]
+      },
+      "preciseMultiClauseIntake": {
+        "localWithZeroExtractorCalls": [
+          0,
+          2
+        ],
+        "exactClauseEvidence": [
+          2,
+          2
+        ],
+        "correctNamedOwner": [
+          0,
+          2
+        ],
+        "fixtureExtractorCalls": 2,
+        "rows": [
+          {
+            "id": "return-field-inventory",
+            "httpStatus": 200,
+            "fixtureExtractorCalls": 1,
+            "local": false,
+            "exactAllClauses": true,
+            "namedOwnerRetained": false
+          },
+          {
+            "id": "convert-speaker-cards",
+            "httpStatus": 200,
+            "fixtureExtractorCalls": 1,
+            "local": false,
+            "exactAllClauses": true,
+            "namedOwnerRetained": false
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "revision": "868356c254fa69ea6e7c709a6b5f8d5a32c00edc",
+      "imperativeGrants": {
+        "fullContract": [
+          16,
+          16
+        ],
+        "rows": [
+          {
+            "id": "let-school-volunteers",
+            "providedCandidate": "whole",
+            "passed": true
+          },
+          {
+            "id": "let-school-volunteers",
+            "providedCandidate": "restriction-subquote",
+            "passed": true
+          },
+          {
+            "id": "let-school-volunteers",
+            "providedCandidate": "omitted-with-project-work",
+            "passed": true
+          },
+          {
+            "id": "let-school-volunteers",
+            "providedCandidate": "duplicate",
+            "passed": true
+          },
+          {
+            "id": "give-finance-export",
+            "providedCandidate": "whole",
+            "passed": true
+          },
+          {
+            "id": "give-finance-export",
+            "providedCandidate": "restriction-subquote",
+            "passed": true
+          },
+          {
+            "id": "give-finance-export",
+            "providedCandidate": "omitted-with-project-work",
+            "passed": true
+          },
+          {
+            "id": "give-finance-export",
+            "providedCandidate": "duplicate",
+            "passed": true
+          },
+          {
+            "id": "give-conditional-booking",
+            "providedCandidate": "whole",
+            "passed": true
+          },
+          {
+            "id": "give-conditional-booking",
+            "providedCandidate": "restriction-subquote",
+            "passed": true
+          },
+          {
+            "id": "give-conditional-booking",
+            "providedCandidate": "omitted-with-project-work",
+            "passed": true
+          },
+          {
+            "id": "give-conditional-booking",
+            "providedCandidate": "duplicate",
+            "passed": true
+          },
+          {
+            "id": "give-library-access",
+            "providedCandidate": "whole",
+            "passed": true
+          },
+          {
+            "id": "give-library-access",
+            "providedCandidate": "restriction-subquote",
+            "passed": true
+          },
+          {
+            "id": "give-library-access",
+            "providedCandidate": "omitted-with-project-work",
+            "passed": true
+          },
+          {
+            "id": "give-library-access",
+            "providedCandidate": "duplicate",
+            "passed": true
+          }
+        ]
+      },
+      "protectedGrantCounters": {
+        "expectedDisposition": [
+          6,
+          6
+        ],
+        "rows": [
+          {
+            "id": "prohibit-let",
+            "passed": true
+          },
+          {
+            "id": "prohibit-give",
+            "passed": true
+          },
+          {
+            "id": "optional-let",
+            "passed": true
+          },
+          {
+            "id": "optional-give",
+            "passed": true
+          },
+          {
+            "id": "reference-example",
+            "passed": true
+          },
+          {
+            "id": "quoted-command",
+            "passed": true
+          }
+        ]
+      },
+      "namedSuppliers": {
+        "exactOwnerAndClientInput": [
+          6,
+          6
+        ],
+        "rows": [
+          {
+            "id": "venue-team",
+            "passed": true
+          },
+          {
+            "id": "mira",
+            "passed": true
+          },
+          {
+            "id": "launch-client",
+            "passed": true
+          },
+          {
+            "id": "lighting-crew",
+            "passed": true
+          },
+          {
+            "id": "website-team",
+            "passed": true
+          },
+          {
+            "id": "museum",
+            "passed": true
+          }
+        ],
+        "helperRejectsNonsuppliers": [
+          7,
+          7
+        ]
+      },
+      "machineCounterexamples": {
+        "remainBuilderWork": [
+          2,
+          2
+        ],
+        "explicitSystemActor": [
+          2,
+          2
+        ],
+        "rows": [
+          {
+            "id": "server",
+            "protectedFromNamedSupply": true,
+            "systemActor": true
+          },
+          {
+            "id": "portal",
+            "protectedFromNamedSupply": true,
+            "systemActor": true
+          }
+        ]
+      },
+      "preciseMultiClauseIntake": {
+        "localWithZeroExtractorCalls": [
+          2,
+          2
+        ],
+        "exactClauseEvidence": [
+          2,
+          2
+        ],
+        "correctNamedOwner": [
+          2,
+          2
+        ],
+        "fixtureExtractorCalls": 0,
+        "rows": [
+          {
+            "id": "return-field-inventory",
+            "httpStatus": 200,
+            "fixtureExtractorCalls": 0,
+            "local": true,
+            "exactAllClauses": true,
+            "namedOwnerRetained": true
+          },
+          {
+            "id": "convert-speaker-cards",
+            "httpStatus": 200,
+            "fixtureExtractorCalls": 0,
+            "local": true,
+            "exactAllClauses": true,
+            "namedOwnerRetained": true
+          }
+        ]
+      }
+    }
+  }
+}

@@ -8,8 +8,8 @@
 
 | Question | Result | Inspect |
 | --- | --- | --- |
-| Can someone complete a review signed out? | 14/14 browser checks passed on the app and benchmark pages. A separate live calendar check passed. The downloaded five-page PDF matched its published digest. | [Release receipt](runs/2026-12-14-routed-qualification/release.json) · [Live scenarios](../e2e/live.spec.ts) |
-| Does the workflow recover from interruptions? | 136 unit and service tests and 45 controlled Chromium checks passed. The tests caught all 8 deliberately seeded faults. Coverage includes retries, stale responses and denied clipboard access. | [Repository checks](runs/2026-12-14-routed-qualification/release.json) · [Browser controls](../e2e/review.spec.ts) · [Faults](../scripts/mutation-test.ts) |
+| Can someone complete a review signed out? | 20/20 checks passed on the live app, calendar and scorecard. The app checks covered exact closed jobs and verified mixed review. | [Current release receipt](runs/2026-12-14-quality-follow-up/publication.json) · [Live scenarios](../e2e/live.spec.ts) |
+| Does the workflow recover from interruptions? | 172 unit and service tests and 45 controlled Chromium checks passed. The tests caught all 8 deliberately seeded faults. Coverage includes retries, stale responses and denied clipboard access. | [Current release checks](runs/2026-12-14-quality-follow-up/publication.json) · [Browser controls](../e2e/review.spec.ts) · [Faults](../scripts/mutation-test.ts) |
 | What can guarded intake recognise? | After repairs, 22/22 known examples passed. It held 12/12 standalone messages, held 0/10 genuine projects and asked a tailored question on 4/4 sparse projects. | [Original 20/22 and replay](runs/2026-12-14-request-intake/targeted-b-README.md) |
 | Did the calendar change any scope? | All 9/9 controlled comparisons preserved rendered and copied outputs. The hosted check used one date in England and Wales and made zero model calls. | [Fixtures and counts](runs/2026-12-14-bank-holidays/receipt.json) · [Hosted check](runs/2026-12-14-bank-holidays/release.json) |
 

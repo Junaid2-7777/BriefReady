@@ -1,0 +1,16 @@
+{
+  "study": "Supplied-candidate tests for affirmative grants with inline restrictions",
+  "baselineRevision": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+  "candidateRevision": "8eba5fed2a86c8713ae495e78df3572c8b837612",
+  "fixture": "tests/hardening.test.ts",
+  "command": "node --test --test-name-pattern=\"qualified affirmative grant\" tests/hardening.test.ts",
+  "method": "Supply the same misunderstood restriction subquote to each pinned verifier. A pass requires the expected polarity and section, exact wording for actionable work and exact original evidence.",
+  "metrics": {
+    "affirmativeGrant": { "baseline": 0, "candidate": 4, "denom": 4 },
+    "actualProhibitionsAndHistoricalContext": { "baseline": 2, "candidate": 3, "denom": 3 },
+    "negotiatedPublicV2": { "baseline": 72, "candidate": 72, "denom": 72 },
+    "reviewOnlyPublicV2": { "baseline": 36, "candidate": 36, "denom": 72 },
+    "negotiatedMixedParity": { "baseline": 18, "candidate": 18, "denom": 18 }
+  },
+  "providerCalls": 0
+}

@@ -24,7 +24,7 @@
     "originalProposal": "docs/02-round-1-proposal/BriefReady_Round1_Crashout.md"
   },
   "latestVerifiedRelease": {
-    "sourceCommit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+    "sourceCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
     "releaseDay": "2026-12-14",
     "productionUrl": "https://briefready.junaidahamed.cv",
     "provider": "Adaption",
@@ -34,6 +34,30 @@
     "modelSelectionStudy": "2026-12-08-adaption-extractor-comparison"
   },
   "fixtureSets": [
+    {
+      "id": "quality-follow-up-imperative-polarity-holdout",
+      "count": 5,
+      "composition": { "project": 5, "mixed": 0, "unrelated": 0 },
+      "explicitAtoms": 16,
+      "visibility": "independent synthetic paired release panel for affirmative grants and actual prohibitions",
+      "publicReceipt": "benchmarks/runs/2026-12-14-quality-follow-up/imperative-polarity-holdout.json"
+    },
+    {
+      "id": "quality-follow-up-structural-holdout",
+      "count": 9,
+      "composition": { "project": 6, "mixed": 2, "unrelated": 1 },
+      "explicitAtoms": 26,
+      "visibility": "independent synthetic paired holdout with imperative grants, supporting scope, and single-term overlap",
+      "publicReceipt": "benchmarks/runs/2026-12-14-quality-follow-up/structural-follow-up-holdout.json"
+    },
+    {
+      "id": "quality-follow-up-targeted-release-holdout",
+      "count": 12,
+      "composition": { "project": 8, "mixed": 2, "unrelated": 2 },
+      "explicitAtoms": 33,
+      "visibility": "independent synthetic challenge for capability boundaries, bounded jobs and contextual relevance",
+      "publicReceipt": "benchmarks/runs/2026-12-14-quality-follow-up/release-follow-up-targeted-holdout.json"
+    },
     {
       "id": "quality-follow-up-contextual-confirmation-holdout",
       "count": 14,
@@ -228,7 +252,7 @@
       "id": "2026-12-14-quality-follow-up",
       "kind": "paired held-out comparison, fixed-candidate checks and real public API witnesses",
       "status": "see the sealed comparison and release decision in the study",
-      "fixtures": ["quality-follow-up-holdout", "quality-follow-up-standalone-holdout", "quality-follow-up-guarded-release-holdout", "quality-follow-up-assist-intake-holdout", "quality-follow-up-guarded-unified-intake-holdout", "quality-follow-up-guarded-closed-job-holdout", "quality-follow-up-contextual-confirmation-holdout", "round3-public-corpus-v3"],
+      "fixtures": ["quality-follow-up-holdout", "quality-follow-up-standalone-holdout", "quality-follow-up-guarded-release-holdout", "quality-follow-up-assist-intake-holdout", "quality-follow-up-guarded-unified-intake-holdout", "quality-follow-up-guarded-closed-job-holdout", "quality-follow-up-contextual-confirmation-holdout", "quality-follow-up-targeted-release-holdout", "quality-follow-up-structural-holdout", "quality-follow-up-imperative-polarity-holdout", "round3-public-corpus-v3"],
       "reports": ["benchmarks/runs/2026-12-14-quality-follow-up/README.md", "benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.md"],
       "data": [
         "benchmarks/runs/2026-12-14-quality-follow-up/summary.json",
@@ -239,6 +263,7 @@
         "benchmarks/runs/2026-12-14-quality-follow-up/guarded-unified-intake-holdout.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/guarded-closed-job-holdout.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/release-follow-up-targeted-holdout.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/intake-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/mixed-nomination-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/verifier-controls.json",
@@ -247,6 +272,11 @@
         "benchmarks/runs/2026-12-14-quality-follow-up/inline-restriction-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/dated-delivery-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/guarded-throughput-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/guarded-precision-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/guarded-structural-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/structural-follow-up-holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/qualified-grant-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/imperative-polarity-holdout.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/public-witnesses.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/publication.json"
       ],

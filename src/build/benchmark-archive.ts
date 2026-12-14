@@ -75,7 +75,8 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
   const [qualitySummary, qualityHoldout, standaloneHoldout, guardedHoldout, assistIntakeHoldout, qualityIntake,
     mixedNominations, qualityVerifier, qualityLaterVerifier, qualityOwnership, inlineRestrictions,
     qualityPublicWitnesses, qualityPublication, unifiedIntakeHoldout, datedDeliveryControls, guardedThroughput,
-    closedJobHoldout, contextualConfirmation] = await Promise.all([
+    closedJobHoldout, contextualConfirmation, precisionControls, targetedFollowUp, structuralControls, structuralHoldout,
+    qualifiedGrantControls, qualifiedGrantHoldout] = await Promise.all([
     json(`${qualityFollowUp}/summary.json`), json(`${qualityFollowUp}/holdout.json`), json(`${qualityFollowUp}/standalone-holdout.json`),
     json(`${qualityFollowUp}/guarded-release-holdout.json`), json(`${qualityFollowUp}/assist-intake-holdout.json`),
     json(`${qualityFollowUp}/intake-controls.json`), json(`${qualityFollowUp}/mixed-nomination-controls.json`),
@@ -87,6 +88,12 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     json(`${qualityFollowUp}/dated-delivery-controls.json`), json(`${qualityFollowUp}/guarded-throughput-controls.json`),
     json(`${qualityFollowUp}/guarded-closed-job-holdout.json`),
     json(`${qualityFollowUp}/contextual-intake-confirmatory-holdout.json`),
+    json(`${qualityFollowUp}/guarded-precision-controls.json`),
+    json(`${qualityFollowUp}/release-follow-up-targeted-holdout.json`),
+    json(`${qualityFollowUp}/guarded-structural-controls.json`),
+    json(`${qualityFollowUp}/structural-follow-up-holdout.json`),
+    json(`${qualityFollowUp}/qualified-grant-controls.json`),
+    json(`${qualityFollowUp}/imperative-polarity-holdout.json`),
   ]);
   const [qualificationSummary, qualificationHoldout, onePassHoldout, qualificationControls, browserPilot, hostedPilot] = await Promise.all([
     json(`${qualification}/summary.json`),
@@ -146,7 +153,8 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
         intakeControls: qualityIntake, mixedNominationControls: mixedNominations,
         verifierControls: qualityVerifier, laterVerifierControls: qualityLaterVerifier, ownershipControls: qualityOwnership,
         inlineRestrictionControls: inlineRestrictions, publicWitnesses: qualityPublicWitnesses, datedDeliveryControls,
-        guardedThroughput, closedJobHoldout, contextualConfirmation,
+        guardedThroughput, closedJobHoldout, contextualConfirmation, precisionControls, targetedFollowUp, structuralControls, structuralHoldout,
+        qualifiedGrantControls, qualifiedGrantHoldout,
         publication: qualityPublication,
       },
       scopeRetention: {

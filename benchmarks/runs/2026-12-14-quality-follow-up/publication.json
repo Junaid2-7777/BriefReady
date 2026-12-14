@@ -1,8 +1,8 @@
 {
   "date": "2026-12-14",
   "timezone": "Asia/Calcutta",
-  "applicationCommit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
-  "previousApplicationCommit": "bcd37f0ab397a8fc2c82f9729ac2c56bc33793f1",
+  "applicationCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
+  "previousApplicationCommit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
   "productionUrl": "https://briefready.junaidahamed.cv",
   "active": {
     "intake": "guarded",
@@ -12,10 +12,20 @@
     "automaticMixedFiltering": true
   },
   "verification": {
-    "testedApplicationCommit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
-    "unitAndApiPassed": 171,
+    "testedApplicationCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
+    "unitAndApiPassed": 172,
     "controlledChromiumPassed": 45,
-    "seededFaults": { "detected": 8, "scheduled": 8 }
+    "seededFaults": { "detected": 8, "scheduled": 8 },
+    "hostedChecks": {
+      "applicationCommit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+      "publicationCommit": "b08ea766520de2600afd0e484bcf3436b0090a35",
+      "deployment": "dpl_EKQxbmtEZxxPJu2sYwYm2xHkoAwp",
+      "ci": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49227409478",
+      "applicationPassed": 11,
+      "calendarPassed": 1,
+      "benchmarkPagesPassed": 8,
+      "totalScheduled": 20
+    }
   },
   "evidence": {
     "broadQualificationComparison": "benchmarks/runs/2026-12-14-quality-follow-up/holdout.json",
@@ -23,6 +33,7 @@
     "guardedHoldout": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.json",
     "closedQualification": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-closed-job-holdout.json",
     "contextualQualification": "benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json",
+    "grantQualification": "benchmarks/runs/2026-12-14-quality-follow-up/imperative-polarity-holdout.json",
     "guardedThroughput": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-throughput-controls.json",
     "datedDeliveries": "benchmarks/runs/2026-12-14-quality-follow-up/dated-delivery-controls.json",
     "verifierControls": "benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json",
@@ -31,5 +42,5 @@
     "guardedControls": "tests/request-intake.test.ts",
     "browserControls": "e2e/live.spec.ts"
   },
-  "decision": "Enable contextual classification for guarded intake after both independent qualifications passed. The application retains the source and accepts an automatic exclusion only when the scoped extractor approves the passage and verification preserves the remaining work."
+  "decision": "Enable contextual classification for guarded intake and keep affirmative grants with their inline restrictions after independent qualification. The application retains the source and accepts an automatic exclusion only when the scoped extractor approves the passage and verification preserves the remaining work."
 }

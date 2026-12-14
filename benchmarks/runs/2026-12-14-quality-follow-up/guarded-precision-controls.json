@@ -1,0 +1,25 @@
+{
+  "study": "Public deterministic controls for precise jobs and scoped role capabilities",
+  "baselineRevision": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+  "candidateRevision": "3f61aa7f931da44da162e2ba7839971fb47a6fce",
+  "scope": "Supplied synthetic candidates and a local exact-work parser. The fixed controls do not use the provider or estimate generalization.",
+  "metrics": {
+    "boundedJobsWithExactLocalReview": { "baseline": 0, "candidate": 4, "denom": 4 },
+    "ambiguousNeighborsDeferredToOrdinaryReview": { "baseline": 5, "candidate": 5, "denom": 5 },
+    "publicV3ExactAsideNominations": { "baseline": 18, "candidate": 30, "denom": 36 },
+    "publicV3MixedCasesWithOutOfKeyNominations": { "baseline": 1, "candidate": 1, "denom": 36 },
+    "publicV3PureWorkWithAnyNomination": { "baseline": 0, "candidate": 0, "denom": 72 },
+    "publicV3StandaloneNominatedForProviderCheck": { "baseline": 35, "candidate": 35, "denom": 36 },
+    "fullPositiveCapabilityContract": { "baseline": 0, "candidate": 20, "denom": 20 },
+    "permissionProhibitionContextAndQuestionCounters": { "baseline": 5, "candidate": 10, "denom": 10 },
+    "literalAndReportedCapabilityControls": { "baseline": 2, "candidate": 2, "denom": 2 },
+    "independentScopeAndClaimLinkage": { "baseline": 6, "candidate": 11, "denom": 11 },
+    "negotiatedPublicV2": { "baseline": 72, "candidate": 72, "denom": 72 },
+    "reviewOnlyPublicV2": { "baseline": 36, "candidate": 36, "denom": 72 },
+    "negotiatedMixedParity": { "baseline": 18, "candidate": 18, "denom": 18 }
+  },
+  "roleReplayDesign": "Five source contracts each supplied as a full candidate, a restriction-only subquote, omitted under independent checked work, and duplicated. Score the exact capability in both exports, actor, guard, phase, UTF-16 evidence and deduplication.",
+  "nominationMethod": "Run local guarded intake and then contextual nomination only on inputs with no local hold. Compare exact UTF-16 spans against public v3 aside keys. A nomination is not a final reviewed mask.",
+  "fixtures": ["src/server/intake.test.ts", "tests/hardening.test.ts", "benchmarks/corpus/v2/development.json", "benchmarks/corpus/v3/development.json"],
+  "providerCalls": 0
+}
