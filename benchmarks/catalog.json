@@ -1,12 +1,17 @@
 {
   "formatVersion": 1,
   "pathBase": "repository root",
-  "recordDate": "2026-12-09",
+  "recordDate": "2026-12-14",
   "timezone": "Asia/Calcutta",
   "latestAudit": {
     "study": "2026-12-09-round2-audit",
     "testedRevision": "82c87cc9caab9fa5bff0bcc4845d743dbc4128b4",
     "receipt": "benchmarks/runs/2026-12-09-audit/summary.json"
+  },
+  "latestFollowUp": {
+    "study": "2026-12-14-scope-retention",
+    "receipt": "benchmarks/runs/2026-12-14-scope-retention/summary.json",
+    "interactive": "https://briefready.junaidahamed.cv/benchmarks#scope-retention"
   },
   "guides": {
     "overview": "benchmarks/README.md",
@@ -29,6 +34,22 @@
     "modelSelectionStudy": "2026-12-08-adaption-extractor-comparison"
   },
   "fixtureSets": [
+    {
+      "id": "scope-retention-first-holdout",
+      "count": 40,
+      "composition": { "project": 20, "mixed": 8, "unrelated": 12 },
+      "explicitAtoms": 99,
+      "visibility": "independently authored synthetic cases with private keys and masked grading",
+      "publicReceipt": "benchmarks/runs/2026-12-14-scope-retention/holdout.json"
+    },
+    {
+      "id": "scope-retention-semantic-holdout",
+      "count": 40,
+      "composition": { "project": 20, "mixed": 8, "unrelated": 12 },
+      "explicitAtoms": 139,
+      "visibility": "separately authored synthetic cases with private keys and masked grading",
+      "publicReceipt": "benchmarks/runs/2026-12-14-scope-retention/holdout-semantic.json"
+    },
     {
       "id": "round3-routed-qualification-holdout",
       "count": 40,
@@ -147,6 +168,16 @@
     }
   ],
   "studies": [
+    {
+      "id": "2026-12-14-scope-retention",
+      "kind": "two paired holdouts against guarded Round 3 and developer-visible controlled replays",
+      "status": "see the pinned comparison receipts and release decision",
+      "fixtures": ["scope-retention-first-holdout", "scope-retention-semantic-holdout", "round3-public-corpus-v3"],
+      "reports": ["benchmarks/runs/2026-12-14-scope-retention/README.md"],
+      "data": ["benchmarks/runs/2026-12-14-scope-retention/summary.json", "benchmarks/runs/2026-12-14-scope-retention/holdout.json", "benchmarks/runs/2026-12-14-scope-retention/holdout-semantic.json", "benchmarks/runs/2026-12-14-scope-retention/public-routing.json", "benchmarks/runs/2026-12-14-scope-retention/controlled-verifier.json"],
+      "runners": ["scripts/compare-public-routing.ts", "scripts/compare-controlled-verifier.ts", "tests/hardening.test.ts", "src/server/intake.test.ts"],
+      "decision": "Keep model-backed outcomes, public replay results and production controls separate. Check governing passages even when they use different words from the assignment."
+    },
     {
       "id": "2026-12-14-routed-qualification",
       "kind": "paired held-out release qualification, fixed-label controls and browser lookup pilot",

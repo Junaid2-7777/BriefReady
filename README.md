@@ -41,6 +41,8 @@ The 15 signed-out checks comprise 14 app and benchmark checks plus one live cale
 
 ## Benchmarks
 
+On the [latest 40-case holdout](benchmarks/runs/2026-12-14-scope-retention/README.md), the candidate put the right question first on **18/21 requests, up from 11/21**, and correctly held **8/12 unrelated inputs, up from 2/12**. It masked zero of 20 genuine project questions. Both follow-up candidates were withheld under the release gates. The guarded verifier includes the targeted fixes for reported work and exact punctuation evidence. [Live results](https://briefready.junaidahamed.cv/benchmarks#scope-retention)
+
 ### Three improvements built and tested
 
 | Filed improvement | Available in the signed-out app | What the evidence supports |

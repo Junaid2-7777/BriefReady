@@ -37,10 +37,11 @@ const websiteRelease = 'benchmarks/runs/2026-12-08-release/website-purpose.json'
 const round3 = 'benchmarks/runs/2026-12-14-round3';
 const requestIntake = 'benchmarks/runs/2026-12-14-request-intake';
 const qualification = 'benchmarks/runs/2026-12-14-routed-qualification';
+const scopeRetention = 'benchmarks/runs/2026-12-14-scope-retention';
 const releaseEvidenceSource = `${qualification}/release-evidence.json`;
 const benchmarkModulePaths = new Set([
   `/${trainedExtractor}/summary.json`, `/${websiteRelease}`, `/${round3}/summary.json`, `/${requestIntake}/summary.json`, `/${qualification}/summary.json`,
-  `/${releaseEvidenceSource}`,
+  `/${releaseEvidenceSource}`, `/${scopeRetention}/summary.json`,
 ]);
 
 type Json = null | boolean | string | number | Json[] | { [key: string]: Json };
@@ -64,6 +65,10 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
   const plainComparison = 'docs/08-release/evidence/validation-plain-comparison.json';
   const [releaseEvidence, publication] = await Promise.all([
     json(releaseEvidenceSource), json(`${qualification}/release.json`),
+  ]);
+  const [scopeSummary, scopePublicRouting, scopeVerifier, scopeHoldout, semanticHoldout] = await Promise.all([
+    json(`${scopeRetention}/summary.json`), json(`${scopeRetention}/public-routing.json`),
+    json(`${scopeRetention}/controlled-verifier.json`), json(`${scopeRetention}/holdout.json`), json(`${scopeRetention}/holdout-semantic.json`),
   ]);
   const [qualificationSummary, qualificationHoldout, onePassHoldout, qualificationControls, browserPilot, hostedPilot] = await Promise.all([
     json(`${qualification}/summary.json`),
@@ -118,6 +123,10 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     documents: Object.fromEntries(guides),
     studies: {
       releaseEvidence: { report: releaseEvidence, publication },
+      scopeRetention: {
+        summary: scopeSummary, publicRouting: scopePublicRouting, controlledVerifier: scopeVerifier,
+        initialHoldout: scopeHoldout, semanticHoldout,
+      },
       trainedExtractor: { summary, caseOutcomes, scoringKeys },
       websitePurposeRelease,
       round3: {

@@ -1,0 +1,156 @@
+{
+  "study": "2026-12-14-scope-retention-controlled-verifier",
+  "evidenceType": "Developer-visible paired fixed-candidate verifier replay",
+  "reproduction": {
+    "command": "node scripts/compare-controlled-verifier.ts <bb454f9 checkout> <837cd95 checkout> <3038bac checkout> <b15d05d checkout> --check",
+    "currentAssertions": "node --test tests/hardening.test.ts",
+    "fixtures": [
+      "scripts/compare-controlled-verifier.ts",
+      "tests/hardening.test.ts"
+    ]
+  },
+  "notes": [
+    "Every pair receives the same synthetic request and the same supplied candidate record. No provider calls, private sources, held-out inputs or model grading are used.",
+    "The first pair uses 18 cases: 8 tasks with 10 keyed delivery details, 4 terminal-punctuation cases and 6 scenario controls. A detail counts only when present in both the copied brief and checklist under Builder tasks. Complete tasks retain all keyed details.",
+    "The terminal-punctuation check requires the exact UTF-16 source span and enclosing passage. Three cases should remain required and one should remain an open question.",
+    "The second pair uses six additional requests with coordinated clauses. Three reported assignments should appear as context, two genuine builder tasks should stay confirmed, and one actual client promise should stay under Client inputs. Exact evidence is checked independently of the disposition.",
+    "The pairs share scenario families, including a classroom poster request, a simulated invoice and genuine role-framed work. The 24 request texts are distinct. The classroom poster and literal title patterns also appeared in the earlier published qualification diagnostic.",
+    "Three additional cases check an example, reported work and a colon-introduced illustration. Their full supplied batch also contains one genuine task. The patched verifier rejects the invalid batch so the existing bounded repair can request valid quotes. The independent punctuation positives are reused.",
+    "These controls isolate mechanics with known candidate records. They do not estimate extraction coverage, actual customer outcomes, intake safety or a deployed application effect."
+  ],
+  "comparisons": {
+    "sourceDetailsAndEvidence": {
+      "cases": 18,
+      "guarded": {
+        "revision": "bb454f90841758696362dca3959775e7fb3544d0",
+        "retainSourceDetails": false,
+        "retainedDetailAtoms": [
+          1,
+          10
+        ],
+        "completeDetailTasks": [
+          1,
+          8
+        ],
+        "terminalPunctuationExactEvidence": [
+          0,
+          4
+        ],
+        "terminalPunctuationCorrectDisposition": [
+          0,
+          4
+        ],
+        "reportedAssignmentsCorrectlyContextual": [
+          0,
+          3
+        ],
+        "genuineWorkCorrectlyRetained": [
+          3,
+          3
+        ],
+        "exactReportedAndGenuineEvidence": [
+          6,
+          6
+        ]
+      },
+      "firstAssist": {
+        "revision": "837cd95b451c9c6ffeaca4f8dc0d9c438e2b6ac9",
+        "retainSourceDetails": true,
+        "retainedDetailAtoms": [
+          10,
+          10
+        ],
+        "completeDetailTasks": [
+          8,
+          8
+        ],
+        "terminalPunctuationExactEvidence": [
+          4,
+          4
+        ],
+        "terminalPunctuationCorrectDisposition": [
+          4,
+          4
+        ],
+        "reportedAssignmentsCorrectlyContextual": [
+          3,
+          3
+        ],
+        "genuineWorkCorrectlyRetained": [
+          3,
+          3
+        ],
+        "exactReportedAndGenuineEvidence": [
+          6,
+          6
+        ]
+      }
+    },
+    "coordinatedReportedAssignments": {
+      "cases": 6,
+      "firstCandidate": {
+        "revision": "837cd95b451c9c6ffeaca4f8dc0d9c438e2b6ac9",
+        "reportedAssignmentsCorrectlyContextual": [
+          0,
+          3
+        ],
+        "genuineWorkCorrectlyRetained": [
+          3,
+          3
+        ],
+        "exactReportedAndGenuineEvidence": [
+          6,
+          6
+        ]
+      },
+      "coordinatedFix": {
+        "revision": "3038bac553fac72ee831621a835233cf0da9632a",
+        "reportedAssignmentsCorrectlyContextual": [
+          3,
+          3
+        ],
+        "genuineWorkCorrectlyRetained": [
+          3,
+          3
+        ],
+        "exactReportedAndGenuineEvidence": [
+          6,
+          6
+        ]
+      }
+    },
+    "embeddedPunctuation": {
+      "cases": 3,
+      "semanticCandidate": {
+        "revision": "3038bac553fac72ee831621a835233cf0da9632a",
+        "embeddedStatementsConfirmed": [
+          3,
+          3
+        ],
+        "invalidEmbeddedQuotesRejected": [
+          0,
+          3
+        ],
+        "terminalPunctuationExactEvidence": [
+          4,
+          4
+        ]
+      },
+      "punctuationFix": {
+        "revision": "b15d05d9666252e1016b2f388f71c31e6f6dc1ca",
+        "embeddedStatementsConfirmed": [
+          0,
+          3
+        ],
+        "invalidEmbeddedQuotesRejected": [
+          3,
+          3
+        ],
+        "terminalPunctuationExactEvidence": [
+          4,
+          4
+        ]
+      }
+    }
+  }
+}

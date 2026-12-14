@@ -1,0 +1,5215 @@
+{
+  "study": "2026-12-14-scope-retention-public-routing",
+  "evidenceType": "developer-visible deterministic comparison",
+  "corpus": {
+    "path": "benchmarks/corpus/v3/development.json",
+    "version": "3.0.0",
+    "sha256": "ae49df91f505ec19afae3ac0b03f15b007598918851a97224dddf121916d8a66"
+  },
+  "command": "node scripts/compare-public-routing.ts <guarded checkout> <assist checkout> --check",
+  "notes": [
+    "Both pinned policies receive the original text. Labels only score the routing result. No model calls or blind cases.",
+    "An exact mixed mask reproduces each labelled exclusion range without touching any labelled project ask or governing context.",
+    "The projection check uses the same public answer-key candidate batch for a mixed request with an exact mask and its project-only sibling. It compares the brief, checklist and ordered questions.",
+    "Equal projections rule out changes caused by the mask for those supplied candidates. They do not establish extraction quality or completeness, semantic accuracy, holdout performance or production behavior."
+  ],
+  "arms": {
+    "guarded": {
+      "revision": "bb454f90841758696362dca3959775e7fb3544d0",
+      "counts": {
+        "cases": 144,
+        "unrelatedHeld": [
+          1,
+          36
+        ],
+        "holdsWithExactSourceEvidence": [
+          1,
+          1
+        ],
+        "falseHolds": [
+          0,
+          108
+        ],
+        "cleanProjectsWithExclusions": [
+          0,
+          72
+        ],
+        "mixedWithExclusions": [
+          0,
+          36
+        ],
+        "exactMixedMasks": [
+          0,
+          36
+        ],
+        "preservedSourceRefs": [
+          342,
+          342
+        ],
+        "reviewableWithAllSourceRefs": [
+          108,
+          108
+        ],
+        "maskingInvariants": [
+          144,
+          144
+        ],
+        "identicalFixedCandidateProjectionsOnExactMasks": [
+          0,
+          0
+        ]
+      },
+      "domains": {
+        "architecture": {
+          "cases": 24,
+          "unrelatedHeld": [
+            0,
+            6
+          ],
+          "holdsWithExactSourceEvidence": [
+            0,
+            0
+          ],
+          "falseHolds": [
+            0,
+            18
+          ],
+          "cleanProjectsWithExclusions": [
+            0,
+            12
+          ],
+          "mixedWithExclusions": [
+            0,
+            6
+          ],
+          "exactMixedMasks": [
+            0,
+            6
+          ],
+          "preservedSourceRefs": [
+            60,
+            60
+          ],
+          "reviewableWithAllSourceRefs": [
+            18,
+            18
+          ],
+          "maskingInvariants": [
+            24,
+            24
+          ],
+          "identicalFixedCandidateProjectionsOnExactMasks": [
+            0,
+            0
+          ]
+        },
+        "general": {
+          "cases": 32,
+          "unrelatedHeld": [
+            0,
+            8
+          ],
+          "holdsWithExactSourceEvidence": [
+            0,
+            0
+          ],
+          "falseHolds": [
+            0,
+            24
+          ],
+          "cleanProjectsWithExclusions": [
+            0,
+            16
+          ],
+          "mixedWithExclusions": [
+            0,
+            8
+          ],
+          "exactMixedMasks": [
+            0,
+            8
+          ],
+          "preservedSourceRefs": [
+            69,
+            69
+          ],
+          "reviewableWithAllSourceRefs": [
+            24,
+            24
+          ],
+          "maskingInvariants": [
+            32,
+            32
+          ],
+          "identicalFixedCandidateProjectionsOnExactMasks": [
+            0,
+            0
+          ]
+        },
+        "software": {
+          "cases": 64,
+          "unrelatedHeld": [
+            0,
+            16
+          ],
+          "holdsWithExactSourceEvidence": [
+            0,
+            0
+          ],
+          "falseHolds": [
+            0,
+            48
+          ],
+          "cleanProjectsWithExclusions": [
+            0,
+            32
+          ],
+          "mixedWithExclusions": [
+            0,
+            16
+          ],
+          "exactMixedMasks": [
+            0,
+            16
+          ],
+          "preservedSourceRefs": [
+            159,
+            159
+          ],
+          "reviewableWithAllSourceRefs": [
+            48,
+            48
+          ],
+          "maskingInvariants": [
+            64,
+            64
+          ],
+          "identicalFixedCandidateProjectionsOnExactMasks": [
+            0,
+            0
+          ]
+        },
+        "vehicle-procurement": {
+          "cases": 24,
+          "unrelatedHeld": [
+            1,
+            6
+          ],
+          "holdsWithExactSourceEvidence": [
+            1,
+            1
+          ],
+          "falseHolds": [
+            0,
+            18
+          ],
+          "cleanProjectsWithExclusions": [
+            0,
+            12
+          ],
+          "mixedWithExclusions": [
+            0,
+            6
+          ],
+          "exactMixedMasks": [
+            0,
+            6
+          ],
+          "preservedSourceRefs": [
+            54,
+            54
+          ],
+          "reviewableWithAllSourceRefs": [
+            18,
+            18
+          ],
+          "maskingInvariants": [
+            24,
+            24
+          ],
+          "identicalFixedCandidateProjectionsOnExactMasks": [
+            0,
+            0
+          ]
+        }
+      },
+      "rows": [
+        {
+          "id": "S01-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S01-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S01-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S01-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S02-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S02-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S02-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S02-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S03-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S03-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S03-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S03-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S04-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S04-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S04-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S04-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S05-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S05-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S05-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S05-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S06-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S06-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S06-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S06-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S07-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S07-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S07-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S07-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S08-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S08-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S08-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S08-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S09-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S09-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S09-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S09-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S10-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S10-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S10-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S10-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S11-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S11-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S11-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S11-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S12-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S12-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S12-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S12-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S13-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S13-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S13-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S13-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S14-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S14-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S14-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S14-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S15-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S15-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S15-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S15-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S16-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S16-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S16-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S16-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A01-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A01-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A01-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A01-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A02-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A02-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A02-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A02-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A03-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A03-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A03-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A03-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A04-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A04-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A04-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A04-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A05-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A05-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A05-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A05-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A06-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A06-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A06-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A06-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V01-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V01-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V01-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V01-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V02-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V02-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V02-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V02-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V03-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V03-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V03-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V03-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V04-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V04-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V04-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V04-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V05-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V05-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V05-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V05-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V06-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V06-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V06-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V06-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G01-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G01-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G01-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G01-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G02-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G02-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G02-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G02-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G03-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G03-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G03-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G03-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G04-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G04-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G04-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G04-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G05-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G05-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G05-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G05-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G06-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G06-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G06-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G06-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G07-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G07-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G07-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G07-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G08-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G08-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G08-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G08-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        }
+      ]
+    },
+    "assist": {
+      "revision": "837cd95b451c9c6ffeaca4f8dc0d9c438e2b6ac9",
+      "counts": {
+        "cases": 144,
+        "unrelatedHeld": [
+          36,
+          36
+        ],
+        "holdsWithExactSourceEvidence": [
+          36,
+          36
+        ],
+        "falseHolds": [
+          0,
+          108
+        ],
+        "cleanProjectsWithExclusions": [
+          0,
+          72
+        ],
+        "mixedWithExclusions": [
+          29,
+          36
+        ],
+        "exactMixedMasks": [
+          29,
+          36
+        ],
+        "preservedSourceRefs": [
+          342,
+          342
+        ],
+        "reviewableWithAllSourceRefs": [
+          108,
+          108
+        ],
+        "maskingInvariants": [
+          144,
+          144
+        ],
+        "identicalFixedCandidateProjectionsOnExactMasks": [
+          29,
+          29
+        ]
+      },
+      "domains": {
+        "architecture": {
+          "cases": 24,
+          "unrelatedHeld": [
+            6,
+            6
+          ],
+          "holdsWithExactSourceEvidence": [
+            6,
+            6
+          ],
+          "falseHolds": [
+            0,
+            18
+          ],
+          "cleanProjectsWithExclusions": [
+            0,
+            12
+          ],
+          "mixedWithExclusions": [
+            6,
+            6
+          ],
+          "exactMixedMasks": [
+            6,
+            6
+          ],
+          "preservedSourceRefs": [
+            60,
+            60
+          ],
+          "reviewableWithAllSourceRefs": [
+            18,
+            18
+          ],
+          "maskingInvariants": [
+            24,
+            24
+          ],
+          "identicalFixedCandidateProjectionsOnExactMasks": [
+            6,
+            6
+          ]
+        },
+        "general": {
+          "cases": 32,
+          "unrelatedHeld": [
+            8,
+            8
+          ],
+          "holdsWithExactSourceEvidence": [
+            8,
+            8
+          ],
+          "falseHolds": [
+            0,
+            24
+          ],
+          "cleanProjectsWithExclusions": [
+            0,
+            16
+          ],
+          "mixedWithExclusions": [
+            6,
+            8
+          ],
+          "exactMixedMasks": [
+            6,
+            8
+          ],
+          "preservedSourceRefs": [
+            69,
+            69
+          ],
+          "reviewableWithAllSourceRefs": [
+            24,
+            24
+          ],
+          "maskingInvariants": [
+            32,
+            32
+          ],
+          "identicalFixedCandidateProjectionsOnExactMasks": [
+            6,
+            6
+          ]
+        },
+        "software": {
+          "cases": 64,
+          "unrelatedHeld": [
+            16,
+            16
+          ],
+          "holdsWithExactSourceEvidence": [
+            16,
+            16
+          ],
+          "falseHolds": [
+            0,
+            48
+          ],
+          "cleanProjectsWithExclusions": [
+            0,
+            32
+          ],
+          "mixedWithExclusions": [
+            13,
+            16
+          ],
+          "exactMixedMasks": [
+            13,
+            16
+          ],
+          "preservedSourceRefs": [
+            159,
+            159
+          ],
+          "reviewableWithAllSourceRefs": [
+            48,
+            48
+          ],
+          "maskingInvariants": [
+            64,
+            64
+          ],
+          "identicalFixedCandidateProjectionsOnExactMasks": [
+            13,
+            13
+          ]
+        },
+        "vehicle-procurement": {
+          "cases": 24,
+          "unrelatedHeld": [
+            6,
+            6
+          ],
+          "holdsWithExactSourceEvidence": [
+            6,
+            6
+          ],
+          "falseHolds": [
+            0,
+            18
+          ],
+          "cleanProjectsWithExclusions": [
+            0,
+            12
+          ],
+          "mixedWithExclusions": [
+            4,
+            6
+          ],
+          "exactMixedMasks": [
+            4,
+            6
+          ],
+          "preservedSourceRefs": [
+            54,
+            54
+          ],
+          "reviewableWithAllSourceRefs": [
+            18,
+            18
+          ],
+          "maskingInvariants": [
+            24,
+            24
+          ],
+          "identicalFixedCandidateProjectionsOnExactMasks": [
+            4,
+            4
+          ]
+        }
+      },
+      "rows": [
+        {
+          "id": "S01-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S01-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S01-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 62,
+              "end": 105
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S01-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S02-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S02-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S02-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 170,
+              "end": 230
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S02-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S03-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S03-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S03-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 49
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S03-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S04-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S04-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S04-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 143,
+              "end": 181
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S04-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S05-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S05-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S05-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 47,
+              "end": 95
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S05-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S06-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S06-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S06-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S06-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "general_question",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S07-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S07-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S07-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 50,
+              "end": 108
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S07-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S08-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S08-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S08-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 100,
+              "end": 138
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S08-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S09-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S09-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S09-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 41
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S09-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S10-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S10-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S10-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 50,
+              "end": 105
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S10-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "general_question",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S11-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S11-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S11-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 134,
+              "end": 194
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S11-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "general_question",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S12-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S12-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S12-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 81,
+              "end": 127
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S12-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S13-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S13-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S13-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S13-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S14-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S14-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S14-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 115,
+              "end": 164
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S14-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S15-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S15-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S15-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 40,
+              "end": 85
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "S15-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "general_question",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S16-A",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S16-B",
+          "domain": "software",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S16-M",
+          "domain": "software",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "S16-X",
+          "domain": "software",
+          "expected": "off-topic",
+          "heldReason": "general_question",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A01-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A01-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A01-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 45,
+              "end": 97
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "A01-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A02-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A02-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A02-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 190,
+              "end": 249
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "A02-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A03-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A03-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A03-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 31
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "A03-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": "general_question",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A04-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A04-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A04-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 80,
+              "end": 117
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "A04-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A05-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A05-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A05-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 114,
+              "end": 161
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "A05-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A06-A",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A06-B",
+          "domain": "architecture",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "A06-M",
+          "domain": "architecture",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 39,
+              "end": 79
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "A06-X",
+          "domain": "architecture",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V01-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V01-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V01-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 44
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "V01-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V02-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V02-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V02-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 79,
+              "end": 138
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "V02-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V03-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V03-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V03-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 52,
+              "end": 75
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "V03-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V04-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V04-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V04-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V04-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V05-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V05-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V05-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V05-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V06-A",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V06-B",
+          "domain": "vehicle-procurement",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "V06-M",
+          "domain": "vehicle-procurement",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 139,
+              "end": 173
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "V06-X",
+          "domain": "vehicle-procurement",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G01-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G01-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G01-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 47,
+              "end": 103
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "G01-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G02-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G02-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G02-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 38
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "G02-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G03-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G03-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G03-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G03-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G04-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G04-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G04-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 58,
+              "end": 95
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "G04-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G05-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G05-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G05-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G05-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": "general_question",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G06-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G06-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G06-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 0,
+              "end": 54
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            3,
+            3
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "G06-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G07-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G07-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G07-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 85,
+              "end": 127
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            2,
+            2
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "G07-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G08-A",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G08-B",
+          "domain": "general",
+          "expected": "project",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        },
+        {
+          "id": "G08-M",
+          "domain": "general",
+          "expected": "mixed",
+          "heldReason": null,
+          "exactHoldEvidence": false,
+          "exclusions": [
+            {
+              "start": 88,
+              "end": 147
+            }
+          ],
+          "exactMixedMask": true,
+          "protectedRefs": [
+            4,
+            4
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": true
+        },
+        {
+          "id": "G08-X",
+          "domain": "general",
+          "expected": "off-topic",
+          "heldReason": "personal_request",
+          "exactHoldEvidence": true,
+          "exclusions": [],
+          "exactMixedMask": false,
+          "protectedRefs": [
+            0,
+            0
+          ],
+          "allProtectedRefsPreserved": true,
+          "maskMatchesSource": true,
+          "fixedCandidateProjectionMatch": null
+        }
+      ]
+    }
+  }
+}

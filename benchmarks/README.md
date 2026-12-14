@@ -15,6 +15,10 @@
 
 These are application and browser checks. Unaided first-time use by freelancers and time saved on real estimates remain unmeasured.
 
+## Scope retention and intake follow-up
+
+The [follow-up](runs/2026-12-14-scope-retention/README.md) pairs candidates with the guarded Round 3 incumbent on two separate 40-case holdouts. On the second set, useful first questions rose **11/21 → 18/21**, typed unrelated holds **2/12 → 8/12**, and safe mixed reviews **0/8 → 3/8**. No governing passage was masked on the 20 cases that tested one. Both candidates missed their rollout gates. The standalone scripted verifier checks support the narrower fixes that accompany the guarded release. [Live results](https://briefready.junaidahamed.cv/benchmarks#scope-retention)
+
 ## Two held-out comparisons
 
 Each study used **40 new synthetic requests** against both the filed Round 2 application and a candidate. Every set contained 20 projects, 8 mixed messages and 12 unrelated inputs. All **160/160** submissions reached a terminal outcome, including failures. No HTTP 429 responses occurred under the serial schedule. Compare each candidate with the baseline in its own column. The cases and keys differ between columns.

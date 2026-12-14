@@ -12,6 +12,7 @@ const modelStudy = `${benchmarkArchive}runs/2026-12-08-adaption/`;
 const auditReceipt = 'benchmarks/runs/2026-12-09-audit/summary.json';
 const requestIntakeStudy = 'benchmarks/runs/2026-12-14-request-intake';
 const qualificationStudy = 'benchmarks/runs/2026-12-14-routed-qualification';
+const scopeRetentionStudy = 'benchmarks/runs/2026-12-14-scope-retention';
 
 function readFixture(path: string): string {
   return readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\r\n/g, '\n').trimEnd();
@@ -141,6 +142,7 @@ test('release checks, blind experiments and earlier reports keep separate measur
     await expect(studies.nth(index).locator('dd')).toContainText(detail);
   }
   for (const [label, anchor, directory] of [
+    ['Scope retention', 'scope-retention', scopeRetentionStudy],
     ['Qualification', 'qualification', qualificationStudy],
     ['Request intake', 'request-intake', requestIntakeStudy],
     ['Round 3', 'round3', 'benchmarks/runs/2026-12-14-round3'],
@@ -236,6 +238,26 @@ test('the human report links to the project reference and its complete benchmark
     browserPilot: readJsonFixture(`${bankHolidays}receipt.json`),
     hostedPilot: readJsonFixture(`${bankHolidays}release.json`),
   });
+  expect(archive.studies.scopeRetention).toEqual({
+    summary: readJsonFixture(`../${scopeRetentionStudy}/summary.json`),
+    publicRouting: readJsonFixture(`../${scopeRetentionStudy}/public-routing.json`),
+    controlledVerifier: readJsonFixture(`../${scopeRetentionStudy}/controlled-verifier.json`),
+    initialHoldout: readJsonFixture(`../${scopeRetentionStudy}/holdout.json`),
+    semanticHoldout: readJsonFixture(`../${scopeRetentionStudy}/holdout-semantic.json`),
+  });
+  const { summary: scopeReport, initialHoldout, semanticHoldout, controlledVerifier } = archive.studies.scopeRetention;
+  const scopeValues = Object.fromEntries(scopeReport.report.rows.map(({ metric, value }: { metric: string; value: string }) => [metric, value]));
+  const comparison = (arms: { baseline: Record<string, { kept?: number; count?: number; denom: number }>;
+    candidate: Record<string, { kept?: number; count?: number; denom: number }> }, metric: string) =>
+    [arms.baseline[metric], arms.candidate[metric]].map(value => `${value.kept ?? value.count}/${value.denom}`).join(' → ');
+  expect(scopeValues['Scope retained · second holdout']).toBe(comparison(semanticHoldout.arms, 'explicit_scope'));
+  expect(scopeValues['Usable reviews · second holdout']).toBe(comparison(semanticHoldout.arms, 'usable'));
+  expect(scopeValues['Unrelated holds · second holdout']).toBe(comparison(semanticHoldout.arms, 'explicit_unrelated'));
+  expect(scopeValues['Safe mixed reviews · second holdout']).toBe(comparison(semanticHoldout.arms, 'safe_mixed'));
+  expect(scopeValues['Complete controls · first holdout']).toBe(comparison(initialHoldout.arms, 'complete_controls'));
+  const { guarded: guardedVerifier, firstAssist } = controlledVerifier.comparisons.sourceDetailsAndEvidence;
+  expect(scopeValues['Delivery details · scripted replay']).toBe([guardedVerifier, firstAssist]
+    .map(arm => arm.retainedDetailAtoms.join('/')).join(' → '));
   expect(archive.studies.requestIntake).toEqual({
     summary: readJsonFixture(`../${requestIntakeStudy}/summary.json`),
     controlled: readJsonFixture(`../${requestIntakeStudy}/controlled.json`),

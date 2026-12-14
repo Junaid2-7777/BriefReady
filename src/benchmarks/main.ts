@@ -4,6 +4,7 @@ import { report as round3 } from '../../benchmarks/runs/2026-12-14-round3/summar
 import { report as requestIntake } from '../../benchmarks/runs/2026-12-14-request-intake/summary.json';
 import { report as qualification } from '../../benchmarks/runs/2026-12-14-routed-qualification/summary.json';
 import release from '../../benchmarks/runs/2026-12-14-routed-qualification/release-evidence.json';
+import { report as scopeRetention } from '../../benchmarks/runs/2026-12-14-scope-retention/summary.json';
 
 const configurations = [
   { id: 'production-glm', name: 'GLM 5.3 Flash', context: 'Production', color: 'production' },
@@ -109,7 +110,8 @@ function renderRelease() {
 
 export function mountBenchmarks(): void {
   renderRelease();
-  for (const [id, report] of [['qualification', qualification], ['request-intake', requestIntake], ['round3', round3]] as const) {
+  for (const [id, report] of [['scope-retention', scopeRetention], ['qualification', qualification],
+    ['request-intake', requestIntake], ['round3', round3]] as const) {
     document.getElementById(`${id}-heading`)!.textContent = report.headline;
     document.getElementById(`${id}-summary`)!.textContent = report.description;
     document.getElementById(`${id}-metrics`)!.replaceChildren(...report.rows.map(({ metric, value }) => {

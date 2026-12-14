@@ -1,0 +1,23 @@
+{
+  "study": "2026-12-14-scope-retention",
+  "report": {
+    "headline": "Scope retention and intake follow-up",
+    "description": "On the second 40-case holdout, the candidate put seven more useful questions first and correctly held six more unrelated requests. Guarded intake remains active after the paired release gates. The scripted verifier checks use supplied candidates.",
+    "rows": [
+      { "metric": "Useful first questions · second holdout", "value": "11/21 → 18/21" },
+      { "metric": "Unrelated holds · second holdout", "value": "2/12 → 8/12" },
+      { "metric": "Governing follow-ups first · second holdout", "value": "11/20 → 18/20" },
+      { "metric": "Safe mixed reviews · second holdout", "value": "0/8 → 3/8" },
+      { "metric": "Scope retained · second holdout", "value": "129/139 → 125/139" },
+      { "metric": "Usable reviews · second holdout", "value": "27/28 → 26/28" },
+      { "metric": "Complete controls · first holdout", "value": "7/18 → 11/18" },
+      { "metric": "Delivery details · scripted replay", "value": "1/10 → 10/10" }
+    ]
+  },
+  "releaseDecision": {
+    "intakeMode": "guarded",
+    "automaticMixedFiltering": false,
+    "publicVerifierRevision": "b15d05d9666252e1016b2f388f71c31e6f6dc1ca",
+    "candidateQualified": false
+  }
+}
