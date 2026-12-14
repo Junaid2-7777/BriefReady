@@ -256,12 +256,17 @@ test('the human report links to the project reference and its complete benchmark
     standaloneHoldout: readJsonFixture(`../${qualityFollowUpStudy}/standalone-holdout.json`),
     guardedHoldout: readJsonFixture(`../${qualityFollowUpStudy}/guarded-release-holdout.json`),
     assistIntakeHoldout: readJsonFixture(`../${qualityFollowUpStudy}/assist-intake-holdout.json`),
+    unifiedIntakeHoldout: readJsonFixture(`../${qualityFollowUpStudy}/guarded-unified-intake-holdout.json`),
     intakeControls: readJsonFixture(`../${qualityFollowUpStudy}/intake-controls.json`),
     mixedNominationControls: readJsonFixture(`../${qualityFollowUpStudy}/mixed-nomination-controls.json`),
     verifierControls: readJsonFixture(`../${qualityFollowUpStudy}/verifier-controls.json`),
     laterVerifierControls: readJsonFixture(`../${qualityFollowUpStudy}/post-pin-controls.json`),
     ownershipControls: readJsonFixture(`../${qualityFollowUpStudy}/ownership-controls.json`),
     inlineRestrictionControls: readJsonFixture(`../${qualityFollowUpStudy}/inline-restriction-controls.json`),
+    datedDeliveryControls: readJsonFixture(`../${qualityFollowUpStudy}/dated-delivery-controls.json`),
+    guardedThroughput: readJsonFixture(`../${qualityFollowUpStudy}/guarded-throughput-controls.json`),
+    closedJobHoldout: readJsonFixture(`../${qualityFollowUpStudy}/guarded-closed-job-holdout.json`),
+    contextualConfirmation: readJsonFixture(`../${qualityFollowUpStudy}/contextual-intake-confirmatory-holdout.json`),
     publicWitnesses: readJsonFixture(`../${qualityFollowUpStudy}/public-witnesses.json`),
     publication: readJsonFixture(`../${qualityFollowUpStudy}/publication.json`),
   });
@@ -282,6 +287,14 @@ test('the human report links to the project reference and its complete benchmark
   expect(qualityValues['Guarded blind holds · higher is better']).toContain(comparison(quality.guardedHoldout.arms, 'explicit_unrelated'));
   expect(qualityValues['Guarded blind scope retained · higher is better']).toContain(comparison(quality.guardedHoldout.arms, 'explicit_scope'));
   expect(qualityValues['Isolated blind mixed filtering · higher is better']).toContain(comparison(quality.assistIntakeHoldout.arms, 'safe_mixed'));
+  expect(qualityValues['Contextual blind holds · higher is better']).toContain(comparison(quality.unifiedIntakeHoldout.arms, 'explicit_unrelated'));
+  expect(qualityValues['Contextual blind safe mixed reviews · higher is better']).toContain(comparison(quality.unifiedIntakeHoldout.arms, 'safe_mixed'));
+  expect(qualityValues['Guarded scope qualification · higher is better']).toContain(comparison(quality.closedJobHoldout.arms, 'explicit_scope'));
+  expect(qualityValues['Released contextual scope retained · higher is better']).toContain(comparison(quality.contextualConfirmation.arms, 'explicit_scope'));
+  expect(qualityValues['Released contextual safe mixed reviews · higher is better']).toContain(comparison(quality.contextualConfirmation.arms, 'safe_mixed'));
+  const { baseline: earlierThroughput, candidate: laterThroughput } = quality.guardedThroughput.arms;
+  expect(qualityValues['Closed-job control provider calls · lower is better']).toContain(
+    `${earlierThroughput.closedExtractionCalls} → ${laterThroughput.closedExtractionCalls}`);
   const { baseline: earlyNomination, contextVeto } = quality.mixedNominationControls.arms;
   expect(qualityValues['Public mixed nominations with context guards · higher is better']).toContain([earlyNomination, contextVeto]
     .map(arm => arm.developmentReplay.exactMixedNominations.join('/')).join(' → '));

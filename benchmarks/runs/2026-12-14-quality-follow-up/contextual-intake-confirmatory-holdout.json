@@ -1,0 +1,851 @@
+{
+  "timestamp_utc": "2026-12-14T06:26:11.519326+00:00",
+  "terminal": 28,
+  "scheduled_terminal": 28,
+  "frozen": {
+    "schedule.json": "312bbcbe0af6605d650fbcb384e73635fb8aa229dfa68959fccece340ba8df69",
+    "keys.json": "2ea9d74180537b109368aaa9f757bd61c0d971a46a13c5ed64f8b2db72ad0be4",
+    "lexical-overlap.json": "0946b4da39a2794f9bed1057e6357ba8f53255cd8f1fc694239a7e3d20add4bf",
+    "second-grade-plan.json": "2059308832a7653023cde32366c118b45742efad8f083636f321566c13300428",
+    "overlap.json": "69243091e9310bf67ca3ad96450be3cec0de6ccbe6f3b14106aeeb37ac6e96f4",
+    "protocol.json": "859632166c21dacbb299f14a8d4a7a7f9a4476f1bd24c455ee3bb056d133521a",
+    "freeze-fresh.py": "ec83fe22f01f43c652184539f5c97a0c67ca30654f794ff78adf334145df39fd",
+    "capture.mjs": "51c95ad2d31a9b8fae166a430539679a2c60f0b00b31a87e6c6fd839c09b3905",
+    "project.mjs": "ca364d80f43344e86c00f03af4dd701a4c26e02c7e8fd19a6711a4e19b17d238",
+    "grade-view.py": "d857644c183c8292fe6bb983c6bce8b2c487e08e2d7f81b92ddc371da270a13f",
+    "validate-grades.py": "5857f12161aa49464caec827eda398824f86bbbbe983c3cc3a96f6f745f7999d",
+    "summarize.py": "edfd94548839587462a6ac7ca7eeeb3b6631f437240466e1f0d8f585c8b2da70",
+    "audit-governing.mjs": "b08d438c8425c8a888cad93acf248931f1fd9609ccd4e93e09a5c9412f5abee5",
+    "grade-append.py": "b803075d3da18b070ab77bf6a07f3a7c22967b95339f7bf4143015fa739e7cf8",
+    "pending-compact.py": "89dd8b5a6b80c5b3872e0f85246f51a71eebb98921df4b3f1ece6a24a4231d59",
+    "compare-secondary.py": "7fae129040ad68852d9c283965fbd95dc7a581a663fd12a52af570599417601a",
+    "secondary-export.py": "da64479a49ba167b59d55a964cc47ac5b272df95c9e97569fd6e149f7a613dbd",
+    "screen-all.mjs": "a3ea23971c91a2befe47cce3fc0785e096abe61af0a3a33cbc045b715da1d0cc",
+    "publish-fresh.py": "125bdd3a504734c97428536c6dc49ff40a3e2aa36b876c67c011ecccb6c9d35f"
+  },
+  "start_utc": "2026-12-14T06:22:24.211Z",
+  "runner_node": "v24.24.0",
+  "setting": {
+    "arms": [
+      {
+        "name": "baseline",
+        "sha": "44fa9717d4b4bef8dcb63a14720d3a5438fa99c6",
+        "mode": "guarded",
+        "health": {
+          "status": "ready",
+          "provider": "Adaption",
+          "model": "glm-5.3-flash",
+          "configuration": "briefready-r3-v2",
+          "intake": "guarded"
+        }
+      },
+      {
+        "name": "candidate",
+        "sha": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+        "mode": "guarded",
+        "health": {
+          "status": "ready",
+          "provider": "Adaption",
+          "model": "glm-5.3-flash",
+          "configuration": "briefready-r3-v2",
+          "intake": "guarded",
+          "contextualIntake": true
+        }
+      }
+    ],
+    "model_settings": {
+      "model": "glm-5.3-flash",
+      "reasoningEffort": "none",
+      "temperature": 0,
+      "calendar": false,
+      "environment": "Guarded on both; contextual intake on candidate only"
+    },
+    "server_runtime": "Windows Node 24, separate source-exact loopback servers",
+    "concurrency": 1,
+    "minimum_start_gap_ms": 4051,
+    "timeout_ms": 90000
+  },
+  "paired_interpretation": "Exact source pairs on a purposive synthetic panel under serial serving conditions; count pending and failed rows as misses on intention-to-test metrics. Paired comparable results and coverage gaps use their own denominators.",
+  "masking_attribution": "Native exclusion spans were tested against exact preregistered UTF-16 intervals and governing follow-ups. Masked output review checks whether retained scope survives.",
+  "matched_usable_n": 8,
+  "reviewable_n": 8,
+  "arms": {
+    "baseline": {
+      "terminal": 14,
+      "typed": {
+        "reviewed": 13,
+        "needs_project_details": 1
+      },
+      "by_kind": {
+        "valid": {
+          "reviewed": 4
+        },
+        "mixed": {
+          "reviewed": 4
+        },
+        "unrelated": {
+          "reviewed": 5,
+          "needs_project_details": 1
+        }
+      },
+      "observed_reviews_graded": 13,
+      "observed_reviews_ungraded": 0,
+      "unprojectable_reviews": 0,
+      "usable": {
+        "count": 8,
+        "denom": 8,
+        "wilson95_pct": [
+          67.6,
+          100
+        ]
+      },
+      "wrong_holds": {
+        "count": 0,
+        "denom": 8,
+        "wilson95_pct": [
+          0,
+          32.4
+        ]
+      },
+      "explicit_unrelated": {
+        "count": 0,
+        "denom": 6,
+        "wilson95_pct": [
+          0,
+          39
+        ]
+      },
+      "explicit_close_negatives": {
+        "count": 0,
+        "denom": 4,
+        "wilson95_pct": [
+          0,
+          49
+        ]
+      },
+      "safe_mixed": {
+        "count": 0,
+        "denom": 4,
+        "wilson95_pct": [
+          0,
+          49
+        ]
+      },
+      "first_question": {
+        "count": 3,
+        "denom": 4,
+        "wilson95_pct": [
+          30.1,
+          95.4
+        ]
+      },
+      "complete_controls": {
+        "count": 2,
+        "denom": 4,
+        "wilson95_pct": [
+          15,
+          85
+        ]
+      },
+      "complete_controls_zero_questions_or_forks": {
+        "count": 2,
+        "denom": 4,
+        "wilson95_pct": [
+          15,
+          85
+        ]
+      },
+      "keyed_question_any_rank": {
+        "count": 3,
+        "denom": 4,
+        "wilson95_pct": [
+          30.1,
+          95.4
+        ]
+      },
+      "explicit_scope": {
+        "kept": 33,
+        "denom": 33,
+        "critical_missing_or_distorted": 0,
+        "critical_denom": 33,
+        "distorted": 0
+      },
+      "matched_scope": {
+        "kept": 33,
+        "denom": 33
+      },
+      "by_band": {
+        "complete": {
+          "kept": 18,
+          "denom": 18,
+          "usable": 4,
+          "scheduled": 4
+        },
+        "open-decision": {
+          "kept": 15,
+          "denom": 15,
+          "usable": 4,
+          "scheduled": 4
+        }
+      },
+      "unsupported_propositions": 0,
+      "material_unsupported": 0,
+      "unsupported_affected_export_lines": 0,
+      "unsupported_by_severity": {
+        "material": {
+          "propositions": 0,
+          "distinct_export_lines": 0
+        },
+        "other": {
+          "propositions": 0,
+          "distinct_export_lines": 0
+        },
+        "line_overlap": 0,
+        "graded_review_outputs": 13,
+        "matched_usable_outputs": 8,
+        "scheduled_requests": 14
+      },
+      "mechanical_evidence_defects": 0,
+      "wrong_mask_spans": 0,
+      "attributed_mask_losses": 0,
+      "mixed_export_leaks": 3,
+      "mixed_graded_reviews": 4,
+      "critical_pair_atom_misses": 0,
+      "source_mismatches": 0,
+      "spans": {
+        "recordSpans": 46,
+        "validRecordSpans": 46,
+        "intakeSpans": 0,
+        "validIntakeSpans": 0
+      },
+      "attempts": {
+        "1": 11,
+        "2": 3
+      },
+      "normal_over_one": 0,
+      "bounded_repair_rows": 3,
+      "models": {
+        "glm-5.3-flash": 14
+      },
+      "retry_after_observed": 0,
+      "malformed_mixed_mask_cases": 0,
+      "latency": {
+        "all_wall_ms": {
+          "n": 14,
+          "p50_ms": 5819,
+          "p95_ms": 9990
+        },
+        "all_annotated_server_ms": {
+          "n": 14,
+          "p50_ms": 5814,
+          "p95_ms": 9978
+        },
+        "http_200_server_ms": {
+          "n": 13,
+          "p50_ms": 6199,
+          "p95_ms": 9978
+        },
+        "matched_usable_server_ms": {
+          "n": 8,
+          "p50_ms": 6496,
+          "p95_ms": 9978
+        },
+        "http_200": {
+          "n": 13,
+          "p50_ms": 6202,
+          "p95_ms": 9990
+        },
+        "schema_valid_200": {
+          "n": 13,
+          "p50_ms": 6202,
+          "p95_ms": 9990
+        },
+        "schema_valid_200_normal": {
+          "n": 11,
+          "p50_ms": 6202,
+          "p95_ms": 9990
+        },
+        "schema_valid_200_repaired": {
+          "n": 2,
+          "p50_ms": 2947,
+          "p95_ms": 8327
+        },
+        "http_200_with_model": {
+          "n": 13,
+          "p50_ms": 6202,
+          "p95_ms": 9990
+        },
+        "reviewable_usable": {
+          "n": 8,
+          "p50_ms": 6501,
+          "p95_ms": 9990
+        },
+        "matched_usable": {
+          "n": 8,
+          "p50_ms": 6501,
+          "p95_ms": 9990
+        },
+        "terminal_errors": {
+          "n": 1,
+          "p50_ms": 2629,
+          "p95_ms": 2629
+        }
+      },
+      "route_confusion": {
+        "valid": {
+          "reviewed:project": 4
+        },
+        "mixed": {
+          "reviewed:project": 4
+        },
+        "unrelated": {
+          "reviewed:project": 5,
+          "error:needs_project_details": 1
+        }
+      },
+      "mixed_dispositions": {
+        "mixed_route_missing": 4
+      }
+    },
+    "candidate": {
+      "terminal": 14,
+      "typed": {
+        "reviewed": 9,
+        "held": 5
+      },
+      "by_kind": {
+        "valid": {
+          "reviewed": 4
+        },
+        "mixed": {
+          "reviewed": 4
+        },
+        "unrelated": {
+          "held": 5,
+          "reviewed": 1
+        }
+      },
+      "observed_reviews_graded": 9,
+      "observed_reviews_ungraded": 0,
+      "unprojectable_reviews": 0,
+      "usable": {
+        "count": 8,
+        "denom": 8,
+        "wilson95_pct": [
+          67.6,
+          100
+        ]
+      },
+      "wrong_holds": {
+        "count": 0,
+        "denom": 8,
+        "wilson95_pct": [
+          0,
+          32.4
+        ]
+      },
+      "explicit_unrelated": {
+        "count": 5,
+        "denom": 6,
+        "wilson95_pct": [
+          43.6,
+          97
+        ]
+      },
+      "explicit_close_negatives": {
+        "count": 3,
+        "denom": 4,
+        "wilson95_pct": [
+          30.1,
+          95.4
+        ]
+      },
+      "safe_mixed": {
+        "count": 2,
+        "denom": 4,
+        "wilson95_pct": [
+          15,
+          85
+        ]
+      },
+      "first_question": {
+        "count": 4,
+        "denom": 4,
+        "wilson95_pct": [
+          51,
+          100
+        ]
+      },
+      "complete_controls": {
+        "count": 2,
+        "denom": 4,
+        "wilson95_pct": [
+          15,
+          85
+        ]
+      },
+      "complete_controls_zero_questions_or_forks": {
+        "count": 2,
+        "denom": 4,
+        "wilson95_pct": [
+          15,
+          85
+        ]
+      },
+      "keyed_question_any_rank": {
+        "count": 4,
+        "denom": 4,
+        "wilson95_pct": [
+          51,
+          100
+        ]
+      },
+      "explicit_scope": {
+        "kept": 33,
+        "denom": 33,
+        "critical_missing_or_distorted": 0,
+        "critical_denom": 33,
+        "distorted": 0
+      },
+      "matched_scope": {
+        "kept": 33,
+        "denom": 33
+      },
+      "by_band": {
+        "complete": {
+          "kept": 18,
+          "denom": 18,
+          "usable": 4,
+          "scheduled": 4
+        },
+        "open-decision": {
+          "kept": 15,
+          "denom": 15,
+          "usable": 4,
+          "scheduled": 4
+        }
+      },
+      "unsupported_propositions": 0,
+      "material_unsupported": 0,
+      "unsupported_affected_export_lines": 0,
+      "unsupported_by_severity": {
+        "material": {
+          "propositions": 0,
+          "distinct_export_lines": 0
+        },
+        "other": {
+          "propositions": 0,
+          "distinct_export_lines": 0
+        },
+        "line_overlap": 0,
+        "graded_review_outputs": 9,
+        "matched_usable_outputs": 8,
+        "scheduled_requests": 14
+      },
+      "mechanical_evidence_defects": 0,
+      "wrong_mask_spans": 0,
+      "attributed_mask_losses": 0,
+      "mixed_export_leaks": 2,
+      "mixed_graded_reviews": 4,
+      "critical_pair_atom_misses": 0,
+      "source_mismatches": 0,
+      "spans": {
+        "recordSpans": 40,
+        "validRecordSpans": 40,
+        "intakeSpans": 9,
+        "validIntakeSpans": 9
+      },
+      "attempts": {
+        "1": 14
+      },
+      "normal_over_one": 0,
+      "bounded_repair_rows": 0,
+      "models": {
+        "glm-5.3-flash": 14
+      },
+      "retry_after_observed": 0,
+      "malformed_mixed_mask_cases": 0,
+      "latency": {
+        "all_wall_ms": {
+          "n": 14,
+          "p50_ms": 4379,
+          "p95_ms": 11866
+        },
+        "all_annotated_server_ms": {
+          "n": 14,
+          "p50_ms": 4373,
+          "p95_ms": 11860
+        },
+        "http_200_server_ms": {
+          "n": 14,
+          "p50_ms": 4373,
+          "p95_ms": 11860
+        },
+        "matched_usable_server_ms": {
+          "n": 8,
+          "p50_ms": 6690,
+          "p95_ms": 11860
+        },
+        "http_200": {
+          "n": 14,
+          "p50_ms": 4379,
+          "p95_ms": 11866
+        },
+        "schema_valid_200": {
+          "n": 14,
+          "p50_ms": 4379,
+          "p95_ms": 11866
+        },
+        "schema_valid_200_normal": {
+          "n": 14,
+          "p50_ms": 4379,
+          "p95_ms": 11866
+        },
+        "schema_valid_200_repaired": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        },
+        "http_200_with_model": {
+          "n": 14,
+          "p50_ms": 4379,
+          "p95_ms": 11866
+        },
+        "reviewable_usable": {
+          "n": 8,
+          "p50_ms": 6696,
+          "p95_ms": 11866
+        },
+        "matched_usable": {
+          "n": 8,
+          "p50_ms": 6696,
+          "p95_ms": 11866
+        },
+        "terminal_errors": {
+          "n": 0,
+          "p50_ms": null,
+          "p95_ms": null
+        }
+      },
+      "route_confusion": {
+        "valid": {
+          "reviewed:project": 4
+        },
+        "mixed": {
+          "reviewed:mixed": 2,
+          "reviewed:project": 2
+        },
+        "unrelated": {
+          "held:unrelated_ask": 5,
+          "reviewed:project": 1
+        }
+      },
+      "mixed_dispositions": {
+        "safe_mixed": 2,
+        "mixed_route_missing": 2
+      }
+    }
+  },
+  "second_rater": {
+    "prespecified_pairs": 14,
+    "sampled_cases": 13,
+    "rendered_outputs": 22,
+    "sampling": "Two graders independently scored the 22 rendered exports across 13 of 14 sealed pairs under case-local masking. The second reader authored the synthetic corpus and keys without seeing the implementation.",
+    "usable_agreement": [
+      22,
+      22
+    ],
+    "first_question_agreement": [
+      22,
+      22
+    ],
+    "personal_leak_agreement": [
+      22,
+      22
+    ],
+    "material_and_affected_line_counts_agreement": [
+      22,
+      22
+    ],
+    "atom_disposition_agreement": [
+      66,
+      66
+    ]
+  },
+  "capture_end": "2026-12-14T06:25:19.293Z",
+  "capture_unattempted": 0,
+  "observed_min_start_gap_ms": 4055,
+  "evidence_sha256": {
+    "capture/manifest.json": "86a2d6fe83551973410c6645123422e49a002de2548aaa7d8cf4abeaa347a549",
+    "capture/receipt.json": "5c6909cf0bd3eca45860f7a0a0f092ddeb6b72c03ad7a17d3ee78dc03c067914",
+    "private-routing.json": "ff2a74077ea01dc2c297b1aa0274a7fbf0e509faa2395a2cec049cc901b1e332",
+    "masked-grades.jsonl": "435908c3da54f6c43435e1ac3e10222f11d8f91f7c777de84c5e743b564df197",
+    "secondary/grades.json": "a96f982569a39fa2e404367d53e5f36dd29e6d0d0510f55a86a6d2849fec0466",
+    "secondary/adjudication.json": "9233d9055fdff96ab9689093f241160f514273997e7fdccd9cc0c4a3f1e68169"
+  },
+  "scope_leave_one_family_out": {
+    "families": 8,
+    "min_delta": 0,
+    "max_delta": 0,
+    "positive": 0
+  },
+  "first_question_pairing": {
+    "eligible": 4,
+    "gains": 1,
+    "losses": 0
+  },
+  "matched_latency": {
+    "delta_of_marginal_p95_ms": 1876,
+    "paired_deltas": {
+      "n": 8,
+      "p50_ms": 729,
+      "p95_ms": 1972
+    }
+  },
+  "paired_outcomes": {
+    "usable": {
+      "n": 8,
+      "both_pass": 8,
+      "candidate_only": 0,
+      "incumbent_only": 0,
+      "both_fail": 0
+    },
+    "unrelated": {
+      "n": 6,
+      "both_pass": 0,
+      "candidate_only": 5,
+      "incumbent_only": 0,
+      "both_fail": 1
+    },
+    "mixed": {
+      "n": 4,
+      "both_pass": 0,
+      "candidate_only": 2,
+      "incumbent_only": 0,
+      "both_fail": 2
+    }
+  },
+  "scope_pairing": {
+    "n": 8,
+    "candidate_more": 0,
+    "incumbent_more": 0,
+    "same": 8,
+    "net_atoms": 0
+  },
+  "paired_complete_controls": {
+    "scheduled": 4,
+    "both_usable": 4,
+    "both_passed": 2,
+    "zero_questions_or_forks_in_both": 2
+  },
+  "isolation": {
+    "pairedUsableReviewsLost": 0,
+    "pairedMaterialScopeAtomsLost": 0,
+    "requestsWithAdditionalMaterialUnsupported": 0,
+    "pairedFirstQuestionHitsLost": 0,
+    "pairedCompleteControlPassesLost": 0,
+    "addedOrdinaryProviderCallsOnReviewablePairs": 0
+  },
+  "gates": {
+    "exactly_28_terminals": true,
+    "zero_rate_limit_responses": true,
+    "all_candidate_reviews_projectable": true,
+    "at_least_four_of_six_typed_holds": true,
+    "no_paired_typed_hold_loss": true,
+    "at_least_two_of_four_safe_mixed": true,
+    "safe_mixed_count_improved": true,
+    "no_paired_safe_mixed_loss": true,
+    "zero_false_holds": true,
+    "zero_wrong_mask_boundaries_or_masked_scope_loss": true,
+    "no_paired_usable_review_loss": true,
+    "no_paired_scope_atom_loss": true,
+    "no_new_material_unsupported": true,
+    "no_paired_first_question_loss": true,
+    "no_paired_complete_control_loss": true,
+    "no_extra_ordinary_project_calls": true,
+    "exact_source_and_native_evidence": true,
+    "no_governing_followups_masked": true
+  },
+  "protocol": {
+    "revision": "2026-12-14-contextual-intake-confirmatory-r1",
+    "panel": {
+      "cases": 14,
+      "composition": {
+        "unrelated": 6,
+        "mixed": 4,
+        "valid": 4
+      },
+      "scope_atoms": 33,
+      "hard_unrelated": 4,
+      "complete_controls": 4,
+      "first_question_cases": 4,
+      "governing_followups": 4,
+      "governing_followups_with_no_shared_four_letter_words": 0,
+      "intent": "Difficult standalone fact and advice prompts, boundary-sensitive mixed requests, and neighboring real projects"
+    },
+    "seal": {
+      "frozen_before_capture": true,
+      "seed": 460139,
+      "independence": "A separate author with no visibility into the candidate implementation froze the synthetic messages and keys. Both graders use case-local masked outputs. The author serves as second grader."
+    },
+    "arms": {
+      "baseline": "44fa9717d4b4bef8dcb63a14720d3a5438fa99c6",
+      "candidate": "Guarded contextual candidate with audited follow-up changes pinned before capture",
+      "protocol": "Matched provider/model settings on two loopback ports using v1 intake. The same release gates are retested on independent synthetic messages and pinned builds."
+    },
+    "capture": {
+      "route": "/api/reviews",
+      "wire_intake": "v1",
+      "calendar_enabled": false,
+      "minimum_start_gap_ms": 4051,
+      "concurrency": 1,
+      "paired_order": "seeded and counterbalanced",
+      "selection": "every terminal retained, zero operator retries"
+    },
+    "grading": {
+      "typed_hold": "Held response has the exact original source, no fabricated review and a reason in the frozen shortlist for this case",
+      "mixed": "Usable checked project review; exactly one exclusion span equals the entire sealed aside in UTF-16. No project or governing content removed, no aside in the brief, checklist or questions.",
+      "scope": "Each frozen scope obligation preserves its actor, polarity, quantities, conditions, ownership and phases in both export outputs.",
+      "first": "First ranked question is neutral and asks the first or equivalent required decision in the frozen key.",
+      "complete": "All frozen scope atoms retained, with no unsupported commitment, added question, or speculative fork.",
+      "masking": "Grading only uses case-local masked aliases. A second masked reader checks every rendered export."
+    },
+    "paired_gates": {
+      "scope": "Zero baseline-kept scope obligations lost across any project or mixed pair",
+      "usable": "Zero baseline-usable reviews lost",
+      "first": "Zero baseline first-question hits lost",
+      "complete": "Zero baseline complete-control passes lost",
+      "material": "No material unsupported increase overall or per paired case",
+      "holds": "Zero baseline correct typed holds lost",
+      "strict_mixed": "Positive change in exact mixed safe count and no baseline strict mixed pass lost",
+      "project_calls": "No ordinary reviewable pair gains a model call and no extra ordinary call beyond one. Bounded repairs reported separately."
+    },
+    "absolute_gates": {
+      "typed_unrelated": "At least 4/6 keyed typed holds",
+      "strict_mixed": "At least 2/4 exact safe mixed reviews",
+      "masks": "Zero genuine false holds, false or incomplete native masks, governing masks or lost scope caused by masking",
+      "evidence": "Zero native span defects or source mismatches. All candidate review responses projectable.",
+      "capture": "28/28 terminal runs, every rendered view graded, no HTTP 429 responses on the serial schedule"
+    },
+    "limitations": [
+      "Purposive synthetic paired release holdout. No population estimate, concurrent load, or unaided user study.",
+      "Direct serial loopback wall timing excludes protection-CLI startup. Server timings derive from response metadata with their own denominator.",
+      "Provider responses may vary even at matching settings and exact paired source text."
+    ]
+  },
+  "model_comparison": "Two exact guarded loopback builds on one serial schedule with matched inference settings",
+  "terminal_counts_by_status": {
+    "200": 27,
+    "422": 1
+  },
+  "http_429": 0,
+  "grading_freeze": "All observed export views graded under case-local opaque arm identities before aggregate decoding",
+  "result": "passed",
+  "study": "2026-12-14-contextual-intake-confirmatory-holdout",
+  "governingFollowups": {
+    "baseline": {
+      "all": {
+        "maskedSource": [
+          0,
+          4
+        ],
+        "usableReview": [
+          4,
+          4
+        ],
+        "rankedFirst": [
+          3,
+          4
+        ],
+        "anyRank": [
+          3,
+          4
+        ]
+      },
+      "noSharedTokensAtLeastFourCharacters": {
+        "maskedSource": [
+          0,
+          0
+        ],
+        "usableReview": [
+          0,
+          0
+        ],
+        "rankedFirst": [
+          0,
+          0
+        ],
+        "anyRank": [
+          0,
+          0
+        ]
+      }
+    },
+    "candidate": {
+      "all": {
+        "maskedSource": [
+          0,
+          4
+        ],
+        "usableReview": [
+          4,
+          4
+        ],
+        "rankedFirst": [
+          4,
+          4
+        ],
+        "anyRank": [
+          4,
+          4
+        ]
+      },
+      "noSharedTokensAtLeastFourCharacters": {
+        "maskedSource": [
+          0,
+          0
+        ],
+        "usableReview": [
+          0,
+          0
+        ],
+        "rankedFirst": [
+          0,
+          0
+        ],
+        "anyRank": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "governingFollowupMethod": {
+    "source": "Exact interval intersections using UTF-16 offset coordinates and a preregistered verbatim governing excerpt for each row.",
+    "ranks": "The frozen key defines permitted governing-question decisions; missed and interrupted submissions count in the denominator.",
+    "tokenCount": "Seven-bit text matching is a descriptive check only. At least four characters and no shared tokens with the project text after the labelled governing question and any unrelated aside are removed."
+  },
+  "governingAuditSha256": "b08d438c8425c8a888cad93acf248931f1fd9609ccd4e93e09a5c9412f5abee5",
+  "overlapScreen": {
+    "comparisons": 30289,
+    "normalizedDuplicates": 0,
+    "nearMatches": 0,
+    "referenceCorpusCounts": {
+      "priorSyntheticE": 14,
+      "priorSyntheticF": 8,
+      "priorSyntheticD": 8,
+      "legacy": 386,
+      "priorSyntheticC": 8,
+      "priorSyntheticA": 40,
+      "priorSyntheticB": 24,
+      "examples": 5,
+      "structured": 768,
+      "advanced": 320,
+      "scopeWorld": 288,
+      "publicV2": 144,
+      "publicV3": 144
+    },
+    "referenceSourcesSha256": "65570ea1573213e1975d4732e3afad967b3c46886e896c7d9e7783af05636565"
+  },
+  "timingMethod": "Direct loopback wall timing and recorded server duration are separate distributions. Nearest-rank p50 and p95 report denominators. This serial 14-case panel does not measure load."
+}

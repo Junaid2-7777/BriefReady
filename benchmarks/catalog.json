@@ -24,7 +24,7 @@
     "originalProposal": "docs/02-round-1-proposal/BriefReady_Round1_Crashout.md"
   },
   "latestVerifiedRelease": {
-    "sourceCommit": "bcd37f0ab397a8fc2c82f9729ac2c56bc33793f1",
+    "sourceCommit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
     "releaseDay": "2026-12-14",
     "productionUrl": "https://briefready.junaidahamed.cv",
     "provider": "Adaption",
@@ -34,6 +34,30 @@
     "modelSelectionStudy": "2026-12-08-adaption-extractor-comparison"
   },
   "fixtureSets": [
+    {
+      "id": "quality-follow-up-contextual-confirmation-holdout",
+      "count": 14,
+      "composition": { "project": 4, "mixed": 4, "unrelated": 6 },
+      "explicitAtoms": 33,
+      "visibility": "independent synthetic confirmation panel with masked export grading and frozen release gates",
+      "publicReceipt": "benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json"
+    },
+    {
+      "id": "quality-follow-up-guarded-closed-job-holdout",
+      "count": 8,
+      "composition": { "project": 8, "mixed": 0, "unrelated": 0 },
+      "explicitAtoms": 37,
+      "visibility": "independently authored paired synthetic qualification for scoped closed and open work",
+      "publicReceipt": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-closed-job-holdout.json"
+    },
+    {
+      "id": "quality-follow-up-guarded-unified-intake-holdout",
+      "count": 14,
+      "composition": { "project": 4, "mixed": 4, "unrelated": 6 },
+      "explicitAtoms": 32,
+      "visibility": "independently authored synthetic paired holdout for same-call guarded intake",
+      "publicReceipt": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-unified-intake-holdout.json"
+    },
     {
       "id": "quality-follow-up-assist-intake-holdout",
       "count": 8,
@@ -204,7 +228,7 @@
       "id": "2026-12-14-quality-follow-up",
       "kind": "paired held-out comparison, fixed-candidate checks and real public API witnesses",
       "status": "see the sealed comparison and release decision in the study",
-      "fixtures": ["quality-follow-up-holdout", "quality-follow-up-standalone-holdout", "quality-follow-up-guarded-release-holdout", "quality-follow-up-assist-intake-holdout", "round3-public-corpus-v3"],
+      "fixtures": ["quality-follow-up-holdout", "quality-follow-up-standalone-holdout", "quality-follow-up-guarded-release-holdout", "quality-follow-up-assist-intake-holdout", "quality-follow-up-guarded-unified-intake-holdout", "quality-follow-up-guarded-closed-job-holdout", "quality-follow-up-contextual-confirmation-holdout", "round3-public-corpus-v3"],
       "reports": ["benchmarks/runs/2026-12-14-quality-follow-up/README.md", "benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.md"],
       "data": [
         "benchmarks/runs/2026-12-14-quality-follow-up/summary.json",
@@ -212,12 +236,17 @@
         "benchmarks/runs/2026-12-14-quality-follow-up/standalone-holdout.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/assist-intake-holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/guarded-unified-intake-holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/guarded-closed-job-holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/intake-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/mixed-nomination-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/verifier-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/ownership-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/inline-restriction-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/dated-delivery-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/guarded-throughput-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/public-witnesses.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/publication.json"
       ],

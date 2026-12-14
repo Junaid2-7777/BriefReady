@@ -74,7 +74,8 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
   ]);
   const [qualitySummary, qualityHoldout, standaloneHoldout, guardedHoldout, assistIntakeHoldout, qualityIntake,
     mixedNominations, qualityVerifier, qualityLaterVerifier, qualityOwnership, inlineRestrictions,
-    qualityPublicWitnesses, qualityPublication] = await Promise.all([
+    qualityPublicWitnesses, qualityPublication, unifiedIntakeHoldout, datedDeliveryControls, guardedThroughput,
+    closedJobHoldout, contextualConfirmation] = await Promise.all([
     json(`${qualityFollowUp}/summary.json`), json(`${qualityFollowUp}/holdout.json`), json(`${qualityFollowUp}/standalone-holdout.json`),
     json(`${qualityFollowUp}/guarded-release-holdout.json`), json(`${qualityFollowUp}/assist-intake-holdout.json`),
     json(`${qualityFollowUp}/intake-controls.json`), json(`${qualityFollowUp}/mixed-nomination-controls.json`),
@@ -82,6 +83,10 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     json(`${qualityFollowUp}/post-pin-controls.json`), json(`${qualityFollowUp}/ownership-controls.json`),
     json(`${qualityFollowUp}/inline-restriction-controls.json`),
     json(`${qualityFollowUp}/public-witnesses.json`), json(`${qualityFollowUp}/publication.json`),
+    json(`${qualityFollowUp}/guarded-unified-intake-holdout.json`),
+    json(`${qualityFollowUp}/dated-delivery-controls.json`), json(`${qualityFollowUp}/guarded-throughput-controls.json`),
+    json(`${qualityFollowUp}/guarded-closed-job-holdout.json`),
+    json(`${qualityFollowUp}/contextual-intake-confirmatory-holdout.json`),
   ]);
   const [qualificationSummary, qualificationHoldout, onePassHoldout, qualificationControls, browserPilot, hostedPilot] = await Promise.all([
     json(`${qualification}/summary.json`),
@@ -137,10 +142,11 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     studies: {
       releaseEvidence: { report: releaseEvidence, publication },
       qualityFollowUp: {
-        summary: qualitySummary, holdout: qualityHoldout, standaloneHoldout, guardedHoldout, assistIntakeHoldout,
+        summary: qualitySummary, holdout: qualityHoldout, standaloneHoldout, guardedHoldout, assistIntakeHoldout, unifiedIntakeHoldout,
         intakeControls: qualityIntake, mixedNominationControls: mixedNominations,
         verifierControls: qualityVerifier, laterVerifierControls: qualityLaterVerifier, ownershipControls: qualityOwnership,
-        inlineRestrictionControls: inlineRestrictions, publicWitnesses: qualityPublicWitnesses,
+        inlineRestrictionControls: inlineRestrictions, publicWitnesses: qualityPublicWitnesses, datedDeliveryControls,
+        guardedThroughput, closedJobHoldout, contextualConfirmation,
         publication: qualityPublication,
       },
       scopeRetention: {

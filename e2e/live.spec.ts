@@ -241,6 +241,24 @@ test.describe('signed-out guarded intake', () => {
     for (const clause of clauses) expect(copy).toContain(clause);
   });
 
+  test('checks a detached question within one review and keeps project scope in the export', async ({ page, context }) => {
+    test.skip(!process.env.BRIEFREADY_VERIFY_CONTEXTUAL, 'Enable for a release configured for contextual intake.');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/app');
+    const work = 'Export the volunteer sign-in ledger as TSV with no phone numbers.';
+    const aside = 'Unrelated to this request, how do sundials show midday?';
+    const text = `${work}\n${aside}`;
+    await page.getByRole('textbox', { name: 'Paste your client’s message' }).fill(text);
+    const { body } = await generate(page);
+    expect(body).toMatchObject({ outcome: 'reviewed', intake: { kind: 'mixed', excluded: [{ quote: aside }] }, meta: { attempts: 1 } });
+    expect(body.review.source.text).toBe(text);
+    await page.getByRole('tab', { name: 'Checklist' }).click();
+    await page.getByRole('button', { name: 'Copy checklist' }).click();
+    const copy = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copy).toContain(work);
+    expect(copy).not.toContain('sundials');
+  });
+
   test('holds a standalone fact and keeps the same words when the client requests a title edit', async ({ page }) => {
     await page.goto('/app');
     const input = page.getByRole('textbox', { name: 'Paste your client’s message' });

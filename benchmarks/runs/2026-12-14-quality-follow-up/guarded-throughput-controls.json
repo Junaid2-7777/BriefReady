@@ -1,0 +1,32 @@
+{
+  "study": "Fixed synthetic guarded throughput controls",
+  "scope": "Local deterministic routing and injected provider replies. Batch timing excludes HTTP, deployment and remote model work.",
+  "closedCases": 6,
+  "advisoryCases": 3,
+  "matchingAdvisoryOutputs": 3,
+  "routingParity": 144,
+  "routingBatchSize": 1440,
+  "measuredBatches": 25,
+  "arms": {
+    "baseline": {
+      "commit": "44fa9717d4b4bef8dcb63a14720d3a5438fa99c6",
+      "completeClosed": 5,
+      "closedExtractionCalls": 6,
+      "advisoryExtractionCalls": 6,
+      "localBatchMs": {
+        "p50": 117.1,
+        "p95": 168.28
+      }
+    },
+    "candidate": {
+      "commit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+      "completeClosed": 6,
+      "closedExtractionCalls": 0,
+      "advisoryExtractionCalls": 3,
+      "localBatchMs": {
+        "p50": 98.09,
+        "p95": 136.71
+      }
+    }
+  }
+}

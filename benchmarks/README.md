@@ -4,7 +4,7 @@
 
 ## Start here
 
-**Production on 14 December 2026 uses guarded intake and the opt-in GOV.UK calendar.** Guarded intake explains supported standalone requests and preserves the draft. Broader automatic holds and mixed-message filtering remain disabled. The two experimental candidates below were evaluated separately from the running app. [Release configuration and checks](runs/2026-12-14-routed-qualification/release.json) · [Three filed improvements](../docs/final-sprint/FILING-AUDIT.md)
+**Production on 14 December 2026 uses guarded contextual intake and the opt-in GOV.UK calendar.** The app explains standalone holds, preserves the draft and accepts a proposed unrelated passage only after classification and evidence verification. The first contextual experiment and the independent release confirmation have their own receipts. [Current release configuration](runs/2026-12-14-quality-follow-up/publication.json) · [Three filed improvements](../docs/final-sprint/FILING-AUDIT.md)
 
 | Question | Result | Inspect |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ These are application and browser checks. Unaided first-time use by freelancers 
 
 ## Current scorecard
 
-The guarded release passed an eight-case paired audit, raising typed off-topic holds from **0/4 to 3/4** while retaining **16/17** requirements on both arms. The follow-up covers broader intake experiments, a separate blind mixed test and controlled verifier improvements for equipment ownership and inline restrictions. [Latest follow-up](runs/2026-12-14-quality-follow-up/README.md) · [Website scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
+The released contextual intake passed **18/18** frozen gates on 14 fresh messages. It kept all **33/33** explicit requirements and raised correct standalone holds from **0/6 to 5/6** and exact safe mixed reviews from **0/4 to 2/4**. The separate closed-work panel passed **13/13** gates. [Latest follow-up](runs/2026-12-14-quality-follow-up/README.md) · [Website scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
 
 ## Scope retention and intake follow-up
 

@@ -1,33 +1,35 @@
 {
   "date": "2026-12-14",
   "timezone": "Asia/Calcutta",
-  "applicationCommit": "bcd37f0ab397a8fc2c82f9729ac2c56bc33793f1",
-  "previousApplicationCommit": "a5fae94d68caf2c0e89067e8b2bcc2ed7d525c36",
+  "applicationCommit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+  "previousApplicationCommit": "bcd37f0ab397a8fc2c82f9729ac2c56bc33793f1",
   "productionUrl": "https://briefready.junaidahamed.cv",
   "active": {
     "intake": "guarded",
     "bankHolidays": true,
     "conversationalHolds": false,
-    "automaticMixedFiltering": false
+    "contextualIntake": true,
+    "automaticMixedFiltering": true
   },
   "verification": {
-    "testedDeployment": "dpl_CdW3BESUNjwG5WxLP3JKi8T6XSRg",
-    "testedPublicationCommit": "6e5d8d81d6457dcf2efee7c14f8c833e49d34198",
-    "ci": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49223052051",
-    "unitAndApiPassed": 161,
+    "testedApplicationCommit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+    "unitAndApiPassed": 171,
     "controlledChromiumPassed": 45,
-    "seededFaults": { "detected": 8, "scheduled": 8 },
-    "signedOutJourneys": { "application": 9, "calendar": 1, "scheduled": 10 }
+    "seededFaults": { "detected": 8, "scheduled": 8 }
   },
   "evidence": {
     "broadQualificationComparison": "benchmarks/runs/2026-12-14-quality-follow-up/holdout.json",
     "standaloneFlagComparison": "benchmarks/runs/2026-12-14-quality-follow-up/standalone-holdout.json",
     "guardedHoldout": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.json",
+    "closedQualification": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-closed-job-holdout.json",
+    "contextualQualification": "benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json",
+    "guardedThroughput": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-throughput-controls.json",
+    "datedDeliveries": "benchmarks/runs/2026-12-14-quality-follow-up/dated-delivery-controls.json",
     "verifierControls": "benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json",
     "ownershipControls": "benchmarks/runs/2026-12-14-quality-follow-up/ownership-controls.json",
     "inlineRestrictionControls": "benchmarks/runs/2026-12-14-quality-follow-up/inline-restriction-controls.json",
     "guardedControls": "tests/request-intake.test.ts",
     "browserControls": "e2e/live.spec.ts"
   },
-  "decision": "Publish the tested guarded facts, verification, equipment ownership, inline restriction and question-ordering changes. Keep automatic mixed filtering and model-assisted standalone screening disabled."
+  "decision": "Enable contextual classification for guarded intake after both independent qualifications passed. The application retains the source and accepts an automatic exclusion only when the scoped extractor approves the passage and verification preserves the remaining work."
 }

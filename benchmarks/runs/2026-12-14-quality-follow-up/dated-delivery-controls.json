@@ -1,0 +1,203 @@
+{
+  "study": "2026-12-14-dated-delivery-public-regression",
+  "evidenceType": "Public deterministic replay with supplied synthetic candidates and relevance labels",
+  "corpus": {
+    "path": "benchmarks/corpus/v2/development.json",
+    "lfNormalizedSha256": "5196b65b66b57dd408fc3d8508936b7f344677e7e52db5f78606672b7b287fd0",
+    "candidatesSha256": "d4888fae8c32bcafbc00212e356177fd684351255b74d4672f098af92c1585b8",
+    "relevanceSha256": "182ea083937bdafc017633019301963a52bcfaba99b38a68eeef35ee2da0b271"
+  },
+  "method": "Run the same 72-case public v2 fixtures against each source revision. Review-only and negotiated modes have separate cohorts of results on the same sources. The supplemental controls supply only a date candidate unless otherwise specified.",
+  "commands": [
+    "node scripts/corpus-v2-replay.ts",
+    "node --test --test-name-pattern=\"a grounded date cannot substitute\" tests/hardening.test.ts"
+  ],
+  "arms": {
+    "baseline": {
+      "commit": "44fa9717d4b4bef8dcb63a14720d3a5438fa99c6",
+      "checkerSourceSha256": {
+        "src/core/decisions.ts": "ec2430df36a265f54cb5198b3a930ed38f23571841759730f68cf434a4b1f1b5",
+        "src/core/meaning.ts": "df41f1e68bca81ad6531339549df24c9645e8d0bb102f1c1b5c5eb601a72c042",
+        "src/core/projections.ts": "c70b434b8001bbdec868d9f4b8f08a19e4b6620dfd208e6008e7a07f05281007",
+        "src/core/verify.ts": "f6756ad3bb97e6551b1fc74bb2c5d7ba5e05fc4040082469aff582689b7ccf94"
+      },
+      "reviewOnly": {
+        "mechanical": [
+          36,
+          72
+        ],
+        "mixedParity": [
+          0,
+          18
+        ]
+      },
+      "negotiated": {
+        "mechanical": [
+          72,
+          72
+        ],
+        "mixedParity": [
+          18,
+          18
+        ]
+      },
+      "datedDelivery": {
+        "exactActionInBothExports": [
+          0,
+          5
+        ],
+        "originalDateFacetPresent": [
+          5,
+          5
+        ],
+        "existingTaskAppearsOnce": [
+          5,
+          5
+        ],
+        "nonDeliveryAndNonRequiredCategoriesPreserved": [
+          6,
+          6
+        ]
+      }
+    },
+    "superseded": {
+      "commit": "fa5156d38fac17d5495d6f7e88befff1d73fcff4",
+      "checkerSourceSha256": {
+        "src/core/decisions.ts": "e89433d42399010fe0907d13e3af9e6add4ed42512af22537427d978ba1f4ae3",
+        "src/core/meaning.ts": "c2c30d6bc370cc205ff9875fadfc6ebc6f8174a57dbe7e8e2f8798433f7b7efe",
+        "src/core/projections.ts": "953d1adef2633ac8417b1ff7a2a0348364acf90822ce75fd8e7674bfebe5eef1",
+        "src/core/verify.ts": "1917103a4083438b90317d1f1d6b94ee413ce746322a95a43a60d772c8d48957"
+      },
+      "reviewOnly": {
+        "mechanical": [
+          32,
+          72
+        ],
+        "mixedParity": [
+          0,
+          18
+        ]
+      },
+      "negotiated": {
+        "mechanical": [
+          66,
+          72
+        ],
+        "mixedParity": [
+          18,
+          18
+        ]
+      },
+      "datedDelivery": {
+        "exactActionInBothExports": [
+          5,
+          5
+        ],
+        "originalDateFacetPresent": [
+          0,
+          5
+        ],
+        "existingTaskAppearsOnce": [
+          5,
+          5
+        ],
+        "nonDeliveryAndNonRequiredCategoriesPreserved": [
+          6,
+          6
+        ]
+      }
+    },
+    "final": {
+      "commit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+      "checkerSourceSha256": {
+        "src/core/decisions.ts": "7d07eb85043fc24aff36c59539cbdd0971784a8ba9810f301fddc7afef9d76f0",
+        "src/core/meaning.ts": "c2c30d6bc370cc205ff9875fadfc6ebc6f8174a57dbe7e8e2f8798433f7b7efe",
+        "src/core/projections.ts": "953d1adef2633ac8417b1ff7a2a0348364acf90822ce75fd8e7674bfebe5eef1",
+        "src/core/verify.ts": "1b4971960816e69938f629a5e3f6058cea8a0cc92a83ed991927f9e2f151a56b"
+      },
+      "reviewOnly": {
+        "mechanical": [
+          36,
+          72
+        ],
+        "mixedParity": [
+          0,
+          18
+        ]
+      },
+      "negotiated": {
+        "mechanical": [
+          72,
+          72
+        ],
+        "mixedParity": [
+          18,
+          18
+        ]
+      },
+      "datedDelivery": {
+        "exactActionInBothExports": [
+          5,
+          5
+        ],
+        "originalDateFacetPresent": [
+          5,
+          5
+        ],
+        "existingTaskAppearsOnce": [
+          5,
+          5
+        ],
+        "nonDeliveryAndNonRequiredCategoriesPreserved": [
+          6,
+          6
+        ]
+      }
+    }
+  },
+  "recoveredNegotiatedCaseCategories": [
+    {
+      "id": "D05-A",
+      "intermediateIssues": [
+        "category:handover"
+      ],
+      "finalIssues": []
+    },
+    {
+      "id": "D05-B",
+      "intermediateIssues": [
+        "category:handover"
+      ],
+      "finalIssues": []
+    },
+    {
+      "id": "D05-M",
+      "intermediateIssues": [
+        "category:handover"
+      ],
+      "finalIssues": []
+    },
+    {
+      "id": "D15-A",
+      "intermediateIssues": [
+        "category:deadline"
+      ],
+      "finalIssues": []
+    },
+    {
+      "id": "D15-B",
+      "intermediateIssues": [
+        "category:deadline"
+      ],
+      "finalIssues": []
+    },
+    {
+      "id": "D15-M",
+      "intermediateIssues": [
+        "category:deadline"
+      ],
+      "finalIssues": []
+    }
+  ],
+  "limitations": "No provider traffic, blind cases or evidence about general mixed classification. Superseded output included the named task but misplaced the original keyed date; the final checker keeps the date and only adds the named delivery when absent."
+}
