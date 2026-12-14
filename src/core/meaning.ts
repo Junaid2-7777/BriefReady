@@ -59,8 +59,8 @@ const hypothetical = /\b(?:for example|for instance|as an example|such as)\b/u;
 const historic = /^(?:historically\b|previously\b|an example\b|example:|(?:in )?(?:our|the|we used an?) (?:old|previous|original)\b|at (?:our|the) (?:last|previous) (?:launch|release|event)\b|(?:our|the) (?:existing|current) [^,.;!?]{1,65}?\s+(?:has|used|uses|had|runs|ran|shows|showed|supports|offers)\b)|\b(?:currently|at present|right now)\b.*\b(?:have|use[sd]?|run|show[sn]?)\b/u;
 const optional = /^(?:please )?consider\s+(?:whether|if|how|when|which|add\w*|allow\w*|us(?:e|ing)|let\w*|includ\w*|build\w*|offer\w*)\b|\b(?:is|are|would be) optional\b/u;
 const placementExclusion = /^(?:please )?(?:keep|leave) [^,.;!?]{1,80} off (?:the|our|your|my) (?:(?!\b(?:and|or|but|then)\b)[\p{L}\p{N} -]){1,55}[.!]?$/u;
-const exclusion = /\b(?:no (?!later than|more than|fewer than|less than|sooner than|earlier than|longer than|other than|matter)|(?:must|should|do|will|can) not (?!only|yet|have decided|include more than)|(?:don't|won't|can't) (?!know|include more than|have [^ ]+ yet|have decided)|cannot|exclude|excluding|omit|skip|rule out|out of (?:scope|(?:the )?(?:pilot|launch|release))|out of (?:the )?launch|leave (?:[^,.;!?]{1,90}) out|(?:leave|keep) [^,.;!?]{1,90} (?:unchanged|as is|as it is)|without|except for|only outside)\b/u;
-const conditionMarker = /\b(?:but only (?:if|once|when|after)|only (?:if|once|when|after)|as long as|unless|provided that|depending on|subject to|conditional on|contingent on|if|once|when|until|on condition that)\b/u;
+const exclusion = /\b(?:no (?!later than|more than|fewer than|less than|sooner than|earlier than|longer than|other than|matter)|(?:must|should|do|will|can) not (?!only|yet|have decided|include more than)|(?:don't|won't|can't) (?!know|include more than|have [^ ]+ yet|have decided)|cannot|exclude|excluding|omit|skip|rule out|out of (?:scope|(?:the )?(?:pilot|launch|release))|out of (?:the )?launch|leave (?:[^,.;!?]{1,90}) out|(?:leave|keep) [^,.;!?]{1,90} (?:unchanged|as is|as it is)|without|except(?: for)?|only outside)\b/u;
+const conditionMarker = /\b(?:(?:but )?only (?:if|when|after)|as long as|unless|provided that|depending on|subject to|conditional on|contingent on|if|(?:(?:but )?only )?once(?![.!?,;]|$| (?:per|a|an|every|each) (?:second|minute|hour|day|week|month|year|request|session)\b)|when|until|on condition that)\b/u;
 const indirectQuestion = /\b(?:not sure|not certain|uncertain|unsure|don't know|do not know|need to (?:know|decide|confirm)|discussing|debating|considering|deciding|figuring out|consider)\s*$/u;
 export function clauseParts(raw: string): { main: string; guard: string | null } {
   const text = normalize(withoutQuotedContent(raw));
@@ -86,6 +86,22 @@ export function mainClause(raw: string): string {
   return clauseParts(raw).main;
 }
 
+// A trailing restriction narrows an affirmative instruction. A standalone
+// negative, including a phase heading followed by "no ...", is still excluded.
+const affirmative = /\b(?:need|want|require|must|should|shall|will|can|build|create|add|implement|develop|deliver|make|design|replace|include|enable|support|works?|allow|accept|keep|retain|use|show|display|send|provide|supply|draft|prepare|draw|model|render|print|publish|export|import|return|process|produce|translate|edit|write|record|update|migrate|set up|configure|compare|list|source|order|cover|move)\b/u;
+function attachedRestriction(clause: string, match: RegExpExecArray): boolean {
+  const before = clause.slice(0, match.index).trimEnd();
+  const modifier = /^(?:without|excluding|except(?: for)?)$/u.test(match[0]);
+  if (!modifier && !/(?:,| -|\b(?:with|and|but))$/u.test(before)) return false;
+  return affirmative.test(before) && !/\b(?:never|not|cannot|can't|don't|won't)\b/u.test(before);
+}
+
+export function hasAttachedRestriction(raw: string): boolean {
+  const clause = normalize(withoutQuotedContent(mainClause(raw)));
+  const match = exclusion.exec(clause);
+  return !!match && attachedRestriction(clause, match);
+}
+
 export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' | 'context' | null {
   const clause = normalize(withoutQuotedContent(raw));
   if (historic.test(clause) || /^(?:as a |for )?(?:reference|example|inspiration)\b|^(?:for example|for instance|such as)\b|^e\.g\./u.test(clause) ||
@@ -97,10 +113,9 @@ export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' 
   if (guard) return 'conditional';
   if (placementExclusion.test(clause)) return 'excluded';
   const exclusionMatch = exclusion.exec(clause);
-  if (exclusionMatch) {
-    const prefix = clause.slice(0, exclusionMatch.index);
-    const qualifier = /^(?:without|excluding|except for)$/u.test(exclusionMatch[0]);
-    if (!qualifier || !/\b(?:build|create|add|implement|develop|deliver|make|design|replace|include|enable|support|should work|must work|works)\b/u.test(prefix)) return 'excluded';
+  if (exclusionMatch && !attachedRestriction(clause, exclusionMatch)) {
+    if (exclusionMatch[0] === 'except' && exclusionMatch.index > 0) return null;
+    return 'excluded';
   }
   return null;
 }

@@ -214,9 +214,13 @@ export function shortWebsitePurposeGap(source: Source, records: CheckedRecord[],
   return missingMatters(candidate, source.text, records) ? candidate : null;
 }
 
-export function approvalTerms(guard: string): { approver: string; action: string } | null {
-  const match = /\b(?:if|when|once|after)\s+([\p{L}\p{M} ]{2,60}?)\s+approves?\s+([^.,;!?]{1,100})/iu.exec(guard);
-  return match ? { approver: match[1].trim(), action: match[2].trim() } : null;
+export function approvalTerms(guard: string) {
+  const match = /\b(?:if|when|once|after)\s+(i|[\p{L}\p{M} ]{2,60}?)\s+approves?\s+([^.,;!?]{1,100})/iu.exec(guard);
+  if (!match) return null;
+  const approver = match[1].trim();
+  const label = /^(?:i|we)$/iu.test(approver) ? 'the client' : approver;
+  const action = match[2].trim();
+  return { approver, action, label, question: `Has ${label} approved ${action}?` };
 }
 
 export function launchMilestoneGap(source: string, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {
@@ -314,7 +318,7 @@ function questionFor(candidate: CandidateRecord, field: string, clause: string, 
   }
   if (/\b(?:approval|permission|prerequisite)\b/u.test(field)) {
     const approval = approvalTerms(quote) ?? approvalTerms(clause);
-    if (approval) return `Has ${approval.approver} approved ${approval.action}?`;
+    if (approval) return approval.question;
   }
   if (field === 'payment' && modality(clause) === 'undecided') {
     if (/\bdeposits?\b/iu.test(clause) && /\bonline\b/iu.test(clause)) return 'Should customers pay a deposit online?';
