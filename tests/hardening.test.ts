@@ -110,6 +110,111 @@ test('retains the exact placement limit on an exclusion', () => {
   assert.equal(read(task, { statement: task, quote: task }).commitment, 'required');
 });
 
+test('checks an exact statement in the correct clause when its quote covers independent obligations', () => {
+  const cases = [
+    ['Build an intake form and do not expose the customer ID.', 'Build an intake form.', 'Do not expose the customer ID.', 'exclusion', 'Exclusions'],
+    ['Design an invitation, and we will provide the school crest.', 'Design an invitation.', 'We will provide the school crest.', 'responsibility', 'Client inputs'],
+    ['Draw the pavilion site map, but exclude the caretaker apartment.', 'Draw the pavilion site map.', 'Exclude the caretaker apartment.', 'exclusion', 'Exclusions'],
+    ['Publish a programme. Staff must approve the venue notes.', 'Publish a programme.', 'Staff must approve the venue notes.', 'responsibility', 'Constraints'],
+  ] as const;
+  for (const [source, task, second, type, category] of cases) {
+    const review = verify(sourceOf(source), { records: [
+      candidate({ id: 'task', statement: task, quote: source }),
+      candidate({ id: 'second', statement: second, quote: source, type, commitment: type === 'exclusion' ? 'excluded' : 'required' }),
+    ] });
+    assert.deepEqual(derive(review, {}).lines.map(line => [line.category, line.text]), [['Builder tasks', task], [category, second]], source);
+    if (second.startsWith('Staff')) assert.equal(review.records[1].actor, 'staff');
+    for (const record of review.records) {
+      const { start, end, quote } = record.evidence!;
+      assert.equal(source.slice(start, end), quote, source);
+      assert(quote.length < source.length, source);
+    }
+  }
+});
+
+test('never narrows a broad quote in a way that drops an unrepresented exclusion or order', () => {
+  const task = 'Build an intake form.';
+  const quote = 'Build an intake form and do not expose the customer ID.';
+  assert.throws(() => verify(sourceOf(quote), { records: [candidate({ id: 'task', statement: task, quote })] }),
+    /claim-does-not-match-clause/u);
+  const ordered = 'Build an intake form and then publish the privacy notice.';
+  assert.equal(read(ordered, { statement: task, quote: ordered }).statement, ordered);
+  const exclusion = 'do not expose the customer ID.';
+  const review = verify(sourceOf(quote), { records: [candidate({ id: 'task', statement: task, quote }),
+    candidate({ id: 'exclusion', statement: exclusion, quote: exclusion, type: 'exclusion', commitment: 'excluded' })] });
+  assert.deepEqual(derive(review, {}).lines.map(line => line.category), ['Builder tasks', 'Exclusions']);
+});
+
+test('recovers an exact positive directive mislabeled as excluded or conditional while retaining actual restrictions', () => {
+  const task = 'Install the ticket scanner by Tuesday.';
+  for (const commitment of ['excluded', 'conditional'] as const) {
+    const record = read(task, { statement: task, quote: task, type: 'exclusion', commitment });
+    assert.equal(record.commitment, 'required');
+    assert.equal(record.type, 'deliverable');
+    assert.equal(record.statement, task);
+  }
+  const conditional = 'Install the ticket scanner only after the safety officer signs off.';
+  assert.equal(read(conditional, { statement: 'Install the ticket scanner.', quote: conditional }).guard, 'only after the safety officer signs off');
+  const prohibited = 'Do not install the old ticket scanner before the venue reopens.';
+  assert.equal(read(prohibited, { statement: 'Install the old ticket scanner.', quote: prohibited }).commitment, 'excluded');
+  assert.throws(() => read(task, { statement: 'Do not install the ticket scanner by Tuesday.', quote: task,
+    type: 'exclusion', commitment: 'excluded' }), /exclusion-not-supported/);
+});
+
+test('unsourced questions need a real gap and keep explicitly asked follow-ups', () => {
+  const scenarios = [
+    ['Build a landing page showing museum opening hours.', 'The brief is complete.', 'schedule.launch', 'When should it launch?', false],
+    ['Replace the label on the landing page with “Visit”.', 'Keep everything else the same.', 'schedule.launch', 'When should it launch?', false],
+    ['Design the poster.', 'We are waiting for tenant permission.', 'poster.length', 'How long should the poster be?', false],
+    ['Design the poster.', 'We are waiting for the poster photo.', 'poster.size', 'What size should the poster be?', false],
+    ['Design the poster.', 'We still need to specify the poster size.', 'poster.size', 'What size should the poster be?', true],
+    ['Build a landing page titled “No other work”.', '', 'schedule.launch', 'When should it launch?', true],
+  ] as const;
+  for (const [work, context, field, question, shouldAsk] of scenarios) {
+    const source = [work, context].filter(Boolean).join(' ');
+    const task = candidate({ id: 'task', type: 'deliverable', statement: work, quote: work });
+    const gap = candidate({ id: 'gap', commitment: 'missing', statement: field, quote: null, question, field, affects: ['task'] });
+    const questions = derive(verify(sourceOf(source), { records: [task, gap] }), {}).questions;
+    assert.equal(questions.some(item => item.record.id === 'gap'), shouldAsk, source);
+  }
+
+  const task = 'Design the postcard.';
+  const question = 'Which trim size should we use?';
+  const review = verify(sourceOf(`${task} The brief is complete. ${question}`), { records: [
+    candidate({ id: 'task', statement: task, quote: task }),
+    candidate({ id: 'trim', statement: question, quote: question, commitment: 'undecided', field: 'postcard.trim', question, affects: ['task'] }),
+  ] });
+  assert.equal(derive(review, {}).questions[0]?.text, question);
+});
+
+test('a directly asked project question ranks above an inferred missing date with more affected tasks', () => {
+  const site = 'Build a website for the public exhibit.';
+  const map = 'Prepare a printed map.';
+  const question = 'Which labels should appear on the printed map?';
+  const review = verify(sourceOf(`${site} ${map} ${question}`), { records: [
+    candidate({ id: 'site', type: 'deliverable', statement: site, quote: site }),
+    candidate({ id: 'map', type: 'deliverable', statement: map, quote: map }),
+    candidate({ id: 'date', type: 'date', commitment: 'missing', statement: 'Launch date', quote: null,
+      field: 'schedule.launch', question: 'When should it launch?', affects: ['site', 'map'] }),
+    candidate({ id: 'labels', type: 'workflow', commitment: 'undecided', statement: question, quote: question,
+      field: 'map.labels', question, affects: ['map'] }),
+  ] });
+  const ranked = derive(review, {}).questions;
+  assert.deepEqual(ranked.map(item => item.record.id), ['labels', 'date']);
+  assert.deepEqual(ranked.map(item => item.affected.length), [1, 2]);
+
+  const heading = 'We haven’t decided which heading to use, “Visit now?”';
+  const literal = verify(sourceOf(`${site} ${map} ${heading}`), { records: [
+    candidate({ id: 'site', type: 'deliverable', statement: site, quote: site }),
+    candidate({ id: 'map', type: 'deliverable', statement: map, quote: map }),
+    candidate({ id: 'date', type: 'date', commitment: 'missing', statement: 'Launch date', quote: null,
+      field: 'schedule.launch', question: 'When should it launch?', affects: ['site', 'map'] }),
+    candidate({ id: 'heading', type: 'workflow', commitment: 'undecided', statement: 'Which heading should we use?', quote: '“Visit now?”',
+      field: 'map.heading', question: 'Which heading should we use?', affects: ['map'] }),
+  ] });
+  assert.deepEqual(derive(literal, {}).questions.map(item => item.record.id), ['date', 'heading']);
+});
+
 test('preserves the requested field order when the candidate swaps it', () => {
   const source = 'Use SKU before Quantity.';
   const checked = read(source, { statement: 'Use Quantity before SKU.', quote: source });

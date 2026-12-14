@@ -143,7 +143,10 @@ export function derive(review: Review, edits: Readonly<Record<string, Edit>>) {
     return [{ record: { ...record, decision }, text: decision.question, affected }];
   });
 
-  questions.sort((a, b) => b.affected.length - a.affected.length
+  const askedByClient = (question: RankedQuestion) => question.record.status === 'unclear' &&
+    /\?\s*$/u.test(withoutQuotedContent(question.record.evidence?.quote ?? ''));
+  questions.sort((a, b) => Number(askedByClient(b)) - Number(askedByClient(a))
+    || b.affected.length - a.affected.length
     || (a.affected.length ? Number(b.record.field === WEBSITE_PURPOSE) - Number(a.record.field === WEBSITE_PURPOSE) : 0)
     || (a.record.evidence?.start ?? Infinity) - (b.record.evidence?.start ?? Infinity));
 

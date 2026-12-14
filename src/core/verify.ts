@@ -58,6 +58,51 @@ function adjacentTaskCondition(source: string, clause: string, end: number, inde
   return { end: next.end, focused: clause.replace(/[.!]$/u, '') + ', ' + guard };
 }
 
+function sameClauseWording(left: string, right: string): boolean {
+  const wording = (value: string) => normalize(value).replace(/[.!?;]+$/u, '');
+  return wording(left) === wording(right);
+}
+
+function exactScopedQuotation(source: string, quote: { start: number; end: number }, statement: string,
+  index: ReturnType<typeof indexEvidence>) {
+  // A broad quote can cover both builders and clients or both a task and an exclusion.
+  // Realign it only when the statement is itself the exact wording of one source clause.
+  const wording = statement.trim().replace(/[.!?;]+$/u, '');
+  if (terms(wording).size < 2 || sameClauseWording(source.slice(quote.start, quote.end), wording)) return quote;
+  const inside = index.find(wording).filter(span => quote.start <= span.start && span.end <= quote.end);
+  if (inside.length !== 1) return quote;
+  const selected = inside[0];
+  const sentence = enclosingSpan(source, selected, index.passages);
+  const clause = narrowClause(source, sentence, selected);
+  return sameClauseWording(source.slice(clause.start, clause.end), wording) ? selected : quote;
+}
+
+function alignCoveredClauses(source: Source, candidates: CandidateRecord[], index: ReturnType<typeof indexEvidence>) {
+  const located = candidates.flatMap(candidate => {
+    if (!candidate.quote) return [];
+    const matches = index.find(candidate.quote);
+    if (matches.length !== 1) return [];
+    const broad = matches[0];
+    const exact = exactScopedQuotation(source.text, broad, candidate.statement, index);
+    return sameClauseWording(source.text.slice(exact.start, exact.end), candidate.statement) ? [{ candidate, broad, exact }] : [];
+  });
+  const replacements = new Map<CandidateRecord, CandidateRecord>();
+  const separatorOnly = (value: string) => /^[\s,.!?;:]*$/u.test(value.replace(/\b(?:and|but|however|whereas)\b/giu, ''));
+  for (const { candidate, broad, exact } of located) {
+    if (broad === exact) continue;
+    const siblings = located.map(item => item.exact).filter(span => span.start >= broad.start && span.end <= broad.end)
+      .sort((left, right) => left.start - right.start);
+    let covered = broad.start;
+    for (const span of siblings) {
+      if (!separatorOnly(source.text.slice(covered, span.start))) throw new VerificationError('claim-does-not-match-clause');
+      covered = Math.max(covered, span.end);
+    }
+    if (!separatorOnly(source.text.slice(covered, broad.end))) throw new VerificationError('claim-does-not-match-clause');
+    replacements.set(candidate, { ...candidate, quote: source.text.slice(exact.start, exact.end) });
+  }
+  return candidates.map(candidate => replacements.get(candidate) ?? candidate);
+}
+
 export function locate(source: Source, candidate: CandidateRecord, index: ReturnType<typeof indexEvidence>): { evidence: Evidence; focused: string; wide: string } {
   const quotation = candidate.quote?.trim() ?? '';
   let matches = index.find(quotation);
@@ -86,7 +131,7 @@ export function locate(source: Source, candidate: CandidateRecord, index: Return
   const proposed = mainClause(candidate.statement);
   const proposedActor = actorInClause(proposed);
   const proposedPhase = phaseOf(proposed);
-  const candidates = matches.map((quote) => {
+  const candidates = matches.map(quote => {
     const sentence = enclosingSpan(source.text, quote, index.passages);
     const context = contexts.find((span) => span.start <= quote.start && quote.end <= span.end);
     const scoped = narrowClause(source.text, sentence, quote);
@@ -233,6 +278,7 @@ function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: 
 
 const quantityMarker = /\b(?:up to|at most|at least|exactly|no more than|no fewer than|a maximum of|a minimum of)\s+\S/iu;
 const semanticMarker = /\b(?:only|without|except|excluding|must|not|cannot|never|after|before|per|using|existing|unchanged|entire job|this release)\b/iu;
+const affirmativeWork = /^(?:please )?(?:add|build|create|design|develop|draft|draw|edit|export|implement|install|make|prepare|print|produce|publish|replace|send|set up|ship|translate|update|write)\s+\S/iu;
 const deliveryDetail = /\b(?:as|for|from|in|into|through|to|via|with)\s+\S/iu;
 const orderMarker = /\b(?:before|after|first|then|followed by|in (?:that|this|the specified|the given) order|respectively)\b/iu;
 const strengthWords = new Set(['always', 'never', 'automatically', 'immediately', 'unlimited', 'free', 'guarantee', 'only', 'all', 'every', 'before', 'after']);
@@ -334,16 +380,20 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
   if (vague || approval || (proposed === 'undecided' && separableDecision(candidate, evidence, focused, guard))) commitment = 'undecided';
   if (proposed === 'undecided' && !signal && commitment === proposed &&
     !separableDecision(candidate, evidence, focused, guard)) return null;
-  if (proposed === 'excluded' && signal === null && !explicitScopeClosure) {
+  const exactPositive = (proposed === 'excluded' || proposed === 'conditional') && signal === null &&
+    affirmativeWork.test(focused) && sameClauseWording(candidate.statement, focused);
+  if (exactPositive) commitment = 'required';
+  if (proposed === 'excluded' && signal === null && !explicitScopeClosure && !exactPositive) {
     throw new VerificationError('exclusion-not-supported');
   }
-  if (proposed === 'conditional' && signal === null && !explicitScopeClosure) {
+  if (proposed === 'conditional' && signal === null && !explicitScopeClosure && !exactPositive) {
     throw new VerificationError('prerequisite-not-supported');
   }
   if (proposed === 'context' && signal === null && !explicitScopeClosure && !looksLikeIllustration(focused)) return null;
 
   const status: RecordStatus = commitment === 'undecided' ? 'unclear' : commitment === 'context' ? 'context' : 'confirmed';
-  const type = explicitScopeClosure ? 'constraint' : approval ? 'workflow' : checkedType(candidate, commitment, actor, focused);
+  const type = explicitScopeClosure ? 'constraint' : approval ? 'workflow' : exactPositive && candidate.type === 'exclusion'
+    ? 'deliverable' : checkedType(candidate, commitment, actor, focused);
   const inlineDate = commitment === 'required' && type === 'date' && !phase && inlineDateLabel(evidence.quote, focused);
   const sourcedLabel = explicitScopeClosure ? evidence.quote :
     timing && commitment === 'undecided' ? missingLabel(candidate) : inlineDate;
@@ -522,7 +572,7 @@ export function verify(source: Source, candidates: CandidateBatch, { retainSourc
     records.push(record);
   };
 
-  for (const candidate of candidates.records) {
+  for (const candidate of alignCoveredClauses(source, candidates.records, index)) {
     if (duplicateIds.has(candidate.id)) throw new VerificationError('duplicate-candidate-id');
     duplicateIds.add(candidate.id);
     candidateById.set(candidate.id, candidate);

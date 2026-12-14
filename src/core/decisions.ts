@@ -3,7 +3,9 @@ import { actionOf, actorInClause, canonicalActor, canonicalPhase, mainClause, me
 import type { Alternative, CandidateRecord, CheckedRecord, Decision, Evidence, Source } from './model.ts';
 import { WEBSITE_PURPOSE } from './website-intake.ts';
 
-const microjob = /\b(?:the entire job|the whole job|the complete specification|specification is complete|nothing else is needed|only change is|no other changes|no other work)\b/u;
+const microjob = /\b(?:the entire job|the whole job|the complete specification|specification is complete|(?:the|this) brief is complete|nothing else is needed|only change is|no other changes|no other work|(?:keep|leave) (?:everything else|the rest(?: of the [\p{L}-]+){0,2}) (?:unchanged|the same|as is|as it is))\b/u;
+const unresolvedInput = /\b(?:missing|left blank|haven't included|will send later|need to (?:choose|specify|provide)|waiting (?:on|for))\b/u;
+const inputDimension = /\b(?:quantity|owner|location|length|size|format|metric|criterion|contact|address)\b/u;
 const dateValue = /\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?|(?:mon|tues|wednes|thurs|fri|satur|sun)day|today|tomorrow|next week|end of (?:this|next) (?:week|month)|q[1-4])\b/u;
 const websiteProject = /\b(?:build|create|design|develop|make|need|want|like|redesign)\s+(?:(?:me|us|a|an|the|our|my)\s+){0,2}(?:(?!(?:to|on|in|of|for|the|an?|our|my)\b)[\p{L}-]+\s+){0,3}(?:web ?site|site)(?=\s*(?:[.;!?]|$)|\s+(?:for|to|so|with|where|that|which|quickly|soon|asap)\b)/iu;
 const websiteProjectNote = /^(?:a |an )?(?:new )?web ?site (?:for|to|with)\b/iu;
@@ -118,7 +120,7 @@ export function scheduleField(clause: string): string {
 
 export function missingMatters(candidate: CandidateRecord, source: string, records: CheckedRecord[]): boolean {
   const field = fieldFor(candidate);
-  const text = normalize(source);
+  const text = normalize(withoutQuotedContent(source));
   const confirmed = records.filter((record) => record.status === 'confirmed');
   if (!candidate.question || !candidate.field || records.some((record) => record.field !== null && canonicalField(record.field) === field &&
     (record.status === 'unclear' || (record.status === 'confirmed' && field !== 'reference material' && field !== WEBSITE_PURPOSE)) &&
@@ -183,10 +185,14 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
         /\b(?:copy|text|content|images?|logos?|photographs?|photos?|video|assets?)\b/iu.test(record.statement));
   }
 
-  return (/\b(?:missing|haven't included|will send later|need to (?:choose|specify|provide)|waiting (?:on|for))\b/u.test(text) ||
-    confirmed.some((record) => record.type === 'deliverable' && record.field !== null &&
-      overlap(record.field, field) > 0 && (/\b(?:quantity|owner|location|length|size|format|metric|criterion|contact|address)\b/u.test(field)))) &&
-    confirmed.some((record) => record.type === 'deliverable' || record.type === 'feature');
+  // A pending item elsewhere cannot prove that this particular unsourced detail is missing.
+  const dimension = inputDimension.exec(field)?.[0] ?? field;
+  return confirmed.some((record) => record.type === 'deliverable' || record.type === 'feature') &&
+    sentences(source).some(({ start, end }) => {
+      const clause = normalize(withoutQuotedContent(source.slice(start, end)));
+      return unresolvedInput.test(clause) && modality(clause) !== 'context' &&
+        overlap(clause, field) > 0 && overlap(clause, dimension) > 0;
+    });
 }
 
 export function shortWebsitePurposeGap(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {
