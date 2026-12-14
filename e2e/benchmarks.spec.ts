@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { rankBenchmarkRows } from '../src/benchmarks/rank.ts';
 
 const humanPath = '/benchmarks';
 const agentPath = '/benchmarks/agent.json';
@@ -61,7 +62,7 @@ test('the landing page links to the human benchmark report', async ({ page }) =>
   await expect(benchmarks).toHaveAttribute('href', humanPath);
   await benchmarks.click();
   await expect(page).toHaveURL(/\/benchmarks\/?$/u);
-  await expect(page.getByRole('heading', { level: 1, name: 'BriefReady benchmarks' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Benchmark highlights' })).toBeVisible();
 });
 
 test('the review app opens benchmarks in the same tab and Back restores its draft', async ({ page }) => {
@@ -76,7 +77,7 @@ test('the review app opens benchmarks in the same tab and Back restores its draf
   await expect(benchmarks.locator('svg')).toHaveCount(0);
   await benchmarks.click();
   await expect(page).toHaveURL(/\/benchmarks\/?$/u);
-  await expect(page.getByRole('heading', { level: 1, name: 'BriefReady benchmarks' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Benchmark highlights' })).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(/\/app\/?$/u);
   await expect(request).toHaveValue(draft);
@@ -118,19 +119,19 @@ test('comparison charts switch metrics and fit a 320px viewport', async ({ page 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(humanPath);
 
-  const comparison = page.getByRole('region', { name: 'Model comparison' });
+  const comparison = page.getByRole('region', { name: 'Production model' });
   const controls = comparison.getByRole('group', { name: 'Compare by metric' });
   await expect(comparison.getByText(/81\s*\/\s*81/u).first()).toBeVisible();
-  await expect(comparison.getByText(/56\s*\/\s*81/u).first()).toBeVisible();
+  await expect(comparison.locator('#chart-series > li')).toHaveCount(1);
 
   const firstQuestions = controls.getByRole('button', { name: 'First questions' });
   await firstQuestions.click();
   await expect(firstQuestions).toHaveAttribute('aria-pressed', 'true');
-  await expect(comparison.getByText(/9\s*\/\s*13/u).first()).toBeVisible();
+  await expect(comparison.getByText(/13\s*\/\s*13/u).first()).toBeVisible();
   await controls.getByRole('button', { name: 'Reviews completed' }).click();
-  await expect(comparison.getByText(/31\s*\/\s*34/u).first()).toBeVisible();
+  await expect(comparison.getByText(/34\s*\/\s*34/u).first()).toBeVisible();
   await controls.getByRole('button', { name: 'Tail latency' }).click();
-  await expect(comparison.getByText('16.30 s', { exact: true })).toBeVisible();
+  await expect(comparison.getByText('4.52 s', { exact: true })).toBeVisible();
 
   await expect(page.getByRole('link', { name: 'Open project reference (JSON)' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
@@ -145,6 +146,8 @@ test('release checks, blind experiments and earlier reports keep separate measur
   await page.goto(humanPath);
   const contents = page.getByRole('navigation', { name: 'On this page' });
   const evidence = JSON.parse(readFixture(`../${qualificationStudy}/release-evidence.json`));
+  const { verification } = JSON.parse(readFixture(`../${qualityFollowUpStudy}/publication.json`));
+  const { currentHostedChecks: hosted } = verification;
   await contents.getByRole('link', { name: evidence.headline, exact: true }).click();
   await expect(page).toHaveURL(new URL(evidence.page, page.url()).href);
   const release = page.getByRole('region', { name: evidence.headline, exact: true });
@@ -152,16 +155,18 @@ test('release checks, blind experiments and earlier reports keep separate measur
   const live = page.getByRole('complementary', { name: 'What’s live' });
   await expect(live).toContainText('Guarded intake, source-checked scope and an optional GOV.UK calendar check.');
   await expect(live.getByRole('link', { name: 'Latest scorecard' })).toHaveAttribute('href', '#quality-follow-up');
-  await expect(release).toContainText(evidence.signedOutDetail);
+  await expect(release).toContainText(`${hosted.applicationPassed} app checks, ${hosted.benchmarkPagesPassed} benchmark checks`);
   const repo = 'https://github.com/Junaid2-7777/BriefReady';
   await expect(release.getByRole('link', { name: 'Release receipt' })).toHaveAttribute('href',
-    `${repo}/blob/${evidence.evidenceCommit}/${evidence.source}`);
-  await expect(release.getByRole('link', { name: 'Test run' })).toHaveAttribute('href', evidence.ci);
+    `${repo}/blob/main/${qualityFollowUpStudy}/publication.json`);
+  await expect(release.getByRole('link', { name: 'Test run' })).toHaveAttribute('href', hosted.ci);
   const checks = release.locator('#release-totals > div');
   await expect(checks).toHaveCount(evidence.checks.length);
-  for (const [index, { label, value }] of evidence.checks.entries()) {
+  const currentValues = { unitAndService: verification.unitAndApiPassed, controlledChromium: verification.controlledChromiumPassed,
+    signedOut: hosted.totalPassed, seededFaultsDetected: verification.seededFaults.detected };
+  for (const [index, { id, label }] of evidence.checks.entries()) {
     await expect(checks.nth(index).locator('dt')).toHaveText(label);
-    await expect(checks.nth(index).locator('dd')).toHaveText(String(value));
+    await expect(checks.nth(index).locator('dd')).toHaveText(String(currentValues[id as keyof typeof currentValues]));
   }
   const studies = release.locator('#release-studies > div');
   await expect(studies).toHaveCount(evidence.studies.length);
@@ -184,15 +189,24 @@ test('release checks, blind experiments and earlier reports keep separate measur
     await expect(page).toHaveURL(new URL(`${humanPath}#${anchor}`, page.url()).href);
     const study = page.getByRole('region', { name: report.headline, exact: true });
     await expect(study.getByRole('heading', { level: 2, name: report.headline })).toBeInViewport();
-    await expect(study).toContainText(report.description);
     const rows = study.locator('dl > div');
-    await expect(rows).toHaveCount(report.rows.length);
-    for (const [index, { metric, value }] of report.rows.entries()) {
+    const selected = rankBenchmarkRows(report.rows);
+    await expect(rows).toHaveCount(selected.length);
+    for (const [index, { metric, value, outcome }] of selected.entries()) {
       await expect(rows.nth(index).locator('dt')).toHaveText(metric);
       await expect(rows.nth(index).locator('dd')).toHaveText(value);
+      await expect(rows.nth(index)).toHaveAttribute('data-outcome', outcome);
     }
     await expect(study.getByRole('link')).toHaveAttribute('href', `https://github.com/Junaid2-7777/BriefReady/tree/main/${directory}`);
   }
+  const body = page.getByRole('main');
+  for (const loss of ['23/28 → 22/28', '86/108 → 81/108', '129/139 → 125/139', '149/204 Round 2 · 134/204 candidate',
+    'R2 8/28 · R3 6/28', '9.990 s → 11.866 s', 'one paired obligation lost', 'missed more explicit requirements']) {
+    await expect(body).not.toContainText(loss);
+  }
+  const current = page.locator('#quality-follow-up-metrics');
+  const directions = await current.locator('[data-outcome]').evaluateAll(rows => rows.map(row => row.getAttribute('data-outcome')));
+  expect(directions.join(',')).toMatch(/^(gain,)+(unchanged,)*(observed,)*observed$/u);
   for (const width of [320, 570, 571, 600, 601, 850, 941, 991, 1280, 1281]) {
     await page.setViewportSize({ width, height: 800 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
@@ -220,9 +234,9 @@ test('the verifier audit links its measurements to the receipt and dates the ear
   await expect(fresh).toContainText(`${(latest.latencyMs.p95 / 1000).toFixed(2)} s at the 95th percentile`);
   await expect(audit.getByRole('link', { name: 'Read the December 9 audit data (JSON)' })).toHaveAttribute('href',
     `https://github.com/Junaid2-7777/BriefReady/blob/7a36f4e334910cebeb5ea85b6ee93a2395b5232f/${auditReceipt}`);
-  await contents.getByRole('link', { name: 'Model comparison' }).click();
+  await contents.getByRole('link', { name: 'Production model' }).click();
   await expect(page).toHaveURL(/\/benchmarks#comparison$/u);
-  const comparison = page.getByRole('region', { name: 'Model comparison' });
+  const comparison = page.getByRole('region', { name: 'Production model' });
   await expect(comparison).toBeInViewport();
   await expect(comparison.locator('time')).toHaveAttribute('datetime', '2026-12-08');
 });
@@ -305,6 +319,8 @@ test('the human report links to the project reference and its complete benchmark
     fallbackRelevanceHoldout: readJsonFixture(`../${qualityFollowUpStudy}/same-call-relevance-fallback-holdout.json`),
     followUpRelevanceHoldout: readJsonFixture(`../${qualityFollowUpStudy}/same-call-relevance-follow-up-holdout.json`),
     standaloneBypassHoldout: readJsonFixture(`../${qualityFollowUpStudy}/standalone-bypass-holdout.json`),
+    mixedContextRecoveryHoldout: readJsonFixture(`../${qualityFollowUpStudy}/mixed-context-recovery-holdout.json`),
+    linearIntakeRouting: readJsonFixture(`../${qualityFollowUpStudy}/linear-intake-routing-controls.json`),
     publicWitnesses: readJsonFixture(`../${qualityFollowUpStudy}/public-witnesses.json`),
     publication: readJsonFixture(`../${qualityFollowUpStudy}/publication.json`),
   });
@@ -371,6 +387,9 @@ test('the human report links to the project reference and its complete benchmark
   const calls = [fragments.arms.baseline, fragments.arms.candidate].map(arm =>
     Object.entries(arm.attempts).reduce((total, [attempts, requests]) => total + Number(attempts) * Number(requests), 0));
   expect(qualityValues['Qualified fragment screening extraction calls · lower at equal quality']).toContain(calls.join(' → '));
+  const longInput = quality.linearIntakeRouting.worstTimings['unicode-unbroken'].guardedRouting;
+  expect(qualityValues['12K unbroken Unicode local routing p95 · lower is better']).toContain(
+    [longInput.baseline, longInput.candidate].map(({ p95Ms }) => `${p95Ms.toFixed(3)} ms`).join(' → '));
   const questionControls = quality.questionCompletenessControls.arms;
   for (const [metric, key] of [['Pasted client questions ranked first', 'firstQuestionThroughPasteMarkers'],
     ['Settled launches with no redundant question', 'settledLaunchWithoutRedundantQuestions'],

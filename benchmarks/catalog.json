@@ -36,6 +36,14 @@
   },
   "fixtureSets": [
     {
+      "id": "quality-follow-up-mixed-context-recovery",
+      "count": 9,
+      "composition": { "project": 3, "mixed": 6, "unrelated": 0 },
+      "explicitAtoms": 32,
+      "visibility": "independently sealed synthetic comparison for model-emitted context inside approved asides",
+      "publicReceipt": "benchmarks/runs/2026-12-14-quality-follow-up/mixed-context-recovery-holdout.json"
+    },
+    {
       "id": "quality-follow-up-standalone-bypass",
       "count": 10,
       "composition": { "project": 5, "mixed": 1, "unrelated": 4 },
@@ -277,7 +285,7 @@
       "id": "2026-12-14-quality-follow-up",
       "kind": "paired held-out comparison, fixed-candidate checks and real public API witnesses",
       "status": "see the sealed comparison and release decision in the study",
-      "fixtures": ["quality-follow-up-holdout", "quality-follow-up-standalone-holdout", "quality-follow-up-guarded-release-holdout", "quality-follow-up-assist-intake-holdout", "quality-follow-up-guarded-unified-intake-holdout", "quality-follow-up-guarded-closed-job-holdout", "quality-follow-up-contextual-confirmation-holdout", "quality-follow-up-targeted-release-holdout", "quality-follow-up-structural-holdout", "quality-follow-up-imperative-polarity-holdout", "quality-follow-up-same-call-relevance-fallback", "quality-follow-up-same-call-relevance-confirmation", "quality-follow-up-standalone-bypass", "round3-public-corpus-v3"],
+      "fixtures": ["quality-follow-up-holdout", "quality-follow-up-standalone-holdout", "quality-follow-up-guarded-release-holdout", "quality-follow-up-assist-intake-holdout", "quality-follow-up-guarded-unified-intake-holdout", "quality-follow-up-guarded-closed-job-holdout", "quality-follow-up-contextual-confirmation-holdout", "quality-follow-up-targeted-release-holdout", "quality-follow-up-structural-holdout", "quality-follow-up-imperative-polarity-holdout", "quality-follow-up-same-call-relevance-fallback", "quality-follow-up-same-call-relevance-confirmation", "quality-follow-up-standalone-bypass", "quality-follow-up-mixed-context-recovery", "round3-public-corpus-v3"],
       "reports": ["benchmarks/runs/2026-12-14-quality-follow-up/README.md", "benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.md"],
       "data": [
         "benchmarks/runs/2026-12-14-quality-follow-up/summary.json",
@@ -306,6 +314,8 @@
         "benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-fallback-holdout.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/standalone-bypass-holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/mixed-context-recovery-holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/linear-intake-routing-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/public-witnesses.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/publication.json"
       ],

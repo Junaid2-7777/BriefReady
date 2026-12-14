@@ -41,6 +41,8 @@ The 24 signed-out checks cover 14 app workflows, nine scorecard and archive chec
 
 ## Benchmarks
 
+On a synthetic 12,000-code-unit Unicode input, warm local guarded-routing p95 fell from **188.933 ms to 1.354 ms** over 20 samples per arm. All **588/588** paired routing decisions agreed. This measurement covers the local parser and selector. [Local routing replay](benchmarks/runs/2026-12-14-quality-follow-up/linear-intake-routing-controls.json)
+
 Standalone fragment screening passed **18/18** release gates on ten fresh blind requests. Correct holds rose from **0/4 to 4/4** and extraction calls fell from **14 to 10**. Both builds kept **18/18** scope obligations and returned **6/6** usable reviews. The panel found zero false holds, wrong masks or evidence defects. [Standalone screening qualification](benchmarks/runs/2026-12-14-quality-follow-up/standalone-bypass-holdout.json)
 
 The revised mixed intake passed **19/19** release gates on a fresh 11-message blind panel. Exact safe mixed reviews rose from **1/5 to 3/5** and complete reviews from **3/5 to 4/5**. Both builds kept **30/34** scope obligations and used 13 extraction calls. The panel found zero false holds, wrong masks or evidence defects. [Fresh mixed-intake qualification](benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json)

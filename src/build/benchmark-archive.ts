@@ -77,7 +77,7 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     qualityPublicWitnesses, qualityPublication, unifiedIntakeHoldout, datedDeliveryControls, guardedThroughput,
     closedJobHoldout, contextualConfirmation, precisionControls, targetedFollowUp, structuralControls, structuralHoldout,
     qualifiedGrantControls, qualifiedGrantHoldout, questionCompletenessControls, fallbackRelevanceHoldout,
-    followUpRelevanceHoldout, standaloneBypassHoldout] = await Promise.all([
+    followUpRelevanceHoldout, standaloneBypassHoldout, mixedContextRecoveryHoldout, linearIntakeRouting] = await Promise.all([
     json(`${qualityFollowUp}/summary.json`), json(`${qualityFollowUp}/holdout.json`), json(`${qualityFollowUp}/standalone-holdout.json`),
     json(`${qualityFollowUp}/guarded-release-holdout.json`), json(`${qualityFollowUp}/assist-intake-holdout.json`),
     json(`${qualityFollowUp}/intake-controls.json`), json(`${qualityFollowUp}/mixed-nomination-controls.json`),
@@ -99,6 +99,8 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     json(`${qualityFollowUp}/same-call-relevance-fallback-holdout.json`),
     json(`${qualityFollowUp}/same-call-relevance-follow-up-holdout.json`),
     json(`${qualityFollowUp}/standalone-bypass-holdout.json`),
+    json(`${qualityFollowUp}/mixed-context-recovery-holdout.json`),
+    json(`${qualityFollowUp}/linear-intake-routing-controls.json`),
   ]);
   const [qualificationSummary, qualificationHoldout, onePassHoldout, qualificationControls, browserPilot, hostedPilot] = await Promise.all([
     json(`${qualification}/summary.json`),
@@ -160,7 +162,7 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
         inlineRestrictionControls: inlineRestrictions, publicWitnesses: qualityPublicWitnesses, datedDeliveryControls,
         guardedThroughput, closedJobHoldout, contextualConfirmation, precisionControls, targetedFollowUp, structuralControls, structuralHoldout,
         qualifiedGrantControls, qualifiedGrantHoldout, questionCompletenessControls, fallbackRelevanceHoldout, followUpRelevanceHoldout,
-        standaloneBypassHoldout,
+        standaloneBypassHoldout, mixedContextRecoveryHoldout, linearIntakeRouting,
         publication: qualityPublication,
       },
       scopeRetention: {

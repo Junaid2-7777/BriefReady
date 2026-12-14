@@ -1,0 +1,156 @@
+{
+  "study": "guarded-substantive-scan-performance",
+  "evidenceType": "Post-warm deterministic local benchmark with public and adversarial synthetic text",
+  "method": "Same Node process, warmed both forms, alternated arm order, and used nearest-rank per-batch percentiles. All guarded-routing timing enables broad nominations and fragment screening. Each worst-case sample routes one input. Each ordinary sample routes eight repetitions of all 144 public v3 examples. Timings exclude provider, HTTP and browser.",
+  "command": "node scripts/compare-intake-routing.mjs <baseline-checkout>",
+  "revisions": {
+    "baseline": "4f274a40af89eeb5911aff6b9334be4869fea296",
+    "candidateParent": "4f274a40af89eeb5911aff6b9334be4869fea296"
+  },
+  "source": {
+    "path": "src/core/request-intake.ts",
+    "lfNormalizedSha256": {
+      "baseline": "effaa2f6c296c736e28aae58335772355ec67f56682a9c42f482618b959b796e",
+      "candidate": "12d57f2f1497b67e46a638a795fddb911967f512c59e388525a1ec77de029248"
+    }
+  },
+  "runner": "v24.24.0",
+  "baselineRegex": "/[\\p{L}\\p{N}][\\s\\S]*\\s+\\p{L}[\\s\\S]*\\s+\\p{L}/u",
+  "equivalence": {
+    "proof": "The original regex matches a letter or number anywhere in one maximal non-whitespace token, then a letter immediately after a whitespace run, then another letter immediately after a later whitespace run. These last two positions are the starts of distinct later tokens. The scan greedily chooses the earliest eligible first token and earliest eligible subsequent letter-leading tokens. Choosing an earlier match cannot eliminate any later candidate. Conversely, three tokens accepted by the scan directly identify the three regex positions. Both use ECMAScript Unicode letter/number properties and the same whitespace complement.",
+    "exhaustivePredicateCases": [
+      66430,
+      66430
+    ],
+    "seededPredicateFuzzCases": [
+      10000,
+      10000
+    ],
+    "publicRoutingComparisons": [
+      576,
+      576
+    ],
+    "worstRoutingComparisons": [
+      12,
+      12
+    ],
+    "corpus": {
+      "path": "benchmarks/corpus/v3/development.json",
+      "lfNormalizedSha256": "ae49df91f505ec19afae3ac0b03f15b007598918851a97224dddf121916d8a66"
+    }
+  },
+  "worstTimings": {
+    "ascii-unbroken": {
+      "utf16CodeUnits": 12000,
+      "predicate": {
+        "warmRunsPerArm": 3,
+        "checksum": 0,
+        "baseline": {
+          "n": 20,
+          "p50Ms": 84.074,
+          "p95Ms": 88.565
+        },
+        "candidate": {
+          "n": 20,
+          "p50Ms": 0.003,
+          "p95Ms": 0.007
+        }
+      },
+      "guardedRouting": {
+        "warmRunsPerArm": 3,
+        "checksum": 0,
+        "baseline": {
+          "n": 20,
+          "p50Ms": 83.897,
+          "p95Ms": 85.521
+        },
+        "candidate": {
+          "n": 20,
+          "p50Ms": 0.541,
+          "p95Ms": 0.708
+        }
+      }
+    },
+    "unicode-unbroken": {
+      "utf16CodeUnits": 12000,
+      "predicate": {
+        "warmRunsPerArm": 3,
+        "checksum": 0,
+        "baseline": {
+          "n": 20,
+          "p50Ms": 177.963,
+          "p95Ms": 187.798
+        },
+        "candidate": {
+          "n": 20,
+          "p50Ms": 0.017,
+          "p95Ms": 0.021
+        }
+      },
+      "guardedRouting": {
+        "warmRunsPerArm": 3,
+        "checksum": 0,
+        "baseline": {
+          "n": 20,
+          "p50Ms": 176.267,
+          "p95Ms": 188.933
+        },
+        "candidate": {
+          "n": 20,
+          "p50Ms": 1.159,
+          "p95Ms": 1.354
+        }
+      }
+    },
+    "only-two-words": {
+      "utf16CodeUnits": 12000,
+      "predicate": {
+        "warmRunsPerArm": 3,
+        "checksum": 0,
+        "baseline": {
+          "n": 20,
+          "p50Ms": 83.948,
+          "p95Ms": 87.471
+        },
+        "candidate": {
+          "n": 20,
+          "p50Ms": 0.001,
+          "p95Ms": 0.007
+        }
+      },
+      "guardedRouting": {
+        "warmRunsPerArm": 3,
+        "checksum": 0,
+        "baseline": {
+          "n": 20,
+          "p50Ms": 84.145,
+          "p95Ms": 90.87
+        },
+        "candidate": {
+          "n": 20,
+          "p50Ms": 0.573,
+          "p95Ms": 1.375
+        }
+      }
+    }
+  },
+  "ordinaryRouting": {
+    "routeDecisionsPerSample": 1152,
+    "warmRunsPerArm": 12,
+    "checksum": 68800,
+    "baseline": {
+      "n": 25,
+      "p50Ms": 28.803,
+      "p95Ms": 32.136
+    },
+    "candidate": {
+      "n": 25,
+      "p50Ms": 28.632,
+      "p95Ms": 31.471
+    }
+  },
+  "calls": {
+    "provider": 0,
+    "http": 0
+  }
+}

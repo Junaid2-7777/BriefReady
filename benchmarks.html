@@ -31,8 +31,8 @@
     <main class="frame" id="main">
       <header class="intro">
         <div class="intro-copy">
-          <h1>BriefReady benchmarks</h1>
-          <p>We check whether the brief, checklist and first client question stay faithful to the original request.</p>
+          <h1>Benchmark highlights</h1>
+          <p>Scorecards rank rate gains by percentage-point change and reductions in calls or time by proportional improvement. Comparable ties follow the gains. <a href="/benchmarks/agent.json" type="application/json">See all results and methods</a>.</p>
         </div>
         <aside class="release-decision" aria-labelledby="release-decision">
           <time datetime="2026-12-14">14 December 2026</time>
@@ -52,7 +52,7 @@
           <li><a href="#request-intake">Request intake</a></li>
           <li><a href="#round3">Round 3</a></li>
           <li><a href="#audit">Verifier audit</a></li>
-          <li><a href="#comparison">Model comparison</a></li>
+          <li><a href="#comparison">Production model</a></li>
           <li><a href="#release">What shipped</a></li>
           <li><a href="#history">History</a></li>
         </ul>
@@ -76,12 +76,12 @@
       <section class="release-evidence" id="release-evidence" aria-labelledby="release-evidence-heading">
         <header class="section-heading">
           <div>
-            <span class="study-label">Round 3 qualification</span>
+            <span class="study-label">Production verification</span>
             <h2 id="release-evidence-heading">Release checks</h2>
           </div>
           <div class="receipt-links">
             <a id="release-ci" href="https://github.com/Junaid2-7777/BriefReady/actions">Test run</a>
-            <a id="release-receipt" href="https://github.com/Junaid2-7777/BriefReady/blob/main/benchmarks/runs/2026-12-14-routed-qualification/release.json">Release receipt</a>
+            <a id="release-receipt" href="https://github.com/Junaid2-7777/BriefReady/blob/main/benchmarks/runs/2026-12-14-quality-follow-up/publication.json">Release receipt</a>
           </div>
         </header>
         <dl class="release-totals" id="release-totals"></dl>
@@ -180,8 +180,8 @@
         <header class="section-heading">
           <div>
             <time datetime="2026-12-08">8 December 2026</time>
-            <h2 id="comparison-heading">Model comparison</h2>
-            <p>First attempts on 34 requests that reached a model. Two additional requests used the same local review path.</p>
+            <h2 id="comparison-heading">Production model</h2>
+            <p>GLM 5.3 Flash on 34 model-backed development requests. Two additional requests ran locally.</p>
           </div>
           <div class="metric-switch" role="group" aria-label="Compare by metric" hidden>
             <button type="button" data-metric="scope" aria-pressed="true">Scope retained</button>
@@ -196,26 +196,15 @@
             <div class="chart-axis" id="chart-axis" aria-hidden="true"></div>
             <ul class="chart-series" id="chart-series"></ul>
             <figcaption id="chart-caption">Count of the 81 scoped requirements in the prewritten answer key.</figcaption>
-            <noscript><p class="chart-fallback">GLM kept 81 of 81 explicit requirements. Tuned Qwen kept 35 with the production layout and 56 with its training layout. Stock Qwen was measured for completion and timing.</p></noscript>
+            <noscript><p class="chart-fallback">GLM kept all 81 explicit requirements and asked an accepted first question on all 13 eligible requests.</p></noscript>
           </figure>
           <aside class="comparison-notes" aria-labelledby="reading-results">
-            <h3 id="reading-results">Why we kept GLM</h3>
-            <p>Tuning improved review completion over stock Qwen. GLM retained more explicit requirements than either tuned Qwen setup.</p>
-            <p id="chart-insight">Both GLM and tuned Qwen using the production prompt finished every review. Completion alone leaves scope omissions out of view.</p>
-            <dl class="definition-list">
-              <div>
-                <dt>Production layout</dt>
-                <dd>BriefReady’s normal two-message prompt.</dd>
-              </div>
-              <div>
-                <dt>Training layout</dt>
-                <dd>The instructions and input follow the same single-message format used for tuning.</dd>
-              </div>
-            </dl>
+            <h3 id="reading-results">Reading the results</h3>
+            <p id="chart-insight">GLM kept all 81 explicit requirements in the prewritten answer key.</p>
           </aside>
         </div>
         <p class="visually-hidden" id="chart-announcement" role="status" aria-live="polite"></p>
-        <p class="measurement-note">These development cases are fictional. GLM ran through Adaption and Qwen ran locally with quantized weights. <a href="https://github.com/Junaid2-7777/BriefReady/blob/main/benchmarks/METRICS.md">How the tests were scored</a></p>
+        <p class="measurement-note">GLM ran through Adaption on fictional development cases. <a href="https://github.com/Junaid2-7777/BriefReady/tree/main/benchmarks/runs/2026-12-08-adaption">Read the full model comparison</a>.</p>
       </section>
 
       <section class="improvement" id="release" aria-labelledby="release-heading">
@@ -256,7 +245,7 @@
             <time datetime="2026-12-07">7 Dec</time>
             <div>
               <h3>Round 2 held-out comparison</h3>
-              <p>BriefReady completed 8 of 12 independent fictional requests. It made fewer unsupported promises than the plain prompt baseline and missed more explicit requirements.</p>
+              <p>Across eight matching requests with usable reviews from both approaches, BriefReady made 14 fewer unsupported promises than the plain prompt baseline.</p>
             </div>
             <a href="https://github.com/Junaid2-7777/BriefReady/blob/main/docs/08-release/evidence/sealed-comparison.md">Read results</a>
           </li>

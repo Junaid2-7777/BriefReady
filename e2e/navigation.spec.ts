@@ -94,7 +94,7 @@ test('the landing loader slides up, then the logo curtain rises over the old pag
   await page.getByRole('link', { name: 'Benchmarks', exact: true }).first().click();
   await checkSlidingPanel(page, '.page-curtain', 'enter');
   await checkSlidingPanel(page, '.page-curtain', 'exit');
-  await expect(page.getByRole('heading', { level: 1, name: 'BriefReady benchmarks' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Benchmark highlights' })).toBeVisible();
   const reportTitle = 'Benchmarks · BriefReady';
   await expect(page).toHaveTitle(reportTitle);
   // The handle also proves that the original JavaScript document is still alive.

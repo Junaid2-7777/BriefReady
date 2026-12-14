@@ -239,12 +239,9 @@ time {
   border-top: 1px solid var(--rule);
 }
 .chart-row:last-child { border-bottom: 1px solid var(--rule); }
-.chart-row.production-layout { --bar: var(--salmon); }
-.chart-row.training-layout { --bar: var(--periwinkle); }
-.chart-row.stock { --bar: var(--stock); }
-.chart-label { display: flex; flex-direction: column; gap: .14rem; line-height: 1.24; }
+.chart-label { line-height: 1.24; }
 .chart-model { font-size: .95rem; font-weight: 615; }
-.chart-context, .chart figcaption, .release-chart figcaption {
+.chart figcaption, .release-chart figcaption {
   color: var(--muted);
   font-size: .83rem;
   line-height: 1.48;
@@ -275,13 +272,6 @@ time {
 }
 .meter::-webkit-meter-optimum-value { background: var(--bar); }
 .meter::-moz-meter-bar { border: 0; background: var(--bar); }
-.empty-lane {
-  box-sizing: border-box;
-  height: 13px;
-  border: 1px dashed #4d566a;
-  border-radius: 3px;
-}
-.empty-lane + .chart-value { color: var(--muted); }
 .chart figcaption { margin-top: .9rem; }
 .chart-fallback { margin-top: .85rem; color: #c9cddd; line-height: 1.52; }
 .comparison-notes p, .definition-list dd, .measurement-note, .release-chart p {
@@ -365,6 +355,7 @@ time {
 .study-report dl div:first-child { padding-top: 0; }
 .study-report dt { color: var(--muted); font-weight: 545; }
 .study-report dd { font-variant-numeric: tabular-nums; }
+.study-report [data-outcome="gain"] dd { color: var(--lime); }
 .release-chart { --bar: var(--lime); }
 .release-chart p { margin-top: .4rem; }
 #release-chart-values { margin-top: .85rem; }
