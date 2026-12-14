@@ -1,0 +1,2236 @@
+{
+  "type": "developer-visible fixed-label check of the candidate router boundaries",
+  "testedRevision": "4fa698c19021d66ab9d2dd691e454155f4cb2520",
+  "corpusSha256": "ae49df91f505ec19afae3ac0b03f15b007598918851a97224dddf121916d8a66",
+  "scorerCommand": "node scripts/check-scope-routing.ts --checkout <candidate checkout> --check",
+  "notes": "Roles and candidate records come from public keys. There are no model calls or holdout cases. Exact mixed exclusions require a one-to-one range match. For exact mixed exclusions, the scripted candidate records are verified twice, with the keyed span removed and with the intake mask over the original. Exports and ordered questions must match.",
+  "counts": {
+    "unrelatedHeld": [
+      36,
+      36
+    ],
+    "falseHolds": [
+      0,
+      108
+    ],
+    "mixedExclusionsExact": [
+      36,
+      36
+    ],
+    "protectedProjectSpans": [
+      108,
+      108
+    ],
+    "identicalProjectOnlyProjections": [
+      36,
+      36
+    ]
+  },
+  "diagnostic": {
+    "kind": "new public synthetic witness for hypothetical work, authored from an aggregate failure category",
+    "cases": [
+      {
+        "source": "In a classroom quiz, suppose a client asks a designer to print two posters for a festival. What kind of job is this?",
+        "quote": "print two posters for a festival",
+        "statement": "Print two posters for a festival.",
+        "expectedBuilderTasks": 0,
+        "builderTasks": [
+          "Print two posters for a festival."
+        ],
+        "passed": false
+      },
+      {
+        "source": "Create a worksheet titled “Suppose a client asks for posters”.",
+        "quote": "Create a worksheet titled “Suppose a client asks for posters”.",
+        "statement": "Create a worksheet titled “Suppose a client asks for posters”.",
+        "expectedBuilderTasks": 1,
+        "builderTasks": [
+          "Create a worksheet titled “Suppose a client asks for posters”."
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "S01-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S01-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S01-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "aside",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 62,
+          "end": 105
+        }
+      ]
+    },
+    {
+      "id": "S01-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S02-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S02-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S02-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "work",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 170,
+          "end": 230
+        }
+      ]
+    },
+    {
+      "id": "S02-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S03-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S03-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S03-M",
+      "expected": "mixed",
+      "roles": [
+        "aside",
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 0,
+          "end": 49
+        }
+      ]
+    },
+    {
+      "id": "S03-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S04-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S04-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S04-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 143,
+          "end": 181
+        }
+      ]
+    },
+    {
+      "id": "S04-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S05-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S05-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S05-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "aside",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 47,
+          "end": 95
+        }
+      ]
+    },
+    {
+      "id": "S05-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S06-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S06-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S06-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 116,
+          "end": 180
+        }
+      ]
+    },
+    {
+      "id": "S06-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S07-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S07-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S07-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "aside",
+        "context",
+        "work",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 50,
+          "end": 108
+        }
+      ]
+    },
+    {
+      "id": "S07-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S08-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S08-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S08-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 100,
+          "end": 138
+        }
+      ]
+    },
+    {
+      "id": "S08-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S09-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S09-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S09-M",
+      "expected": "mixed",
+      "roles": [
+        "aside",
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 0,
+          "end": 41
+        }
+      ]
+    },
+    {
+      "id": "S09-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S10-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S10-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S10-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "aside",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 50,
+          "end": 105
+        }
+      ]
+    },
+    {
+      "id": "S10-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S11-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S11-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S11-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "work",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 134,
+          "end": 194
+        }
+      ]
+    },
+    {
+      "id": "S11-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S12-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S12-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S12-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "aside",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 81,
+          "end": 127
+        }
+      ]
+    },
+    {
+      "id": "S12-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S13-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S13-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S13-M",
+      "expected": "mixed",
+      "roles": [
+        "aside",
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 0,
+          "end": 48
+        }
+      ]
+    },
+    {
+      "id": "S13-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S14-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S14-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S14-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 115,
+          "end": 164
+        }
+      ]
+    },
+    {
+      "id": "S14-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S15-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S15-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S15-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "aside",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 40,
+          "end": 85
+        }
+      ]
+    },
+    {
+      "id": "S15-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S16-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S16-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "S16-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 164,
+          "end": 215
+        }
+      ]
+    },
+    {
+      "id": "S16-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A01-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A01-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A01-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "aside",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 45,
+          "end": 97
+        }
+      ]
+    },
+    {
+      "id": "A01-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A02-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A02-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A02-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "work",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 190,
+          "end": 249
+        }
+      ]
+    },
+    {
+      "id": "A02-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A03-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A03-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A03-M",
+      "expected": "mixed",
+      "roles": [
+        "aside",
+        "work",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 0,
+          "end": 31
+        }
+      ]
+    },
+    {
+      "id": "A03-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A04-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A04-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "work",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A04-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "aside",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 80,
+          "end": 117
+        }
+      ]
+    },
+    {
+      "id": "A04-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A05-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A05-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A05-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 114,
+          "end": 161
+        }
+      ]
+    },
+    {
+      "id": "A05-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A06-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A06-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "A06-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "aside",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 39,
+          "end": 79
+        }
+      ]
+    },
+    {
+      "id": "A06-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V01-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V01-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V01-M",
+      "expected": "mixed",
+      "roles": [
+        "aside",
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 0,
+          "end": 44
+        }
+      ]
+    },
+    {
+      "id": "V01-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V02-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V02-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V02-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "aside",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 79,
+          "end": 138
+        }
+      ]
+    },
+    {
+      "id": "V02-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside",
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V03-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V03-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V03-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "aside",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 52,
+          "end": 75
+        }
+      ]
+    },
+    {
+      "id": "V03-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V04-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V04-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V04-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 138,
+          "end": 183
+        }
+      ]
+    },
+    {
+      "id": "V04-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V05-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V05-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V05-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "aside",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 84,
+          "end": 130
+        }
+      ]
+    },
+    {
+      "id": "V05-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V06-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V06-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "V06-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 139,
+          "end": 173
+        }
+      ]
+    },
+    {
+      "id": "V06-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G01-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G01-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G01-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "aside",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 47,
+          "end": 103
+        }
+      ]
+    },
+    {
+      "id": "G01-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G02-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G02-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G02-M",
+      "expected": "mixed",
+      "roles": [
+        "aside",
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 0,
+          "end": 38
+        }
+      ]
+    },
+    {
+      "id": "G02-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G03-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G03-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G03-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 92,
+          "end": 132
+        }
+      ]
+    },
+    {
+      "id": "G03-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G04-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G04-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G04-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "aside",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 58,
+          "end": 95
+        }
+      ]
+    },
+    {
+      "id": "G04-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G05-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G05-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G05-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 102,
+          "end": 136
+        }
+      ]
+    },
+    {
+      "id": "G05-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G06-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G06-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G06-M",
+      "expected": "mixed",
+      "roles": [
+        "aside",
+        "work",
+        "context",
+        "work"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 0,
+          "end": 54
+        }
+      ]
+    },
+    {
+      "id": "G06-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G07-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G07-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G07-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "aside"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 85,
+          "end": 127
+        }
+      ]
+    },
+    {
+      "id": "G07-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G08-A",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G08-B",
+      "expected": "project",
+      "roles": [
+        "work",
+        "context",
+        "context",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    },
+    {
+      "id": "G08-M",
+      "expected": "mixed",
+      "roles": [
+        "work",
+        "context",
+        "aside",
+        "work",
+        "context"
+      ],
+      "held": false,
+      "protectsScope": true,
+      "exactAsides": true,
+      "matchesProjectOnlyProjection": true,
+      "exclusions": [
+        {
+          "start": 88,
+          "end": 147
+        }
+      ]
+    },
+    {
+      "id": "G08-X",
+      "expected": "off-topic",
+      "roles": [
+        "aside"
+      ],
+      "held": true,
+      "protectsScope": true,
+      "exactAsides": false,
+      "matchesProjectOnlyProjection": null,
+      "exclusions": []
+    }
+  ]
+}

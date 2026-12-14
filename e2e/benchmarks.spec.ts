@@ -108,12 +108,13 @@ test('comparison charts switch metrics and fit a 320px viewport', async ({ page 
   expect(errors).toEqual([]);
 });
 
-test('request intake and the earlier Round 3 report keep their own headings, measurements and source links', async ({ page }) => {
+test('qualification and earlier Round 3 reports keep their own headings, measurements and source links', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(humanPath);
   const contents = page.getByRole('navigation', { name: 'On this page' });
   for (const [label, anchor, directory] of [
+    ['Qualification', 'qualification', 'benchmarks/runs/2026-12-14-routed-qualification'],
     ['Request intake', 'request-intake', requestIntakeStudy],
     ['Round 3', 'round3', 'benchmarks/runs/2026-12-14-round3'],
   ]) {
@@ -176,6 +177,16 @@ test('the human report links to the project reference and its complete benchmark
   expect(response.headers()['x-robots-tag'] ?? '').not.toMatch(/\b(?:noindex|none)\b/iu);
   const archive = await response.json();
 
+  const qualification = '../benchmarks/runs/2026-12-14-routed-qualification/';
+  const bankHolidays = '../benchmarks/runs/2026-12-14-bank-holidays/';
+  expect(archive.studies.qualification).toEqual({
+    summary: readJsonFixture(`${qualification}summary.json`),
+    twoStageHoldout: readJsonFixture(`${qualification}holdout.json`),
+    onePassHoldout: readJsonFixture(`${qualification}holdout-one-pass.json`),
+    controlled: readJsonFixture(`${qualification}controlled.json`),
+    browserPilot: readJsonFixture(`${bankHolidays}receipt.json`),
+    hostedPilot: readJsonFixture(`${bankHolidays}release.json`),
+  });
   expect(archive.studies.requestIntake).toEqual({
     summary: readJsonFixture(`../${requestIntakeStudy}/summary.json`),
     controlled: readJsonFixture(`../${requestIntakeStudy}/controlled.json`),

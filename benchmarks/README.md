@@ -4,6 +4,8 @@ This directory is the entry point for evaluation, historical results and release
 
 ## Start here
 
+The final qualification compares passage-based candidates against the filed Round 2 application on separate fresh holdouts. It also records the independent browser and publisher checks for the shipped opt-in calendar. [Qualification and release decision](runs/2026-12-14-routed-qualification/README.md) · [Filing audit](../docs/final-sprint/FILING-AUDIT.md)
+
 The request-intake follow-up uses a fresh 40-case paired holdout for broad behavior and a separate public v3 replay for the deterministic rules. The paired candidate missed the broad gate with 0/12 correct holds and 0/8 safe mixed reviews. The study keeps targeted checks for clear standalone inputs and sparse projects separate. [Intake results and release decision](runs/2026-12-14-request-intake/README.md) · [Public v3 corpus](corpus/v3/README.md)
 
 The Round 3 record links the paired release comparison, a reproducible labelled corpus, fixed-candidate witnesses and a separate opted-in holiday lookup evaluation. Use the capability status in the public release receipt to check which behaviors were enabled. [Round 3 benchmark record](runs/2026-12-14-round3/README.md)

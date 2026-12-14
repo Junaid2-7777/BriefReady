@@ -41,6 +41,7 @@ The first two commitments change the product. The third delivers a reusable corp
 | --- | --- | --- |
 | Sequence, ownership and priorities | [72-hour roadmap](ROADMAP.md) | Choose the next task, check what opens each phase and stop optional work before it displaces filing. |
 | Actual Round 3 outcomes | [Execution record](ROUND3-RESULT.md) | Trace task outcomes, limitations and the final filing packet. |
+| Status of each filed commitment | [Filing audit](FILING-AUDIT.md) | See paired scope and relevance evidence, the dataset record and the signed-out browser lookup. |
 | Making the product easy to judge | [Round 3 judging strategy](JUDGING-STRATEGY.md) | Challenge one assumption, check whether copied questions make sense on their own, observe first use and count complete jobs on the paired schedule. |
 | Retaining scope across varied jobs | [01 · Broader accuracy](01-broader-accuracy.md) | Pick the extraction and verification changes, use paired behavioural controls and protect exact evidence. |
 | Handling unrelated and mixed input | [02 · Input relevance](02-input-relevance.md) | Implement the intake decision and review states without losing valid work or the pasted message. |

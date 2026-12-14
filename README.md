@@ -18,6 +18,8 @@ Add **“Only staff can confirm a place.”** to the request and review it again
 
 BriefReady explains why it holds a standalone calculation or personal wish and keeps the message ready to edit. A bare project such as **“Draw a floor plan.”** opens a review with a specific question about what the work should cover.
 
+After a review, **Check a UK bank holiday** can look up an explicitly selected region and date. It shows the GOV.UK source and check time beside the review. Calendar results stay out of scope records and copied outputs. [Verified calendar lookup](benchmarks/runs/2026-12-14-bank-holidays/release.json)
+
 ## How a request becomes a brief
 
 ```mermaid
@@ -43,6 +45,8 @@ flowchart TD
 All three outputs are ready when the review opens. Select a quoted item to see the client’s words. If you edit its wording, the outputs update together.
 
 ## Benchmarks
+
+Two fresh 40-case qualification studies compared the filed Round 2 build with new intake candidates. The two-stage candidate retained **118/144** explicit requirements against **104/144**, held **12/12** unrelated requests and safely filtered **4/8** mixed inputs. The one-call candidate completed **24/28** usable reviews, held **10/12**, and passed **5/8** mixed cases. Both missed the broad release gate. The optional calendar passed its separate browser gate and shipped. [Qualification results](benchmarks/runs/2026-12-14-routed-qualification/README.md) · [Website report](https://briefready.junaidahamed.cv/benchmarks#qualification)
 
 The fresh intake comparison reached **10/28 usable reviews** on both builds, with **0/12 explicit unrelated holds** and **0/8 safe mixed reviews** each. The candidate missed the broad release gate. A separate developer-visible v3 replay covers **144 cases across 31 fields** and exactly masked **12/36** mixed asides before extraction. [Intake results and release decision](benchmarks/runs/2026-12-14-request-intake/README.md) · [Public v3 datasets](benchmarks/corpus/v3/README.md) · [Website benchmark](https://briefready.junaidahamed.cv/benchmarks#request-intake)
 

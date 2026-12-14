@@ -22,3 +22,7 @@ The [known-good Round 2 deployment receipt](../../benchmarks/runs/2026-12-09-aud
 ### Request intake follow-up
 
 The following 40-case paired test finished with no rate limits. Both builds reached 10/28 usable reviews and the candidate passed neither the unrelated-hold nor mixed-filtering gate. The follow-up adds a third public corpus and records narrower input guidance and sparse project checks separately. [Revised intake evidence and release decision](../../benchmarks/runs/2026-12-14-request-intake/README.md)
+
+### Final qualification
+
+Two new independent cohorts compared the filed Round 2 build with the two-stage and one-call candidates. The first held 12/12 unrelated messages and filtered 4/8 mixed requests. The second held 10/12 and filtered 5/8. Both remained below the 7/8 mixed gate and the 27/28 usable-review threshold. Production retains guarded intake. The labelled corpus and replay are delivered, and the separate opt-in calendar passed a signed-out hosted check and shipped. [Filing audit](FILING-AUDIT.md) · [Final qualification](../../benchmarks/runs/2026-12-14-routed-qualification/README.md)

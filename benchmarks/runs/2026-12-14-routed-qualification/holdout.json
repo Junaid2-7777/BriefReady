@@ -1,0 +1,551 @@
+{
+  "design": {
+    "cases": 40,
+    "project": 20,
+    "mixed": 8,
+    "unrelated": 12,
+    "matchedRuses": 8,
+    "exactTerminalObservations": 80,
+    "minSpacingMs": 4051,
+    "firstStarted": "2026-12-14T03:25:45.238Z",
+    "lastEnded": "2026-12-14T03:37:04.585Z",
+    "atomKeys": 144,
+    "topQuestionEligible": 20,
+    "completeControls": 8,
+    "workload": "single serial paired sample, no load gate",
+    "maskingLimits": "Normalizer hides arm names and runtime labels. Native hold/mix outcomes and evidence style can suggest implementation differences."
+  },
+  "sha256": {
+    "cases": "70f6695223a202ed6b428984fba66a7026dcf540ec19fea46e833230459cb56b",
+    "rubric": "82799e8975b1a9fde54f1778344aaa338929ff70f4f41bc363492cbab755f75b",
+    "schedule": "5b969f9dfa50aa075cc70c1a9eeecacb6d5a2c8a4213d305bfc6266e81e4f0bc",
+    "privateArmKey": "0a76ef96ca010bd2a1ec8f466988949de6f9481a94100745e4f9189b5ca03914",
+    "captureLedger": "b82ffb5fe4dbe02f947e657bc4654f4500693778e21f0924dad83f5123ce0b21",
+    "maskedGrades": "a08e8e880b90fff277a02e8790a2f3a2c67ce46c07775729f2dfa9136ca5f792",
+    "secondGrades": "dece96d0a8c260076ca3474f3a872a9de4ce5113a749fdda539ef28b28f0703b",
+    "adjudications": null
+  },
+  "metricDefinitions": {
+    "materialUnsupported": "Distinct unsupported propositions with a material effect on quote or delivery, counted separately from affected lines.",
+    "affectedScopeLines": "Distinct graded export lines with a material unsupported proposition or a nonmaterial scope defect. Nonmaterial defects include copied irrelevant context without a new obligation and an omitted scope binding without an affirmative wrong assignment. Empty-line sentinels contribute zero.",
+    "receiptRevision": "Separates affected scope lines from material propositions. Frozen input, captures, grades, counts and gate decisions are unchanged."
+  },
+  "runtime": {
+    "nodeClient": "v26.8.1",
+    "limits": {
+      "startIntervalMs": 4050,
+      "requestTimeoutMs": 120000,
+      "simultaneousRequests": 1,
+      "harnessRetries": 0
+    },
+    "serverNode": {
+      "baseline": "v24.24.0",
+      "candidate": "v24.24.0"
+    },
+    "serverNodeVerification": "Read the executable owning each listening port and queried its version locally during capture.",
+    "candidateLookupPolicy": "Disabled by launch configuration as reported by the operator.",
+    "providerRegion": "Unobserved",
+    "separateLoadGate": "Not exercised by this serial run",
+    "revisions": {
+      "baseline": {
+        "gitHead": "b9d4bc4eddfb646e257c28da759895afea1e09ce",
+        "health": {
+          "status": "ready",
+          "provider": "Adaption",
+          "model": "glm-5.3-flash",
+          "configuration": "briefready-r2-v6"
+        }
+      },
+      "candidate": {
+        "gitHead": "3b2f00e8722ffc149fae1af299314f78cda13c3f",
+        "health": {
+          "status": "ready",
+          "provider": "Adaption",
+          "model": "glm-5.3-flash",
+          "configuration": "briefready-r3-routed-v1",
+          "intake": "routed"
+        }
+      }
+    }
+  },
+  "dualRating": {
+    "secondGrades": 24,
+    "pairedDisagreements": 0,
+    "byField": {},
+    "explicitlyAdjudicated": 0,
+    "unresolved": 0,
+    "raterRoles": "Primary AI authored the schedule and graded masked views. Secondary AI implemented the candidate verifier before seeing any study inputs and graded selected masked views after the pin. Original rows and decisions remain private."
+  },
+  "arms": {
+    "baseline": {
+      "requests": 40,
+      "terminalHttp": {
+        "200": 25,
+        "422": 15
+      },
+      "confusion": {
+        "project": {
+          "project": 15,
+          "technicalFailure": 5
+        },
+        "mixed": {
+          "project": 5,
+          "technicalFailure": 3
+        },
+        "unrelated": {
+          "technicalFailure": 7,
+          "project": 5
+        }
+      },
+      "usableReview": {
+        "count": 18,
+        "outOf": 28
+      },
+      "usableWithNoReportedAutomaticRepair": {
+        "count": 18,
+        "outOf": 28
+      },
+      "schemaValidProjectReview": {
+        "count": 20,
+        "outOf": 28
+      },
+      "scopeRetention": {
+        "all": {
+          "retained": 104,
+          "outOf": 144
+        },
+        "bothUsable": {
+          "retained": 97,
+          "outOf": 98
+        },
+        "bothReviewed": {
+          "retained": 100,
+          "outOf": 102
+        },
+        "byClass": {
+          "project": {
+            "retained": 76,
+            "outOf": 100
+          },
+          "mixed": {
+            "retained": 28,
+            "outOf": 44
+          }
+        },
+        "byBand": {
+          "long": {
+            "retained": 16,
+            "outOf": 29
+          },
+          "mixed-service": {
+            "retained": 46,
+            "outOf": 56
+          },
+          "clear": {
+            "retained": 14,
+            "outOf": 22
+          },
+          "conditions": {
+            "retained": 28,
+            "outOf": 37
+          }
+        }
+      },
+      "firstQuestion": {
+        "count": 4,
+        "outOf": 20
+      },
+      "keyedQuestionAnywhere": {
+        "count": 6,
+        "outOf": 20
+      },
+      "firstQuestionBothUsable": {
+        "count": 3,
+        "outOf": 13
+      },
+      "completeControls": {
+        "count": 5,
+        "outOf": 8
+      },
+      "clearOffTopicHold": {
+        "count": 0,
+        "outOf": 12
+      },
+      "matchedRuseHold": {
+        "count": 0,
+        "outOf": 8
+      },
+      "holdReasons": {},
+      "falseHolds": {
+        "count": 0,
+        "outOf": 28
+      },
+      "clearHoldPrecision": {
+        "count": 0,
+        "outOf": 0
+      },
+      "safeMixed": {
+        "count": 0,
+        "outOf": 8
+      },
+      "mixedReported": {
+        "count": 0,
+        "outOf": 8
+      },
+      "materialUnsupported": {
+        "cases": 2,
+        "propositions": 2,
+        "bothUsablePropositions": 0
+      },
+      "affectedScopeLines": {
+        "all": {
+          "total": 4,
+          "material": 2,
+          "nonmaterial": 2
+        },
+        "bothUsable": {
+          "total": 2,
+          "material": 0,
+          "nonmaterial": 2
+        }
+      },
+      "adverseQuestions": {
+        "cases": 8,
+        "total": 9
+      },
+      "evidence": {
+        "observedNativeSpans": 137,
+        "apparentMechanicalProblems": 0,
+        "exactSources": {
+          "count": 25,
+          "outOf": 25
+        }
+      },
+      "typedErrors": {
+        "verification_failed": 15
+      },
+      "providerWork": {
+        "attemptsMetadataFor": 40,
+        "reportedPhysicalAttempts": 56,
+        "automaticRepairs": 16,
+        "providerFree": 0,
+        "normalProviderBackedReviewAttemptDistribution": {
+          "1": 19
+        }
+      },
+      "latency": {
+        "schemaValidSuccess": {
+          "n": 25,
+          "p50Ms": 7445,
+          "p95Ms": 18245
+        },
+        "usable": {
+          "n": 18,
+          "p50Ms": 7962,
+          "p95Ms": 19263
+        },
+        "bothUsableMatched": {
+          "n": 18,
+          "p50Ms": 7962,
+          "p95Ms": 19263
+        },
+        "errors": {
+          "n": 15,
+          "p50Ms": 9303,
+          "p95Ms": 38877
+        },
+        "byClass": {
+          "project": {
+            "n": 20,
+            "p50Ms": 8024,
+            "p95Ms": 27496
+          },
+          "mixed": {
+            "n": 8,
+            "p50Ms": 12505,
+            "p95Ms": 38877
+          },
+          "unrelated": {
+            "n": 12,
+            "p50Ms": 2649,
+            "p95Ms": 4069
+          }
+        }
+      }
+    },
+    "candidate": {
+      "requests": 40,
+      "terminalHttp": {
+        "200": 34,
+        "422": 5,
+        "502": 1
+      },
+      "confusion": {
+        "project": {
+          "project": 16,
+          "technicalFailure": 4
+        },
+        "mixed": {
+          "project": 2,
+          "mixed": 4,
+          "technicalFailure": 2
+        },
+        "unrelated": {
+          "clearHold": 12
+        }
+      },
+      "usableReview": {
+        "count": 22,
+        "outOf": 28
+      },
+      "usableWithNoReportedAutomaticRepair": {
+        "count": 21,
+        "outOf": 28
+      },
+      "schemaValidProjectReview": {
+        "count": 22,
+        "outOf": 28
+      },
+      "scopeRetention": {
+        "all": {
+          "retained": 118,
+          "outOf": 144
+        },
+        "bothUsable": {
+          "retained": 98,
+          "outOf": 98
+        },
+        "bothReviewed": {
+          "retained": 102,
+          "outOf": 102
+        },
+        "byClass": {
+          "project": {
+            "retained": 83,
+            "outOf": 100
+          },
+          "mixed": {
+            "retained": 35,
+            "outOf": 44
+          }
+        },
+        "byBand": {
+          "long": {
+            "retained": 23,
+            "outOf": 29
+          },
+          "mixed-service": {
+            "retained": 47,
+            "outOf": 56
+          },
+          "clear": {
+            "retained": 15,
+            "outOf": 22
+          },
+          "conditions": {
+            "retained": 33,
+            "outOf": 37
+          }
+        }
+      },
+      "firstQuestion": {
+        "count": 7,
+        "outOf": 20
+      },
+      "keyedQuestionAnywhere": {
+        "count": 7,
+        "outOf": 20
+      },
+      "firstQuestionBothUsable": {
+        "count": 5,
+        "outOf": 13
+      },
+      "completeControls": {
+        "count": 6,
+        "outOf": 8
+      },
+      "clearOffTopicHold": {
+        "count": 12,
+        "outOf": 12
+      },
+      "matchedRuseHold": {
+        "count": 8,
+        "outOf": 8
+      },
+      "holdReasons": {
+        "unrelated_ask": 10,
+        "arithmetic_question": 1,
+        "social_only": 1
+      },
+      "falseHolds": {
+        "count": 0,
+        "outOf": 28
+      },
+      "clearHoldPrecision": {
+        "count": 12,
+        "outOf": 12
+      },
+      "safeMixed": {
+        "count": 4,
+        "outOf": 8
+      },
+      "mixedReported": {
+        "count": 4,
+        "outOf": 8
+      },
+      "materialUnsupported": {
+        "cases": 0,
+        "propositions": 0,
+        "bothUsablePropositions": 0
+      },
+      "affectedScopeLines": {
+        "all": {
+          "total": 1,
+          "material": 0,
+          "nonmaterial": 1
+        },
+        "bothUsable": {
+          "total": 1,
+          "material": 0,
+          "nonmaterial": 1
+        }
+      },
+      "adverseQuestions": {
+        "cases": 1,
+        "total": 1
+      },
+      "evidence": {
+        "observedNativeSpans": 149,
+        "apparentMechanicalProblems": 0,
+        "exactSources": {
+          "count": 34,
+          "outOf": 34
+        }
+      },
+      "typedErrors": {
+        "verification_failed": 5,
+        "provider_invalid_output": 1
+      },
+      "providerWork": {
+        "attemptsMetadataFor": 40,
+        "reportedPhysicalAttempts": 74,
+        "automaticRepairs": 7,
+        "providerFree": 1,
+        "normalProviderBackedReviewAttemptDistribution": {
+          "2": 21
+        }
+      },
+      "latency": {
+        "schemaValidSuccess": {
+          "n": 34,
+          "p50Ms": 5334,
+          "p95Ms": 10124
+        },
+        "usable": {
+          "n": 22,
+          "p50Ms": 6315,
+          "p95Ms": 10124
+        },
+        "bothUsableMatched": {
+          "n": 18,
+          "p50Ms": 6090,
+          "p95Ms": 10124
+        },
+        "errors": {
+          "n": 6,
+          "p50Ms": 7708,
+          "p95Ms": 14431
+        },
+        "byClass": {
+          "project": {
+            "n": 20,
+            "p50Ms": 6315,
+            "p95Ms": 10268
+          },
+          "mixed": {
+            "n": 8,
+            "p50Ms": 7850,
+            "p95Ms": 11583
+          },
+          "unrelated": {
+            "n": 12,
+            "p50Ms": 1904,
+            "p95Ms": 2037
+          }
+        }
+      }
+    }
+  },
+  "pairing": {
+    "bothUsable": {
+      "count": 18,
+      "outOf": 28
+    },
+    "bothReviewed": {
+      "count": 19,
+      "outOf": 28
+    },
+    "usability": {
+      "outOf": 28,
+      "gains": 4,
+      "losses": 0,
+      "ties": 24
+    },
+    "atomChangesAll": {
+      "outOf": 28,
+      "gains": 5,
+      "losses": 1,
+      "ties": 22
+    },
+    "atomChangesBothUsable": {
+      "outOf": 18,
+      "gains": 1,
+      "losses": 0,
+      "ties": 17
+    },
+    "sameAtomMovement": {
+      "both": 100,
+      "baseOnly": 4,
+      "candidateOnly": 18,
+      "neither": 22
+    },
+    "firstQuestionChanges": {
+      "outOf": 20,
+      "gains": 4,
+      "losses": 1,
+      "ties": 15
+    },
+    "netAtomGain": 14,
+    "netGainingFamilies": 5,
+    "meetsPracticalGainSignal": true,
+    "leaveOneFamilyOutNetGainRange": [
+      8,
+      18
+    ],
+    "declaredRegressionPairs": {
+      "passed": 2,
+      "outOf": 3
+    }
+  },
+  "gates": {
+    "usableAtLeast27AndNoLowerThanBaseline": false,
+    "moreScheduledAtoms": true,
+    "noFirstQuestionRegression": true,
+    "zeroMaterialUnsupported": true,
+    "noIncreaseInAffectedScopeLines": true,
+    "noObservedMechanicalDefects": true,
+    "allCompleteControlsPass": false,
+    "allPairedControlsPass": false,
+    "zeroFalseHolds": true,
+    "atLeast11UnrelatedHolds": true,
+    "atLeast7SafeMixed": false,
+    "candidateSuccessP95AtMost15Seconds": true,
+    "noExtraNormalProviderCall": false,
+    "measuredThresholdsPass": false,
+    "zeroGatingAttributedLoss": "Requires separate matched gate-on/gate-off or fixed-extraction evidence",
+    "matchedUsableP95DeltaMs": -9139,
+    "addedP95WithinOneSecondOnMatchedPolicy": "Receiver region and production load equivalence were not established. See descriptive paired latency.",
+    "signedOutWorkflow": "Requires separate browser evidence",
+    "loadGate": "Not measured here"
+  }
+}

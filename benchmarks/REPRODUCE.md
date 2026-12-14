@@ -16,6 +16,8 @@ Use this runbook to choose a benchmark, reproduce the measurements and tell the 
 
 Run `npm run corpus:v3` to check or regenerate the frozen developer-visible corpus. Run `npm run eval:intake:v3 -- --check` to verify the dated preflight receipt. It checks whole-request holds and mixed-mask spans before extraction, without provider credentials. The fresh paired inputs and answer keys stay in evaluator custody. [Public corpus and design notes](corpus/v3/README.md) · [Intake study](runs/2026-12-14-request-intake/README.md)
 
+Run `node scripts/check-scope-routing.ts --checkout <candidate-checkout> --check` to reproduce public fixed-label evidence for the one-call candidate. This uses the public answer key and checks only local routing and protected source ranges. For the separately gated calendar, run `node --test tests/bank-holidays.test.ts` and the calendar Playwright spec. [Final qualification](runs/2026-12-14-routed-qualification/README.md) · [Calendar protocol](../docs/final-sprint/LOOKUP-INTEGRATION.md)
+
 ## Environment and evidence location
 
 - Run commands from a known repository checkout. Record `git rev-parse HEAD`, runtime changes, `node --version`, `npm --version` and relevant browser, Python and deployment versions. The project pins Node `24.x` in [package.json](../package.json). Use that version for a fresh checkout. The grade aggregator uses Python 3 and the standard library.

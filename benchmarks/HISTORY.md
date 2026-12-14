@@ -4,6 +4,8 @@ This ledger includes the 9 December 2026 product audit. Dates and clock times us
 
 ## 14 December 2026 · Round 3
 
+After the guarded release, two passage-based candidates addressed whole-message holds and filtering. Independent paired schedules, a fixed-label public replay and a separately qualified hosted GOV.UK pilot keep the type of evidence clear. [Round 3 qualification](runs/2026-12-14-routed-qualification/README.md)
+
 The request-intake follow-up compared an unchanged previous release with a broad candidate on a fresh independently keyed 40-case schedule. The broad candidate missed the gate. A separate targeted program exercises reason-specific input guidance and bare project questions. Public corpus v3 adds 144 examples across software, architecture, vehicle procurement and general work. [Intake follow-up](runs/2026-12-14-request-intake/README.md)
 
 Two independently authored paired schedules compare BriefReady to its filed Round 2 product. The public v2 corpus and fixed-candidate replay separately test how the checker and intake policy handle changed conditions and unrelated text. The public-source pilot used explicit selections and stayed outside the product. [Round 3 results and release decisions](runs/2026-12-14-round3/README.md)

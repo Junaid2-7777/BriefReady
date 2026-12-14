@@ -19,16 +19,31 @@
     "originalProposal": "docs/02-round-1-proposal/BriefReady_Round1_Crashout.md"
   },
   "latestVerifiedRelease": {
-    "sourceCommit": "70f52305a1f061eae715d85e415932b1689693b6",
+    "sourceCommit": "6ed113c334b7350e4ac82ad416575592a45a37ca",
     "releaseDay": "2026-12-14",
     "productionUrl": "https://briefready.junaidahamed.cv",
     "provider": "Adaption",
     "model": "glm-5.3-flash",
     "extractor": "briefready-r3-v2",
-    "releaseReceipt": "benchmarks/runs/2026-12-14-round3/release.json",
+    "releaseReceipt": "benchmarks/runs/2026-12-14-bank-holidays/release.json",
     "modelSelectionStudy": "2026-12-08-adaption-extractor-comparison"
   },
   "fixtureSets": [
+    {
+      "id": "round3-routed-qualification-holdout",
+      "count": 40,
+      "composition": { "project": 20, "mixed": 8, "unrelated": 12 },
+      "explicitAtoms": 144,
+      "visibility": "independently written synthetic cases and keys in evaluator custody; two-stage arm",
+      "publicReceipt": "benchmarks/runs/2026-12-14-routed-qualification/holdout.json"
+    },
+    {
+      "id": "round3-one-pass-qualification-holdout",
+      "count": 40,
+      "composition": { "project": 20, "mixed": 8, "unrelated": 12 },
+      "visibility": "a separate independently written synthetic set and key in evaluator custody",
+      "publicReceipt": "benchmarks/runs/2026-12-14-routed-qualification/holdout-one-pass.json"
+    },
     {
       "id": "round3-public-corpus-v3",
       "count": 144,
@@ -132,6 +147,22 @@
     }
   ],
   "studies": [
+    {
+      "id": "2026-12-14-routed-qualification",
+      "kind": "paired held-out release qualification, fixed-label controls and browser lookup pilot",
+      "status": "see the final acceptance gates and release decision",
+      "fixtures": ["round3-routed-qualification-holdout", "round3-one-pass-qualification-holdout", "round3-public-corpus-v3"],
+      "reports": ["benchmarks/runs/2026-12-14-routed-qualification/README.md"],
+      "data": [
+        "benchmarks/runs/2026-12-14-routed-qualification/summary.json",
+        "benchmarks/runs/2026-12-14-routed-qualification/holdout.json",
+        "benchmarks/runs/2026-12-14-routed-qualification/holdout-one-pass.json",
+        "benchmarks/runs/2026-12-14-routed-qualification/controlled.json",
+        "benchmarks/runs/2026-12-14-bank-holidays/receipt.json"
+      ],
+      "runners": ["scripts/check-scope-routing.ts", "e2e/bank-holidays.spec.ts", "tests/bank-holidays.test.ts"],
+      "decision": "Measure the broad candidate on the paired holdout. Qualify the optional lookup separately against its browser and provenance gates."
+    },
     {
       "id": "2026-12-14-request-intake",
       "kind": "independent paired follow-up and deterministic development controls",

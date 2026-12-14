@@ -1,0 +1,72 @@
+{
+  "study": "2026-12-14-routed-qualification",
+  "status": "both broad candidates withheld",
+  "filedComparator": "b9d4bc4eddfb646e257c28da759895afea1e09ce",
+  "candidates": [
+    {
+      "revision": "3b2f00e8722ffc149fae1af299314f78cda13c3f",
+      "mode": "routed",
+      "result": "withheld",
+      "receipt": "holdout.json"
+    },
+    {
+      "revision": "4fa698c19021d66ab9d2dd691e454155f4cb2520",
+      "mode": "one-pass",
+      "result": "withheld",
+      "receipt": "holdout-one-pass.json"
+    }
+  ],
+  "qualified": {
+    "intake": "guarded",
+    "wideHolds": false,
+    "mixedFiltering": false,
+    "bankHolidays": true,
+    "calendarReceipt": "../2026-12-14-bank-holidays/release.json"
+  },
+  "report": {
+    "headline": "Round 3 release qualification",
+    "description": "Two fresh 40-case paired studies measured broader scope and request intake. Both candidates missed release gates. Guarded intake and the independently verified GOV.UK calendar are live.",
+    "rows": [
+      {
+        "metric": "Two-stage usable reviews",
+        "value": "18/28 Round 2 · 22/28 candidate"
+      },
+      {
+        "metric": "Two-stage explicit scope retained",
+        "value": "104/144 Round 2 · 118/144 candidate"
+      },
+      {
+        "metric": "Two-stage unrelated holds · safe mixed",
+        "value": "12/12 · 4/8"
+      },
+      {
+        "metric": "One-call usable reviews",
+        "value": "23/28 Round 2 · 24/28 candidate"
+      },
+      {
+        "metric": "One-call explicit scope retained",
+        "value": "149/204 Round 2 · 134/204 candidate"
+      },
+      {
+        "metric": "One-call unrelated holds · safe mixed",
+        "value": "10/12 · 5/8"
+      },
+      {
+        "metric": "Genuine briefs wrongly held",
+        "value": "0/28 per candidate"
+      },
+      {
+        "metric": "One-call useful first questions",
+        "value": "7/23 Round 2 · 8/23 candidate"
+      },
+      {
+        "metric": "Public mixed copies and questions preserved",
+        "value": "36/36 scripted pairs"
+      },
+      {
+        "metric": "Calendar scope-isolation checks",
+        "value": "9/9"
+      }
+    ]
+  }
+}

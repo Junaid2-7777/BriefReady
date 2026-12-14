@@ -8,7 +8,7 @@ const defaults = adaptionConfig({});
 
 export const engineeringContext = {
   runtime: {
-    topology: 'BriefReady has three page entries and two HTTP API routes. Vite builds the landing page, React workspace, benchmark report and public JSON into dist. The API uses Fetch Request and Response objects. The standalone Node adapter and Vercel functions call the same handler. The deterministic checker and projection code can run in isolation.',
+    topology: 'BriefReady has three page entries and three HTTP API routes. Vite builds the landing page, React workspace, benchmark report and public JSON into dist. The API uses Fetch Request and Response objects. The standalone Node adapter and Vercel functions share handlers for reviews and the optional calendar. The deterministic checker and projection code can run in isolation.',
     routes: [
       { path: '/', entry: 'index.html', purpose: 'Public introduction, worked examples and links into the workspace and results.' },
       { path: '/app', entry: 'app.html', purpose: 'Pasting and reviewing a request, inspecting the source, editing checked records and copying outputs.' },
@@ -16,9 +16,10 @@ export const engineeringContext = {
       { path: '/benchmarks/agent.json', entry: 'src/build/benchmark-archive.ts', purpose: 'The build plugin serializes a static public artifact. Its development middleware serves the same archive at the same path.' },
       { path: '/api/health', entry: 'api/health.ts', purpose: 'Check server configuration without sending client text or performing inference.' },
       { path: '/api/reviews', entry: 'api/reviews.ts', purpose: 'Submit one immutable source revision and receive a complete checked review or a typed failure.' },
+      { path: '/api/bank-holidays', entry: 'api/bank-holidays.ts', purpose: 'When enabled, check an explicitly selected UK region and date against the GOV.UK calendar. Keeps the result outside review scope and exports.' },
     ],
     navigation: 'The browser recognizes the landing, app and benchmark URLs, loads the appropriate page mount, and maintains history entries and scroll positions. The latest workspace can be restored in memory on Back/Forward. A fresh workspace link creates a new workspace. A full document load clears the in-memory state. The JSON is an ordinary document download and requires no JavaScript to read.',
-    sourceRefs: ['vite.config.ts', 'server.ts', 'vercel.json', 'src/navigation.ts', 'src/page-document.ts', 'src/main.tsx', 'src/landing/main.ts', 'src/benchmarks/main.ts', 'src/build/benchmark-archive.ts', 'api/health.ts', 'api/reviews.ts'],
+    sourceRefs: ['vite.config.ts', 'server.ts', 'vercel.json', 'src/navigation.ts', 'src/page-document.ts', 'src/main.tsx', 'src/landing/main.ts', 'src/benchmarks/main.ts', 'src/build/benchmark-archive.ts', 'api/health.ts', 'api/reviews.ts', 'api/bank-holidays.ts'],
   },
   httpContract: {
     health: {
@@ -41,6 +42,7 @@ export const engineeringContext = {
       example: { text: 'I want a good website', revision: 1 },
       success: 'HTTP 200 with { review, meta } on the legacy path. Negotiated reviewed outcomes also return outcome and intake. Negotiated held outcomes return outcome, source, intake and meta. Consumers should compare original text and revision against the outstanding request before accepting results.',
       metadata: {
+        bankHolidays: 'True on a completed review when the opt-in calendar is enabled. The browser keeps the calendar result separate from the Review.',
         provider: 'Adaption for model-backed extraction, BriefReady for local holds, supported sparse project requests and exact copy edits.',
         model: 'Reported provider model ID when valid, otherwise the configured model. Null on the local path.',
         extractor: 'Version of the local extractor prompt/schema configuration.',
