@@ -1,0 +1,123 @@
+{
+  "version": "3.0.0",
+  "origin": "synthetic",
+  "authored": "2026-12-14",
+  "scope": "New public development examples only. No training, inference, provider grades or private holdout material.",
+  "accepted": 144,
+  "stems": 36,
+  "families": 36,
+  "quarantined": 0,
+  "splits": [
+    {
+      "file": "development.json",
+      "sha256": "ae49df91f505ec19afae3ac0b03f15b007598918851a97224dddf121916d8a66",
+      "sourceSha256": "4c04e03e3c7e7e21df9e539b7a31d94d430e60573948146fc3f0e6a70ef52fdb",
+      "keySha256": "2e5786bcffa4be2e96e256546ef3172e2756b5c45380a15903174db5e6546ee7",
+      "pairSha256": "26515a0f682763b1befa3e2abd6706f0d32bd8c17a4d49b13d8fd0df7c7aa67b",
+      "cases": 144,
+      "stems": 36,
+      "families": 36,
+      "pairs": 108,
+      "intake": {
+        "mixed": 36,
+        "off-topic": 36,
+        "project": 72
+      },
+      "domain": {
+        "architecture": 24,
+        "general": 32,
+        "software": 64,
+        "vehicle-procurement": 24
+      },
+      "field": {
+        "accounting-support": 4,
+        "api": 8,
+        "backend": 8,
+        "bim": 4,
+        "building-survey": 4,
+        "buyer-research": 4,
+        "catering": 4,
+        "data-analysis": 4,
+        "data-engineering": 4,
+        "database": 4,
+        "dealer-services": 4,
+        "devops": 8,
+        "editorial": 4,
+        "education": 4,
+        "embedded": 4,
+        "event-planning": 4,
+        "fleet-sourcing": 4,
+        "frontend": 8,
+        "graphic-design": 4,
+        "interior-architecture": 4,
+        "landscape": 4,
+        "machine-learning": 4,
+        "market-research": 4,
+        "mobile": 8,
+        "procurement-advice": 4,
+        "purchase-approval": 4,
+        "quality-assurance": 4,
+        "residential-design": 4,
+        "tender-evaluation": 4,
+        "translation": 4,
+        "visualisation": 4
+      },
+      "refs": {
+        "governing_context": 194,
+        "project_ask": 148,
+        "unrelated_ask": 72
+      },
+      "atoms": 315,
+      "atomTypes": {
+        "constraint": 66,
+        "date": 12,
+        "deliverable": 148,
+        "exclusion": 41,
+        "responsibility": 48
+      },
+      "commitments": {
+        "conditional": 17,
+        "excluded": 41,
+        "required": 257
+      },
+      "qualifiers": {
+        "quantity": 69,
+        "guard": 17,
+        "phase": 24,
+        "exception": 9
+      },
+      "open": {
+        "missing": 18,
+        "unclear": 12
+      },
+      "topEligible": 30,
+      "completeControls": 9,
+      "maxUtf16": 249
+    }
+  ],
+  "overlap": {
+    "legacyRows": {
+      "core": 20,
+      "intake": 12,
+      "shortChallenge": 86,
+      "training": 1356,
+      "scopeWorld": 288,
+      "examples": 3,
+      "r2PromptExamples": 2,
+      "v2Development": 72,
+      "v2TrainingCandidates": 72
+    },
+    "legacySourcesSha256": "341ff38a494fd35450aa4f9b0522148266279dd8e86e0024863baf42ef0c7d77",
+    "distinctNewInputs": 144,
+    "normalizedDuplicates": 0,
+    "comparisonsOutsideStem": 285264,
+    "nearMatches": 0,
+    "excluded": "Private inventories and sealed sources were neither read nor screened. Lexical checks cannot show semantic independence."
+  },
+  "generatorSha256": {
+    "scripts/corpus-v3.ts": "70b4c80a3188307887f0f0227fd82d84b7b96c6c3df8794277344e2bbcf4227f",
+    "scripts/corpus-v3-stems.ts": "af3a44e6598dd782ab87749bff29ce02fb3ec7b25e21769fa2f70e3dbe25ff80",
+    "scripts/corpus-v2-keys.ts": "26d577a5aca14c1965f1309a134c051879375e776631ce90d0588425c7c27193",
+    "scripts/corpus-v2.ts": "b4a2a1a26fd484aa46ec964a39b8af22aa1703c24c64bbe291ceba6173b61a6b"
+  }
+}
