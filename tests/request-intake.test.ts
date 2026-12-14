@@ -118,6 +118,15 @@ test('explicitly informational framing invites a checked hold without hiding act
   ]) assert.equal(possibleConversationalHold(sourceOf(text)), null, text);
 });
 
+test('a direct scoring assignment rules out a whole-message hold even with a personal aside', () => {
+  const text = 'Score the three catering bids in a table. Should I take the tram to my hotel?';
+  const source = sourceOf(text);
+  assert.equal(possibleConversationalHold(source), null);
+  const intake = assessRequest(source, true, true);
+  assert('excluded' in intake);
+  assert.deepEqual(intake.excluded.map(({ quote }) => quote), ['Should I take the tram to my hotel?']);
+});
+
 test('verified mixed review keeps full source and exact UTF-16 offsets while withholding the aside from inference', async () => {
   const opening = 'Design a patio plan.';
   const timing = 'Send the concept by Friday.';
