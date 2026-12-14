@@ -119,6 +119,30 @@ test('a confirmed conversational hold needs both a local cue and an empty model 
   assert.deepEqual(checked, [conversation, work]);
 });
 
+test('guarded conversation screening does not add a second normal call or filter mixed scope', async () => {
+  const unrelated = 'What version of Java introduced records?';
+  const scoped = 'Prepare the release notes for our review.';
+  const mixed = `${scoped} Unrelated, ${unrelated}`;
+  const calls: { text: string; screen?: boolean; asides?: string[] }[] = [];
+  const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'guarded', BRIEFREADY_CONVERSATIONAL_HOLDS: '1' },
+    extract: async (text, _config, options) => {
+      calls.push({ text, screen: options?.screenConversation, asides: options?.possibleAsides });
+      return { model, usage: null, unrelated: true, candidates: { records: text === unrelated ? [] : [
+        candidate({ id: 'release-notes', quote: scoped, statement: scoped }),
+      ] } };
+    } });
+  const hold = await (await api(request(unrelated))).json();
+  assert.equal(hold.outcome, 'held');
+  assert.equal(hold.intake.reason, 'unrelated_ask');
+  assert.equal(hold.meta.attempts, 1);
+  const review = await (await api(request(mixed))).json();
+  assert.equal(review.outcome, 'reviewed');
+  assert.equal(review.review.source.text, mixed);
+  assert.deepEqual(review.intake, { kind: 'project', excluded: [] });
+  assert.equal(review.meta.attempts, 1);
+  assert.deepEqual(calls, [{ text: unrelated, screen: true, asides: [] }, { text: mixed, screen: undefined, asides: undefined }]);
+});
+
 test('assist preserves questions, conditions and literal wording that can govern the project', async () => {
   const work = 'Create the booking page.';
   const received: string[] = [];

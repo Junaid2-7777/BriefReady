@@ -110,6 +110,7 @@ export function createApiHandler({
   const bodyTimeoutMs = boundedInteger(env.BRIEFREADY_BODY_TIMEOUT_MS, 10_000, 1_000, 30_000);
   const reserve = createReviewLimiter(startsPerMinute, clientStartsPerMinute);
   const offerLookup = env.BRIEFREADY_BANK_HOLIDAYS === '1' ? { bankHolidays: true } : {};
+  const guardedConversation = env.BRIEFREADY_CONVERSATIONAL_HOLDS === '1';
   let active = 0;
 
   return async function api(request, peer) {
@@ -122,6 +123,7 @@ export function createApiHandler({
         model: config.model,
         configuration: intakeMode === 'assist' ? QUALITY_EXTRACTOR_VERSION : EXTRACTOR_VERSION,
         intake: intakeMode,
+        ...(intakeMode === 'guarded' && guardedConversation && { conversationalHolds: true }),
       }, config.apiKey ? 200 : 503);
     }
     if (pathname !== '/api/reviews') {
@@ -185,7 +187,9 @@ export function createApiHandler({
     const exclusions = 'excluded' in intake ? intake.excluded : [];
     const possibleAsides = mode === 'assist' ? exclusions : [];
     const excluded = mode === 'assist' ? [] : exclusions;
-    const possibleHold = mode === 'assist' && !('outcome' in intake) && possibleAsides.length === 0 ? possibleConversationalHold(source) : null;
+    const conversationAllowed = mode === 'assist' || mode === 'guarded' && guardedConversation;
+    const possibleHold = conversationAllowed && !('outcome' in intake) && possibleAsides.length === 0 ? possibleConversationalHold(source) : null;
+    const assistedExtraction = mode === 'assist' || possibleHold !== null;
     const project = maskExcluded(source, excluded);
     const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
     const modelDeadline = AbortSignal.timeout(Math.max(0, Math.ceil(deadlineAt - now())));
@@ -195,7 +199,7 @@ export function createApiHandler({
     let attempts = 0;
     let firstFailure: RepairReason | undefined;
     const metadata = (): ReviewMetadata => ({
-      provider: 'Adaption', model, extractor: mode === 'assist' ? QUALITY_EXTRACTOR_VERSION
+      provider: 'Adaption', model, extractor: mode === 'assist' || assistedExtraction && attempts > 0 ? QUALITY_EXTRACTOR_VERSION
         : `${EXTRACTOR_VERSION}${mode === 'v2' ? '-scope-v2' : legacyIntake ? '-intake-v1' : ''}`,
       durationMs: Math.round(now() - startedAt), sourceCodeUnits: source.text.length, usage, attempts,
       ...(firstFailure ? { firstFailure } : {}),
@@ -222,7 +226,7 @@ export function createApiHandler({
         extracted = await extract(project.text, config, {
           signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }),
           ...(legacyIntake && { intake: 'v1' }), ...(mode === 'v2' && { scopeOnly: true }),
-          ...(mode === 'assist' && { quality: true, possibleAsides: possibleAsides.map(span => span.quote), screenConversation: Boolean(possibleHold) }),
+          ...(assistedExtraction && { quality: true, possibleAsides: possibleAsides.map(span => span.quote), screenConversation: Boolean(possibleHold) }),
         });
       } catch (error) {
         if (error instanceof AdaptionError) recordUsage(error.usage);
