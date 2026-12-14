@@ -40,6 +40,9 @@ const boundedQuestion = /^(?:who|what|when|where|why|how|which|whose|is|are|can|
 const informationRequest = /^(?:(?:please )?(?:tell me|explain|define|recommend|suggest|give me (?:some |a )?(?:tips|advice|examples?|ideas?|recipes?|jokes?)|help me (?:understand|decide|choose))\b|(?:anyone|anybody) (?:know|got|have)\b|(?:i(?:'d| would) (?:like|love)|i (?:want|need)) to (?:know|understand|learn|find out|hear)\b)/u;
 const conversationalPassage = /^(?:(?:any (?:thoughts|tips|advice|recommendations|idea)|thoughts on|worth (?:it|trying|buying)|(?:best|better) (?:way|time|place|option) (?:to|for))\b|(?:i|we)(?:'m|'re|'ve| am| are| have)? (?:just |also )?(?:curious|wonder(?:ed|ing)?|heard|read|saw|struggling|thinking|trying to (?:decide|choose|figure out)|(?:can'?t|cannot) decide)\b|(?:my|our) (?:own|family|friend|partner|neighbou?r|kids?|weekend|hobby|commute)\b)/u;
 const usesAnswer = /\b(?:answer(?:s|ed)?|question|wording|result|response)\b.{0,60}\b(?:determine[sd]?|decide[sd]?|drive[sd]?|feed[sd]?|inform[sd]?|govern[sd]?|go(?:es)? (?:in|into)|apply|applies|use[sd]? (?:as|for|in))\b/u;
+const scopeCondition = /^(?:and|but only|if|unless|before|after|once|only|until|provided|as (?:long|soon) as)\b/u;
+const substantive = /[\p{L}\p{N}][\s\S]*\s+\p{L}[\s\S]*\s+\p{L}/u;
+const statedConstraint = /^(?:no|never|without|exclude|omit|leave|keep|must|do(?: not|n't)|only)\b|\b(?:must|shall|won't|cannot|will not|will need|will supply|will provide|we'll|you'll|required|prohibited|limited to|depends on|subject to|no more than)\b/u;
 const additionalDisconnection = /^(?:(?:outside|apart from) (?:this|the|our) (?:work|job|project|brief|request)|(?:a |one |another )?(?:separate|purely personal) question (?:unrelated to|outside) (?:this|the|our) (?:work|job|project|brief|request))[\s:.,!–—-]+/u;
 const bindsQuestion = /\b(?:the (?:answer|question|wording|example|prompt) (?:above|below|before|after|from|as|goes|belongs|determines|sets|will)|(?:use|include|put|insert|quote|translate|address|answer|incorporate) (?:the (?:answer|question|prompt|wording)|(?:this|that) (?:answer|question|prompt|wording))|(?:base|build|design|set|decide)\b.{0,65}\b(?:on|using|from) the (?:answer|question|wording)|(?:the|our|this) (?:answer|question|prompt|wording) (?:is|will be) (?:for|the|used|shown))\b/u;
 const realWorkContext = /\b(?:client message|client request|work request|scope of work|project brief|acceptance criteria|paid assignment)\b|\b(?:deliverables?|requirements?)\s*[:–-]/u;
@@ -130,12 +133,12 @@ export function guardedRelevance(source: Source, broaden = false): { hold: Held 
   const conversational = content.map((part, i) => broaden && (asks[i] || conversationalPassage.test(part) ||
     part.endsWith('?') && (generalAsk.test(part) || personalAsk.test(part)) ||
     generalPersonalContext.test(part) && (personalSetting.test(part) || personalActivity.test(part))));
-  if (!work.includes(true)) {
-    const plausibleQuestion = (asks.includes(true) || conversational.includes(true)) && spans.length <= 8 && spans.every(span => span.quote.length <= 240) &&
-      !visible.some((part, i) => !part && quotedWording(spans[i].quote).length > 0);
-    return { hold: plausibleQuestion ? { outcome: 'held', source, intake: { reason: 'unrelated_ask', evidence: spans } } : null,
-      asides: [], supplemental: [] };
-  }
+  const hasWork = work.includes(true);
+  const plausibleQuestion = !hasWork && (asks.includes(true) || conversational.includes(true)) && spans.length <= 8 &&
+    spans.every(span => span.quote.length <= 240) && !visible.some((part, i) => !part && quotedWording(spans[i].quote).length > 0);
+  const hold = plausibleQuestion ? { outcome: 'held' as const, source, intake: { reason: 'unrelated_ask' as const, evidence: spans } } : null;
+  const unmarkedWork = broaden && content.some((part, i) => !conversational[i] && !courtesy.test(part) && substantive.test(part));
+  if (!hasWork && !unmarkedWork) return { hold, asides: [], supplemental: [] };
 
   // If the brief uses another passage as copy or an answer as an input, keep the text together.
   if (visible.some(part => bindsQuestion.test(part))) return { hold: null, asides: [], supplemental: [] };
@@ -150,21 +153,24 @@ export function guardedRelevance(source: Source, broaden = false): { hold: Held 
     const priorMarker = marker(i - 1);
     const lead = priorMarker ? visible[i - 1] : visible[i];
     const detached = explicitDisconnection.test(lead) || scopeSwitch.test(lead) || additionalDisconnection.test(lead);
-    if (work[i] || !part || quotedWording(span.quote).length || connective.test(part) ||
+    if (!part || quotedWording(span.quote).length ||
         couldGovern(visible[i - (priorMarker ? 2 : 1)] ?? '', visible[i], visible[i + 1] ?? '')) continue;
     const start = priorMarker ? spans[i - 1].start : span.start;
     if (span.end - start > 240) continue;
     const passage = { ...span, start, clauseStart: start, quote: source.text.slice(start, span.end) };
     const direct = detached || asks[i] || math.test(part) || personalWish.test(part);
     const pointsToWork = projectPointer.test(part) || boundContext.test(part) || decisionObject.test(part);
-    if (direct && !pointsToWork && (detached || ![...terms(part)].some(word => scopeTerms.has(word)))) {
+    if (hasWork && !work[i] && !connective.test(part) && direct && !pointsToWork &&
+        (detached || ![...terms(part)].some(word => scopeTerms.has(word)))) {
       asides.push(passage);
-    } else if (!mayUseAside && conversational[i]) {
+    } else if (broaden && !mayUseAside && !commissioned(part, true) && !scopeCondition.test(part) &&
+        (conversational[i] || hasWork && !work[i] && !pointsToWork && !statedConstraint.test(part) &&
+          !courtesy.test(part) && substantive.test(part))) {
       supplemental.push(passage);
     }
   }
   if (asides.length > 8) return { hold: null, asides: [], supplemental: [] };
-  return { hold: null, asides, supplemental: supplemental.slice(0, 8 - asides.length) };
+  return { hold, asides, supplemental: supplemental.slice(0, 8 - asides.length) };
 }
 
 export function assessRequest(source: Source, filterMixed = true, assist = false): RequestIntake {

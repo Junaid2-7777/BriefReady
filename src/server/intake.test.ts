@@ -316,6 +316,34 @@ test('broad nominations can filter overlapping asides while preserving checked p
   }
 });
 
+test('broad intake checks remarks and project fragments without inferring scope from a topical match', async () => {
+  const cases = [
+    ['Build an archive for the garden club.', 'A garden club opened near my station last month.'],
+    ['Night-shift export, weekly TSV to the dispatch inbox.', 'When did paper dispatch slips first appear?'],
+  ] as const;
+  const api = createApiHandler({
+    env: { ...env, BRIEFREADY_INTAKE: 'guarded', BRIEFREADY_CONTEXTUAL_INTAKE: '1', BRIEFREADY_BROAD_RELEVANCE: '1' },
+    extract: async (text, _config, options) => {
+      const [work, aside] = text.split('\n');
+      assert.deepEqual(options?.possibleAsides, [aside]);
+      assert.equal(options?.broaderAsides, true);
+      return { model, usage: null, candidates: { records: [candidate({ id: 'job', statement: work, quote: work })] },
+        approvedAsides: [0] };
+    },
+  });
+  for (const [work, aside] of cases) {
+    const text = `${work}\n${aside}`;
+    const response = await api(request(text));
+    assert.equal(response.status, 200, text);
+    const parsed = parseReviewResponse(await response.json(), text, 7);
+    assert.equal(parsed.outcome, 'reviewed');
+    if (parsed.outcome !== 'reviewed') continue;
+    assert.equal(parsed.review.source.text, text);
+    assert.equal(parsed.intake?.kind, 'mixed');
+    assert.deepEqual(parsed.intake?.excluded.map(span => span.quote), [aside]);
+  }
+});
+
 test('assist preserves questions, conditions and literal wording that can govern the project', async () => {
   const work = 'Create the booking page.';
   const received: string[] = [];
