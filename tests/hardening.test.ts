@@ -561,6 +561,26 @@ test('an explicit request to leave checkout unchanged is a valid exclusion of ch
   assert(review.records.some((record) => record.id === 'tab' && record.status === 'confirmed'));
 });
 
+test('keeps client equipment loans in client inputs and preserves their qualifications', () => {
+  const cases = [
+    ['We will lend the demo tablet.', 'deliverable', 'Client inputs', 'We will lend the demo tablet.'],
+    ['The client will lend the labeled kit if the venue approves access.', 'constraint', 'Client inputs', 'if the venue approves access'],
+    ["We'll loan the mount for the pilot.", 'deliverable', 'Client inputs', 'for the pilot'],
+    ['We already lent the bracket.', 'deliverable', 'Client inputs', 'already lent'],
+    ['The builder will lend the projector.', 'deliverable', 'Builder tasks', 'will lend the projector'],
+    ['Borrow the stand from the rental desk.', 'deliverable', 'Builder tasks', 'from the rental desk'],
+    ['Use the poster title “We will lend the demo tablet”.', 'deliverable', 'Builder tasks', '“We will lend the demo tablet”'],
+    ['We will not lend the microphone.', 'deliverable', 'Exclusions', 'will not lend'],
+  ] as const;
+  for (const [quote, type, category, phrase] of cases) {
+    const review = verify(sourceOf(quote), { records: [candidate({ id: 'equipment', statement: quote, quote, type })] });
+    const [line] = derive(review, {}).lines;
+    assert.equal(line?.category, category, quote);
+    assert(line.text.includes(phrase), quote);
+    assert.equal(review.records[0]?.evidence?.quote, quote);
+  }
+});
+
 test('an approver in the condition does not replace the party providing the work', () => {
   for (const source of [
     'We will provide the images only if staff approve the design.',

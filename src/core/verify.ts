@@ -244,8 +244,8 @@ function approvalIsSettled(source: Source, guard: string): boolean {
   });
 }
 
-const explicitFutureSupply = /\b(?:will|shall|must|should|is going to|are going to)\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*)\b|\b(?:we|i|you)'ll\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*)\b/u;
-const completedSupply = /\b(?:i|we|the client)\s+(?:(?:has|have|already)\s+)*(?:provided|supplied|sent|uploaded|shared|given)\b/u;
+const explicitFutureSupply = /\b(?:will|shall|must|should|is going to|are going to)\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*|lend|loan)\b|\b(?:we|i|you)'ll\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*|lend|loan)\b/u;
+const completedSupply = /\b(?:i|we|the client)\s+(?:(?:has|have|already)\s+)*(?:provided|supplied|sent|uploaded|shared|given|lent|loaned)\b/u;
 const scopeClosure = /^(?:(?:this|that|it) is (?:the )?(?:(?:entire|whole|complete) (?:job|scope|request|specification)|only change)|nothing else is (?:needed|required))[.!]*$/u;
 
 function usesExistingInput(value: string): boolean {
@@ -267,7 +267,7 @@ function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: 
   const guard = commitment === 'conditional' ? guardOf(sourceClause) : null;
   if (guard && modality(sourceClause.replace(guard, ' ')) === 'excluded') return 'exclusion';
   if (actor === 'builder' && usesExistingInput(mainClause(sourceClause))) return 'constraint';
-  if (actor === 'client' && /\b(?:provid\w*|suppl\w*|send|sent|writ\w*|upload\w*|shar\w*|giv\w*|prepar\w*|collect\w*)\b/iu.test(sourceClause) &&
+  if (actor === 'client' && /\b(?:provid\w*|suppl\w*|send|sent|writ\w*|upload\w*|shar\w*|giv\w*|prepar\w*|collect\w*|lend(?:s|ing)?|lent|loan(?:s|ed|ing)?)\b/iu.test(sourceClause) &&
     candidate.type !== 'date' && (candidate.type !== 'constraint' || explicitFutureSupply.test(normalize(mainClause(sourceClause))))) return 'responsibility';
   if (commitment === 'required' && /\b(?:only\s+(?:the )?(?:staff|system|client|builder|customer|owner|admin)\s+(?:can|may|will|must)|(?:keep|leave)\b.{0,80}\b(?:unchanged|as is|as it is)|(?:each|every) \w+\s+has\s+\d+|the entire job|the whole job)\b/iu.test(sourceClause)) return 'constraint';
   if (actor === 'builder' && candidate.type === 'responsibility' &&

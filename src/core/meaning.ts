@@ -19,10 +19,10 @@ export function actorInClause(clause: string): string | null {
     /\b(?:confirmed|approved|sent|published|provided|handled) by (?:the )?staff\b/u.test(text)) return 'staff';
   if (/\b(?:the )?system\s+(?:to|will|can|must|should|may|confirms?|approves?|sends?|publish\w*|provides?)\b/u.test(text) ||
     /\b(?:confirmed|approved|sent|published|provided) (?:automatically|by (?:the )?system)\b/u.test(text)) return 'system';
-  if (/\b(?:we|i)(?:'ll|\s+(?:will|can|have|are|am|shall))?\s+(?:be\s+)?(?:provid|suppl|send|writ|upload|deliver|written|sent|giv(?:e|en)\b|share|submit|prepar|collect)/u.test(text) ||
+  if (/\b(?:we|i)(?:'ll|\s+(?:will|can|have|are|am|shall))?\s+(?:be\s+)?(?:provid|suppl|send|writ|upload|deliver|written|sent|giv(?:e|en)\b|share|submit|prepar|collect|lend(?:s|ing)?\b|lent\b|loan(?:s|ed|ing)?\b)/u.test(text) ||
     /\b(?:client[- ](?:provided|supplied)|(?:provided|supplied) by (?:us|the client)|our (?:supplied|provided))\b/u.test(text) ||
-    /\b(?:the )?client\s+(?:(?:will|can|must|should|may)\s+)?(?:provid|suppl|send|writ|upload|deliver|giv(?:e|en)\b|shar|prepar|collect)/u.test(text)) return 'client';
-  if (/\b(?:you(?:'ll|\s+(?:will|can|must|should|shall))?|\b(?:the )?(?:builder|designer|developer)(?:\s+(?:will|must|should|can))?)\s+(?:provid|suppl|send|writ|upload|deliver|giv(?:e|en)\b|shar|choos|pick|decid|select|prepar|collect)/u.test(text)) return 'builder';
+    /\b(?:the )?client\s+(?:(?:will|can|must|should|may)\s+)?(?:provid|suppl|send|writ|upload|deliver|giv(?:e|en)\b|shar|prepar|collect|lend(?:s|ing)?\b|lent\b|loan(?:s|ed|ing)?\b)/u.test(text)) return 'client';
+  if (/\b(?:you(?:'ll|\s+(?:will|can|must|should|shall))?|\b(?:the )?(?:builder|designer|developer)(?:\s+(?:will|must|should|can))?)\s+(?:provid|suppl|send|writ|upload|deliver|giv(?:e|en)\b|shar|choos|pick|decid|select|prepar|collect|lend(?:s|ing)?\b|lent\b|loan(?:s|ed|ing)?\b)/u.test(text)) return 'builder';
   if (/\b(?:customers?|users?|clients)\s+(?:can|may|must|will|should|could|might|cannot)\b/u.test(text) ||
     /\blet (?:customers?|users?|clients)\b/u.test(text)) return 'customer';
   return null;
