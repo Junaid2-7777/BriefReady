@@ -59,11 +59,14 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
   const json = async (source: string) => JSON.parse(await read(source)) as Json;
   const publicRuns = 'docs/08-release/evidence/public-runs.json';
   const plainComparison = 'docs/08-release/evidence/validation-plain-comparison.json';
-  const [intakeSummary, controlled, freshHoldout, intakeCorpus] = await Promise.all([
+  const [intakeSummary, controlled, freshHoldout, intakeCorpus, initial, panelB, panelBReplay] = await Promise.all([
     json(`${requestIntake}/summary.json`),
     json(`${requestIntake}/controlled.json`),
     json(`${requestIntake}/fresh-holdout.json`),
     json('benchmarks/corpus/v3/manifest.json'),
+    json(`${requestIntake}/targeted-receipt.json`),
+    json(`${requestIntake}/targeted-b-receipt.json`),
+    json(`${requestIntake}/targeted-b-replay.json`),
   ]);
   const [round3Summary, holidayPilot, round3Corpus, sealedV1, sealedV2, pacedV2, publicPairsV2, round3Release] = await Promise.all([
     json(`${round3}/summary.json`),
@@ -105,7 +108,10 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
       round3: {
         summary: round3Summary, holidayPilot, corpus: round3Corpus, sealedV1, sealedV2, pacedV2, publicPairsV2, release: round3Release,
       },
-      requestIntake: { summary: intakeSummary, controlled, freshHoldout, corpus: intakeCorpus },
+      requestIntake: {
+        summary: intakeSummary, controlled, freshHoldout, corpus: intakeCorpus,
+        targeted: { initial, panelB, panelBReplay },
+      },
     },
     historicalEvidence: {
       ...Object.fromEntries(historical),

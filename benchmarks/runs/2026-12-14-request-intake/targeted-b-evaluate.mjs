@@ -4,10 +4,17 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const directory = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(directory, '../../..');
-const pin = '2a45ca3d7e94cf7fda882cafc399573e55d00806';
+const initial = '2a45ca3d7e94cf7fda882cafc399573e55d00806';
+const replay = 'fda0699fc2e2341a1498a843e96aaedb4d327fe0';
+const { values, positionals } = parseArgs({ options: { revision: { type: 'string', default: initial } }, allowPositionals: true });
+const pin = values.revision;
+if (!/^[a-f0-9]{40}$/u.test(pin) || positionals.length > 1) throw new Error('Expected [--revision FULL_SHA] [output.json].');
+const basename = pin === initial ? 'receipt' : pin === replay ? 'replay' : pin;
+const output = positionals.length ? resolve(positionals[0]) : join(directory, 'targeted-b-' + basename + '.json');
 const bytes = (await readFile(join(directory, 'targeted-b-cases.json'), 'utf8')).replaceAll('\r\n', '\n');
 const sha256 = text => createHash('sha256').update(text).digest('hex');
 // The initial PowerShell write ended with CRLF after an otherwise LF-only fixture.
@@ -110,7 +117,7 @@ try {
     id: suite.id, pin, frozenCaseSha256, lfSha256: sha256(bytes), node: process.version,
     networkAttempts, repairs: false, mode: 'guarded', gate, summary, rows,
   };
-  await writeFile(process.argv[2] ? resolve(process.argv[2]) : join(directory, 'targeted-b-receipt.json'), JSON.stringify(receipt, null, 2) + '\n');
+  await writeFile(output, JSON.stringify(receipt, null, 2) + '\n');
   console.log(JSON.stringify({ gate, summary, networkAttempts }));
   if (gate !== 'passed') process.exitCode = 1;
 } finally {

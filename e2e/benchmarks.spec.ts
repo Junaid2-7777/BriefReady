@@ -181,6 +181,11 @@ test('the human report links to the project reference and its complete benchmark
     controlled: readJsonFixture(`../${requestIntakeStudy}/controlled.json`),
     freshHoldout: readJsonFixture(`../${requestIntakeStudy}/fresh-holdout.json`),
     corpus: readJsonFixture(`${benchmarkArchive}corpus/v3/manifest.json`),
+    targeted: {
+      initial: readJsonFixture(`../${requestIntakeStudy}/targeted-receipt.json`),
+      panelB: readJsonFixture(`../${requestIntakeStudy}/targeted-b-receipt.json`),
+      panelBReplay: readJsonFixture(`../${requestIntakeStudy}/targeted-b-replay.json`),
+    },
   });
   expect(archive.studies.round3.summary).toEqual(readJsonFixture('../benchmarks/runs/2026-12-14-round3/summary.json'));
   expect(archive.studies.round3.release).toEqual(readJsonFixture('../benchmarks/runs/2026-12-14-round3/release.json'));
