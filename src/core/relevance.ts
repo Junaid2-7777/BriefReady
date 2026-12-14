@@ -98,12 +98,13 @@ function conflict(evidence: Evidence, excluded: IntakeSpan[]) {
   return excluded.some(span => intersects(span, { start: evidence.clauseStart, end: evidence.clauseEnd }));
 }
 
-function projectReview(source: Source, index: Index, batch: CandidateBatch, excluded: IntakeSpan[]): Review | null {
+function projectReview(source: Source, index: Index, batch: CandidateBatch, excluded: IntakeSpan[], assist = false): Review | null {
   const removed = new Set<string>();
   for (const candidate of batch.records) {
     if (candidate.commitment === 'missing') continue;
     const { evidence } = locate(source, candidate, index);
     if (!conflict(evidence, excluded)) continue;
+    if (assist && candidate.commitment !== 'context') return null;
     if (!excluded.some(span => contains(span, { start: evidence.clauseStart, end: evidence.clauseEnd }))) return null;
     removed.add(candidate.id);
   }
@@ -116,7 +117,7 @@ function projectReview(source: Source, index: Index, batch: CandidateBatch, excl
   const records = batch.records.filter(candidate => !removed.has(candidate.id)
     && !(candidate.commitment === 'missing' && candidate.affects.length && candidate.affects.every(id => removed.has(id))))
     .map(candidate => ({ ...candidate, affects: candidate.affects.filter(id => !removed.has(id)) }));
-  const review = verify({ ...source, text }, { records });
+  const review = verify({ ...source, text }, { records }, { retainSourceDetails: assist });
   if (!review.records.some(record => record.evidence && record.status !== 'context')) throw new VerificationError('no-checkable-records');
   for (const record of review.records) {
     const evidence = [record.evidence, ...(record.decision?.excludedAlternatives.map(item => item.evidence) ?? [])];
@@ -125,6 +126,13 @@ function projectReview(source: Source, index: Index, batch: CandidateBatch, excl
     }
   }
   return { source, records: review.records };
+}
+
+export function reviewWithAssistedAsides(source: Source, candidates: CandidateBatch, excluded: IntakeSpan[]): IntakeResult {
+  const filtered = excluded.length ? projectReview(source, indexEvidence(source.text), candidates, excluded, true) : null;
+  if (filtered) return { outcome: 'reviewed', review: filtered, intake: { kind: 'mixed', excluded } };
+  return { outcome: 'reviewed', review: verify(source, candidates, { retainSourceDetails: true }),
+    intake: { kind: 'project', excluded: [] } };
 }
 
 const vague = /^(?:please(?: help(?: me)?)?|help(?: me)?|can you help(?: me)?|what about (?:the |our )?[\p{L}\p{M} -]{1,45}|(?:our|my|the) (?:site|app|website) is (?:still )?(?:slow|broken)|faq|not sure|[?!]+)[.!?…]*$/u;

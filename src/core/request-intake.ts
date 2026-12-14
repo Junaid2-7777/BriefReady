@@ -1,4 +1,4 @@
-import { indexEvidence, normalize, withoutQuotedContent } from './evidence.ts';
+import { indexEvidence, normalize, quotedWording, withoutQuotedContent } from './evidence.ts';
 import type { HoldReason, IntakeResult, IntakeSpan } from './intake.ts';
 import { modality } from './meaning.ts';
 import type { Review, Source } from './model.ts';
@@ -44,7 +44,7 @@ function outsideReason(raw: string, assist = false): HoldReason | null {
   if (courtesy.test(text)) return 'social_only';
   if (math.test(text)) return 'arithmetic_question';
   const visible = normalize(withoutQuotedContent(raw)).replace(decoration, '');
-  if (!visible || projectSignal(visible, assist) || boundContext.test(visible)) return null;
+  if (!visible || projectSignal(visible, assist) || boundContext.test(visible) || assist && projectPointer.test(visible)) return null;
   const artifact = /\b(?:app|website|portal|platform|page|service|system|tool|calculator|dashboard|portfolio|brochure|poster|api|plugin|extension|report|shortlist|guide|catalogue|catalog|signage|render|floor plan|layout)\b/u;
   if (personalWish.test(visible) && !artifact.test(visible) || personalAsk.test(visible) && choice.test(visible) ||
     assist && personalConsult.test(visible) && !projectPointer.test(visible) && (visible.endsWith('?') || personalSetting.test(visible))) return 'personal_request';
@@ -115,7 +115,7 @@ export function assessRequest(source: Source, filterMixed = true, assist = false
     const personal = reasons[i] === 'personal_request' && (text.endsWith('?') || personalAsk.test(text) || assist && personalSetting.test(text));
     const independentQuestion = projectTopics && reasons[i] === 'general_question' && text.endsWith('?') && !connective.test(text);
     if (!explicit && reasons[i] !== 'arithmetic_question' && !personal && !independentQuestion) return false;
-    if (assist && (projectPointer.test(text) || /["“”`]/u.test(span.quote) || !explicit && overlap && !personalSetting.test(text))) return false;
+    if (assist && (projectPointer.test(text) || quotedWording(span.quote).length > 0 || !explicit && overlap && !personalSetting.test(text))) return false;
     return !couldGovern(parts[i - (markerAt(i - 1) ? 2 : 1)] ?? '', parts[i], parts[i + 1] ?? '');
   });
   const excluded: IntakeSpan[] = [];

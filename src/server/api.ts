@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { IntakeMode, IntakeResult } from '../core/intake.ts';
 import { exactEditIntake } from '../core/exact-edit-intake.ts';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
-import { reviewIntake } from '../core/relevance.ts';
+import { reviewIntake, reviewWithAssistedAsides } from '../core/relevance.ts';
 import { assessGuardedRequest } from '../core/guarded-request-intake.ts';
 import { assessRequest, maskExcluded, restoreProjectSource } from '../core/request-intake.ts';
 import { sparseProjectIntake } from '../core/sparse-project-intake.ts';
@@ -182,7 +182,9 @@ export function createApiHandler({
     const guarded = mode === 'guarded' || mode === 'assist' ? assessGuardedRequest(source) : null;
     const intake = guarded && ('outcome' in guarded || mode === 'guarded') ? guarded
       : modern ? assessRequest(source, mode === 'v2' || mode === 'assist', mode === 'assist') : { excluded: [] };
-    const excluded = 'excluded' in intake ? intake.excluded : [];
+    const exclusions = 'excluded' in intake ? intake.excluded : [];
+    const possibleAsides = mode === 'assist' ? exclusions : [];
+    const excluded = mode === 'assist' ? [] : exclusions;
     const project = maskExcluded(source, excluded);
     const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
     const modelDeadline = AbortSignal.timeout(Math.max(0, Math.ceil(deadlineAt - now())));
@@ -219,7 +221,7 @@ export function createApiHandler({
         extracted = await extract(project.text, config, {
           signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }),
           ...(legacyIntake && { intake: 'v1' }), ...(mode === 'v2' && { scopeOnly: true }),
-          ...(mode === 'assist' && { quality: true }),
+          ...(mode === 'assist' && { quality: true, possibleAsides: possibleAsides.map(span => span.quote) }),
         });
       } catch (error) {
         if (error instanceof AdaptionError) recordUsage(error.usage);
@@ -229,7 +231,9 @@ export function createApiHandler({
       recordUsage(extracted.usage);
       requireAvailableTime();
       const result = legacyIntake ? reviewIntake(source, extracted.candidates, extracted.relevance ?? [], mode)
-        : checkedProject(verify(project, extracted.candidates, { retainSourceDetails: mode === 'assist' }));
+        : mode === 'assist' ? reviewWithAssistedAsides(source, extracted.candidates,
+          possibleAsides.filter((_, index) => extracted.approvedAsides?.includes(index)))
+        : checkedProject(verify(project, extracted.candidates));
       requireAvailableTime();
       return result;
     }

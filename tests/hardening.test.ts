@@ -26,6 +26,29 @@ test('keeps a reported hypothetical assignment out of builder tasks without losi
   }
 });
 
+test('keeps additive clauses in a reported exercise but confirms actual work after a contrast', () => {
+  const cases = [
+    ['In a classroom quiz, suppose a client asks a designer to print two posters and the designer must mail copies.',
+      'the designer must mail copies', 'context'],
+    ['For a training scenario, imagine a company needs you to write an invoice template and you must deliver the workbook.',
+      'you must deliver the workbook', 'context'],
+    ['A fictional customer asks the builder to install a screen while staff must collect the old unit.',
+      'staff must collect the old unit', 'context'],
+    ['Suppose a client asks you to produce two signs, but please create one poster for our event.',
+      'create one poster for our event', 'required'],
+    ['Suppose a client asks you to produce two signs, but please create one poster for our event and we will send the artwork.',
+      'we will send the artwork', 'required'],
+    ['Imagine you are the designer and you must create the name cards for our actual event.',
+      'you must create the name cards for our actual event', 'required'],
+  ] as const;
+  for (const [text, quote, commitment] of cases) {
+    const checked = read(text, { quote, statement: quote + '.', type: 'deliverable' });
+    assert.equal(checked.commitment, commitment, text);
+    assert.equal(checked.evidence?.quote, quote, text);
+    assert.equal(text.slice(checked.evidence?.start, checked.evidence?.end), quote, text);
+  }
+});
+
 test('locates source words when an exact candidate’s terminal punctuation was supplied by the model', () => {
   const cases = [
     ['Prepare an onboarding guide!', 'Prepare an onboarding guide', 'required'],

@@ -61,6 +61,12 @@ const assignmentActors = '(?:client|customer|company|designer|developer|builder)
 const assignmentVerbs = '(?:ask(?:s|ed)?|request(?:s|ed)?|want(?:s|ed)?|hire[sd]?|need(?:s|ed)?)';
 const reportedAssignment = new RegExp('^(?:an?|the) (?:fictional |hypothetical |imaginary )?' + assignmentActors + ' ' + assignmentVerbs + '\\b', 'u');
 const fictionalAssignment = new RegExp('^(?:an?|the) (?:fictional|hypothetical|imaginary) ' + assignmentActors + ' ' + assignmentVerbs + '\\b', 'u');
+
+export function reportedHypotheticalAssignment(clause: string): boolean {
+  return fictionalAssignment.test(clause) ||
+    (exerciseFrame.test(clause) && reportedAssignment.test(clause.replace(exerciseFrame, '')));
+}
+
 const historic = /^(?:historically\b|previously\b|an example\b|example:|(?:in )?(?:our|the|we used an?) (?:old|previous|original)\b|at (?:our|the) (?:last|previous) (?:launch|release|event)\b|(?:our|the) (?:existing|current) [^,.;!?]{1,65}?\s+(?:has|used|uses|had|runs|ran|shows|showed|supports|offers)\b)|\b(?:currently|at present|right now)\b.*\b(?:have|use[sd]?|run|show[sn]?)\b/u;
 const optional = /^(?:please )?consider\s+(?:whether|if|how|when|which|add\w*|allow\w*|us(?:e|ing)|let\w*|includ\w*|build\w*|offer\w*)\b|\b(?:is|are|would be) optional\b/u;
 const placementExclusion = /^(?:please )?(?:keep|leave) [^,.;!?]{1,80} off (?:the|our|your|my) (?:(?!\b(?:and|or|but|then)\b)[\p{L}\p{N} -]){1,55}[.!]?$/u;
@@ -93,8 +99,7 @@ export function mainClause(raw: string): string {
 
 export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' | 'context' | null {
   const clause = normalize(withoutQuotedContent(raw));
-  if (historic.test(clause) || fictionalAssignment.test(clause) ||
-    (exerciseFrame.test(clause) && reportedAssignment.test(clause.replace(exerciseFrame, ''))) ||
+  if (historic.test(clause) || reportedHypotheticalAssignment(clause) ||
     /^(?:as a |for )?(?:reference|example|inspiration)\b|^(?:for example|for instance|such as)\b|^e\.g\./u.test(clause) ||
     /\bfor background only[.!]*$/u.test(clause) && !/^(?:please )?(?:include|use|add|insert|show|print|place)\b/u.test(clause)) return 'context';
   const { main, guard } = clauseParts(raw);

@@ -57,16 +57,21 @@ test('the bundled format is versioned, bounded and preserves legacy parsing', ()
   ]) assert.throws(() => parseIntake(JSON.stringify(invalid)), TypeError);
 });
 
-test('assist screens standalone questions and sends only checked project passages to one extraction', async () => {
+test('assist screens standalone questions and gets aside agreement within one extraction', async () => {
   const work = 'Import the signed contracts into the archive.';
   const question = 'Should I take the train to my hotel?';
   const original = `${work}\r\n${question}`;
   const inputs: string[] = [];
-  const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'assist' }, extract: async (text, _config, options) => {
-    assert.equal(options?.quality, true);
-    inputs.push(text);
-    return { model, usage: null, candidates: { records: [candidate({ id: 'archive', quote: work, statement: work })] } };
-  } });
+  const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'assist' }, extract: (text, config, options) =>
+    extractAdaption(text, config, { ...options, fetchImpl: async (_url, init) => {
+      const { messages, response_format } = JSON.parse(String(init?.body));
+      const { clientRequest, possibleAsides } = JSON.parse(messages[1].content);
+      inputs.push(clientRequest);
+      assert.equal(response_format.json_schema.name, 'briefready_candidates_with_asides');
+      assert.deepEqual(possibleAsides, [{ id: 'a1', text: question }]);
+      const content = JSON.stringify({ records: [candidate({ id: 'archive', quote: work, statement: work })], asideIds: ['a1', 'a2'] });
+      return Response.json({ model, choices: [{ finish_reason: 'stop', message: { content } }] });
+    } }) });
   for (const text of [question, 'In a classroom quiz, suppose a client asks a designer to print a poster. What kind of work is this?']) {
     const response = await api(request(text));
     assert.equal(response.status, 200);
@@ -86,7 +91,7 @@ test('assist screens standalone questions and sends only checked project passage
     assert.equal(result.review.records[0].evidence?.quote, work);
     assert.equal(result.review.source.text, original);
   }
-  assert.deepEqual(inputs, [`${work}\r\n${' '.repeat(question.length)}`]);
+  assert.deepEqual(inputs, [original]);
   assert.equal(body.meta.attempts, 1);
 });
 
@@ -108,6 +113,31 @@ test('assist preserves questions, conditions and literal wording that can govern
     assert.equal(response.status, 200, context);
     assert.deepEqual((await response.json()).intake, { kind: 'project', excluded: [] }, context);
     assert.equal(received.at(-1), text);
+  }
+});
+
+test('an unmarked project question stays available when the extractor declines an aside', async () => {
+  const work = 'Build a password reset flow.';
+  const question = 'How long does a recovery link stay valid?';
+  const original = `${work} ${question}`;
+  for (const approvedAsides of [[], [0]]) {
+    const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'assist' }, extract: async (text, _config, options) => {
+      assert.equal(text, original);
+      assert.deepEqual(options?.possibleAsides, [question]);
+      return { model, usage: null, approvedAsides, candidates: { records: [
+        candidate({ id: 'reset', quote: work, statement: work }),
+        candidate({ id: 'lifetime', type: 'workflow', commitment: 'undecided', quote: question, statement: question,
+          field: 'reset.expiry', question, affects: ['reset'] }),
+      ] } };
+    } });
+    const response = await api(request(original));
+    assert.equal(response.status, 200);
+    const result = parseReviewResponse(await response.json(), original, 7);
+    assert.equal(result.outcome, 'reviewed');
+    if (result.outcome === 'reviewed') {
+      assert.deepEqual(result.intake, { kind: 'project', excluded: [] });
+      assert.equal(result.review.records.find(record => record.id === 'lifetime')?.evidence?.quote, question);
+    }
   }
 });
 

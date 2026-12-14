@@ -4,7 +4,7 @@ import {
   shortWebsitePurposeGap, staffApprovalFeedback, vagueDeadline,
 } from './decisions.ts';
 import { enclosingSpan, indexEvidence, narrowClause, normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
-import { actorInClause, canonicalPhase, clauseParts, guardOf, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
+import { actorInClause, canonicalPhase, clauseParts, guardOf, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, reportedHypotheticalAssignment, terms } from './meaning.ts';
 import type { CandidateBatch, CandidateRecord, CheckedRecord, Commitment, Evidence, RecordStatus, RecordType, Review, Source } from './model.ts';
 import { sparseWebsiteIntake, WEBSITE_PURPOSE } from './website-intake.ts';
 
@@ -84,6 +84,14 @@ export function locate(source: Source, candidate: CandidateRecord, index: Return
     const scoped = narrowClause(source.text, sentence, quote);
     let focused = source.text.slice(scoped.start, scoped.end);
     const prefix = source.text.slice(sentence.start, scoped.start);
+    const visiblePrefix = normalize(withoutQuotedContent(prefix));
+    // An additive clause can still belong to the reported exercise. An
+    // explicit contrast or independent instruction establishes new scope.
+    if (/\b(?:and|while)$/u.test(visiblePrefix) && reportedHypotheticalAssignment(visiblePrefix) &&
+      !/\b(?:but|however|whereas|in reality|actual (?:job|task|request|project))\b/u.test(visiblePrefix) &&
+      !/^(?:regardless|anyway|independently|separately|either way|in reality|actually)\b/iu.test(focused)) {
+      focused = prefix + focused;
+    }
     // A fronted condition governs coordinated promises with different subjects.
     // Preserve the qualifier while checking the actor of this promise on its own.
     if (/\band\s+$/iu.test(prefix) && !/\b(?:regardless|anyway|independently|either way)\b/iu.test(focused)) {
