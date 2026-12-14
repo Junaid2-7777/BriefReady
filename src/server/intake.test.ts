@@ -344,6 +344,45 @@ test('broad intake checks remarks and project fragments without inferring scope 
   }
 });
 
+test('fragment screening sends indirect asks in the ordinary call and requires an empty unrelated verdict', async () => {
+  const enquiry = 'Stainless steel pans have been leaving rainbow marks\nCurious whether that happens with all brands';
+  const work = 'Two assembly drawings in PDF.';
+  const constrained = 'Use a clear coating for both shelves. Maximum drying time is four hours.';
+  const commonEnv = { ...env, BRIEFREADY_INTAKE: 'guarded', BRIEFREADY_CONTEXTUAL_INTAKE: '1',
+    BRIEFREADY_BROAD_RELEVANCE: '1' };
+  for (const enabled of [false, true]) {
+    const screened: boolean[] = [];
+    const api = createApiHandler({
+      env: { ...commonEnv, BRIEFREADY_SCREEN_FRAGMENTS: enabled ? '1' : '0' },
+      extract: async (text, _config, options) => {
+        screened.push(Boolean(options?.screenConversation));
+        const quote = text === constrained ? 'Use a clear coating for both shelves.' : text;
+        const records = text === enquiry ? [] : [candidate({ id: 'job', statement: quote, quote })];
+        return { model, usage: null, candidates: { records }, unrelated: true };
+      },
+    });
+    const response = await api(request(enquiry));
+    assert.equal(response.status, enabled ? 200 : 422);
+    const body = await response.json();
+    assert.equal(body.meta.attempts, enabled ? 1 : 2);
+    if (enabled) {
+      const parsed = parseReviewResponse(body, enquiry, 7);
+      assert.equal(parsed.outcome, 'held');
+      if (parsed.outcome === 'held') {
+        assert.equal(parsed.intake.reason, 'unrelated_ask');
+        assert.equal(parsed.source.text, enquiry);
+        assert.equal(parsed.intake.evidence.length, 2);
+      }
+    }
+    for (const sourceText of [work, constrained]) {
+      const reviewed = await api(request(sourceText));
+      assert.equal(reviewed.status, 200, sourceText);
+      assert.equal((await reviewed.json()).outcome, 'reviewed');
+    }
+    assert.deepEqual(screened, enabled ? [true, true, false] : [false, false, false, false]);
+  }
+});
+
 test('assist preserves questions, conditions and literal wording that can govern the project', async () => {
   const work = 'Create the booking page.';
   const received: string[] = [];

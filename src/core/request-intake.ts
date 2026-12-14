@@ -43,6 +43,7 @@ const usesAnswer = /\b(?:answer(?:s|ed)?|question|wording|result|response)\b.{0,
 const scopeCondition = /^(?:and|but only|if|unless|before|after|once|only|until|provided|as (?:long|soon) as)\b/u;
 const substantive = /[\p{L}\p{N}][\s\S]*\s+\p{L}[\s\S]*\s+\p{L}/u;
 const statedConstraint = /^(?:no|never|without|exclude|omit|leave|keep|must|do(?: not|n't)|only)\b|\b(?:must|shall|won't|cannot|will not|will need|will supply|will provide|we'll|you'll|required|prohibited|limited to|depends on|subject to|no more than)\b/u;
+const explicitFragmentScope = /^(?:(?:please )?(?:use|apply|supply|provide|allow|cap|limit|omit)|maximum|minimum|at least|up to)\b/u;
 const additionalDisconnection = /^(?:(?:outside|apart from) (?:this|the|our) (?:work|job|project|brief|request)|(?:a |one |another )?(?:separate|purely personal) question (?:unrelated to|outside) (?:this|the|our) (?:work|job|project|brief|request))[\s:.,!–—-]+/u;
 const bindsQuestion = /\b(?:the (?:answer|question|wording|example|prompt) (?:above|below|before|after|from|as|goes|belongs|determines|sets|will)|(?:use|include|put|insert|quote|translate|address|answer|incorporate) (?:the (?:answer|question|prompt|wording)|(?:this|that) (?:answer|question|prompt|wording))|(?:base|build|design|set|decide)\b.{0,65}\b(?:on|using|from) the (?:answer|question|wording)|(?:the|our|this) (?:answer|question|prompt|wording) (?:is|will be) (?:for|the|used|shown))\b/u;
 const realWorkContext = /\b(?:client message|client request|work request|scope of work|project brief|acceptance criteria|paid assignment)\b|\b(?:deliverables?|requirements?)\s*[:–-]/u;
@@ -124,7 +125,9 @@ export function possibleConversationalHold(source: Source): Held | null {
 }
 
 /** Suggest whole passages for same-call classification. The original stays intact until evidence is checked. */
-export function guardedRelevance(source: Source, broaden = false): { hold: Held | null; asides: IntakeSpan[]; supplemental: IntakeSpan[] } {
+export function guardedRelevance(source: Source, broaden = false, screenFragments = false): {
+  hold: Held | null; asides: IntakeSpan[]; supplemental: IntakeSpan[];
+} {
   const spans = sourcePassages(source);
   const visible = spans.map(span => clean(withoutQuotedContent(span.quote)));
   const content = visible.map(part => afterAside(part.replace(additionalDisconnection, ''), true).replace(generalInformation, ''));
@@ -134,8 +137,15 @@ export function guardedRelevance(source: Source, broaden = false): { hold: Held 
     part.endsWith('?') && (generalAsk.test(part) || personalAsk.test(part)) ||
     generalPersonalContext.test(part) && (personalSetting.test(part) || personalActivity.test(part))));
   const hasWork = work.includes(true);
-  const plausibleQuestion = !hasWork && (asks.includes(true) || conversational.includes(true)) && spans.length <= 8 &&
-    spans.every(span => span.quote.length <= 240) && !visible.some((part, i) => !part && quotedWording(spans[i].quote).length > 0);
+  const boundedReview = spans.length <= 8 && spans.every(span => span.quote.length <= 240) &&
+    !visible.some((part, i) => !part && quotedWording(spans[i].quote).length > 0);
+  // Brief fragments without a clear project signal can still be an indirect ask. Keep explicit constraints on the work path.
+  const unclearFragment = !hasWork && screenFragments && boundedReview && spans.length <= 3 &&
+    content.some(part => /\p{L}[^\s]*\s+\p{L}/u.test(part)) &&
+    !content.some((part, i) => statedConstraint.test(part) || explicitFragmentScope.test(part) ||
+      boundContext.test(part) || bindsQuestion.test(visible[i]) ||
+      couldGovern(visible[i - 1] ?? '', visible[i], visible[i + 1] ?? ''));
+  const plausibleQuestion = !hasWork && boundedReview && (asks.includes(true) || conversational.includes(true) || unclearFragment);
   const hold = plausibleQuestion ? { outcome: 'held' as const, source, intake: { reason: 'unrelated_ask' as const, evidence: spans } } : null;
   const unmarkedWork = broaden && content.some((part, i) => !conversational[i] && !courtesy.test(part) && substantive.test(part));
   if (!hasWork && !unmarkedWork) return { hold, asides: [], supplemental: [] };

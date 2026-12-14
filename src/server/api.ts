@@ -114,6 +114,7 @@ export function createApiHandler({
   const guardedConversation = env.BRIEFREADY_CONVERSATIONAL_HOLDS === '1';
   const contextualIntake = env.BRIEFREADY_CONTEXTUAL_INTAKE === '1';
   const broadRelevance = contextualIntake && env.BRIEFREADY_BROAD_RELEVANCE === '1';
+  const screenFragments = contextualIntake && env.BRIEFREADY_SCREEN_FRAGMENTS === '1';
   let active = 0;
 
   return async function api(request, peer) {
@@ -129,6 +130,7 @@ export function createApiHandler({
         ...(intakeMode === 'guarded' && guardedConversation && { conversationalHolds: true }),
         ...(intakeMode === 'guarded' && contextualIntake && { contextualIntake: true }),
         ...(intakeMode === 'guarded' && broadRelevance && { broadRelevance: true }),
+        ...(intakeMode === 'guarded' && screenFragments && { screenFragments: true }),
       }, config.apiKey ? 200 : 503);
     }
     if (pathname !== '/api/reviews') {
@@ -190,7 +192,8 @@ export function createApiHandler({
     const intake = guarded && ('outcome' in guarded || mode === 'guarded') ? guarded
       : modern ? assessRequest(source, mode === 'v2' || mode === 'assist', mode === 'assist') : { excluded: [] };
     const exclusions = 'excluded' in intake ? intake.excluded : [];
-    const contextual = mode === 'guarded' && contextualIntake && !('outcome' in intake) ? guardedRelevance(source, broadRelevance) : null;
+    const contextual = mode === 'guarded' && contextualIntake && !('outcome' in intake) ?
+      guardedRelevance(source, broadRelevance, screenFragments) : null;
     const possibleAsides = mode === 'assist' ? exclusions : contextual ? [...contextual.asides, ...contextual.supplemental] : [];
     const supplementalStart = contextual?.asides.length ?? possibleAsides.length;
     const broaderAsides = supplementalStart < possibleAsides.length;
