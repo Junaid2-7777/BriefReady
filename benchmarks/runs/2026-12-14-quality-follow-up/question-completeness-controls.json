@@ -1,0 +1,308 @@
+{
+  "study": "2026-12-14-question-completeness-controls",
+  "evidenceType": "Developer-visible deterministic comparison on authored synthetic reviews",
+  "runner": "v24.24.0",
+  "evidenceFiles": [
+    "tests/hardening.test.ts"
+  ],
+  "commands": [
+    "node --test --test-name-pattern=\"settled launch wording|a sourced launch question|pasted list markers\" tests/hardening.test.ts",
+    "node scripts/corpus-v2-replay.ts"
+  ],
+  "method": "Feed the same synthetic source and candidate records to verify and derive at each revision. Complete checks require a retained date and zero redundant questions. Rank checks require the exact stated question before inferred discovery with exact UTF-16 quote evidence and matching copy order.",
+  "limitations": "No provider calls, hidden inputs or live nomination or ranking estimates. Source SHA-256 values normalize LF. The launch duplicate check measures removal of redundant discovery; the first question in those unformatted controls was already correct.",
+  "arms": {
+    "baseline": {
+      "revision": "6227d005e36a1383d0effe022439a5bef48cd75d",
+      "sourceSha256": {
+        "src/core/decisions.ts": "7d07eb85043fc24aff36c59539cbdd0971784a8ba9810f301fddc7afef9d76f0",
+        "src/core/projections.ts": "953d1adef2633ac8417b1ff7a2a0348364acf90822ce75fd8e7674bfebe5eef1"
+      },
+      "settledLaunchWithoutRedundantQuestions": {
+        "score": [
+          0,
+          4
+        ],
+        "rows": [
+          {
+            "id": "due-rollout",
+            "passed": false
+          },
+          {
+            "id": "website-goes-live",
+            "passed": false
+          },
+          {
+            "id": "fronted-launch-date",
+            "passed": false
+          },
+          {
+            "id": "scheduled-rollout",
+            "passed": false
+          }
+        ]
+      },
+      "unresolvedLaunchStillAsked": {
+        "score": [
+          5,
+          5
+        ],
+        "rows": [
+          {
+            "id": "meeting-to-decide",
+            "passed": true
+          },
+          {
+            "id": "teaser-date",
+            "passed": true
+          },
+          {
+            "id": "history",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "passed": true
+          },
+          {
+            "id": "review-ready",
+            "passed": true
+          }
+        ]
+      },
+      "explicitLaunchQuestionWithoutDuplicate": {
+        "score": [
+          0,
+          3
+        ],
+        "correctFirst": [
+          3,
+          3
+        ],
+        "rows": [
+          {
+            "id": "direct-website-go-live",
+            "correctFirst": true,
+            "passed": false
+          },
+          {
+            "id": "scoped-rollout-subquote",
+            "correctFirst": true,
+            "passed": false
+          },
+          {
+            "id": "target-go-live-subquote",
+            "correctFirst": true,
+            "passed": false
+          }
+        ]
+      },
+      "separateQuestionsPreserved": {
+        "score": [
+          6,
+          6
+        ],
+        "rows": [
+          {
+            "id": "separate-mobile-app",
+            "passed": true
+          },
+          {
+            "id": "launch-preview",
+            "passed": true
+          },
+          {
+            "id": "launch-invoice",
+            "passed": true
+          },
+          {
+            "id": "subsequent-analytics",
+            "passed": true
+          },
+          {
+            "id": "subsequent-feature",
+            "passed": true
+          },
+          {
+            "id": "pilot-release",
+            "passed": true
+          }
+        ]
+      },
+      "firstQuestionThroughPasteMarkers": {
+        "score": [
+          0,
+          4
+        ],
+        "rows": [
+          {
+            "id": "dash",
+            "passed": false
+          },
+          {
+            "id": "bullet",
+            "passed": false
+          },
+          {
+            "id": "numbered",
+            "passed": false
+          },
+          {
+            "id": "emoji",
+            "passed": false
+          }
+        ]
+      },
+      "quotedHeadingDoesNotJumpRank": [
+        1,
+        1
+      ]
+    },
+    "candidate": {
+      "revision": "b7987d9c5f14795e2d010d71263a139359bca925",
+      "sourceSha256": {
+        "src/core/decisions.ts": "570ffc422b3436fbf887f7b7edfc293d06f1be4a575366b1789136e39cc6edba",
+        "src/core/projections.ts": "4204726087b651195f39a18ea6f277335f2c6d88e05a8dd3e5aab5ac05e86807"
+      },
+      "settledLaunchWithoutRedundantQuestions": {
+        "score": [
+          4,
+          4
+        ],
+        "rows": [
+          {
+            "id": "due-rollout",
+            "passed": true
+          },
+          {
+            "id": "website-goes-live",
+            "passed": true
+          },
+          {
+            "id": "fronted-launch-date",
+            "passed": true
+          },
+          {
+            "id": "scheduled-rollout",
+            "passed": true
+          }
+        ]
+      },
+      "unresolvedLaunchStillAsked": {
+        "score": [
+          5,
+          5
+        ],
+        "rows": [
+          {
+            "id": "meeting-to-decide",
+            "passed": true
+          },
+          {
+            "id": "teaser-date",
+            "passed": true
+          },
+          {
+            "id": "history",
+            "passed": true
+          },
+          {
+            "id": "preview",
+            "passed": true
+          },
+          {
+            "id": "review-ready",
+            "passed": true
+          }
+        ]
+      },
+      "explicitLaunchQuestionWithoutDuplicate": {
+        "score": [
+          3,
+          3
+        ],
+        "correctFirst": [
+          3,
+          3
+        ],
+        "rows": [
+          {
+            "id": "direct-website-go-live",
+            "correctFirst": true,
+            "passed": true
+          },
+          {
+            "id": "scoped-rollout-subquote",
+            "correctFirst": true,
+            "passed": true
+          },
+          {
+            "id": "target-go-live-subquote",
+            "correctFirst": true,
+            "passed": true
+          }
+        ]
+      },
+      "separateQuestionsPreserved": {
+        "score": [
+          6,
+          6
+        ],
+        "rows": [
+          {
+            "id": "separate-mobile-app",
+            "passed": true
+          },
+          {
+            "id": "launch-preview",
+            "passed": true
+          },
+          {
+            "id": "launch-invoice",
+            "passed": true
+          },
+          {
+            "id": "subsequent-analytics",
+            "passed": true
+          },
+          {
+            "id": "subsequent-feature",
+            "passed": true
+          },
+          {
+            "id": "pilot-release",
+            "passed": true
+          }
+        ]
+      },
+      "firstQuestionThroughPasteMarkers": {
+        "score": [
+          4,
+          4
+        ],
+        "rows": [
+          {
+            "id": "dash",
+            "passed": true
+          },
+          {
+            "id": "bullet",
+            "passed": true
+          },
+          {
+            "id": "numbered",
+            "passed": true
+          },
+          {
+            "id": "emoji",
+            "passed": true
+          }
+        ]
+      },
+      "quotedHeadingDoesNotJumpRank": [
+        1,
+        1
+      ]
+    }
+  }
+}

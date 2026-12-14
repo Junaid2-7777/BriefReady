@@ -278,6 +278,7 @@
         "benchmarks/runs/2026-12-14-quality-follow-up/structural-follow-up-holdout.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/qualified-grant-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/imperative-polarity-holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/question-completeness-controls.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/public-witnesses.json",
         "benchmarks/runs/2026-12-14-quality-follow-up/publication.json"
       ],

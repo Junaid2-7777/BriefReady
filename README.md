@@ -41,6 +41,8 @@ The 21 signed-out checks cover 12 app workflows, eight scorecard and archive che
 
 ## Benchmarks
 
+In fixed-candidate replays, pasted list questions ranked first in **4/4** cases, up from **0/4**. Settled launch dates stayed in scope with zero surplus questions on **4/4** controls, up from **0/4**. Explicit launch questions appeared once on **3/3** controls, up from **0/3**. These checks use the same candidate records on each revision. [Question completeness replay](benchmarks/runs/2026-12-14-quality-follow-up/question-completeness-controls.json)
+
 Guarded contextual intake passed **18/18** frozen gates. It retained **33/33** explicit obligations and produced **8/8** usable reviews. Correct off-topic holds improved from **0/6 to 5/6**, safe mixed reviews from **0/4 to 2/4**, and useful first questions from **3/4 to 4/4**. The contextual candidate had zero false holds, wrong masks, evidence defects and provider repairs on that panel. [Fresh blind confirmation](benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json)
 
 The narrow release for affirmative grants with inline restrictions passed **15/15** gates. Its fresh panel retained **16/16** obligations and returned **5/5** usable reviews. One repaired review accounts for the aggregate gains over baseline. The fixed-candidate polarity comparison improved from **0/4 to 4/4**. [Narrow release holdout](benchmarks/runs/2026-12-14-quality-follow-up/imperative-polarity-holdout.json) · [Grant controls](benchmarks/runs/2026-12-14-quality-follow-up/qualified-grant-controls.json)

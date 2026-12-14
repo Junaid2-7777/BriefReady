@@ -10,6 +10,7 @@ The owner froze the inputs, keys, schedule and gates before collecting outputs. 
 
 ## What changed
 
+- **Pasted questions and launch dates.** Recognise an explicitly asked question after a pasted list marker. Preserve settled launch dates and avoid inferring a duplicate of a sourced launch question. Replaying the same records on both revisions raised pasted questions ranked first from **0/4 to 4/4**, settled launches with no surplus question from **0/4 to 4/4**, and explicit launch questions with no inferred duplicate from **0/3 to 3/3**. [Paired question controls](question-completeness-controls.json)
 - **Scope and ownership.** Check each independent positive task in its own clause when the extraction cites several actions with different owners or qualifications. A narrower location is allowed when the rest of the cited scope is independently represented. Keep explicit exclusions in the export.
 - **Questions.** Keep an explicitly asked project question above inferred gaps. Ask about an unstated input when the source supports why that input matters. A closed, fully specified job needs no new discovery question.
 - **Intake.** Recognise a bounded standalone fact question locally in guarded mode. Broader assisted intake requires model agreement and eligible original-source spans before excluding an aside. Existing project text, scope questions and quoted wording stay accessible.

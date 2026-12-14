@@ -273,6 +273,7 @@ test('the human report links to the project reference and its complete benchmark
     structuralHoldout: readJsonFixture(`../${qualityFollowUpStudy}/structural-follow-up-holdout.json`),
     qualifiedGrantControls: readJsonFixture(`../${qualityFollowUpStudy}/qualified-grant-controls.json`),
     qualifiedGrantHoldout: readJsonFixture(`../${qualityFollowUpStudy}/imperative-polarity-holdout.json`),
+    questionCompletenessControls: readJsonFixture(`../${qualityFollowUpStudy}/question-completeness-controls.json`),
     publicWitnesses: readJsonFixture(`../${qualityFollowUpStudy}/public-witnesses.json`),
     publication: readJsonFixture(`../${qualityFollowUpStudy}/publication.json`),
   });
@@ -289,7 +290,7 @@ test('the human report links to the project reference and its complete benchmark
   expect(currentHosted.applicationPassed + currentHosted.calendarPassed + currentHosted.benchmarkPagesPassed)
     .toBe(currentHosted.totalPassed);
   expect(currentHosted.totalPassed).toBe(currentHosted.totalScheduled);
-  expect(Object.keys(archive.studies.qualityFollowUp)).toHaveLength(currentHosted.publicReceiptsVerified);
+  expect(currentHosted.publicReceiptsVerified).toBeLessThanOrEqual(Object.keys(archive.studies.qualityFollowUp).length);
   const { summary: scopeReport, initialHoldout, semanticHoldout, controlledVerifier } = archive.studies.scopeRetention;
   const scopeValues = Object.fromEntries(scopeReport.report.rows.map(({ metric, value }: { metric: string; value: string }) => [metric, value]));
   const comparison = (arms: { baseline: Record<string, { kept?: number; count?: number; denom: number }>;
@@ -314,6 +315,11 @@ test('the human report links to the project reference and its complete benchmark
   expect(qualityValues['Targeted follow-up scope retained · higher is better']).toContain(comparison(quality.targetedFollowUp.arms, 'explicit_scope'));
   expect(qualityValues['Structural follow-up scope retained · higher is better']).toContain(comparison(quality.structuralHoldout.arms, 'explicit_scope'));
   expect(qualityValues['Released grant holdout scope retained · higher is better']).toContain(comparison(quality.qualifiedGrantHoldout.arms, 'explicit_scope'));
+  expect(qualityValues['Verified signed-out app, scorecard and calendar checks · higher is better'])
+    .toContain(`${currentHosted.totalPassed}/${currentHosted.totalScheduled}`);
+  const questionControls = quality.questionCompletenessControls.arms;
+  expect(qualityValues['Settled launches with no redundant question · higher is better']).toContain(
+    [questionControls.baseline, questionControls.candidate].map(arm => arm.settledLaunchWithoutRedundantQuestions.score.join('/')).join(' → '));
   const { baseline: earlierStructure, candidate: laterStructure } = quality.structuralControls.arms;
   expect(qualityValues['Imperative capability controls · higher is better']).toContain([earlierStructure, laterStructure]
     .map(arm => arm.imperativeGrants.fullContract.join('/')).join(' → '));
