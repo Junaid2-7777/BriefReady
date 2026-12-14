@@ -1,0 +1,30 @@
+{
+  "study": "2026-12-14-bank-holidays",
+  "testedRevision": "6ed113c334b7350e4ac82ad416575592a45a37ca",
+  "deployment": "dpl_4wK3rD2iLaQuCBmuf5ScLkZSChUm",
+  "publicUrl": "https://briefready.junaidahamed.cv/app",
+  "state": "verified signed out",
+  "flags": {
+    "BRIEFREADY_INTAKE": "guarded",
+    "BRIEFREADY_BANK_HOLIDAYS": "1"
+  },
+  "checkedAt": "2026-12-14T03:33:39.873Z",
+  "observations": {
+    "calendarRequests": 1,
+    "modelCalls": 0,
+    "requestedFields": [
+      "region",
+      "date"
+    ],
+    "region": "england-and-wales",
+    "date": "2026-12-28",
+    "publisher": "GOV.UK",
+    "source": "https://www.gov.uk/bank-holidays",
+    "retrievedAt": "2026-12-14T03:31:58.505Z",
+    "match": "Boxing Day",
+    "substituteDay": true,
+    "renderedAndCopiedOutputsUnchanged": true,
+    "outputSha256": "cc4d9c4e2025a82db13b72d84d3a9679838af85c57b61bf6c9401c5ae058d95a"
+  },
+  "rollback": "Deploy guarded intake without BRIEFREADY_BANK_HOLIDAYS=1 or promote dpl_HoTYYZePgv4BTXVdAEteDkkNBCdL to disable the optional lookups."
+}
