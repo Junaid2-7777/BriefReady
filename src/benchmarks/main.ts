@@ -3,6 +3,7 @@ import { verifierComparison } from '../../benchmarks/runs/2026-12-08-release/web
 import { report as round3 } from '../../benchmarks/runs/2026-12-14-round3/summary.json';
 import { report as requestIntake } from '../../benchmarks/runs/2026-12-14-request-intake/summary.json';
 import { report as qualification } from '../../benchmarks/runs/2026-12-14-routed-qualification/summary.json';
+import release from '../../benchmarks/runs/2026-12-14-routed-qualification/release-evidence.json';
 
 const configurations = [
   { id: 'production-glm', name: 'GLM 5.3 Flash', context: 'Production', color: 'production' },
@@ -78,7 +79,36 @@ function meter(reading: Reading): HTMLMeterElement {
   return bar;
 }
 
+function renderRelease() {
+  const sourceUrl = (path: string) => {
+    const view = path.endsWith('.json') ? 'blob' : 'tree';
+    return `https://github.com/Junaid2-7777/BriefReady/${view}/${release.evidenceCommit}/${path}`;
+  };
+  document.getElementById('release-evidence-heading')!.textContent = release.headline;
+  document.getElementById('release-scope')!.textContent = release.live;
+  document.getElementById('signed-out-detail')!.textContent = release.signedOutDetail;
+  document.querySelector<HTMLAnchorElement>('#release-ci')!.href = release.ci;
+  document.querySelector<HTMLAnchorElement>('#release-receipt')!.href = sourceUrl(release.source);
+  document.getElementById('release-totals')!.replaceChildren(...release.checks.map(({ label, value }) => {
+    const row = element('div');
+    row.append(element('dt', undefined, label), element('dd', undefined, String(value)));
+    return row;
+  }));
+  document.getElementById('release-studies')!.replaceChildren(...release.studies.map(({ label, value, detail, source }) => {
+    const row = element('div');
+    const name = element('dt');
+    const link = element('a', undefined, label);
+    link.href = sourceUrl(source);
+    name.append(link);
+    const result = element('dd');
+    result.append(element('strong', undefined, value), ' ', detail);
+    row.append(name, result);
+    return row;
+  }));
+}
+
 export function mountBenchmarks(): void {
+  renderRelease();
   for (const [id, report] of [['qualification', qualification], ['request-intake', requestIntake], ['round3', round3]] as const) {
     document.getElementById(`${id}-heading`)!.textContent = report.headline;
     document.getElementById(`${id}-summary`)!.textContent = report.description;

@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "date": "2026-12-14",
+  "publicationCommit": "4a61a685ca33e71f6c6eebd1c5053dfd54343261",
+  "evidenceCommit": "66f4dd561e6b7fa21fb1c52b17f521f3b48c2086",
+  "page": "/benchmarks#release-evidence",
+  "headline": "Release checks",
+  "live": "“What’s 2+2?” gets an out-of-scope message. “I need a floor plan” gets a question about its purpose. GOV.UK holiday checks are optional. Automatic filtering of unrelated lines is off.",
+  "source": "benchmarks/runs/2026-12-14-routed-qualification/release.json",
+  "ci": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49208641056",
+  "checks": [
+    { "id": "unitAndService", "label": "Unit and API tests passed", "value": 136 },
+    { "id": "controlledChromium", "label": "Controlled Chromium checks passed", "value": 45 },
+    { "id": "signedOut", "label": "Signed-out checks passed", "value": 15 },
+    { "id": "seededFaultsDetected", "label": "Seeded faults detected", "value": 8 }
+  ],
+  "signedOutDetail": "The signed-out run covered 14 browser checks and one live calendar lookup.",
+  "studies": [
+    {
+      "id": "corpus",
+      "label": "Labelled cases",
+      "value": "288",
+      "detail": "Two public datasets each add 144 synthetic requests. Blind cases stay separate.",
+      "source": "benchmarks/corpus"
+    },
+    {
+      "id": "scripted",
+      "label": "Scripted pairs",
+      "value": "36/36",
+      "detail": "With supplied labels, the experimental filter masked unrelated text. All three outputs matched the project-only version.",
+      "source": "benchmarks/runs/2026-12-14-routed-qualification/controlled.json"
+    },
+    {
+      "id": "calendar",
+      "label": "Calendar checks",
+      "value": "9/9",
+      "detail": "The opt-in lookup left all three outputs unchanged across matches, dates with no match and service failures.",
+      "source": "benchmarks/runs/2026-12-14-bank-holidays/receipt.json"
+    }
+  ],
+  "experiments": "Two broader filters were tested on separate blind cohorts. Neither qualified for deployment. Automatic mixed-message filtering is off.",
+  "experimentalReport": "/benchmarks#qualification"
+}

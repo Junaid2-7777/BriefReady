@@ -37,8 +37,10 @@ const websiteRelease = 'benchmarks/runs/2026-12-08-release/website-purpose.json'
 const round3 = 'benchmarks/runs/2026-12-14-round3';
 const requestIntake = 'benchmarks/runs/2026-12-14-request-intake';
 const qualification = 'benchmarks/runs/2026-12-14-routed-qualification';
+const releaseEvidenceSource = `${qualification}/release-evidence.json`;
 const benchmarkModulePaths = new Set([
   `/${trainedExtractor}/summary.json`, `/${websiteRelease}`, `/${round3}/summary.json`, `/${requestIntake}/summary.json`, `/${qualification}/summary.json`,
+  `/${releaseEvidenceSource}`,
 ]);
 
 type Json = null | boolean | string | number | Json[] | { [key: string]: Json };
@@ -60,6 +62,9 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
   const json = async (source: string) => JSON.parse(await read(source)) as Json;
   const publicRuns = 'docs/08-release/evidence/public-runs.json';
   const plainComparison = 'docs/08-release/evidence/validation-plain-comparison.json';
+  const [releaseEvidence, publication] = await Promise.all([
+    json(releaseEvidenceSource), json(`${qualification}/release.json`),
+  ]);
   const [qualificationSummary, qualificationHoldout, onePassHoldout, qualificationControls, browserPilot, hostedPilot] = await Promise.all([
     json(`${qualification}/summary.json`),
     json(`${qualification}/holdout.json`),
@@ -112,6 +117,7 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     catalog,
     documents: Object.fromEntries(guides),
     studies: {
+      releaseEvidence: { report: releaseEvidence, publication },
       trainedExtractor: { summary, caseOutcomes, scoringKeys },
       websitePurposeRelease,
       round3: {

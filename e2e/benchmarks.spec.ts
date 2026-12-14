@@ -11,6 +11,7 @@ const benchmarkArchive = '../benchmarks/';
 const modelStudy = `${benchmarkArchive}runs/2026-12-08-adaption/`;
 const auditReceipt = 'benchmarks/runs/2026-12-09-audit/summary.json';
 const requestIntakeStudy = 'benchmarks/runs/2026-12-14-request-intake';
+const qualificationStudy = 'benchmarks/runs/2026-12-14-routed-qualification';
 
 function readFixture(path: string): string {
   return readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\r\n/g, '\n').trimEnd();
@@ -108,13 +109,39 @@ test('comparison charts switch metrics and fit a 320px viewport', async ({ page 
   expect(errors).toEqual([]);
 });
 
-test('qualification and earlier Round 3 reports keep their own headings, measurements and source links', async ({ page }) => {
+test('release checks, blind experiments and earlier reports keep separate measurements and sources', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto(humanPath);
   const contents = page.getByRole('navigation', { name: 'On this page' });
+  const evidence = JSON.parse(readFixture(`../${qualificationStudy}/release-evidence.json`));
+  await contents.getByRole('link', { name: evidence.headline, exact: true }).click();
+  await expect(page).toHaveURL(new URL(evidence.page, page.url()).href);
+  const release = page.getByRole('region', { name: evidence.headline, exact: true });
+  await expect(release.getByRole('heading', { level: 2 })).toBeInViewport();
+  await expect(page.getByRole('complementary', { name: 'What’s live' })).toContainText(evidence.live);
+  await expect(release).toContainText(evidence.signedOutDetail);
+  const repo = 'https://github.com/Junaid2-7777/BriefReady';
+  await expect(release.getByRole('link', { name: 'Release receipt' })).toHaveAttribute('href',
+    `${repo}/blob/${evidence.evidenceCommit}/${evidence.source}`);
+  await expect(release.getByRole('link', { name: 'Test run' })).toHaveAttribute('href', evidence.ci);
+  const checks = release.locator('#release-totals > div');
+  await expect(checks).toHaveCount(evidence.checks.length);
+  for (const [index, { label, value }] of evidence.checks.entries()) {
+    await expect(checks.nth(index).locator('dt')).toHaveText(label);
+    await expect(checks.nth(index).locator('dd')).toHaveText(String(value));
+  }
+  const studies = release.locator('#release-studies > div');
+  await expect(studies).toHaveCount(evidence.studies.length);
+  for (const [index, { label, value, detail, source }] of evidence.studies.entries()) {
+    const kind = source.endsWith('.json') ? 'blob' : 'tree';
+    await expect(studies.nth(index).getByRole('link', { name: label })).toHaveAttribute('href',
+      `${repo}/${kind}/${evidence.evidenceCommit}/${source}`);
+    await expect(studies.nth(index).locator('dd strong')).toHaveText(value);
+    await expect(studies.nth(index).locator('dd')).toContainText(detail);
+  }
   for (const [label, anchor, directory] of [
-    ['Qualification', 'qualification', 'benchmarks/runs/2026-12-14-routed-qualification'],
+    ['Qualification', 'qualification', qualificationStudy],
     ['Request intake', 'request-intake', requestIntakeStudy],
     ['Round 3', 'round3', 'benchmarks/runs/2026-12-14-round3'],
   ]) {
@@ -132,7 +159,7 @@ test('qualification and earlier Round 3 reports keep their own headings, measure
     }
     await expect(study.getByRole('link')).toHaveAttribute('href', `https://github.com/Junaid2-7777/BriefReady/tree/main/${directory}`);
   }
-  for (const width of [320, 600, 601, 850, 991, 1280]) {
+  for (const width of [320, 570, 571, 600, 601, 850, 941, 991, 1280, 1281]) {
     await page.setViewportSize({ width, height: 800 });
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   }
@@ -177,8 +204,30 @@ test('the human report links to the project reference and its complete benchmark
   expect(response.headers()['x-robots-tag'] ?? '').not.toMatch(/\b(?:noindex|none)\b/iu);
   const archive = await response.json();
 
-  const qualification = '../benchmarks/runs/2026-12-14-routed-qualification/';
+  const qualification = `../${qualificationStudy}/`;
   const bankHolidays = '../benchmarks/runs/2026-12-14-bank-holidays/';
+  const { report, publication } = archive.studies.releaseEvidence;
+  expect(report).toEqual(readJsonFixture(`${qualification}release-evidence.json`));
+  expect(publication).toEqual(readJsonFixture(`${qualification}release.json`));
+  expect(report.date).toBe(publication.date);
+  expect(report.publicationCommit).toBe(publication.publicationCommit);
+  expect(report.experimentalReport).toBe(publication.publicReport);
+  expect(publication.candidatesPublishedAsEvidenceOnly).toBe(true);
+  expect(publication.active).toEqual({ intake: 'guarded', bankHolidays: true, broadHolds: false, automaticMixedFiltering: false });
+  const { ci, ciConclusion, ...repositoryChecks } = publication.repositoryChecks;
+  expect(report.ci).toBe(ci);
+  expect(ciConclusion).toBe('success');
+  const { browserChecks, calendarRun } = publication.signedOut;
+  expect(Object.fromEntries(report.checks.map(({ id, value }: { id: string; value: number }) => [id, value]))).toEqual({
+    ...repositoryChecks, signedOut: browserChecks.passed + Number(calendarRun.passed),
+  });
+  const { controlled, browserPilot } = archive.studies.qualification;
+  const isolation = browserPilot.controlled.scopeIsolation;
+  expect(Object.fromEntries(report.studies.map(({ id, value }: { id: string; value: string }) => [id, value]))).toEqual({
+    corpus: String(archive.studies.round3.corpus.accepted + archive.studies.requestIntake.corpus.accepted),
+    scripted: controlled.counts.identicalProjectOnlyProjections.join('/'),
+    calendar: `${isolation.passed}/${isolation.scheduled}`,
+  });
   expect(archive.studies.qualification).toEqual({
     summary: readJsonFixture(`${qualification}summary.json`),
     twoStageHoldout: readJsonFixture(`${qualification}holdout.json`),

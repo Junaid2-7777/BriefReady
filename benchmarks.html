@@ -25,6 +25,7 @@
           <img src="/branding/logos/briefready-reverse.svg" alt="" width="362" height="64" />
         </a>
         <nav class="page-nav" aria-label="On this page">
+          <a href="#release-evidence">Release checks</a>
           <a href="#qualification">Qualification</a>
           <a href="#request-intake">Request intake</a>
           <a href="#round3">Round 3</a>
@@ -41,19 +42,33 @@
       <header class="intro">
         <div class="intro-copy">
           <h1>BriefReady benchmarks</h1>
-          <p>We test whether a review keeps the client’s requirements, asks the right question first and works from paste to copy.</p>
+          <p>We check whether the brief, checklist and first client question stay faithful to the original request.</p>
         </div>
         <aside class="release-decision" aria-labelledby="release-decision">
-          <time datetime="2026-12-08">8 December 2026</time>
-          <h2 id="release-decision">Why we kept GLM</h2>
-          <p>Tuning improved review completion over stock Qwen. GLM retained more explicit requirements than either tuned Qwen setup.</p>
+          <time datetime="2026-12-14">14 December 2026</time>
+          <h2 id="release-decision">What’s live</h2>
+          <p id="release-scope">Guarded request intake and an optional GOV.UK calendar check.</p>
         </aside>
       </header>
+
+      <section class="release-evidence" id="release-evidence" aria-labelledby="release-evidence-heading">
+        <header class="section-heading">
+          <h2 id="release-evidence-heading">Release checks</h2>
+          <div class="receipt-links">
+            <a id="release-ci" href="https://github.com/Junaid2-7777/BriefReady/actions">Test run</a>
+            <a id="release-receipt" href="https://github.com/Junaid2-7777/BriefReady/blob/main/benchmarks/runs/2026-12-14-routed-qualification/release.json">Release receipt</a>
+          </div>
+        </header>
+        <dl class="release-totals" id="release-totals"></dl>
+        <p class="measurement-note" id="signed-out-detail"></p>
+        <dl class="release-studies" id="release-studies"></dl>
+      </section>
 
       <section class="improvement study-report" id="qualification" aria-labelledby="qualification-heading">
         <div class="improvement-copy">
           <header class="section-heading">
             <div>
+              <span class="study-label">Blind experiments</span>
               <time datetime="2026-12-14">14 December 2026</time>
               <h2 id="qualification-heading">Round 3 release qualification</h2>
               <p id="qualification-summary"></p>
@@ -144,7 +159,8 @@
             <noscript><p class="chart-fallback">GLM kept 81 of 81 explicit requirements. Tuned Qwen kept 35 with the production layout and 56 with its training layout. Stock Qwen was measured for completion and timing.</p></noscript>
           </figure>
           <aside class="comparison-notes" aria-labelledby="reading-results">
-            <h3 id="reading-results">Reading the results</h3>
+            <h3 id="reading-results">Why we kept GLM</h3>
+            <p>Tuning improved review completion over stock Qwen. GLM retained more explicit requirements than either tuned Qwen setup.</p>
             <p id="chart-insight">Both GLM and tuned Qwen using the production prompt finished every review. Completion alone leaves scope omissions out of view.</p>
             <dl class="definition-list">
               <div>
