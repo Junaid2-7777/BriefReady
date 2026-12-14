@@ -204,9 +204,12 @@ test.describe('signed-out guarded intake', () => {
     await page.getByRole('button', { name: 'Review request' }).click();
     const response = await pending;
     expect(response.ok()).toBeTruthy();
-    expect(await response.json()).toMatchObject({
-      outcome: 'held', source: { text }, intake: { reason: 'unrelated_ask' }, meta: { attempts: 1 },
+    const held = await response.json();
+    expect(held).toMatchObject({
+      outcome: 'held', source: { text }, intake: { reason: 'unrelated_ask' }, meta: { provider: 'Adaption' },
     });
+    expect([1, 2]).toContain(held.meta.attempts);
+    if (held.meta.attempts === 2) expect(held.meta.firstFailure).toBeTruthy();
     await expect(page.getByRole('heading', { name: 'This looks like a separate question.' })).toBeFocused();
     await expect(page.getByRole('tablist')).toHaveCount(0);
     await page.getByRole('button', { name: 'Edit request', exact: true }).click();

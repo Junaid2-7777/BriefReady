@@ -2,7 +2,7 @@
 
 [Live scorecard](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up) · [Current release receipt](publication.json) · [Benchmark JSON](https://briefready.junaidahamed.cv/benchmarks/agent.json)
 
-Publication `338a0c4` serves application source `008899b`. All **22/22** signed-out checks passed, covering 13 application workflows, eight scorecard checks, and one live GOV.UK calendar lookup. The scorecard suite checked 27 archived receipts. Repository checks passed **177** unit and API tests and **45** controlled Chromium checks. The receipt retains the earlier hosted results under their original commit pins. [Publication and verification](publication.json)
+Publication `2e43f03` serves application source `f9310eb`. All **24/24** signed-out checks passed, covering 14 application workflows, nine scorecard checks, and one live GOV.UK calendar lookup. The scorecard suite checked 28 archived receipts. Repository checks passed **178** unit and API tests and **46** controlled Chromium checks. The receipt retains the earlier hosted results under their original commit pins. [Publication and verification](publication.json)
 
 The incumbent is the guarded production source at `76f4508`. This run uses a separate 40-message synthetic panel with 20 project requests, 8 mixed messages and 12 unrelated messages. The key includes 108 explicit requirements, 15 first-question cases, 13 complete controls, 8 close off-topic cases and 12 governing follow-ups. Ten governing follow-ups use different vocabulary from the surrounding assignment.
 
