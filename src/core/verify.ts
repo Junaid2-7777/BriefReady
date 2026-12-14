@@ -4,7 +4,7 @@ import {
   namedDeliveryDeadline, shortWebsitePurposeGap, staffApprovalFeedback, vagueDeadline,
 } from './decisions.ts';
 import { enclosingSpan, indexEvidence, narrowClause, normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
-import { actorInClause, canonicalPhase, clauseParts, guardOf, isScopeClosure, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, reportedHypotheticalAssignment, terms } from './meaning.ts';
+import { actorInClause, canonicalPhase, clauseParts, guardOf, hasQualifiedGrant, isScopeClosure, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, reportedHypotheticalAssignment, terms } from './meaning.ts';
 import type { CandidateBatch, CandidateRecord, CheckedRecord, Commitment, Evidence, RecordStatus, RecordType, Review, Source } from './model.ts';
 import { sparseWebsiteIntake, WEBSITE_PURPOSE } from './website-intake.ts';
 
@@ -134,7 +134,13 @@ export function locate(source: Source, candidate: CandidateRecord, index: Return
   const candidates = matches.map(quote => {
     const sentence = enclosingSpan(source.text, quote, index.passages);
     const context = contexts.find((span) => span.start <= quote.start && quote.end <= span.end);
-    const scoped = narrowClause(source.text, sentence, quote);
+    const initial = narrowClause(source.text, sentence, quote);
+    const limiterOnly = /^(?:without|with no|excluding|except for)\b/iu.test(source.text.slice(initial.start, initial.end));
+    const attached = limiterOnly && candidate.commitment === 'excluded' && initial.start > sentence.start
+      ? narrowClause(source.text, sentence, { start: initial.start - 1, end: quote.end }) : initial;
+    const attachedText = source.text.slice(attached.start, attached.end);
+    const scoped = attached !== initial && (hasQualifiedGrant(mainClause(attachedText)) || modality(attachedText) === 'context')
+      ? attached : initial;
     let focused = source.text.slice(scoped.start, scoped.end);
     const prefix = source.text.slice(sentence.start, scoped.start);
     const visiblePrefix = normalize(withoutQuotedContent(prefix));
@@ -160,9 +166,10 @@ export function locate(source: Source, candidate: CandidateRecord, index: Return
       start: Math.min(sentence.start, context?.start ?? sentence.start),
       end: Math.max(continuation?.end ?? sentence.end, context?.end ?? sentence.end),
     };
-    const exact = source.text.slice(quote.start, quote.end);
+    const evidenceSpan = scoped === initial ? quote : scoped;
+    const exact = source.text.slice(evidenceSpan.start, evidenceSpan.end);
     const score = (context ? 10 : 0) + compareWithRole(proposedActor, proposedPhase, focused);
-    return { quote, governing, exact, focused, score };
+    return { quote: evidenceSpan, governing, exact, focused, score };
   });
   candidates.sort((a, b) => b.score - a.score);
   const match = candidates[0];
@@ -381,14 +388,16 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
     throw new VerificationError('claim-does-not-match-clause');
   }
   const proposed = candidate.commitment;
+  const restoredGrant = (candidate.type === 'exclusion' || proposed === 'excluded') &&
+    (signal === null || signal === 'conditional') && hasQualifiedGrant(main);
   let commitment: Commitment = explicitScopeClosure ? 'required' : signal ?? proposed;
   if (vague || approval || (proposed === 'undecided' && separableDecision(candidate, evidence, focused, guard))) commitment = 'undecided';
   if (proposed === 'undecided' && !signal && commitment === proposed &&
     !separableDecision(candidate, evidence, focused, guard)) return null;
   const exactPositive = (proposed === 'excluded' || proposed === 'conditional') && signal === null &&
     affirmativeWork.test(focused) && sameClauseWording(candidate.statement, focused);
-  if (exactPositive) commitment = 'required';
-  if (proposed === 'excluded' && signal === null && !explicitScopeClosure && !exactPositive) {
+  if (exactPositive || restoredGrant && !signal) commitment = 'required';
+  if (proposed === 'excluded' && signal === null && !explicitScopeClosure && !exactPositive && !restoredGrant) {
     throw new VerificationError('exclusion-not-supported');
   }
   if (proposed === 'conditional' && signal === null && !explicitScopeClosure && !exactPositive) {
@@ -397,10 +406,10 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
   if (proposed === 'context' && signal === null && !explicitScopeClosure && !looksLikeIllustration(focused)) return null;
 
   const status: RecordStatus = commitment === 'undecided' ? 'unclear' : commitment === 'context' ? 'context' : 'confirmed';
-  const type = explicitScopeClosure ? 'constraint' : approval ? 'workflow' : exactPositive && candidate.type === 'exclusion'
+  const type = explicitScopeClosure ? 'constraint' : approval ? 'workflow' : restoredGrant || exactPositive && candidate.type === 'exclusion'
     ? 'deliverable' : checkedType(candidate, commitment, actor, focused);
   const inlineDate = commitment === 'required' && type === 'date' && !phase && inlineDateLabel(evidence.quote, focused);
-  const sourcedLabel = explicitScopeClosure ? evidence.quote :
+  const sourcedLabel = restoredGrant ? focused : explicitScopeClosure ? evidence.quote :
     timing && commitment === 'undecided' ? missingLabel(candidate) : inlineDate;
   const { statement, recovered } = sourcedLabel
     ? { statement: sourcedLabel, recovered: false }

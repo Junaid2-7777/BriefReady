@@ -58,6 +58,8 @@ const questionLead = /^(?:(?:also|and|but|please)[\s,]+|(?:for|about|regarding) 
 const scopeClosure = /^(?:(?:this|that|it)(?: is|'s) (?:the )?(?:(?:entire|whole|complete) (?:job|scope|request|specification)|only change)|(?:the|this) (?:brief|specification) is complete|(?:this|that) covers everything(?: (?:for|in) this (?:request|job|brief|scope))?|nothing else (?:is (?:needed|required)|changes|should change)|no (?:other|additional|further) (?:work|changes)(?: is needed| are needed| is required| are required| is in scope| are in scope)?|only this change is in scope|(?:keep|leave) (?:everything else|the rest(?: of the [\p{L}-]+){0,2}) (?:unchanged|the same|as is|as it is))[.!]*$/u;
 const directWorkRequest = /^(?:could|can|would|will) you\s+(?:please\s+)?(?:be able to\s+)?(?:add|build|create|design|deliver|develop|draft|enable|include|install|make|publish|replace|send|set up|ship|supply|translate|update|write)\b/u;
 const qualifiedDelivery = /^(?:,\s*)?(?:please\s+|(?:you|the (?:builder|designer|developer|installer))\s+(?:must|will|shall|should|need to)\s+)?(?:export|install|print|publish|send|translate)\b/u;
+const grantDirective = /^(?:please )?(?:you (?:must|will|shall|should) )?(?:allow|enable|give|grant|let|permit|provide)\s+\S/u;
+const inlineGrantLimit = /\b(?:without|with no|excluding|except for)\b/u;
 const hypothetical = /\b(?:for example|for instance|as an example|such as)\b/u;
 const exerciseFrame = /^(?:(?:in|for) (?:an? |the |this )?(?:[\p{L}-]+ ){0,3}(?:quiz|exercise|scenario|case study|thought experiment)[,:]? )?(?:suppose|imagine|pretend|assume)(?: that)? /u;
 const assignmentActors = '(?:client|customer|company|designer|developer|builder)';
@@ -101,6 +103,14 @@ export function mainClause(raw: string): string {
   return clauseParts(raw).main;
 }
 
+export function hasQualifiedGrant(clause: string): boolean {
+  const text = normalize(withoutQuotedContent(clause));
+  const qualifier = inlineGrantLimit.exec(text);
+  if (!qualifier || !/\p{L}|\p{N}/u.test(text.slice(qualifier.index + qualifier[0].length))) return false;
+  const action = text.slice(0, qualifier.index);
+  return grantDirective.test(action) && !/\b(?:no|not|never|nothing|cannot|instead of|rather than)\b/u.test(action);
+}
+
 export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' | 'context' | null {
   const clause = normalize(withoutQuotedContent(raw));
   if (historic.test(clause) || reportedHypotheticalAssignment(clause) ||
@@ -118,7 +128,7 @@ export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' 
     const prefix = clause.slice(0, exclusionMatch.index);
     const qualifier = /^(?:without|excluding|except for|with no)$/u.test(exclusionMatch[0].trimEnd());
     const positive = /\b(?:build|create|add|implement|develop|deliver|make|design|replace|include|enable|support|should work|must work|works)\b/u.test(prefix) ||
-      qualifiedDelivery.test(prefix) || politeCommand;
+      qualifiedDelivery.test(prefix) || politeCommand || hasQualifiedGrant(raw);
     if (!qualifier || !positive) return 'excluded';
   }
   return null;

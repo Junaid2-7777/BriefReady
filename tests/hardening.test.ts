@@ -5,6 +5,29 @@ import { derive, serializeOutput } from '../src/core/projections.ts';
 import { verify } from '../src/core/verify.ts';
 import { candidate, sourceOf } from './fixtures/candidates.ts';
 
+test('keeps a qualified affirmative grant as work even when its proposed record is an exclusion', () => {
+  const cases = [
+    ['Give inventory clerks a reconciliation file without account numbers.', 'account numbers', 'required', 'Builder tasks'],
+    ['Let volunteers request a tour without a phone number.', 'a phone number', 'required', 'Builder tasks'],
+    ['Allow shift leads to submit reports without personal email only if the venue approves the badge.', 'personal email', 'conditional', 'Builder tasks'],
+    ['Provide the seminar team a template with no embedded logos.', 'embedded logos', 'required', 'Builder tasks'],
+    ['Do not give volunteers access without approval.', 'access', 'excluded', 'Exclusions'],
+    ['No direct access for external volunteers without approval.', 'direct access', 'excluded', 'Exclusions'],
+    ['Previously, the service let readers sign in without a badge.', 'a badge', 'context', 'Context'],
+  ] as const;
+  for (const [text, quote, commitment, category] of cases) {
+    const review = verify(sourceOf(text), { records: [candidate({ id: 'scope', quote, statement: `No ${quote}.`,
+      type: 'exclusion', commitment: 'excluded' })] });
+    const [line] = derive(review, {}).lines;
+    assert.equal(review.records[0]?.commitment, commitment, text);
+    assert.equal(line?.category, category, text);
+    if (category === 'Builder tasks') assert.equal(line?.text, text);
+    const evidence = review.records[0]?.evidence;
+    assert(evidence);
+    assert.equal(text.slice(evidence.start, evidence.end), evidence.quote, text);
+  }
+});
+
 function read(source: string, change: Partial<CandidateRecord> & Pick<CandidateRecord, 'statement' | 'quote'>) {
   return verify(sourceOf(source), { records: [candidate({ id: 'focus', ...change })] }).records[0];
 }
