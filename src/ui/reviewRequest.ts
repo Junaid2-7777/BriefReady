@@ -1,4 +1,4 @@
-import { commitments, recordTypes } from '../core/model.ts';
+import { commitments, MAX_SOURCE_LENGTH, recordTypes } from '../core/model.ts';
 import { holdReasons, type HoldReason, type IntakeResult, type IntakeSpan } from '../core/intake.ts';
 import type { Review, ReviewError, Source } from '../core/model.ts';
 import { retryAfterSeconds } from '../retry-after.ts';
@@ -93,7 +93,10 @@ function responseError(status: number, value: unknown): ReviewError {
   }
   if (status === 429) return { code: 'review_rate_limited', message: 'Several reviews started recently. Your request is still here. Wait a moment and try again.', retryable: true };
   if (status === 504 || status === 408) return { code: 'timeout', message: 'The review took too long. Your request is ready to retry.', retryable: true };
-  if (status === 413) return { code: 'request_too_large', message: 'Shorten the request before running another review.', retryable: false };
+  if (status === 400) return { code: 'invalid_request', message: 'The request was incomplete or unreadable. Check the text or paste it again.', retryable: false };
+  if (status === 413) return { code: 'request_too_large', message: `Shorten the request to ${MAX_SOURCE_LENGTH.toLocaleString('en-US')} characters or fewer.`, retryable: false };
+  if (status === 415) return { code: 'unsupported_media_type', message: 'The service couldn’t read the request format. Paste the message as plain text.', retryable: false };
+  if (status === 422) return { code: 'verification_failed', message: 'We couldn’t match the suggested work to your request. Check the wording or retry with the same text.', retryable: true };
   return { code: 'response', message: 'The review service couldn’t finish this request. Try again in a moment.', retryable: true };
 }
 

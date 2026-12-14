@@ -13,20 +13,62 @@ import { requestReview, ReviewRequestError } from './reviewRequest.ts';
 
 type Phase = 'draft' | 'submitting' | 'ready' | 'held' | 'failed';
 const guidance: Record<HoldReason, { title: string; message: string }> = {
+  arithmetic_question: {
+    title: 'This is a maths question.',
+    message: 'BriefReady reviews client project requests. Standalone calculations are outside its scope. For a project, try “Add a calculator that totals the order.”',
+  },
+  personal_request: {
+    title: 'What work would you like someone to do?',
+    message: 'Describe the help you want with this personal goal. For example, “Shortlist three used cars under ₹5 lakh for my commute.”',
+  },
+  general_question: {
+    title: 'This looks like a general question.',
+    message: 'If the question is part of the work, say how to use it. For example, “Write an FAQ that answers this question.”',
+  },
+  unreadable_input: {
+    title: 'We couldn’t read a request here.',
+    message: 'Check the pasted text or describe the work in a short sentence. Your message is still here to edit.',
+  },
   unrelated_ask: {
     title: 'This looks like a separate question.',
     message: 'BriefReady reviews project work. Add the client’s request or describe what someone needs you to make or change.',
   },
   social_only: {
-    title: 'What work are you reviewing?',
-    message: 'This looks like a greeting. Add the work someone wants you to deliver.',
+    title: 'This looks like a greeting.',
+    message: 'Add the work someone wants you to deliver, even if the details are rough.',
   },
   needs_context: {
     title: 'What work are you reviewing?',
     message: 'Your message is still here. Add what the client wants to achieve, even if the details are rough.',
   },
 };
+
+function failureTitle(code: string) {
+  switch (code.toLowerCase()) {
+    case 'needs_project_details': return 'What should this project deliver?';
+    case 'verification_failed': return 'We couldn’t verify the proposed scope';
+    case 'invalid_request': return 'Check the request text';
+    case 'request_too_large': return 'The request is too long';
+    case 'invalid_intake':
+    case 'unsupported_media_type':
+    case 'unsupported_content_encoding': return 'Unsupported request format';
+    case 'invalid_result':
+    case 'provider_invalid_output': return 'We couldn’t read the review';
+    case 'source': return 'The review didn’t match your request';
+    case 'request_body_timeout': return 'The upload timed out';
+    case 'timeout': return 'The review timed out';
+    case 'review_rate_limited':
+    case 'service_busy':
+    case 'provider_busy': return 'Reviews paused briefly';
+    case 'provider_quota':
+    case 'not_configured': return 'Reviews are temporarily unavailable';
+    case 'cross_site': return 'Open BriefReady to start a review';
+    default: return 'Review interrupted';
+  }
+}
+
 const repository = 'https://github.com/Junaid2-7777/BriefReady';
+const mixedNotice = 'We left unrelated text out of the project scope.';
 const clientDeadlineMs = 55_000;
 const lightForcedColors = '(forced-colors: active) and (prefers-color-scheme: light)';
 
@@ -113,9 +155,9 @@ export function App() {
   }, [clipboard]);
 
   useLayoutEffect(() => {
-    if (review) reviewHeading.current?.focus();
+    if (review || error) reviewHeading.current?.focus();
     if (hold) heldHeading.current?.focus();
-  }, [review, hold]);
+  }, [review, hold, error]);
 
   function clearCopy() {
     copySequence.current += 1;
@@ -226,7 +268,7 @@ export function App() {
       setResult(result);
       setPhase(result.outcome === 'held' ? 'held' : 'ready');
       setAnnouncement(result.outcome === 'held' ? '' : result.intake.kind === 'mixed'
-        ? 'Review ready. A separate question was left out of the project scope.' : 'Review ready.');
+        ? `Review ready. ${mixedNotice}` : 'Review ready.');
     } catch (failure) {
       if (revision.current !== sentRevision) return;
       if (failure instanceof ReviewRequestError) {
@@ -238,7 +280,6 @@ export function App() {
       }
       setAnnouncement('');
       setPhase('failed');
-      requestAnimationFrame(() => reviewHeading.current?.focus());
     } finally {
       window.clearTimeout(timer);
       if (pending.current === controller) pending.current = null;
@@ -267,7 +308,7 @@ export function App() {
     separateTrigger.current = trigger;
     flushSync(() => {
       setSelection({ id: null, fromSource: false, evidence: {
-        ...span, reason: 'This question is separate from the project. It was left out of the brief, checklist and client questions.',
+        ...span, reason: 'This text was left out of the brief, checklist and client questions.',
       } });
       setPane('source');
     });
@@ -360,7 +401,7 @@ export function App() {
               {pendingEdit ? 'Save or cancel the open edit before changing the request.' : 'Editing the request clears your changes to this review.'}
             </p>}
             {current && <div className="evidence-details">
-              <div className="evidence-heading"><h3>{selection?.id === null ? 'Separate question' : 'Selected evidence'}</h3></div>
+              <div className="evidence-heading"><h3>{selection?.id === null ? 'Outside the project' : 'Selected evidence'}</h3></div>
               <blockquote>“{current.quote}”</blockquote>
               <p>{current.reason}</p>
               {related.length > 1 && <details open={selection?.fromSource || undefined}><summary>Scope linked to this clause ({related.length})</summary>
@@ -426,7 +467,7 @@ export function App() {
               <button className="button primary analyze" type="submit" aria-keyshortcuts="Control+Enter Meta+Enter" disabled={!text.trim() || phase === 'held' || phase === 'submitting' || retrySeconds > 0 || (phase === 'failed' && error?.retryable === false)}>
                 {retrySeconds > 0 ? <>Retry in {retrySeconds}s</>
                   : phase === 'submitting' ? <>Reviewing request<span aria-hidden="true">…</span></>
-                  : phase === 'failed' ? <><RotateCcw size={16} aria-hidden="true" /> Retry review</>
+                  : phase === 'failed' && error?.retryable ? <><RotateCcw size={16} aria-hidden="true" /> Retry review</>
                   : <>Review request <ArrowRight size={18} aria-hidden="true" /></>}
               </button>
               {phase === 'submitting' && <button className="button outlined" type="button" ref={cancelButton} onClick={editSource}>Cancel</button>}
@@ -450,7 +491,7 @@ export function App() {
             <h2 id="output-title" tabIndex={-1} ref={reviewHeading}>Scope review</h2>
           </div></div>}
           {excluded.length > 0 && <div className="mixed-notice">
-            <p>{excluded.length === 1 ? 'A separate question was left out of the project scope.' : 'Separate questions were left out of the project scope.'}</p>
+            <p>{mixedNotice}</p>
             {excluded.map((span, index) => <button key={span.start} className="text-button" type="button"
               onClick={event => showSeparate(span, event.currentTarget)}>
               <ArrowUpRight size={15} aria-hidden="true" />Show separate ask{excluded.length > 1 ? ` ${index + 1}` : ''}
@@ -475,9 +516,12 @@ export function App() {
             <div className="skeleton" aria-hidden="true"><span /><span /><span /></div>
           </div>}
           {phase === 'failed' && error && <div className="failure" role="alert">
-            <span className="failure-icon"><CircleAlert size={25} aria-hidden="true" /></span>
-            <h3>{error.code === 'review_rate_limited' ? 'Reviews paused briefly' : 'Review interrupted'}</h3><p>{error.message}</p>
-            <button className="button outlined small" type="button" onClick={() => textarea.current?.focus()}><ArrowLeft size={15} aria-hidden="true" /> Back to request</button>
+            {error.code === 'needs_project_details' ? <ScanText className="held-icon" size={28} aria-hidden="true" />
+              : <span className="failure-icon"><CircleAlert size={25} aria-hidden="true" /></span>}
+            <h3>{failureTitle(error.code)}</h3><p>{error.message}</p>
+            <button className="button outlined small" type="button" onClick={() => textarea.current?.focus()}>
+              <ArrowLeft size={15} aria-hidden="true" /> {error.code === 'needs_project_details' ? 'Edit request' : 'Back to request'}
+            </button>
           </div>}
         </section>
       </div>
