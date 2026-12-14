@@ -104,6 +104,31 @@ test('assisted intake nominates bounded independent passages for model agreement
   ]) assert.deepEqual(assessRequest(sourceOf(text), true, true), { excluded: [] }, text);
 });
 
+test('guarded intake holds standalone release-history facts while keeping actual work eligible', async () => {
+  const api = createApiHandler({ env: { BRIEFREADY_INTAKE: 'guarded' },
+    extract: async () => assert.fail('a local history hold must not use the provider') });
+  for (const text of [
+    'Which version of Node.js introduced the built-in test runner?',
+    'What release of Python first added type hints?',
+    'Which version of C++ introduced structured bindings?',
+  ]) {
+    const response = await api(post(text));
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.outcome, 'held');
+    assert.equal(body.intake.reason, 'general_question');
+    assert.equal(body.intake.evidence[0].quote, text);
+    assert.equal(body.meta.attempts, 0);
+  }
+  for (const text of [
+    'Which release of our portal introduced exports?',
+    'Which version of Python introduced type hints? Include the answer in the setup guide.',
+    'Replace the quiz-page headline with “Which version of C++ introduced structured bindings?”',
+    'Which version of Python should the worker support?',
+    'Which version of Python added internal support for the client?',
+  ]) assert.deepEqual(assessGuardedRequest(sourceOf(text)), { excluded: [] }, text);
+});
+
 test('explicitly informational framing invites a checked hold without hiding actual assignments', () => {
   const source = sourceOf('Out of curiosity, what is the difference between a project brief and an invoice?');
   const possible = possibleConversationalHold(source);
