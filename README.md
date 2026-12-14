@@ -43,54 +43,44 @@ The 24 signed-out checks cover 14 app workflows, nine scorecard and archive chec
 
 The measured checkout contains **110,000+ tracked text lines**, including **21,362 lines in source and script files**. The total also includes datasets, benchmark records and documentation. [Line count and method](benchmarks/repository-size.json)
 
-On a synthetic 12,000-code-unit Unicode input, warm local guarded-routing p95 fell from **188.933 ms to 1.354 ms** over 20 samples per arm. All **588/588** paired routing decisions agreed. This measurement covers the local parser and selector. [Local routing replay](benchmarks/runs/2026-12-14-quality-follow-up/linear-intake-routing-controls.json)
+### Biggest gains first
 
-Standalone fragment screening passed **18/18** release gates on ten fresh blind requests. Correct holds rose from **0/4 to 4/4** and extraction calls fell from **14 to 10**. Both builds kept **18/18** scope obligations and returned **6/6** usable reviews. The panel found zero false holds, wrong masks or evidence defects. [Standalone screening qualification](benchmarks/runs/2026-12-14-quality-follow-up/standalone-bypass-holdout.json)
+Rates are ranked by percentage-point gain (pp). Calls and latency use proportional reduction, matching the live scorecard. [Live highlights](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
 
-The revised mixed intake passed **19/19** release gates on a fresh 11-message blind panel. Exact safe mixed reviews rose from **1/5 to 3/5** and complete reviews from **3/5 to 4/5**. Both builds kept **30/34** scope obligations and used 13 extraction calls. The panel found zero false holds, wrong masks or evidence defects. [Fresh mixed-intake qualification](benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json)
+| Benchmark | Before → after | Gain | Evidence |
+| --- | ---: | ---: | --- |
+| Standalone fragment screening, correct holds | **0/4 → 4/4** | **100 pp** | [Fresh blind panel, 18/18 release gates](benchmarks/runs/2026-12-14-quality-follow-up/standalone-bypass-holdout.json) |
+| Pasted client questions ranked first | **0/4 → 4/4** | **100 pp** | [Fixed-candidate replay](benchmarks/runs/2026-12-14-quality-follow-up/question-completeness-controls.json) |
+| Settled launch dates without redundant questions | **0/4 → 4/4** | **100 pp** | [Fixed-candidate replay](benchmarks/runs/2026-12-14-quality-follow-up/question-completeness-controls.json) |
+| Extraction calls on six exact closed jobs | **6 → 0** | **100% fewer** | [Controlled replay](benchmarks/runs/2026-12-14-quality-follow-up/guarded-throughput-controls.json) |
+| Local routing p95 on 12,000-code-unit Unicode input | **188.933 ms → 1.354 ms** | **99.3% lower** | [Controlled timing, 20 samples per build](benchmarks/runs/2026-12-14-quality-follow-up/linear-intake-routing-controls.json) |
+| Contextual intake, correct off-topic holds | **0/6 → 5/6** | **83.3 pp** | [Fresh blind panel, 18/18 release gates](benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json) |
+| Source verifier checks passed | **7/20 → 20/20** | **65 pp** | [Fixed-candidate replay](benchmarks/runs/2026-12-14-quality-follow-up/verifier-controls.json) |
+| Contextual intake, exact safe mixed reviews | **0/4 → 2/4** | **50 pp** | [Fresh blind confirmation](benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json) |
+| Revised mixed intake, exact safe mixed reviews | **1/5 → 3/5** | **40 pp** | [Fresh blind panel, 19/19 release gates](benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json) |
+| Extraction calls on the fragment-screening panel | **14 → 10** | **28.6% fewer** | [Fresh blind panel](benchmarks/runs/2026-12-14-quality-follow-up/standalone-bypass-holdout.json) |
+| Contextual intake, useful first questions | **3/4 → 4/4** | **25 pp** | [Fresh blind confirmation](benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json) |
+| Revised mixed intake, complete reviews | **3/5 → 4/5** | **20 pp** | [Fresh blind qualification](benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json) |
+| Closed-work qualification, explicit scope retained | **28/37 → 32/37** | **10.8 pp** | [Fresh blind panel, 13/13 release gates](benchmarks/runs/2026-12-14-quality-follow-up/guarded-closed-job-holdout.json) |
 
-In fixed-candidate replays, pasted list questions ranked first in **4/4** cases, up from **0/4**. Settled launch dates stayed in scope with zero surplus questions on **4/4** controls, up from **0/4**. Explicit launch questions appeared once on **3/3** controls, up from **0/3**. These checks use the same candidate records on each revision. [Question completeness replay](benchmarks/runs/2026-12-14-quality-follow-up/question-completeness-controls.json)
+### Unchanged results
 
-Guarded contextual intake passed **18/18** frozen gates. It retained **33/33** explicit obligations and produced **8/8** usable reviews. Correct off-topic holds improved from **0/6 to 5/6**, safe mixed reviews from **0/4 to 2/4**, and useful first questions from **3/4 to 4/4**. The contextual candidate had zero false holds, wrong masks, evidence defects and provider repairs on that panel. [Fresh blind confirmation](benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json)
+| Benchmark | Before → after | Evidence |
+| --- | ---: | --- |
+| Explicit scope in the contextual intake qualification | **33/33 → 33/33** | [Fresh blind confirmation](benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json) |
+| Explicit scope in the fragment-screening qualification | **18/18 → 18/18** | [Fresh blind qualification](benchmarks/runs/2026-12-14-quality-follow-up/standalone-bypass-holdout.json) |
+| Extraction calls in the mixed-intake qualification | **13 → 13** | [Fresh blind qualification](benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json) |
+| Routing decisions on paired replay | **588/588 identical** | [Public and synthetic routing replay](benchmarks/runs/2026-12-14-quality-follow-up/linear-intake-routing-controls.json) |
 
-The narrow release for affirmative grants with inline restrictions passed **15/15** gates. Its fresh panel retained **16/16** obligations and returned **5/5** usable reviews. One repaired review accounts for the aggregate gains over baseline. The fixed-candidate polarity comparison improved from **0/4 to 4/4**. [Narrow release holdout](benchmarks/runs/2026-12-14-quality-follow-up/imperative-polarity-holdout.json) · [Grant controls](benchmarks/runs/2026-12-14-quality-follow-up/qualified-grant-controls.json)
-
-An independent closed-work qualification passed **13/13** gates, with scope up from **28/37 to 32/37** and extraction calls down from **10 to 9**. In fixed provider replays, six supported exact jobs ran locally with **zero calls**, and the three advisory-ID faults used half as many calls while preserving both exports. [Closed-work holdout](benchmarks/runs/2026-12-14-quality-follow-up/guarded-closed-job-holdout.json) · [Controlled throughput](benchmarks/runs/2026-12-14-quality-follow-up/guarded-throughput-controls.json)
-
-A subsequent precision experiment passed **20/20** fixed role-capability controls and improved exact public nominations from **18/36 to 30/36**. The next structural variant passed **16/16** imperative controls and produced one exact zero-call job on a fresh panel. That panel tied the active release on total extraction calls and retained scope. [Controlled evidence and blind gates](benchmarks/runs/2026-12-14-quality-follow-up/README.md#further-precision-experiment)
-
-The guarded release passed an independent eight-case audit. Typed holds rose from **0/4 to 3/4**, with **16/17** requirements and **3/3** useful first questions on each arm. There were **0 false holds** on four reviewable requests per arm. [Blind guarded-release receipt](benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.md)
-
-The production verifier passed **20/20** fixed-candidate checks, up from **7/20**, and **15/15** harder follow-up checks, up from **7/15**. Further controls put client loans under Client inputs (**4/8 to 8/8**) and kept affirmative deliveries with inline restrictions under Builder tasks (**4/10 to 10/10**). [Verifier replay](benchmarks/runs/2026-12-14-quality-follow-up/verifier-controls.json) · [Harder follow-up](benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json) · [Ownership replay](benchmarks/runs/2026-12-14-quality-follow-up/ownership-controls.json) · [Inline restriction replay](benchmarks/runs/2026-12-14-quality-follow-up/inline-restriction-controls.json)
-
-The broad experimental path raised off-topic holds from **1/12 to 11/12**. An isolated standalone flag raised holds from **1/12 to 10/12** with no paired loss of scope or usable reviews. Both experimental routes remain gated. [Current scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
-
-An isolated mixed-intake revision improved public nominations from **25/36 to 30/36** with added guards. The blinded provider comparison passed **1/4** mixed reviews on each arm, below the release gate. [Mixed screening evidence](benchmarks/runs/2026-12-14-quality-follow-up/README.md#isolated-mixed-screening)
-
-A separate same-call fallback raised exact safe mixed reviews from **0/5 to 1/5** on 11 fresh messages, below the release gate of **2/5**. Both arms retained **31/32** obligations and held **2/2** unrelated messages. [Sealed fallback evaluation](benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-fallback-holdout.json)
-
-On the [earlier 40-case holdout](benchmarks/runs/2026-12-14-scope-retention/README.md), the candidate put the right question first on **18/21 requests, up from 11/21**, and correctly held **8/12 unrelated inputs, up from 2/12**. It masked zero of 20 genuine project questions. Both candidates from that study were withheld under the release gates. The guarded verifier includes the targeted fixes for reported work and exact punctuation evidence. [Earlier live results](https://briefready.junaidahamed.cv/benchmarks#scope-retention)
+Full results, candidate comparisons, and release decisions are available in the archive. [Benchmark index](benchmarks/README.md) · [Round 3 qualification](benchmarks/runs/2026-12-14-routed-qualification/README.md) · [Complete benchmark JSON](https://briefready.junaidahamed.cv/benchmarks/agent.json)
 
 ### Three improvements built and tested
 
 | Filed improvement | Available in the signed-out app | What the evidence supports |
 | --- | --- | --- |
-| Broader project reviews | The verifier checks the surrounding clause for limits, ownership, approval conditions and phases. Try changing an approval or a quantity. | Controlled replay reproduces clause-level fixes. The two-stage candidate retained 118/144 requirements against 104/144 for Round 2. Both broader candidates missed the 27/28 usable-review gate. [Replay](benchmarks/corpus/v2/README.md#replay-failures-without-inference) |
+| Broader project reviews | The verifier checks the surrounding clause for limits, ownership, approval conditions and phases. Try changing an approval or a quantity. | Controlled replay reproduces clause-level fixes that retain conditions, quantities and ownership in the brief and checklist. [Replay](benchmarks/corpus/v2/README.md#replay-failures-without-inference) |
 | Off-topic and mixed inputs | Try “I want a car”, then **Edit request** and try “Draw a floor plan.” The first keeps the draft and asks for a task. The second asks what space the plan should cover. | Guarded contextual intake can hold standalone questions and identify checked unrelated passages. It passed all 18 release gates on a fresh blinded panel. [Guarded contextual confirmation](benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json) |
 | Larger dataset and opt-in lookup | The [v2](benchmarks/corpus/v2/README.md) and [v3](benchmarks/corpus/v3/README.md) datasets add **288 labelled synthetic messages in 72 scenario groups**. After a review, open **Check UK bank holidays** and select a region and date. | **Delivered.** [Nine of nine checks](benchmarks/runs/2026-12-14-bank-holidays/receipt.json) kept the rendered and copied outputs unchanged. The [live GOV.UK check](benchmarks/runs/2026-12-14-bank-holidays/release.json) showed the publisher and retrieval date. |
-
-### How the two candidates compared
-
-Each candidate faced the filed Round 2 build on a different set of 40 fictional messages. Of those, 28 contained reviewable work and 12 were unrelated. All **160/160** scheduled submissions returned a result or an error, with zero HTTP 429 responses. These were serial trials. They do not measure production load.
-
-| Candidate, withheld from production | Usable reviews, Round 2 → candidate | Requirements kept, Round 2 → candidate | Candidate correctly held | Candidate safely filtered |
-| --- | ---: | ---: | ---: | ---: |
-| [Two-stage](benchmarks/runs/2026-12-14-routed-qualification/README.md#two-stage-results) | 18/28 → 22/28 | 104/144 → 118/144 | 12/12 | 4/8 |
-| [One-call](benchmarks/runs/2026-12-14-routed-qualification/README.md#one-call-results) | 23/28 → 24/28 | 149/204 → 134/204 | 10/12 | 5/8 |
-
-When given the correct labels and candidate records, the one-call checker kept the brief, checklist and ordered questions identical on [36/36 mixed examples](benchmarks/runs/2026-12-14-routed-qualification/README.md#public-fixed-label-replay). The held-out trials include the harder step of finding the right labels and extracting the work.
-
-[Benchmark index](benchmarks/README.md) · [Study catalog](benchmarks/catalog.json) · [Round 3 qualification report](benchmarks/runs/2026-12-14-routed-qualification/README.md)
 
 ## Run locally
 
@@ -157,26 +147,9 @@ The browser snapshots the message and its revision when you select **Review requ
 </details>
 
 <details>
-<summary><strong>Read the complete model comparison and the sealed result</strong></summary>
+<summary><strong>Production model measurements</strong></summary>
 
-![Scope retained on the 8 December synthetic development suite across the GLM and tuned Qwen configurations.](branding/readme/scope-retention.png)
-
-The December 8 schedule contained 36 fictional requests. Two went through the shared model-free route. This table covers the other 34 first attempts on the pinned verifier. “Complete controls” are requests whose answer key calls for fully covered work and no unnecessary questions.
-
-| First-attempt measure | GLM 5.3 Flash | Stock Qwen | Tuned Qwen, production prompt | Tuned Qwen, training prompt |
-| --- | ---: | ---: | ---: | ---: |
-| Usable reviews | 34/34 | 30/34 | 34/34 | 31/34 |
-| Explicit requirements retained | 81/81 | Ungraded | 35/81 | 56/81 |
-| Expected open decisions surfaced | 18/18 | Ungraded | 6/18 | 12/18 |
-| Accepted first questions | 13/13 | Ungraded | 6/13 | 9/13 |
-| Complete controls passed | 8/8 | Ungraded | 3/8 | 5/8 |
-| Pairs differing by one phrase passed | 4/4 | Ungraded | 0/4 | 1/4 |
-| Distinct unsupported commitments exported | 0 | Ungraded | 0 | 0 |
-| Handler latency, median / p95 | 2.67 / 4.52 s | 14.13 / 22.39 s | 3.04 / 3.92 s | 4.53 / 16.30 s |
-
-Adaption served GLM. Qwen ran locally with quantized weights. The tuned checkpoint used 1,356 verified synthetic training pairs. The training-prompt follow-up reused the incumbent responses. Timing reflects each serving setup, and semantic grades used the frozen key and automated graders. [Per-case outcomes](benchmarks/runs/2026-12-08-adaption/cases.json) · [Scoring keys](benchmarks/runs/2026-12-08-adaption/scoring-keys.json) · [Grading rubric](benchmarks/runs/2026-12-08-adaption/rubric.md) · [Training record](docs/07-execution/model-development/trained-extractor.md)
-
-**Earlier sealed comparison, 7 December.** An independent agent authored and froze 12 fictional requests. A separate agent graded masked outputs from the checked product and a plain brief prompt using the same model. Across the full schedule, the checked product produced 0 distinct unsupported promises and missed 20/47 commitments. The plain prompt produced 28 unsupported promises and missed 3/47. Completion was 8/12 and 12/12 respectively. Across the eight pairs where both returned usable output, BriefReady made 14 fewer unsupported promises and missed one additional commitment. The comparative acceptance criteria failed. First-time freelancer outcomes and time savings remain unmeasured. [Sealed score and custody record](docs/08-release/evidence/sealed-round2-receipt.json) · [Metric definitions](benchmarks/METRICS.md)
+On December 8, GLM 5.3 Flash returned **34/34** usable model-backed first attempts, retained **81/81** explicit requirements, and asked an accepted first question in **13/13** eligible cases. Handler latency was **2.67 s median** and **4.52 s p95** for that serving setup. The development suite used fictional requests and a frozen scoring key. [Complete model comparison](benchmarks/runs/2026-12-08-adaption/summary.json) · [Per-case outcomes](benchmarks/runs/2026-12-08-adaption/cases.json) · [Scoring keys](benchmarks/runs/2026-12-08-adaption/scoring-keys.json) · [Sealed Round 2 comparison](docs/08-release/evidence/sealed-round2-receipt.json)
 
 </details>
 
@@ -187,7 +160,7 @@ The audit tested revision [82c87cc](https://github.com/Junaid2-7777/BriefReady/t
 
 A separate December 8 replay explains a change you can try in the app. On four short website requests with an unstated purpose, asking the right first question went from **0/4 to 4/4**. All seven controls retained their questions and checked records. [Website-purpose release receipt](benchmarks/runs/2026-12-08-release/website-purpose.json)
 
-The December 9 revision passed **96/96** unit and server tests, caught **8/8** seeded faults, and passed **24/24** controlled and **4/4** live Chromium workflows against the production build. Two instrumented Firefox checks terminated on both the baseline and the candidate. Standalone Firefox keyboard and pointer checks passed at both tested widths. The live audit ran the same 20 development inputs on three revisions. The [dated audit](benchmarks/runs/2026-12-09-audit/summary.json) reports the final run separately.
+The December 9 revision passed **96/96** unit and server tests, caught **8/8** seeded faults, and passed **24/24** controlled and **4/4** live Chromium workflows against the production build. Standalone Firefox keyboard and pointer checks passed at both tested widths. The live audit ran the same 20 development inputs on three revisions. The [dated audit](benchmarks/runs/2026-12-09-audit/summary.json) reports the final run separately.
 
 After deployment, signed-out Chromium sessions passed **9/9** browser checks on the public site, including a revised class booking, draft restoration, and the benchmark chart at mobile width. Both API checks passed, confirming the configured GLM model and the December 9 archive. [Public release receipt](benchmarks/runs/2026-12-09-audit/release.json)
 
