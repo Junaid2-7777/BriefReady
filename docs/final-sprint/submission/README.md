@@ -1,8 +1,18 @@
-# Team Crashout product report
+# BriefReady Round 3 filing packet
 
-[Public PDF for filing](https://raw.githubusercontent.com/Junaid2-7777/BriefReady/0161d33a52736f68d5cba4569061ff933af81da0/output/pdf/BriefReady_Round3_Crashout.pdf) · [Repository copy](../../../output/pdf/BriefReady_Round3_Crashout.pdf) · [Latest benchmark evidence](../../../benchmarks/runs/2026-12-14-routed-qualification/README.md) · [Check the eight filing items](../EVALUATION-AND-RELEASE.md#filing-packet-and-evidence-records)
+Team Crashout · CodeElitePune · Junaid Ahamed
 
-The first page links the working project, source and benchmark report. Page 2 covers the feature set and implementation. Page 3 reproduces the filed commitments. Page 4 gives test outcomes and limitations. Page 5 covers data, the opt-in pilot, next steps, individual contribution and AI involvement. Junaid Ahamed is the sole entrant and files Team Crashout’s entry. [Signed-out calendar verification](../../../benchmarks/runs/2026-12-14-bank-holidays/release.json)
+[Working project](https://briefready.junaidahamed.cv/app) · [Source repository](https://github.com/Junaid2-7777/BriefReady) · [Public PDF for filing](https://raw.githubusercontent.com/Junaid2-7777/BriefReady/0c511e9680d27538693e751a9226cfb68fe97b7f/output/pdf/BriefReady_Round3_Crashout.pdf) · [Judge walkthrough](../JUDGE-GUIDE.md)
+
+| PDF page | What to verify |
+| --- | --- |
+| 1 · Live example | Run Class booking, trace the 12-place limit and copy the checklist. |
+| 2 · Product and usability | Check the feature list and the shared TypeScript path from source to outputs. |
+| 3 · Round 2 commitments | Read the exact three promises, what was built and what qualified for release. |
+| 4 · Reliability | Inspect the signed-out workflows, controlled tests and both blind candidate comparisons. |
+| 5 · Documentation and roadmap | Run the project from a clone, review the corpus and pilot evidence, and check the next acceptance targets. |
+
+Junaid Ahamed is the sole entrant and files one entry for Team Crashout. [Eight required filing items](../EVALUATION-AND-RELEASE.md#filing-packet-and-evidence-records) · [Repository PDF](../../../output/pdf/BriefReady_Round3_Crashout.pdf) · [Benchmark report](https://briefready.junaidahamed.cv/benchmarks#release-evidence)
 
 ## Rebuild the PDF
 

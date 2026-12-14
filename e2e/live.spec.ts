@@ -67,11 +67,18 @@ test('signed-out booking comparison preserves the original clauses and rules out
   expect(quotes(amended.body.review).some(({ quote }) => /only staff/i.test(quote))).toBeTruthy();
   expect(amended.body.review.records.some(({ status, field }) => status === 'missing' && /launch/.test(field ?? ''))).toBeTruthy();
   expect(amended.body.review.records.some(({ status, decision }) => status === 'unclear' && /book|customer/.test(decision?.question?.toLowerCase() ?? ''))).toBeTruthy();
+  await page.getByRole('tab', { name: 'Checklist' }).click();
+  await page.getByRole('button', { name: 'Copy checklist' }).click();
+  const amendedChecklist = await page.evaluate(() => navigator.clipboard.readText());
+  expect(amendedChecklist).toMatch(/Constraints\s+- .*12/i);
+  expect(amendedChecklist).toMatch(/Client inputs\s+- .*photos/i);
+  expect(amendedChecklist).toMatch(/Exclusions\s+- .*pay/i);
+  expect(amendedChecklist).toMatch(/only staff (?:can|may) confirm|confirmation by staff only/i);
   await page.setViewportSize({ width: 390, height: 844 });
   await takeScreenshot(page, 'mobile-amended-review.png');
   if (artifacts) await writeFile(resolve(artifacts, 'live-booking.json'), JSON.stringify({
     origin: 'synthetic public demonstration', url: process.env.BRIEFREADY_LIVE_URL,
-    observedAt: new Date().toISOString(), health: await health.json(), first, amended, checklist,
+    observedAt: new Date().toISOString(), health: await health.json(), first, amended, checklist, amendedChecklist,
   }, null, 2));
 });
 

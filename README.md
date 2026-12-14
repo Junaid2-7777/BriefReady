@@ -4,7 +4,7 @@
 
 A freelancer quoting a booking site needs to know who confirms a place, who supplies the photos and whether payments belong in the first release. BriefReady turns a client’s message into an **editable brief**, a **builder checklist** and **ranked client questions**. Each sourced item links back to the client’s wording.
 
-**[Try BriefReady without signing in](https://briefready.junaidahamed.cv/app#class-booking)** · [Judge guide](docs/final-sprint/JUDGE-GUIDE.md) · [Product PDF](docs/final-sprint/submission/README.md) · [Live benchmarks](https://briefready.junaidahamed.cv/benchmarks#qualification) · [Local setup](#run-locally)
+**[Try BriefReady without signing in](https://briefready.junaidahamed.cv/app#class-booking)** · [Judge guide](docs/final-sprint/JUDGE-GUIDE.md) · [Product PDF](docs/final-sprint/submission/README.md) · [Live benchmarks](https://briefready.junaidahamed.cv/benchmarks#release-evidence) · [Local setup](#run-locally)
 
 ## Try one change to a brief
 
@@ -41,12 +41,12 @@ The 15 signed-out checks comprise 14 app and benchmark checks plus one live cale
 
 ## Benchmarks
 
-### What shipped after Round 2
+### Three improvements built and tested
 
 | Filed improvement | Available in the signed-out app | What the evidence supports |
 | --- | --- | --- |
-| Broader project reviews | The verifier checks the surrounding clause for limits, ownership, approval conditions and phases. Try changing an approval or a quantity. | **Partial.** [Controlled replay](benchmarks/corpus/v2/README.md#replay-failures-without-inference) reproduces specific fixes. The two broader candidates both missed the required 27/28 usable reviews. |
-| Off-topic and mixed inputs | Try “I want a car”, then **Edit request** and try “Draw a floor plan.” The first keeps the draft and asks for a task. The second asks what space the plan should cover. | **Partial.** [Guarded intake](benchmarks/runs/2026-12-14-request-intake/targeted-b-README.md) passed 22/22 known cases after repairs. Broader holds and automatic mixed filtering remain off. Remove unrelated text before quoting. |
+| Broader project reviews | The verifier checks the surrounding clause for limits, ownership, approval conditions and phases. Try changing an approval or a quantity. | Controlled replay reproduces clause-level fixes. The two-stage candidate retained 118/144 requirements against 104/144 for Round 2. Both broader candidates missed the 27/28 usable-review gate. [Replay](benchmarks/corpus/v2/README.md#replay-failures-without-inference) |
+| Off-topic and mixed inputs | Try “I want a car”, then **Edit request** and try “Draw a floor plan.” The first keeps the draft and asks for a task. The second asks what space the plan should cover. | Guarded intake shipped after 22/22 targeted replay checks. Mixed filtering was implemented and evaluated. Automatic activation remains gated. [Guarded intake results](benchmarks/runs/2026-12-14-request-intake/targeted-b-README.md) |
 | Larger dataset and opt-in lookup | The [v2](benchmarks/corpus/v2/README.md) and [v3](benchmarks/corpus/v3/README.md) datasets add **288 labelled synthetic messages in 72 scenario groups**. After a review, open **Check UK bank holidays** and select a region and date. | **Delivered.** [Nine of nine checks](benchmarks/runs/2026-12-14-bank-holidays/receipt.json) kept the rendered and copied outputs unchanged. The [live GOV.UK check](benchmarks/runs/2026-12-14-bank-holidays/release.json) showed the publisher and retrieval date. |
 
 ### How the two candidates compared
