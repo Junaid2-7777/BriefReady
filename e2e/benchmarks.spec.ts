@@ -244,7 +244,9 @@ test('the human report links to the project reference and its complete benchmark
     controlledVerifier: readJsonFixture(`../${scopeRetentionStudy}/controlled-verifier.json`),
     initialHoldout: readJsonFixture(`../${scopeRetentionStudy}/holdout.json`),
     semanticHoldout: readJsonFixture(`../${scopeRetentionStudy}/holdout-semantic.json`),
+    publication: readJsonFixture(`../${scopeRetentionStudy}/publication.json`),
   });
+  expect(archive.catalog.latestVerifiedRelease.sourceCommit).toBe(archive.studies.scopeRetention.publication.applicationCommit);
   const { summary: scopeReport, initialHoldout, semanticHoldout, controlledVerifier } = archive.studies.scopeRetention;
   const scopeValues = Object.fromEntries(scopeReport.report.rows.map(({ metric, value }: { metric: string; value: string }) => [metric, value]));
   const comparison = (arms: { baseline: Record<string, { kept?: number; count?: number; denom: number }>;

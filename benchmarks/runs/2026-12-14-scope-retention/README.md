@@ -1,6 +1,6 @@
 # Scope retention and intake follow-up
 
-[Live benchmarks](https://briefready.junaidahamed.cv/benchmarks#scope-retention) · [Machine-readable archive](https://briefready.junaidahamed.cv/benchmarks/agent.json) · [Original qualification](../2026-12-14-routed-qualification/README.md)
+[Live benchmarks](https://briefready.junaidahamed.cv/benchmarks#scope-retention) · [Machine-readable archive](https://briefready.junaidahamed.cv/benchmarks/agent.json) · [Guarded release receipt](publication.json) · [Original qualification](../2026-12-14-routed-qualification/README.md)
 
 **The second holdout produced 18/21 useful first questions, up from 11/21, and 8/12 explicit off-topic holds, up from 2/12.** Guarded intake remains active. The public verifier includes the narrower punctuation and hypothetical-clause fixes.
 

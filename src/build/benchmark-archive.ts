@@ -66,9 +66,10 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
   const [releaseEvidence, publication] = await Promise.all([
     json(releaseEvidenceSource), json(`${qualification}/release.json`),
   ]);
-  const [scopeSummary, scopePublicRouting, scopeVerifier, scopeHoldout, semanticHoldout] = await Promise.all([
+  const [scopeSummary, scopePublicRouting, scopeVerifier, scopeHoldout, semanticHoldout, scopePublication] = await Promise.all([
     json(`${scopeRetention}/summary.json`), json(`${scopeRetention}/public-routing.json`),
     json(`${scopeRetention}/controlled-verifier.json`), json(`${scopeRetention}/holdout.json`), json(`${scopeRetention}/holdout-semantic.json`),
+    json(`${scopeRetention}/publication.json`),
   ]);
   const [qualificationSummary, qualificationHoldout, onePassHoldout, qualificationControls, browserPilot, hostedPilot] = await Promise.all([
     json(`${qualification}/summary.json`),
@@ -125,7 +126,7 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
       releaseEvidence: { report: releaseEvidence, publication },
       scopeRetention: {
         summary: scopeSummary, publicRouting: scopePublicRouting, controlledVerifier: scopeVerifier,
-        initialHoldout: scopeHoldout, semanticHoldout,
+        initialHoldout: scopeHoldout, semanticHoldout, publication: scopePublication,
       },
       trainedExtractor: { summary, caseOutcomes, scoringKeys },
       websitePurposeRelease,

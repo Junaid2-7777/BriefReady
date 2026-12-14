@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Calcutta",
+  "applicationCommit": "403753fe7fc038313a8ff459e43c475a8e2cb1cf",
+  "productionUrl": "https://briefready.junaidahamed.cv",
+  "active": {
+    "intake": "guarded",
+    "bankHolidays": true,
+    "automaticMixedFiltering": false
+  },
+  "checks": {
+    "unitAndService": { "passed": 145, "failed": 0 },
+    "controlledChromium": { "passed": 45, "failed": 0 },
+    "seededFaults": { "detected": 8, "seeded": 8 },
+    "ci": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49216116778",
+    "signedOutAppAndBenchmark": {
+      "deployment": "dpl_2t4ubNKtpMttLxgqbNfWSJG37haG",
+      "passed": 14,
+      "failed": 0,
+      "archiveMatchedPinnedStudyFiles": true,
+      "scope": "The app and benchmark checks ran against the published application revision. The promotion that carries this receipt explicitly restores the calendar flag and leaves application source unchanged."
+    },
+    "previousVerifiedCalendar": "benchmarks/runs/2026-12-14-bank-holidays/release.json"
+  },
+  "decision": "Publish the fixed-candidate verifier safeguards with guarded intake. Keep both broader candidates in evaluation."
+}

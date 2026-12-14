@@ -67,7 +67,7 @@ The [structured project reference](https://briefready.junaidahamed.cv/benchmarks
 | Which model should the app use? | [December 8 Adaption run](runs/2026-12-08-adaption/README.md) and [model decision record](../docs/07-execution/model-development/trained-extractor.md) | Incumbent, stock Qwen, trained Qwen on the production layout and a follow-up matching training layout |
 | What counts as a pass? | [Metrics and decisions](METRICS.md) | Completion, scope, question ranking, evidence, controls, latency and gates for changing the model |
 | How do I reproduce it? | [Reproduction runbook](REPRODUCE.md) | Credential-free tests, provider runs, grading, repair replays and recording a new study |
-| Which build is live? | [Current release receipt](runs/2026-12-14-routed-qualification/release.json) and [December 9 audit](runs/2026-12-09-audit/summary.json) | Each receipt records the revision and scope of its own checks. |
+| Which build is live? | [Current guarded release receipt](runs/2026-12-14-scope-retention/publication.json) · [Earlier release qualification](runs/2026-12-14-routed-qualification/release.json) | Each receipt records the revision and scope of its own checks. |
 
 ## Model selection and the 8 December release
 

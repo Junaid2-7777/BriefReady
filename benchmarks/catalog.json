@@ -24,13 +24,13 @@
     "originalProposal": "docs/02-round-1-proposal/BriefReady_Round1_Crashout.md"
   },
   "latestVerifiedRelease": {
-    "sourceCommit": "6ed113c334b7350e4ac82ad416575592a45a37ca",
+    "sourceCommit": "403753fe7fc038313a8ff459e43c475a8e2cb1cf",
     "releaseDay": "2026-12-14",
     "productionUrl": "https://briefready.junaidahamed.cv",
     "provider": "Adaption",
     "model": "glm-5.3-flash",
     "extractor": "briefready-r3-v2",
-    "releaseReceipt": "benchmarks/runs/2026-12-14-bank-holidays/release.json",
+    "releaseReceipt": "benchmarks/runs/2026-12-14-scope-retention/publication.json",
     "modelSelectionStudy": "2026-12-08-adaption-extractor-comparison"
   },
   "fixtureSets": [
@@ -174,7 +174,7 @@
       "status": "see the pinned comparison receipts and release decision",
       "fixtures": ["scope-retention-first-holdout", "scope-retention-semantic-holdout", "round3-public-corpus-v3"],
       "reports": ["benchmarks/runs/2026-12-14-scope-retention/README.md"],
-      "data": ["benchmarks/runs/2026-12-14-scope-retention/summary.json", "benchmarks/runs/2026-12-14-scope-retention/holdout.json", "benchmarks/runs/2026-12-14-scope-retention/holdout-semantic.json", "benchmarks/runs/2026-12-14-scope-retention/public-routing.json", "benchmarks/runs/2026-12-14-scope-retention/controlled-verifier.json"],
+      "data": ["benchmarks/runs/2026-12-14-scope-retention/summary.json", "benchmarks/runs/2026-12-14-scope-retention/publication.json", "benchmarks/runs/2026-12-14-scope-retention/holdout.json", "benchmarks/runs/2026-12-14-scope-retention/holdout-semantic.json", "benchmarks/runs/2026-12-14-scope-retention/public-routing.json", "benchmarks/runs/2026-12-14-scope-retention/controlled-verifier.json"],
       "runners": ["scripts/compare-public-routing.ts", "scripts/compare-controlled-verifier.ts", "tests/hardening.test.ts", "src/server/intake.test.ts"],
       "decision": "Keep model-backed outcomes, public replay results and production controls separate. Check governing passages even when they use different words from the assignment."
     },
