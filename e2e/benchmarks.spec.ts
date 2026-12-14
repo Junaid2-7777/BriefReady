@@ -10,6 +10,7 @@ const agentFooterLabel = 'Are you an AI agent? Click here for benchmarks.';
 const benchmarkArchive = '../benchmarks/';
 const modelStudy = `${benchmarkArchive}runs/2026-12-08-adaption/`;
 const auditReceipt = 'benchmarks/runs/2026-12-09-audit/summary.json';
+const requestIntakeStudy = 'benchmarks/runs/2026-12-14-request-intake';
 
 function readFixture(path: string): string {
   return readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\r\n/g, '\n').trimEnd();
@@ -107,6 +108,35 @@ test('comparison charts switch metrics and fit a 320px viewport', async ({ page 
   expect(errors).toEqual([]);
 });
 
+test('request intake and the earlier Round 3 report keep their own headings, measurements and source links', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(humanPath);
+  const contents = page.getByRole('navigation', { name: 'On this page' });
+  for (const [label, anchor, directory] of [
+    ['Request intake', 'request-intake', requestIntakeStudy],
+    ['Round 3', 'round3', 'benchmarks/runs/2026-12-14-round3'],
+  ]) {
+    const { report } = JSON.parse(readFixture(`../${directory}/summary.json`));
+    await contents.getByRole('link', { name: label, exact: true }).click();
+    await expect(page).toHaveURL(new URL(`${humanPath}#${anchor}`, page.url()).href);
+    const study = page.getByRole('region', { name: report.headline, exact: true });
+    await expect(study.getByRole('heading', { level: 2, name: report.headline })).toBeInViewport();
+    await expect(study).toContainText(report.description);
+    const rows = study.locator('dl > div');
+    await expect(rows).toHaveCount(report.rows.length);
+    for (const [index, { metric, value }] of report.rows.entries()) {
+      await expect(rows.nth(index).locator('dt')).toHaveText(metric);
+      await expect(rows.nth(index).locator('dd')).toHaveText(value);
+    }
+    await expect(study.getByRole('link')).toHaveAttribute('href', `https://github.com/Junaid2-7777/BriefReady/tree/main/${directory}`);
+  }
+  for (const width of [320, 600, 601, 850, 991, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  }
+});
+
 test('the verifier audit links its measurements to the receipt and dates the earlier model comparison', async ({ page }) => {
   const receipt = JSON.parse(readFixture(`../${auditReceipt}`));
   const replay = receipt.fixedCandidateReplay;
@@ -146,13 +176,15 @@ test('the human report links to the project reference and its complete benchmark
   expect(response.headers()['x-robots-tag'] ?? '').not.toMatch(/\b(?:noindex|none)\b/iu);
   const archive = await response.json();
 
-  const round3Receipt = JSON.parse(readFixture('../benchmarks/runs/2026-12-14-round3/summary.json'));
-  expect(archive.studies.round3.summary).toEqual(round3Receipt);
+  expect(archive.studies.requestIntake).toEqual({
+    summary: readJsonFixture(`../${requestIntakeStudy}/summary.json`),
+    controlled: readJsonFixture(`../${requestIntakeStudy}/controlled.json`),
+    freshHoldout: readJsonFixture(`../${requestIntakeStudy}/fresh-holdout.json`),
+    corpus: readJsonFixture(`${benchmarkArchive}corpus/v3/manifest.json`),
+  });
+  expect(archive.studies.round3.summary).toEqual(readJsonFixture('../benchmarks/runs/2026-12-14-round3/summary.json'));
   expect(archive.studies.round3.release).toEqual(readJsonFixture('../benchmarks/runs/2026-12-14-round3/release.json'));
   expect(archive.studies.round3.pacedV2).toEqual(readJsonFixture('../benchmarks/runs/2026-12-14-round3/paced-v2.json'));
-  const round3 = page.getByRole('region', { name: round3Receipt.report.headline });
-  await expect(round3).toContainText(round3Receipt.report.description);
-  for (const { value } of round3Receipt.report.rows) await expect(round3).toContainText(value);
 
   const keys = Object.keys(archive);
   expect(keys[0]).toBe('what is this page?');

@@ -1,6 +1,7 @@
 import { arms, semanticComparisons } from '../../benchmarks/runs/2026-12-08-adaption/summary.json';
 import { verifierComparison } from '../../benchmarks/runs/2026-12-08-release/website-purpose.json';
 import { report as round3 } from '../../benchmarks/runs/2026-12-14-round3/summary.json';
+import { report as requestIntake } from '../../benchmarks/runs/2026-12-14-request-intake/summary.json';
 
 const configurations = [
   { id: 'production-glm', name: 'GLM 5.3 Flash', context: 'Production', color: 'production' },
@@ -77,16 +78,15 @@ function meter(reading: Reading): HTMLMeterElement {
 }
 
 export function mountBenchmarks(): void {
-  const round3Heading = document.querySelector<HTMLElement>('#round3-heading')!;
-  const round3Summary = document.querySelector<HTMLElement>('#round3-summary')!;
-  const round3Metrics = document.querySelector<HTMLElement>('#round3-metrics')!;
-  round3Heading.textContent = round3.headline;
-  round3Summary.textContent = round3.description;
-  round3Metrics.replaceChildren(...round3.rows.map(({ metric, value }) => {
-    const row = element('div');
-    row.append(element('dt', undefined, metric), element('dd', undefined, value));
-    return row;
-  }));
+  for (const [id, report] of [['request-intake', requestIntake], ['round3', round3]] as const) {
+    document.getElementById(`${id}-heading`)!.textContent = report.headline;
+    document.getElementById(`${id}-summary`)!.textContent = report.description;
+    document.getElementById(`${id}-metrics`)!.replaceChildren(...report.rows.map(({ metric, value }) => {
+      const row = element('div');
+      row.append(element('dt', undefined, metric), element('dd', undefined, value));
+      return row;
+    }));
+  }
 
   const series = document.querySelector<HTMLUListElement>('#chart-series')!;
   const chartAxis = document.querySelector<HTMLElement>('#chart-axis')!;

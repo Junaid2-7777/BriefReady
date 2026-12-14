@@ -35,7 +35,10 @@ const browserSources = {
 const trainedExtractor = 'benchmarks/runs/2026-12-08-adaption';
 const websiteRelease = 'benchmarks/runs/2026-12-08-release/website-purpose.json';
 const round3 = 'benchmarks/runs/2026-12-14-round3';
-const benchmarkModulePaths = new Set([`/${trainedExtractor}/summary.json`, `/${websiteRelease}`, `/${round3}/summary.json`]);
+const requestIntake = 'benchmarks/runs/2026-12-14-request-intake';
+const benchmarkModulePaths = new Set([
+  `/${trainedExtractor}/summary.json`, `/${websiteRelease}`, `/${round3}/summary.json`, `/${requestIntake}/summary.json`,
+]);
 
 type Json = null | boolean | string | number | Json[] | { [key: string]: Json };
 type PublicRun = { checks: Record<string, Json>[] } & Record<string, Json>;
@@ -56,6 +59,12 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
   const json = async (source: string) => JSON.parse(await read(source)) as Json;
   const publicRuns = 'docs/08-release/evidence/public-runs.json';
   const plainComparison = 'docs/08-release/evidence/validation-plain-comparison.json';
+  const [intakeSummary, controlled, freshHoldout, intakeCorpus] = await Promise.all([
+    json(`${requestIntake}/summary.json`),
+    json(`${requestIntake}/controlled.json`),
+    json(`${requestIntake}/fresh-holdout.json`),
+    json('benchmarks/corpus/v3/manifest.json'),
+  ]);
   const [round3Summary, holidayPilot, round3Corpus, sealedV1, sealedV2, pacedV2, publicPairsV2, round3Release] = await Promise.all([
     json(`${round3}/summary.json`),
     json(`${round3}/holiday-pilot.json`),
@@ -90,9 +99,14 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     projectContext,
     catalog,
     documents: Object.fromEntries(guides),
-    studies: { trainedExtractor: { summary, caseOutcomes, scoringKeys }, websitePurposeRelease, round3: {
-      summary: round3Summary, holidayPilot, corpus: round3Corpus, sealedV1, sealedV2, pacedV2, publicPairsV2, release: round3Release,
-    } },
+    studies: {
+      trainedExtractor: { summary, caseOutcomes, scoringKeys },
+      websitePurposeRelease,
+      round3: {
+        summary: round3Summary, holidayPilot, corpus: round3Corpus, sealedV1, sealedV2, pacedV2, publicPairsV2, release: round3Release,
+      },
+      requestIntake: { summary: intakeSummary, controlled, freshHoldout, corpus: intakeCorpus },
+    },
     historicalEvidence: {
       ...Object.fromEntries(historical),
       browserChecks: Object.fromEntries(browser),
