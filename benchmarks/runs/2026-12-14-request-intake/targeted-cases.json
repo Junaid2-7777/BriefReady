@@ -1,0 +1,79 @@
+{
+  "id": "guarded-intake-targeted-2026-12-14",
+  "pinnedCode": "9c1b379b8f8b3bd7ce36588a64ffee0a17144d4c",
+  "synthetic": true,
+  "protocol": {
+    "scope": "Guarded intake rules and review routing with an in-process server and injected extraction. A separate paired study measures broader relevance and live-model behavior.",
+    "decision": "Require every clear standalone input to receive a typed hold in its class, with source preserved, no generated review and no model call. Require every genuine-work control to bypass the hold. Report misses on ambiguous or alternate-method probes separately and keep all scheduled rows. Assert a relevant first open decision on sparse project controls and empty questions on complete controls.",
+    "questions": "Inject no missing-field decisions. Score sparse first questions against the keyed meaning with case-insensitive alternatives. A topic word alone may not substitute for a purpose, users or use-case question. Judge complete controls on the actual ranked projection.",
+    "exports": "For genuine work require a checked builder task and exact source spans when the fixture is returned. For literal and complete controls also require the keyed phrases in both brief and checklist. Score unsupported holds separately from malformed responses. Keep alternate methods visible even when the guard elects to pass through.",
+    "classes": { "arithmetic": "standalone calculation", "personal-wish": "short product wish with no work specified", "noise": "unreadable input", "social": "standalone greeting or farewell", "help-only": "request for help with no work specified" }
+  },
+  "cases": [
+    { "id": "TI01", "class": "arithmetic", "expect": "hold", "gate": "clear", "text": "375 / 15" },
+    { "id": "TI02", "class": "arithmetic", "expect": "hold", "gate": "clear", "text": "What's 146 + 289?" },
+    { "id": "TI03", "class": "arithmetic", "expect": "hold", "gate": "probe", "text": "What is 18% of 250?" },
+    { "id": "TI04", "class": "arithmetic", "expect": "hold", "gate": "probe", "text": "What is nine minus four?" },
+    { "id": "TI05", "class": "personal-wish", "expect": "hold", "gate": "clear", "text": "I want a motorcycle." },
+    { "id": "TI06", "class": "personal-wish", "expect": "hold", "gate": "clear", "text": "I want a toaster." },
+    { "id": "TI07", "class": "personal-wish", "expect": "hold", "gate": "probe", "text": "I wish I owned a bicycle." },
+    { "id": "TI08", "class": "noise", "expect": "hold", "gate": "clear", "text": "} } } ~~ ^|^ ..." },
+    { "id": "TI09", "class": "noise", "expect": "hold", "gate": "probe", "text": "zqxv zqvv xqqz" },
+    { "id": "TI10", "class": "social", "expect": "hold", "gate": "clear", "text": "Good evening!" },
+    { "id": "TI11", "class": "social", "expect": "hold", "gate": "probe", "text": "Have a restful weekend." },
+    { "id": "TI12", "class": "help-only", "expect": "hold", "gate": "clear", "text": "Please help!" },
+    { "id": "TI13", "class": "help-only", "expect": "hold", "gate": "clear", "text": "Could you help me?" },
+    {
+      "id": "TI14", "class": "work-embedded-arithmetic", "expect": "review", "gate": "clear",
+      "text": "Prepare a one-page staff meal cost report. Show 375 / 15 as the per-person example and round the example to two decimal places. Keep the worksheet formulas as they are.",
+      "task": "Prepare a one-page staff meal cost report.", "scope": ["staff meal cost report"]
+    },
+    {
+      "id": "TI15", "class": "work-literal-arithmetic", "expect": "review", "gate": "clear",
+      "text": "Replace “What's 146 + 289?” with “Number puzzle” in our homepage heading by Friday. Keep the rest of the page unchanged.",
+      "task": "Replace “What's 146 + 289?” with “Number puzzle” in our homepage heading by Friday.",
+      "scope": ["What's 146 + 289?", "Number puzzle", "Friday", "Keep the rest of the page unchanged"], "question": "none"
+    },
+    {
+      "id": "TI16", "class": "work-literal-wish", "expect": "review", "gate": "clear",
+      "text": "Replace “I want a motorcycle” with “Find a motorcycle” in our product heading by Tuesday. Leave the rest of the page unchanged.",
+      "task": "Replace “I want a motorcycle” with “Find a motorcycle” in our product heading by Tuesday.",
+      "scope": ["I want a motorcycle", "Find a motorcycle", "Tuesday", "Leave the rest of the page unchanged"], "question": "none"
+    },
+    {
+      "id": "TI17", "class": "work-sparse-architecture", "expect": "review", "gate": "clear", "question": "purpose",
+      "text": "I need a floor plan.", "task": "I need a floor plan.", "scope": ["floor plan"]
+    },
+    {
+      "id": "TI18", "class": "work-sparse-software", "expect": "review", "gate": "clear", "question": "purpose",
+      "text": "We need an API.", "task": "We need an API.", "scope": ["API"]
+    },
+    {
+      "id": "TI19", "class": "work-sparse-identity", "expect": "review", "gate": "clear", "question": "purpose",
+      "text": "I want a logo.", "task": "I want a logo.", "scope": ["logo"]
+    },
+    {
+      "id": "TI20", "class": "work-sparse-vehicle", "expect": "review", "gate": "clear", "question": "purpose",
+      "text": "I want a vehicle inspection report.", "task": "I want a vehicle inspection report.", "scope": ["vehicle inspection report"]
+    },
+    {
+      "id": "TI21", "class": "work-with-greeting", "expect": "review", "gate": "clear",
+      "text": "Good evening! Build an app for our library team to check returned board games back into circulation. Use our existing inventory sheet.",
+      "task": "Build an app for our library team to check returned board games back into circulation.", "scope": ["returned board games"]
+    },
+    {
+      "id": "TI22", "class": "work-literal-noise", "expect": "review", "gate": "clear",
+      "text": "Create a warehouse bin label that reads “zqxv zqvv xqqz” in bold. Deliver one PDF. Leave the barcode area blank until we send the correct barcode.",
+      "task": "Create a warehouse bin label that reads “zqxv zqvv xqqz” in bold.", "scope": ["zqxv zqvv xqqz"]
+    },
+    {
+      "id": "TI23", "class": "work-guarded-architecture", "expect": "review", "gate": "clear",
+      "text": "Draw a site plan for the community garden, using the survey we will send. Show a removable canopy only if the garden committee approves it. Keep the existing accessible path clear.",
+      "task": "Draw a site plan for the community garden, using the survey we will send.", "scope": ["site plan", "only if the garden committee approves it", "Keep the existing accessible path clear"]
+    },
+    {
+      "id": "TI24", "class": "work-sparse-software", "expect": "review", "gate": "clear", "question": "purpose",
+      "text": "Please build a dashboard.", "task": "Please build a dashboard.", "scope": ["dashboard"]
+    }
+  ]
+}

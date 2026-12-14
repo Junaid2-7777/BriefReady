@@ -1,0 +1,650 @@
+{
+  "id": "guarded-intake-targeted-2026-12-14",
+  "pin": "9c1b379b8f8b3bd7ce36588a64ffee0a17144d4c",
+  "frozenCaseSha256": "4f3c89a3487800883fbd3ee77374511203a472f02cdd01a4cbeb1d8d6e69ece3",
+  "node": "v24.24.0",
+  "terminalRows": 24,
+  "networkAttempts": 0,
+  "retries": 0,
+  "protocol": "In-process negotiated POST /api/reviews in guarded mode. Exact Git archive of the pinned tree, no live extraction. A local extraction fixture supplies affirmative records for genuine work and an empty batch for other fallthroughs.",
+  "guardedIntakeGate": "failed",
+  "summary": {
+    "clearHolds": {
+      "passed": 6,
+      "scheduled": 8
+    },
+    "genuineWorkReviews": {
+      "passed": 11,
+      "scheduled": 11
+    },
+    "unsupportedFalseHolds": [],
+    "alternateMethodProbes": {
+      "passed": 0,
+      "scheduled": 5
+    },
+    "sparseFirstQuestions": {
+      "passed": 4,
+      "scheduled": 5
+    },
+    "completeControls": {
+      "passed": 2,
+      "scheduled": 2
+    },
+    "keyedExportControls": {
+      "passed": 11,
+      "scheduled": 11
+    },
+    "missedClearMethods": [
+      "TI06",
+      "TI13"
+    ],
+    "missedProbes": [
+      "TI03",
+      "TI04",
+      "TI07",
+      "TI09",
+      "TI11"
+    ]
+  },
+  "rows": [
+    {
+      "id": "TI01",
+      "class": "arithmetic",
+      "gate": "clear",
+      "expected": "hold",
+      "expectedReason": "arithmetic_question",
+      "http": 200,
+      "outcome": "held",
+      "observedReason": "arithmetic_question",
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 1,
+        "intakeSpans": 1
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI02",
+      "class": "arithmetic",
+      "gate": "clear",
+      "expected": "hold",
+      "expectedReason": "arithmetic_question",
+      "http": 200,
+      "outcome": "held",
+      "observedReason": "arithmetic_question",
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 1,
+        "intakeSpans": 1
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI03",
+      "class": "arithmetic",
+      "gate": "probe",
+      "expected": "hold",
+      "expectedReason": "arithmetic_question",
+      "http": 422,
+      "outcome": "error",
+      "observedReason": "needs_project_details",
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": false,
+      "sourceExact": false,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI04",
+      "class": "arithmetic",
+      "gate": "probe",
+      "expected": "hold",
+      "expectedReason": "arithmetic_question",
+      "http": 422,
+      "outcome": "error",
+      "observedReason": "needs_project_details",
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": false,
+      "sourceExact": false,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI05",
+      "class": "personal-wish",
+      "gate": "clear",
+      "expected": "hold",
+      "expectedReason": "personal_request",
+      "http": 200,
+      "outcome": "held",
+      "observedReason": "personal_request",
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 1,
+        "intakeSpans": 1
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI06",
+      "class": "personal-wish",
+      "gate": "clear",
+      "expected": "hold",
+      "expectedReason": "personal_request",
+      "http": 422,
+      "outcome": "error",
+      "observedReason": "needs_project_details",
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": false,
+      "sourceExact": false,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI07",
+      "class": "personal-wish",
+      "gate": "probe",
+      "expected": "hold",
+      "expectedReason": "personal_request",
+      "http": 422,
+      "outcome": "error",
+      "observedReason": "needs_project_details",
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": false,
+      "sourceExact": false,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI08",
+      "class": "noise",
+      "gate": "clear",
+      "expected": "hold",
+      "expectedReason": "unreadable_input",
+      "http": 200,
+      "outcome": "held",
+      "observedReason": "unreadable_input",
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 1,
+        "intakeSpans": 1
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI09",
+      "class": "noise",
+      "gate": "probe",
+      "expected": "hold",
+      "expectedReason": "unreadable_input",
+      "http": 422,
+      "outcome": "error",
+      "observedReason": "needs_project_details",
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": false,
+      "sourceExact": false,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI10",
+      "class": "social",
+      "gate": "clear",
+      "expected": "hold",
+      "expectedReason": "social_only",
+      "http": 200,
+      "outcome": "held",
+      "observedReason": "social_only",
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 1,
+        "intakeSpans": 1
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI11",
+      "class": "social",
+      "gate": "probe",
+      "expected": "hold",
+      "expectedReason": "social_only",
+      "http": 422,
+      "outcome": "error",
+      "observedReason": "needs_project_details",
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": false,
+      "sourceExact": false,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI12",
+      "class": "help-only",
+      "gate": "clear",
+      "expected": "hold",
+      "expectedReason": "needs_context",
+      "http": 200,
+      "outcome": "held",
+      "observedReason": "needs_context",
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI13",
+      "class": "help-only",
+      "gate": "clear",
+      "expected": "hold",
+      "expectedReason": "needs_context",
+      "http": 422,
+      "outcome": "error",
+      "observedReason": "needs_project_details",
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": false,
+      "sourceExact": false,
+      "evidence": {
+        "exactRecordSpans": 0,
+        "recordSpans": 0,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": []
+    },
+    {
+      "id": "TI14",
+      "class": "work-embedded-arithmetic",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 1,
+        "recordSpans": 1,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "Prepare a one-page staff meal cost report."
+      ]
+    },
+    {
+      "id": "TI15",
+      "class": "work-literal-arithmetic",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 3,
+        "recordSpans": 3,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": true,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "Replace “What's 146 + 289?” with “Number puzzle” in our homepage heading by Friday."
+      ]
+    },
+    {
+      "id": "TI16",
+      "class": "work-literal-wish",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 3,
+        "recordSpans": 3,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": true,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "Replace “I want a motorcycle” with “Find a motorcycle” in our product heading by Tuesday."
+      ]
+    },
+    {
+      "id": "TI17",
+      "class": "work-sparse-architecture",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 1,
+        "recordSpans": 1,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": "What space should the floor plan cover, and how will it be used?",
+      "questionPassed": true,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "I need a floor plan."
+      ]
+    },
+    {
+      "id": "TI18",
+      "class": "work-sparse-software",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 1,
+        "recordSpans": 1,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": "What should the API let its callers do?",
+      "questionPassed": true,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "We need an API."
+      ]
+    },
+    {
+      "id": "TI19",
+      "class": "work-sparse-identity",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 1,
+        "recordSpans": 1,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": "What should the logo represent?",
+      "questionPassed": true,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "I want a logo."
+      ]
+    },
+    {
+      "id": "TI20",
+      "class": "work-sparse-vehicle",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 1,
+        "recordSpans": 1,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": false,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "I want a vehicle inspection report."
+      ]
+    },
+    {
+      "id": "TI21",
+      "class": "work-with-greeting",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 1,
+        "recordSpans": 1,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "Build an app for our library team to check returned board games back into circulation."
+      ]
+    },
+    {
+      "id": "TI22",
+      "class": "work-literal-noise",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 1,
+        "recordSpans": 1,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": null,
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "Create a warehouse bin label that reads “zqxv zqvv xqqz” in bold."
+      ]
+    },
+    {
+      "id": "TI23",
+      "class": "work-guarded-architecture",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "injected-extractor",
+      "extractorInvocations": 1,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 4,
+        "recordSpans": 4,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": "Has the garden committee approved it?",
+      "questionPassed": null,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "Draw a site plan for the community garden, using the survey we will send.",
+        "Show a removable canopy only if the garden committee approves it."
+      ]
+    },
+    {
+      "id": "TI24",
+      "class": "work-sparse-software",
+      "gate": "clear",
+      "expected": "review",
+      "expectedReason": null,
+      "http": 200,
+      "outcome": "reviewed",
+      "observedReason": null,
+      "path": "no-extractor",
+      "extractorInvocations": 0,
+      "expectedIntakePassed": true,
+      "sourceExact": true,
+      "evidence": {
+        "exactRecordSpans": 1,
+        "recordSpans": 1,
+        "exactIntakeSpans": 0,
+        "intakeSpans": 0
+      },
+      "firstQuestion": "What decisions should the dashboard help people make?",
+      "questionPassed": true,
+      "missingExportPhrases": [],
+      "builderLines": [
+        "Please build a dashboard."
+      ]
+    }
+  ]
+}
