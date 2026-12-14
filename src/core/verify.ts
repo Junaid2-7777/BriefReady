@@ -1,7 +1,7 @@
 import {
   approvalTerms, buildDecision, canonicalField, confirmationSettled, fieldFor, inlineDateLabel, isCalendarDate, languageAllocationGap,
   launchMilestoneGap, missingLabel, missingMatters, referenceMaterialGap, reservationMethodGap, retainsDates, scheduleField, settledDate,
-  shortWebsitePurposeGap, staffApprovalFeedback, supportsNamedDatedDelivery, vagueDeadline,
+  namedDeliveryDeadline, shortWebsitePurposeGap, staffApprovalFeedback, vagueDeadline,
 } from './decisions.ts';
 import { enclosingSpan, indexEvidence, narrowClause, normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
 import { actorInClause, canonicalPhase, clauseParts, guardOf, isScopeClosure, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, reportedHypotheticalAssignment, terms } from './meaning.ts';
@@ -332,7 +332,7 @@ function statementFor(candidate: CandidateRecord, commitment: Commitment, focuse
     (commitment === 'required' || commitment === 'conditional');
   const directive = withoutQuotedContent(mainClause(focused));
   const includesDetails = task && !tentativeAddition.test(directive) && (affirmativeWork.test(directive) && directedDeliveryDetail.test(directive) ||
-    supportsNamedDatedDelivery(focused, focused) || retainSourceDetails && deliveryDetail.test(focused) && !vagueQualifier.test(focused));
+    namedDeliveryDeadline(focused, focused) || retainSourceDetails && deliveryDetail.test(focused) && !vagueQualifier.test(focused));
   const keepsSpecificity = (!semanticMarker.test(focused) && !includesDetails) ||
     (normalized === normalize(focused) || (!losesQuantity && [...sourceTerms].every((term) => statementTerms.has(term))));
   if (proposed && !addsContent && !losesQuantity && !addsNumbers && !addsForce && keepsPhase && compatibleActor &&
@@ -459,20 +459,28 @@ function gap(candidate: CandidateRecord): CheckedRecord {
 }
 
 function restoreDatedDeliveries(source: Source, records: CheckedRecord[], candidates: ReadonlyMap<string, CandidateRecord>,
-  index: ReturnType<typeof indexEvidence>): void {
-  for (const [position, record] of records.entries()) {
+  usedIds: Set<string>, index: ReturnType<typeof indexEvidence>, add: (record: CheckedRecord) => void): void {
+  for (const record of records.slice()) {
     const { evidence } = record;
     const candidate = candidates.get(record.id);
     if (!candidate || !evidence || record.type !== 'date' || record.status !== 'confirmed' || record.commitment !== 'required') continue;
     const sentence = enclosingSpan(source.text, evidence, index.passages);
     const scope = narrowClause(source.text, sentence, evidence);
     const clause = source.text.slice(scope.start, scope.end);
-    if (modality(clause) !== null || !supportsNamedDatedDelivery(clause, evidence.quote) ||
+    const deadline = namedDeliveryDeadline(clause, evidence.quote);
+    if (!deadline || modality(clause) !== null ||
       records.some(task => task.status === 'confirmed' && task.commitment === 'required' && task.evidence &&
         (task.type === 'deliverable' || task.type === 'feature') && scope.start <= task.evidence.start && task.evidence.end <= scope.end)) continue;
-    const restored = verifyIndexedRecord(source, { ...candidate, type: 'deliverable', field: null, statement: clause, quote: clause,
+    let id = `${record.id}-delivery`;
+    while (usedIds.has(id)) id += '_';
+    const restored = verifyIndexedRecord(source, { ...candidate, id, type: 'deliverable', field: null, statement: clause, quote: clause,
       context: source.text.slice(evidence.clauseStart, evidence.clauseEnd) }, index);
-    if (restored?.status === 'confirmed' && restored.commitment === 'required' && restored.type === 'deliverable') records[position] = restored;
+    if (restored?.status !== 'confirmed' || restored.commitment !== 'required' || restored.type !== 'deliverable') continue;
+    if (sameClauseWording(record.statement, restored.statement)) {
+      record.statement = deadline.replace(/^\p{L}/u, letter => letter.toUpperCase());
+    }
+    usedIds.add(id);
+    add(restored);
   }
 }
 
@@ -602,7 +610,7 @@ export function verify(source: Source, candidates: CandidateBatch, { retainSourc
     const record = verifyIndexedRecord(source, candidate, index, retainSourceDetails);
     if (record && !(record.status === 'unclear' && fieldFor(candidate) === 'confirmation' && confirmationSettled(source, record.phase))) add(record);
   }
-  restoreDatedDeliveries(source, records, candidateById, index);
+  restoreDatedDeliveries(source, records, candidateById, duplicateIds, index, add);
   for (const candidate of taskQualifierGaps(source, records, duplicateIds)) {
     const record = verifyIndexedRecord(source, candidate, index);
     if (!record) continue;

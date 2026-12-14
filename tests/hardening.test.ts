@@ -562,10 +562,12 @@ test('a grounded date cannot substitute for its named delivery in either export'
   for (const [source, quote] of cases) {
     const date = candidate({ id: 'due', type: 'date', statement: quote, quote, field: 'schedule.delivery' });
     const alone = verify(sourceOf(source), { records: [date] });
-    assert.equal(derive(alone, {}).lines[0].category, 'Builder tasks', source);
-    assert.equal(alone.records[0].evidence?.quote, source);
+    assert.equal(derive(alone, {}).lines.find(line => line.recordId === 'due')?.category, 'Dates', source);
+    const restored = alone.records.find(({ id }) => id !== 'due');
+    assert.equal(restored?.type, 'deliverable', source);
+    assert.equal(restored?.evidence?.quote, source);
     for (const surface of ['brief', 'checklist'] as const) {
-      assert(serializeOutput(derive(alone, {}).lines, surface).includes(source), source);
+      assert.equal(serializeOutput(derive(alone, {}).lines, surface).split(source).length - 1, 1, source);
     }
     const duplicate = verify(sourceOf(source), { records: [date, candidate({ id: 'task', type: 'deliverable', statement: source, quote: source })] });
     assert.equal(derive(duplicate, {}).lines.filter(line => line.category === 'Builder tasks').length, 1, source);
@@ -868,10 +870,12 @@ test('an identical secondary facet collapses into its task without dropping date
   assert.equal(draftDate.phase, null);
 
   const timed = 'Deliver 3 signed copies by Tuesday at 5 pm.';
-  const timedDate = read(timed, {
+  const timedReview = verify(sourceOf(timed), { records: [candidate({
     id: 'timed', type: 'date', statement: 'Delivery by Tuesday.', quote: 'by Tuesday', field: 'schedule.delivery',
-  });
-  assert.equal(timedDate?.statement, timed);
+  })] });
+  assert.deepEqual(derive(timedReview, {}).lines.map(({ category, text }) => [category, text]), [
+    ['Dates', 'By Tuesday at 5 pm'], ['Builder tasks', timed],
+  ]);
 });
 
 test('an explicit outside approval stays attached to work and gets its own linked question', () => {

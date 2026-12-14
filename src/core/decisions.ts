@@ -8,7 +8,7 @@ const namedPages = /^(?:(?:the|our|its|website) )?pages(?: are\s+|:\s*)[^.!?]+(?
 const unresolvedInput = /\b(?:missing|left blank|haven't included|will send later|need to (?:choose|specify|provide)|waiting (?:on|for))\b/u;
 const inputDimension = /\b(?:quantity|owner|location|length|size|format|metric|criterion|contact|address)\b/u;
 const dateValue = /\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?|(?:mon|tues|wednes|thurs|fri|satur|sun)day|today|tomorrow|next week|end of (?:this|next) (?:week|month)|q[1-4])\b/u;
-const namedDatedDelivery = new RegExp(String.raw`^(?:please )?(?:(?:you|the (?:builder|designer|developer|installer)) (?:must|will|shall|need to) )?(?:deliver|forward|hand off|hand over|return|send|share|ship|submit|transfer|upload) (?<object>[^;?!]{2,160}?) (?<deadline>(?:(?:by|on|no later than) ${dateValue.source}|today|tomorrow))(?: at \d{1,2}(?::\d{2})?(?: [ap]m)?)?[.!;]*$`, 'u');
+const namedDatedDelivery = new RegExp(String.raw`^(?:please )?(?:(?:you|the (?:builder|designer|developer|installer)) (?:must|will|shall|need to) )?(?:deliver|forward|hand off|hand over|return|send|share|ship|submit|transfer|upload) (?<object>[^;?!]{2,160}?) (?<deadline>(?:(?:by|on|no later than) ${dateValue.source}|today|tomorrow)(?: at \d{1,2}(?::\d{2})?(?: [ap]m)?)?)[.!;]*$`, 'u');
 const launchTiming = new RegExp(String.raw`\b(?:launch(?: date)?|rollout(?: date)?|go[- ]live|(?:publish|launch) (?:the |our |this )?(?:web ?site|site|storefront|portal|app))\s*(?::\s*|(?:(?:is(?: set for)?|will be|on|by|no later than)\s+){0,2})${dateValue.source}`, 'u');
 const websiteProject = /\b(?:build|create|design|develop|make|need|want|like|redesign)\s+(?:(?:me|us|a|an|the|our|my)\s+){0,2}(?:(?!(?:to|on|in|of|for|the|an?|our|my)\b)[\p{L}-]+\s+){0,3}(?:web ?site|site)(?=\s*(?:[.;!?]|$)|\s+(?:for|to|so|with|where|that|which|quickly|soon|asap)\b)/iu;
 const websiteProjectNote = /^(?:a |an )?(?:new )?web ?site (?:for|to|with)\b/iu;
@@ -28,11 +28,13 @@ export function isCalendarDate(value: string): boolean {
   return dateValue.exec(normalize(value))?.[0] === normalize(value);
 }
 
-export function supportsNamedDatedDelivery(clause: string, dateQuote: string): boolean {
+export function namedDeliveryDeadline(clause: string, dateQuote: string): string | null {
   const delivery = namedDatedDelivery.exec(normalize(withoutQuotedContent(clause)))?.groups;
   const date = dateValue.exec(normalize(withoutQuotedContent(dateQuote)))?.[0];
-  return !!delivery && !!date && dateValue.exec(delivery.deadline)?.[0] === date &&
-    !/^(?:it|them|this|that)(?:$| (?:to|for|through|via|with)\b)/u.test(delivery.object);
+  if (!delivery || !date || dateValue.exec(delivery.deadline)?.[0] !== date ||
+    /^(?:it|them|this|that)(?:$| (?:to|for|through|via|with)\b)/u.test(delivery.object)) return null;
+  const matches = quoteMatches(withoutQuotedContent(clause), delivery.deadline);
+  return matches.length === 1 ? clause.slice(matches[0].start, matches[0].end) : null;
 }
 
 export function retainsDates(source: string, proposed: string): boolean {
