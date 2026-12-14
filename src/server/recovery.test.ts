@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { candidate } from '../../tests/fixtures/candidates.ts';
+import { derive, serializeOutput } from '../core/projections.ts';
 import { AdaptionError, ExtractionShapeError, type ChatMessage } from './adaption.ts';
 import { createApiHandler } from './api.ts';
 import { EXTRACTOR_PROMPT, QUALITY_PROMPT, extractAdaption, type RepairReason } from './extract.ts';
@@ -57,6 +58,56 @@ test('model identifiers cannot discard exact records or relink an ambiguous ques
   assert.deepEqual(checked.candidates.records.map(({ id }) => id), ['record-2', 'record-3', 'record-4', 'record-1', 'question']);
   assert.deepEqual(checked.candidates.records.at(-1)?.affects, ['record-4', 'record-1']);
   await assert.rejects(extractAdaption(source, config, { fetchImpl }), ExtractionShapeError);
+});
+
+test('guarded review resolves advisory ID faults without retrying or changing grounded exports', async () => {
+  const first = 'Publish the gate roster.';
+  const second = 'We will send the signed roster.';
+  const restriction = 'Do not include phone numbers.';
+  const source = [first, second, restriction].join(' ');
+  const expected = [
+    candidate({ id: 'publish', statement: first, quote: first }),
+    candidate({ id: 'supply', type: 'responsibility', statement: second, quote: second }),
+    candidate({ id: 'privacy', type: 'exclusion', commitment: 'excluded', statement: restriction, quote: restriction }),
+  ];
+  const faulted = [
+    ['collision', 'collision', 'privacy'],
+    ['publish roster', 'supply', 'privacy'],
+    ['record-1', 'record-1', 'record-3'],
+  ];
+  const run = async (records: typeof expected, guarded: boolean) => {
+    let calls = 0;
+    const api = createApiHandler({ env, extract: (input, config, options) => extractAdaption(input, config, {
+      ...options, fetchImpl: async (_url, init) => {
+        calls++;
+        const prompt = JSON.parse(String(init?.body)).messages[0].content as string;
+        if (calls === 1) assert.equal(prompt, EXTRACTOR_PROMPT);
+        else assert.match(prompt, /Automated check result: provider_invalid_output/);
+        return response({ content: JSON.stringify({ records: calls === 1 ? records : expected }) });
+      },
+    }) });
+    const result = await api(new Request('https://briefready.example/api/reviews', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: source, revision: 3, ...(guarded && { intake: 'v1' }) }),
+    }));
+    assert.equal(result.status, 200);
+    const { review, meta } = await result.json();
+    const rendered = derive(review, {});
+    return { calls, reason: meta.firstFailure, proof: review.records.map(({ evidence }: typeof review.records[number]) => evidence?.quote),
+      brief: serializeOutput(rendered.lines, 'brief'), checklist: serializeOutput(rendered.lines, 'checklist') };
+  };
+  for (const ids of faulted) {
+    const batch = expected.map((record, index) => ({ ...record, id: ids[index] }));
+    const { calls: legacyCalls, reason: legacyReason, ...legacy } = await run(batch, false);
+    const { calls, reason, ...guarded } = await run(batch, true);
+    assert.equal(legacyCalls, 2);
+    assert.equal(legacyReason, 'provider_invalid_output');
+    assert.equal(calls, 1);
+    assert.equal(reason, undefined);
+    assert.deepEqual(guarded, legacy);
+  }
+  const broken = expected.map((record, index) => index === 0 ? { ...record, quote: null } : record);
+  assert.equal((await run(broken, true)).reason, 'provider_invalid_output');
 });
 
 test('A schema failure retries with the unchanged request, strict schema and only a closed reason', async () => {

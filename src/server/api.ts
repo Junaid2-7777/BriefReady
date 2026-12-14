@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { IntakeMode, IntakeResult } from '../core/intake.ts';
+import { closedProjectIntake } from '../core/closed-project-intake.ts';
 import { exactEditIntake } from '../core/exact-edit-intake.ts';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
 import { reviewIntake, reviewWithAssistedAsides } from '../core/relevance.ts';
@@ -232,6 +233,7 @@ export function createApiHandler({
         extracted = await extract(project.text, config, {
           signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }),
           ...(legacyIntake && { intake: 'v1' }), ...(mode === 'v2' && { scopeOnly: true }),
+          ...(mode === 'guarded' && { recoverAdvisoryIds: true }),
           ...((assistedExtraction || guardedExtraction) && { quality: assistedExtraction, guardedRelevance: guardedExtraction,
             possibleAsides: possibleAsides.map(span => span.quote), screenConversation: Boolean(possibleHold) }),
         });
@@ -257,6 +259,7 @@ export function createApiHandler({
       }
       const edit = exactEditIntake(project.text);
       let local = verifySparseWebsite(project) ?? (modern ? sparseProjectIntake(project) : null);
+      if (!local && mode === 'guarded') local = closedProjectIntake(project);
       if (!local && edit) {
         try {
           const checked = verify(project, { records: edit });

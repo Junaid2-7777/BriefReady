@@ -130,6 +130,7 @@ The JSON also contains possibleAsides: passages to check against the entire proj
 const SCOPED_ASSIST_PROMPT = `${QUALITY_PROMPT}\n\n${RELEVANCE_INSTRUCTIONS}`;
 const GUARDED_RELEVANCE_PROMPT = `${EXTRACTOR_PROMPT}\n\n${RELEVANCE_INSTRUCTIONS}
 An aside must read like a separate request even without the project. A follow-up about pricing, audience, a schedule, input, content or how a feature works stays in the work when the answer could inform the requested scope. Before marking any ID, cross-check later clauses that might use its answer or wording. The original project extraction rules still apply to every project clause.`;
+const STANDALONE_RELEVANCE_CHECK = `First decide what the person is asking someone to do. A topic they want explained, a personal choice they want advice on, or an artifact they mention in a story supplies no commissioned scope by itself. Return unrelated with no records for a standalone information or advice request. Keep real assignments such as a commissioned comparison, a requested research output or an edit using quoted wording. Use uncertain when a brief is plausible but the message lacks enough context to tell.`;
 
 export const INTAKE_PROMPT = `${EXTRACTOR_PROMPT}
 
@@ -162,18 +163,18 @@ export function parseCandidates(raw: string): CandidateBatch {
   return validateCandidates(JSON.parse(raw));
 }
 
-function validateCandidates(result: unknown, assist = false): CandidateBatch {
+function validateCandidates(result: unknown, recoverIds = false): CandidateBatch {
   if (!matchesSchema(result, candidateSchema)) throw new TypeError('Invalid candidate structure');
 
   const batch = result as CandidateBatch;
   const uses = new Map<string, number>();
   for (const { id } of batch.records) uses.set(id, (uses.get(id) ?? 0) + 1);
   const retained = new Set([...uses].filter(([id, count]) => count === 1 && /^[a-zA-Z0-9_.-]+$/u.test(id)).map(([id]) => id));
-  if (!assist && retained.size !== batch.records.length) {
+  if (!recoverIds && retained.size !== batch.records.length) {
     throw new TypeError('Invalid candidate identifiers');
   }
   for (const record of batch.records) {
-    if (!assist && record.affects.some((id) => id === record.id || !retained.has(id))) {
+    if (!recoverIds && record.affects.some((id) => id === record.id || !retained.has(id))) {
       throw new TypeError('Unknown affected record');
     }
     if (record.commitment !== 'missing' && record.quote === null) {
@@ -195,7 +196,7 @@ function validateCandidates(result: unknown, assist = false): CandidateBatch {
   });
   return { records: batch.records.map((record, index) => {
     const id = assigned[index];
-    const affects = assist ? [...new Set(record.affects.flatMap((target) => {
+    const affects = recoverIds ? [...new Set(record.affects.flatMap((target) => {
       const alias = aliases.get(target);
       return alias && alias !== id ? [alias] : [];
     }))] : record.affects;
@@ -214,15 +215,16 @@ export function parseIntake(raw: string): { candidates: CandidateBatch; relevanc
 export async function extractAdaption(
   sourceText: string,
   config: AdaptionConfig,
-  { repairReason, repairHint, intake, scopeOnly, quality, guardedRelevance, possibleAsides = [], screenConversation, ...options }: Omit<CompletionOptions, 'format'> & {
+  { repairReason, repairHint, intake, scopeOnly, quality, guardedRelevance, recoverAdvisoryIds, possibleAsides = [], screenConversation,
+    ...options }: Omit<CompletionOptions, 'format'> & {
     repairReason?: RepairReason; repairHint?: VerificationRepairHint; intake?: 'v1'; scopeOnly?: boolean;
-    quality?: boolean; guardedRelevance?: boolean; possibleAsides?: string[]; screenConversation?: boolean;
+    quality?: boolean; guardedRelevance?: boolean; recoverAdvisoryIds?: boolean; possibleAsides?: string[]; screenConversation?: boolean;
   } = {},
 ): Promise<Pick<Completion, 'model' | 'usage'> & { candidates: CandidateBatch; relevance?: RelevanceRef[];
   approvedAsides?: number[]; unrelated?: boolean }> {
   const tagged = (quality || guardedRelevance) && !intake && (screenConversation || possibleAsides.length > 0)
     ? possibleAsides.map((text, index) => ({ id: `a${index + 1}`, text })) : null;
-  const prompt = tagged ? (guardedRelevance ? GUARDED_RELEVANCE_PROMPT : SCOPED_ASSIST_PROMPT)
+  const prompt = tagged ? (guardedRelevance ? `${GUARDED_RELEVANCE_PROMPT}${screenConversation ? `\n\n${STANDALONE_RELEVANCE_CHECK}` : ''}` : SCOPED_ASSIST_PROMPT)
     : intake ? INTAKE_PROMPT : quality ? QUALITY_PROMPT : scopeOnly ? SCOPED_PROMPT : EXTRACTOR_PROMPT;
   const instruction = repairReason
     ? `${prompt}\n\nAutomated check result: ${repairReason}. ${REPAIR_INSTRUCTION}${repairHint ? ` ${verificationRepairHints[repairHint]}` : ''}`
@@ -241,7 +243,7 @@ export async function extractAdaption(
       return { candidates: validateCandidates({ records }, true), model, usage, approvedAsides,
         unrelated: reviewKind === 'unrelated' && records.length === 0 };
     }
-    return { candidates: validateCandidates(JSON.parse(content), quality), model, usage };
+    return { candidates: validateCandidates(JSON.parse(content), quality || recoverAdvisoryIds), model, usage };
   } catch {
     throw new ExtractionShapeError(usage);
   }

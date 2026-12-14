@@ -149,6 +149,7 @@ test('contextual guarded intake agrees on broader asides in the ordinary extract
     'How deep can emperor penguins dive?',
     'Apart from this request, how do sundials show the hour?',
     'Switching subjects:\r\nIs pottery difficult to learn?',
+    'Unrelated to this job, I am comparing sleeping bags for the weekend.',
     'Recommend a board game for my weekend.',
   ];
   for (const aside of asides) {
@@ -180,6 +181,59 @@ test('contextual guarded intake agrees on broader asides in the ordinary extract
     assert.equal(body.meta.attempts, 1);
     assert.equal(calls, 1);
   }
+});
+
+test('closed guarded microjobs need no provider and preserve every exact clause', async () => {
+  const cases = [
+    ['Prepare an A5 handout using our supplied icon pack.', 'Deliver the print PDF on Monday.', 'This is the whole job.'],
+    ['Export the gate ledger as TSV with no vendor emails.', 'We will provide the approved columns.', 'No PDF copy.', 'This is the complete request.'],
+    ['Draw the reception plan at 1:50 using the issued measurements.', 'This is the whole job.'],
+    ['Install the replacement panel in room 24.', 'Leave the ventilation system unchanged.', 'This is the whole job.'],
+    ['Print 200 A5 flyers from the supplied template.', 'This is the whole job.'],
+    ['Write a Python script that converts the inventory CSV to JSON.', 'This is the complete request'],
+  ];
+  let attempts = 0;
+  const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'guarded' }, extract: async () => {
+    attempts++;
+    throw new Error('This fixture must run without the provider.');
+  } });
+  for (const clauses of cases) {
+    const text = clauses.join('\r\n');
+    const response = await api(request(text));
+    assert.equal(response.status, 200, text);
+    const body = await response.json();
+    assert.equal(body.meta.attempts, 0);
+    const result = parseReviewResponse(body, text, 7);
+    assert.equal(result.outcome, 'reviewed');
+    if (result.outcome !== 'reviewed') continue;
+    assert.deepEqual(result.review.records.map(record => record.evidence?.quote), clauses);
+    assert(result.review.records.every(record => record.status === 'confirmed' && !record.decision));
+  }
+  assert.equal(attempts, 0);
+});
+
+test('questions, unresolved qualifiers and unmatched details stay with the ordinary extractor', async () => {
+  const cases = [
+    'Build a dashboard. This is the whole job.',
+    'Export the gate ledger as TSV. How long should it be kept? This is the whole job.',
+    'Draw the reception plan at 1:50 if the client approves the measurements. This is the whole job.',
+    'Print 200 A5 flyers and publish them online. This is the whole job.',
+    'Create a modern A5 handout. This is the whole job.',
+    'Install the replacement panel in room 24. Any special access conditions remain open. This is the whole job.',
+    'Print four A5 flyers. Actually, print two instead. This is the whole job.',
+  ];
+  const seen: string[] = [];
+  const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'guarded' }, extract: async (text) => {
+    seen.push(text);
+    const quote = text.slice(0, text.indexOf('.') + 1);
+    return { model, usage: null, candidates: { records: [candidate({ id: 'task', statement: quote, quote })] } };
+  } });
+  for (const text of cases) {
+    const response = await api(request(text));
+    assert.equal(response.status, 200, text);
+    assert.equal((await response.json()).meta.attempts, 1);
+  }
+  assert.deepEqual(seen, cases);
 });
 
 test('contextual guarded intake keeps sourced work even when a tagged model approves the question', async () => {

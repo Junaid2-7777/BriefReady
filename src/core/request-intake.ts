@@ -1,4 +1,4 @@
-import { indexEvidence, normalize, quotedWording, withoutQuotedContent } from './evidence.ts';
+import { normalize, quotedWording, sentences, withoutQuotedContent } from './evidence.ts';
 import type { HoldReason, IntakeResult, IntakeSpan } from './intake.ts';
 import { modality, terms } from './meaning.ts';
 import type { Review, Source } from './model.ts';
@@ -85,7 +85,7 @@ function couldGovern(previous: string, current: string, next: string): boolean {
 }
 
 function sourcePassages(source: Source): IntakeSpan[] {
-  return indexEvidence(source.text).passages.map(({ start, end }) => ({
+  return sentences(source.text).map(({ start, end }) => ({
     sourceId: source.id, start, end, clauseStart: start, clauseEnd: end, quote: source.text.slice(start, end),
   }));
 }
@@ -145,7 +145,8 @@ export function guardedRelevance(source: Source): { hold: Held | null; asides: I
     if (work[i] || !part || quotedWording(span.quote).length || span.quote.length > 240 ||
         projectPointer.test(part) || boundContext.test(part) || decisionObject.test(part) ||
         connective.test(part) || couldGovern(visible[i - (priorMarker ? 2 : 1)] ?? '', visible[i], visible[i + 1] ?? '')) continue;
-    const direct = asks[i] || math.test(part) || personalWish.test(part);
+    // An unambiguous topic switch can introduce a statement as well as a question.
+    const direct = detached || asks[i] || math.test(part) || personalWish.test(part);
     if (!direct || !detached && [...terms(part)].some(word => scopeTerms.has(word))) continue;
     const start = priorMarker ? spans[i - 1].start : span.start;
     if (span.end - start <= 240) asides.push({ ...span, start, clauseStart: start, quote: source.text.slice(start, span.end) });

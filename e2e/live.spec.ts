@@ -224,6 +224,23 @@ test.describe('signed-out guarded intake', () => {
     expect(copy).toMatch(/Exclusions\n(?:- [^\n]*\n)*- [^\n]*PDF/i);
   });
 
+  test('copies all closed print scope locally without discovery questions', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/app');
+    const clauses = ['Print 48 A4 station maps from the supplied SVG.', 'No version for mobile.', 'This is the whole job.'];
+    const text = clauses.join(' ');
+    await page.getByRole('textbox', { name: 'Paste your client’s message' }).fill(text);
+    const { body } = await generate(page);
+    expect(body.meta).toMatchObject({ provider: 'BriefReady', attempts: 0 });
+    expect(body.review.records.map(record => record.evidence?.quote)).toEqual(clauses);
+    await page.getByRole('tab', { name: 'Questions' }).click();
+    await expect(page.getByText('No open questions for this request.')).toBeVisible();
+    await page.getByRole('tab', { name: 'Checklist' }).click();
+    await page.getByRole('button', { name: 'Copy checklist' }).click();
+    const copy = await page.evaluate(() => navigator.clipboard.readText());
+    for (const clause of clauses) expect(copy).toContain(clause);
+  });
+
   test('holds a standalone fact and keeps the same words when the client requests a title edit', async ({ page }) => {
     await page.goto('/app');
     const input = page.getByRole('textbox', { name: 'Paste your client’s message' });
