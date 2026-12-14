@@ -41,7 +41,6 @@ const informationRequest = /^(?:(?:please )?(?:tell me|explain|define|recommend|
 const conversationalPassage = /^(?:(?:any (?:thoughts|tips|advice|recommendations|idea)|thoughts on|worth (?:it|trying|buying)|(?:best|better) (?:way|time|place|option) (?:to|for))\b|(?:i|we)(?:'m|'re|'ve| am| are| have)? (?:just |also )?(?:curious|wonder(?:ed|ing)?|heard|read|saw|struggling|thinking|trying to (?:decide|choose|figure out)|(?:can'?t|cannot) decide)\b|(?:my|our) (?:own|family|friend|partner|neighbou?r|kids?|weekend|hobby|commute)\b)/u;
 const usesAnswer = /\b(?:answer(?:s|ed)?|question|wording|result|response)\b.{0,60}\b(?:determine[sd]?|decide[sd]?|drive[sd]?|feed[sd]?|inform[sd]?|govern[sd]?|go(?:es)? (?:in|into)|apply|applies|use[sd]? (?:as|for|in))\b/u;
 const scopeCondition = /^(?:and|but only|if|unless|before|after|once|only|until|provided|as (?:long|soon) as)\b/u;
-const substantive = /[\p{L}\p{N}][\s\S]*\s+\p{L}[\s\S]*\s+\p{L}/u;
 const statedConstraint = /^(?:no|never|without|exclude|omit|leave|keep|must|do(?: not|n't)|only)\b|\b(?:must|shall|won't|cannot|will not|will need|will supply|will provide|we'll|you'll|required|prohibited|limited to|depends on|subject to|no more than)\b/u;
 const explicitFragmentScope = /^(?:(?:please )?(?:use|apply|supply|provide|allow|cap|limit|omit)|maximum|minimum|at least|up to)\b/u;
 const additionalDisconnection = /^(?:(?:outside|apart from) (?:this|the|our) (?:work|job|project|brief|request)|(?:a |one |another )?(?:separate|purely personal) question (?:unrelated to|outside) (?:this|the|our) (?:work|job|project|brief|request))[\s:.,!–—-]+/u;
@@ -124,6 +123,17 @@ export function possibleConversationalHold(source: Source): Held | null {
   return { outcome: 'held', source, intake: { reason: 'unrelated_ask', evidence } };
 }
 
+function hasSubstantiveWords(text: string): boolean {
+  const firstWord = text.search(/[\p{L}\p{N}]/u);
+  if (firstWord === -1) return false;
+
+  // Starting at the first word, match two later word starts. The global search
+  // advances past the first letter, so the second match must be another word.
+  const laterWord = /\s\p{L}/gu;
+  laterWord.lastIndex = firstWord;
+  return laterWord.test(text) && laterWord.test(text);
+}
+
 /** Suggest whole passages for same-call classification. The original stays intact until evidence is checked. */
 export function guardedRelevance(source: Source, broaden = false, screenFragments = false): {
   hold: Held | null; asides: IntakeSpan[]; supplemental: IntakeSpan[];
@@ -147,7 +157,7 @@ export function guardedRelevance(source: Source, broaden = false, screenFragment
       couldGovern(visible[i - 1] ?? '', visible[i], visible[i + 1] ?? ''));
   const plausibleQuestion = !hasWork && boundedReview && (asks.includes(true) || conversational.includes(true) || unclearFragment);
   const hold = plausibleQuestion ? { outcome: 'held' as const, source, intake: { reason: 'unrelated_ask' as const, evidence: spans } } : null;
-  const unmarkedWork = broaden && content.some((part, i) => !conversational[i] && !courtesy.test(part) && substantive.test(part));
+  const unmarkedWork = broaden && content.some((part, i) => !conversational[i] && !courtesy.test(part) && hasSubstantiveWords(part));
   if (!hasWork && !unmarkedWork) return { hold, asides: [], supplemental: [] };
 
   // If the brief uses another passage as copy or an answer as an input, keep the text together.
@@ -175,7 +185,7 @@ export function guardedRelevance(source: Source, broaden = false, screenFragment
       asides.push(passage);
     } else if (broaden && !mayUseAside && !commissioned(part, true) && !scopeCondition.test(part) &&
         (conversational[i] || hasWork && !work[i] && !pointsToWork && !statedConstraint.test(part) &&
-          !courtesy.test(part) && substantive.test(part))) {
+          !courtesy.test(part) && hasSubstantiveWords(part))) {
       supplemental.push(passage);
     }
   }

@@ -1,11 +1,30 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { assessGuardedRequest } from '../src/core/guarded-request-intake.ts';
-import { assessRequest, maskExcluded, possibleConversationalHold, restoreProjectSource } from '../src/core/request-intake.ts';
+import { assessRequest, guardedRelevance, maskExcluded, possibleConversationalHold, restoreProjectSource } from '../src/core/request-intake.ts';
 import { sparseProjectIntake } from '../src/core/sparse-project-intake.ts';
 import { createApiHandler } from '../src/server/api.ts';
 import { parseReviewResponse } from '../src/ui/reviewRequest.ts';
 import { candidate, sourceOf } from './fixtures/candidates.ts';
+
+test('broad guarded screening preserves word boundaries in unmarked scope fragments', () => {
+  const aside = 'When did paper maps first appear?';
+  const samples = [
+    ['[7]\u00a0βeta\u2003𐐀lpha', true],
+    ['[7] βeta 98 𐐀lpha', true],
+    ['[7] βeta 98𐐀lpha', false],
+    ['[7] βeta \u0301𐐀lpha', false],
+    ['ενα δυο', false],
+    ['# ξα βη', false],
+    ['λ'.repeat(12_000 - aside.length - 1), false],
+  ] as const;
+  for (const [fragment, hasScope] of samples) {
+    const source = sourceOf(`${fragment}\n${aside}`);
+    const { supplemental } = guardedRelevance(source, true);
+    assert.equal(supplemental.some(span => span.quote === aside), hasScope, fragment.slice(0, 40));
+    if (hasScope) assert(supplemental.every(span => source.text.slice(span.start, span.end) === span.quote));
+  }
+});
 
 test('whole-message outcomes carry exact evidence and never call inference', async () => {
   const api = createApiHandler({
