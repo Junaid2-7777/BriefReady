@@ -10,16 +10,21 @@ const questions: Record<string, string> = {
   'dashboard': 'What decisions should the dashboard help people make?',
   'data pipeline': 'What data should the pipeline take in and where should its output go?',
   'integration': 'Which systems need to connect and what should pass between them?',
+  'script': 'What should the script automate, and what inputs and outputs should it use?',
+  'test plan': 'What should the test plan cover, and which failures matter most?',
   'floor plan': 'What space should the floor plan cover, and how will it be used?',
   'site plan': 'What site and proposed work should the plan cover?',
   '3d model': 'What should the 3D model depict and what will it be used for?',
   'brochure': 'Who is the brochure for and what should it help them do?',
   'logo': 'What should the logo represent?',
   'report': 'What should the report cover and who will read it?',
+  'vehicle inspection report': 'Which vehicle should the inspection report cover, and what should the inspector check?',
+  'vehicle shortlist': 'What budget, intended use and must-have features should guide the vehicle shortlist?',
+  'comparison report': 'What options should the report compare, and which criteria matter most?',
   'spreadsheet': 'What should people be able to track or calculate in the spreadsheet?',
 };
 const artifactNames = Object.keys(questions).join('|');
-const completeMessage = new RegExp(String.raw`^(?:please )?(?:build|create|make|design|develop|draw|prepare|(?:i|we) (?:want|need|would like)|i'd like|we'd like) (?:a|an) (?<artifact>${artifactNames})[.!]?$`, 'u');
+const completeMessage = new RegExp(String.raw`^(?:please )?(?:build|create|make|design|develop|draw|prepare|write|draft|(?:i|we) (?:want|need|would like)|i'd like|we'd like) (?:a|an) (?<artifact>${artifactNames})[.!]?$`, 'u');
 
 export function sparseProjectIntake(source: Source): Review | null {
   const evidence = source.text.trim();

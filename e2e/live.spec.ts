@@ -123,3 +123,63 @@ test('signed-out fresh microjob returns a usable brief and zero questions', asyn
     observedAt: new Date().toISOString(), ...result,
   }, null, 2));
 });
+
+test.describe('signed-out guarded intake', () => {
+  test.skip(!process.env.BRIEFREADY_VERIFY_GUARDED, 'Enable for the release configured with guarded intake.');
+
+  test('explains a personal wish and arithmetic, then asks for scope on the corrected draft', async ({ page, context, request }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const health = await request.get('/api/health');
+    expect(health.ok()).toBeTruthy();
+    expect(await health.json()).toMatchObject({ intake: 'guarded' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/app');
+    const input = page.getByRole('textbox', { name: 'Paste your client’s message' });
+    const checks = [
+      ['I want a car', 'personal_request', 'What work would you like someone to do?', 'mobile-personal-wish.png'],
+      ["What's 2+2", 'arithmetic_question', 'This is a maths question.', 'mobile-arithmetic.png'],
+      ['!!! ### @@@', 'unreadable_input', 'We couldn’t read a request here.', 'mobile-unreadable.png'],
+    ] as const;
+    for (const [text, reason, message, screenshot] of checks) {
+      await input.fill(text);
+      const pending = page.waitForResponse(response =>
+        new URL(response.url()).pathname === '/api/reviews' && response.request().method() === 'POST');
+      await page.getByRole('button', { name: 'Review request' }).click();
+      const response = await pending;
+      expect(response.ok()).toBeTruthy();
+      expect(await response.json()).toMatchObject({
+        outcome: 'held', source: { text }, intake: { reason }, meta: { provider: 'BriefReady', attempts: 0 },
+      });
+      await expect(page.getByRole('heading', { name: message, exact: true })).toBeFocused();
+      await expect(input).toHaveValue(text);
+      await expect(page.getByRole('tablist')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: 'Review request' })).toBeDisabled();
+      await takeScreenshot(page, screenshot);
+      await page.getByRole('button', { name: 'Edit request', exact: true }).click();
+      await expect(input).toBeFocused();
+    }
+    await input.fill('Draw a floor plan.');
+    const { body } = await generate(page);
+    expect(body.meta).toMatchObject({ provider: 'BriefReady', attempts: 0 });
+    expect(body.review.records).toEqual(expect.arrayContaining([
+      expect.objectContaining({ status: 'confirmed', evidence: expect.objectContaining({ quote: 'Draw a floor plan.' }) }),
+    ]));
+    const first = page.locator('.first-question');
+    const question = 'What space should the floor plan cover, and how will it be used?';
+    await expect(first).toContainText(question);
+    await first.getByRole('button', { name: `Copy question: ${question}`, exact: true }).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(question);
+  });
+
+  test('admits commissioned vehicle research and ties it to the pasted evidence', async ({ page }) => {
+    await page.goto('/app');
+    const text = 'Prepare a shortlist of two used cargo vans for our delivery team. Include payload and fuel economy. We will supply the listings.';
+    await page.getByRole('textbox', { name: 'Paste your client’s message' }).fill(text);
+    const { body } = await generate(page);
+    expect(body.review.source.text).toBe(text);
+    const documents = body.review.records.filter(item => item.status === 'confirmed' && item.evidence);
+    expect(documents.some(item => /shortlist/i.test(item.evidence!.quote))).toBeTruthy();
+    expect(documents.every(item => text.slice(item.evidence!.start, item.evidence!.end) === item.evidence!.quote)).toBeTruthy();
+    await expect(page.getByRole('tab', { name: 'Brief' })).toBeVisible();
+  });
+});

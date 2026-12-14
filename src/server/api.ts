@@ -3,7 +3,8 @@ import type { IntakeMode, IntakeResult } from '../core/intake.ts';
 import { exactEditIntake } from '../core/exact-edit-intake.ts';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
 import { reviewIntake } from '../core/relevance.ts';
-import { assessRequest, maskExcluded, restoreProjectSource, supportedByGuardedIntake } from '../core/request-intake.ts';
+import { assessGuardedRequest } from '../core/guarded-request-intake.ts';
+import { assessRequest, maskExcluded, restoreProjectSource } from '../core/request-intake.ts';
 import { sparseProjectIntake } from '../core/sparse-project-intake.ts';
 import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
 import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
@@ -100,7 +101,7 @@ export function createApiHandler({
   allowRepair?: boolean;
 } = {}): (request: Request, peer?: RequestPeer) => Promise<Response> {
   const config = adaptionConfig(env);
-  const preference = env.BRIEFREADY_INTAKE ?? (env.VERCEL_ENV === 'production' ? 'off' : 'v1');
+  const preference = env.BRIEFREADY_INTAKE ?? 'guarded';
   const intakeMode: IntakeMode = preference === 'v1' || preference === 'v2' || preference === 'screen' || preference === 'guarded' ||
     preference === 'mixed' || preference === 'review' ? preference : 'off';
   const maxConcurrent = boundedInteger(env.BRIEFREADY_MAX_CONCURRENT_REVIEWS, 8, 1, 24);
@@ -177,7 +178,8 @@ export function createApiHandler({
     const source: Source = { id: randomUUID(), text: body.text, revision: body.revision, kind: 'request' };
     const modern = mode === 'v2' || mode === 'screen' || mode === 'guarded';
     const legacyIntake = mode === 'v1' || mode === 'mixed' || mode === 'review';
-    const intake = modern ? assessRequest(source, mode === 'v2') : { excluded: [] };
+    const intake = mode === 'guarded' ? assessGuardedRequest(source)
+      : modern ? assessRequest(source, mode === 'v2') : { excluded: [] };
     const excluded = 'excluded' in intake ? intake.excluded : [];
     const project = maskExcluded(source, excluded);
     const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
@@ -229,7 +231,7 @@ export function createApiHandler({
     }
 
     try {
-      if ('outcome' in intake && (mode !== 'guarded' || supportedByGuardedIntake(intake))) {
+      if ('outcome' in intake) {
         return json({ ...intake, meta: { ...metadata(), provider: 'BriefReady', model: null } });
       }
       const edit = exactEditIntake(project.text);
