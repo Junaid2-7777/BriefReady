@@ -1,16 +1,18 @@
 import { randomUUID } from 'node:crypto';
-import type { IntakeMode, IntakeResult } from '../core/intake.ts';
+import type { IntakeMode, IntakeResult, IntakeSpan } from '../core/intake.ts';
 import { exactEditIntake } from '../core/exact-edit-intake.ts';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
 import { reviewIntake } from '../core/relevance.ts';
 import { assessGuardedRequest } from '../core/guarded-request-intake.ts';
 import { assessRequest, maskExcluded, restoreProjectSource } from '../core/request-intake.ts';
+import { checkScopeRouting, scopePassages, type Passage } from '../core/scope-routing.ts';
 import { sparseProjectIntake } from '../core/sparse-project-intake.ts';
 import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
 import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
 import { EXTRACTOR_VERSION, extractAdaption, verificationRepairHints, type RepairReason, type VerificationRepairHint } from './extract.ts';
 import { BodyTooLargeError, readJson } from './json.ts';
 import { createReviewLimiter } from './rate-limit.ts';
+import { extractRoutedAdaption, routeAdaption, ROUTED_EXTRACTOR_VERSION } from './routed-extract.ts';
 import { productionSecurityHeaders } from './security-headers.ts';
 
 const MAX_REQUEST_BYTES = MAX_SOURCE_LENGTH * 6 + 1_024;
@@ -92,17 +94,21 @@ interface RequestPeer {
 export function createApiHandler({
   env = process.env,
   extract = extractAdaption,
+  routeScope = routeAdaption,
+  extractScope = extractRoutedAdaption,
   now = () => performance.now(),
   allowRepair = true,
 }: {
   env?: Record<string, string | undefined>;
   extract?: typeof extractAdaption;
+  routeScope?: typeof routeAdaption;
+  extractScope?: typeof extractRoutedAdaption;
   now?: () => number;
   allowRepair?: boolean;
 } = {}): (request: Request, peer?: RequestPeer) => Promise<Response> {
   const config = adaptionConfig(env);
   const preference = env.BRIEFREADY_INTAKE ?? 'guarded';
-  const intakeMode: IntakeMode = preference === 'v1' || preference === 'v2' || preference === 'screen' || preference === 'guarded' ||
+  const intakeMode: IntakeMode = preference === 'v1' || preference === 'v2' || preference === 'routed' || preference === 'screen' || preference === 'guarded' ||
     preference === 'mixed' || preference === 'review' ? preference : 'off';
   const maxConcurrent = boundedInteger(env.BRIEFREADY_MAX_CONCURRENT_REVIEWS, 8, 1, 24);
   const startsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_MINUTE, 180, 1, 600);
@@ -119,7 +125,7 @@ export function createApiHandler({
         status: config.apiKey ? 'ready' : 'unconfigured',
         provider: 'Adaption',
         model: config.model,
-        configuration: EXTRACTOR_VERSION,
+        configuration: intakeMode === 'routed' ? ROUTED_EXTRACTOR_VERSION : EXTRACTOR_VERSION,
         intake: intakeMode,
       }, config.apiKey ? 200 : 503);
     }
@@ -176,12 +182,15 @@ export function createApiHandler({
 
     active += 1;
     const source: Source = { id: randomUUID(), text: body.text, revision: body.revision, kind: 'request' };
-    const modern = mode === 'v2' || mode === 'screen' || mode === 'guarded';
+    const routed = mode === 'routed';
+    const modern = routed || mode === 'v2' || mode === 'screen' || mode === 'guarded';
     const legacyIntake = mode === 'v1' || mode === 'mixed' || mode === 'review';
-    const intake = mode === 'guarded' ? assessGuardedRequest(source)
+    const intake = mode === 'guarded' || routed ? assessGuardedRequest(source)
       : modern ? assessRequest(source, mode === 'v2') : { excluded: [] };
-    const excluded = 'excluded' in intake ? intake.excluded : [];
-    const project = maskExcluded(source, excluded);
+    let excluded: IntakeSpan[] = 'excluded' in intake ? intake.excluded : [];
+    let project = maskExcluded(source, excluded);
+    let projectKind: 'project' | 'unclassified' = routed ? 'unclassified' : 'project';
+    let projectUnits: Passage[] | undefined;
     const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
     const modelDeadline = AbortSignal.timeout(Math.max(0, Math.ceil(deadlineAt - now())));
     const signal = AbortSignal.any([request.signal, modelDeadline]);
@@ -190,7 +199,8 @@ export function createApiHandler({
     let attempts = 0;
     let firstFailure: RepairReason | undefined;
     const metadata = (): ReviewMetadata => ({
-      provider: 'Adaption', model, extractor: `${EXTRACTOR_VERSION}${mode === 'v2' ? '-scope-v2' : legacyIntake ? '-intake-v1' : ''}`,
+      provider: 'Adaption', model, extractor: routed ? ROUTED_EXTRACTOR_VERSION
+        : `${EXTRACTOR_VERSION}${mode === 'v2' ? '-scope-v2' : legacyIntake ? '-intake-v1' : ''}`,
       durationMs: Math.round(now() - startedAt), sourceCodeUnits: source.text.length, usage, attempts,
       ...(firstFailure ? { firstFailure } : {}),
     });
@@ -201,10 +211,11 @@ export function createApiHandler({
       if (error) throw error;
     };
     const recordUsage = (value: AdaptionUsage | null) => { usage = attempts === 1 ? value : combinedUsage(usage, value); };
+    const offerLookup = env.BRIEFREADY_BANK_HOLIDAYS === '1' ? { bankHolidays: true } : {};
     const checkedProject = (review: Review): IntakeResult | { review: Review } => {
       if (mode === 'off') return { review };
       return { outcome: 'reviewed', review: restoreProjectSource(review, source, excluded),
-        intake: { kind: excluded.length ? 'mixed' : 'project', excluded } };
+        intake: { kind: excluded.length ? 'mixed' : projectKind, excluded } };
     };
 
     async function attempt(repairReason?: RepairReason, repairHint?: VerificationRepairHint): Promise<IntakeResult | { review: Review }> {
@@ -213,7 +224,9 @@ export function createApiHandler({
       if (repairReason) firstFailure = repairReason;
       let extracted: Awaited<ReturnType<typeof extractAdaption>>;
       try {
-        extracted = await extract(project.text, config, {
+        extracted = routed ? await extractScope(project.text, projectUnits ?? scopePassages(project), config, {
+          signal, ...(repairReason && { repair: repairHint ?? repairReason }),
+        }) : await extract(project.text, config, {
           signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }),
           ...(legacyIntake && { intake: 'v1' }), ...(mode === 'v2' && { scopeOnly: true }),
         });
@@ -246,11 +259,39 @@ export function createApiHandler({
         }
       }
       if (local) {
-        return json({ ...checkedProject(local), meta: { ...metadata(), provider: 'BriefReady', model: null } });
+        if (routed) projectKind = 'project';
+        return json({ ...checkedProject(local), meta: { ...metadata(), ...offerLookup, provider: 'BriefReady', model: null } });
       }
       if (!config.apiKey) {
         const error = new AdaptionError('not_configured');
         return failure(error.status, { code: error.code, message: error.message, retryable: true });
+      }
+      if (routed) {
+        const units = scopePassages(source);
+        if (units.length > 0 && units.length <= 96) {
+          requireAvailableTime();
+          attempts += 1;
+          try {
+            const routing = await routeScope(units, config, { signal });
+            model = routing.model;
+            recordUsage(routing.usage);
+            requireAvailableTime();
+            const checked = checkScopeRouting(source, units, routing.roles);
+            if (checked && 'outcome' in checked) return json({ ...checked, meta: metadata() });
+            if (checked) {
+              excluded = checked.excluded;
+              project = maskExcluded(source, excluded);
+              const hints = new Map(units.map((unit, i) => [unit.start, routing.roles[i]]));
+              projectUnits = scopePassages(project).map(unit => ({ ...unit, role: hints.get(unit.start) }));
+              if (routing.roles.includes('work') && !routing.roles.some(role => role === 'aside' || role === 'unclear')) projectKind = 'project';
+            }
+          } catch (error) {
+            if (error instanceof AdaptionError) recordUsage(error.usage);
+            if (!(error instanceof ExtractionShapeError)) throw error;
+          }
+          const extraStart = reserve(null, now());
+          if (extraStart) return limitReached(extraStart.scope, extraStart.retryAfter);
+        }
       }
       let result: Awaited<ReturnType<typeof attempt>>;
       try {
@@ -263,7 +304,7 @@ export function createApiHandler({
           ? error.message as VerificationRepairHint : undefined;
         result = await attempt(reason, hint);
       }
-      return json({ ...result, meta: metadata() });
+      return json({ ...result, meta: { ...metadata(), ...('outcome' in result && result.outcome === 'held' ? {} : offerLookup) } });
     } catch (caught) {
       const error = deadlineError() ?? caught;
       if (error instanceof AdaptionError) {

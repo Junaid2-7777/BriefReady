@@ -10,7 +10,7 @@ export interface RelevanceRef {
 }
 
 export type IntakeSpan = Omit<Evidence, 'reason'>;
-export type IntakeMode = 'v1' | 'v2' | 'screen' | 'guarded' | 'mixed' | 'review' | 'off';
+export type IntakeMode = 'v1' | 'v2' | 'routed' | 'screen' | 'guarded' | 'mixed' | 'review' | 'off';
 export const holdReasons = ['unrelated_ask', 'social_only', 'needs_context', 'arithmetic_question',
   'personal_request', 'general_question', 'unreadable_input'] as const;
 export type HoldReason = typeof holdReasons[number];
