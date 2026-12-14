@@ -143,7 +143,9 @@ export function parseReviewResponse(body: unknown, text: string, revision: numbe
   return { outcome: 'reviewed', review, intake: { kind, excluded } };
 }
 
-export async function requestReview(text: string, revision: number, signal: AbortSignal): Promise<IntakeResult> {
+export type WorkspaceResult = IntakeResult & { bankHolidays?: true };
+
+export async function requestReview(text: string, revision: number, signal: AbortSignal): Promise<WorkspaceResult> {
   const response = await fetch('/api/reviews', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -160,5 +162,7 @@ export async function requestReview(text: string, revision: number, signal: Abor
     throw new ReviewRequestError(response.status === 429 ? { ...detail, code: 'review_rate_limited' } : detail,
       wait ? now + wait * 1_000 : null);
   }
-  return parseReviewResponse(body, text, revision);
+  const result = parseReviewResponse(body, text, revision);
+  return result.outcome === 'reviewed' && object(body) && object(body.meta) && body.meta.bankHolidays === true
+    ? { ...result, bankHolidays: true } : result;
 }

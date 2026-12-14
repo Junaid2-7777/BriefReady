@@ -5,11 +5,12 @@ import { flushSync } from 'react-dom';
 import primaryLogo from '../../branding/logos/briefready-primary.svg?url';
 import reverseLogo from '../../branding/logos/briefready-reverse.svg?url';
 import { MAX_SOURCE_LENGTH } from '../core/model.ts';
-import type { HoldReason, IntakeResult, IntakeSpan } from '../core/intake.ts';
+import type { HoldReason, IntakeSpan } from '../core/intake.ts';
 import type { Evidence, Review, ReviewError } from '../core/model.ts';
 import { examples } from './examples.ts';
 import { ReviewPanel, Status } from './ReviewPanel.tsx';
-import { requestReview, ReviewRequestError } from './reviewRequest.ts';
+import { requestReview, ReviewRequestError, type WorkspaceResult } from './reviewRequest.ts';
+import { BankHolidayLookup } from './BankHolidayLookup.tsx';
 
 type Phase = 'draft' | 'submitting' | 'ready' | 'held' | 'failed';
 const guidance: Record<HoldReason, { title: string; message: string }> = {
@@ -96,7 +97,7 @@ export function App() {
   const [hasEdits, setHasEdits] = useState(false);
   const [retryAt, setRetryAt] = useState<number | null>(null);
   const [clock, setClock] = useState(Date.now);
-  const [result, setResult] = useState<IntakeResult | null>(null);
+  const [result, setResult] = useState<WorkspaceResult | null>(null);
   const review = result?.outcome === 'reviewed' ? result.review : null;
   const excluded = result?.outcome === 'reviewed' ? result.intake.excluded : [];
   const hold = result?.outcome === 'held' ? guidance[result.intake.reason] : null;
@@ -503,6 +504,7 @@ export function App() {
               setHasEdits(changed);
               clearCopy();
             }} copy={copy} requestedRecord={recordJump} />}
+          {review && result?.bankHolidays && !pendingEdit && <BankHolidayLookup key={review.source.id + '-calendar'} />}
           {phase === 'draft' && <EmptyReview />}
           {hold && <div className="held-review">
             <ScanText className="held-icon" size={28} aria-hidden="true" />
