@@ -150,15 +150,10 @@ export function narrowClause(source: string, sentence: Span, quote: Span): Span 
     }
     if (right <= quote.start) start = right;
   }
-  // Narrow the negative object only when the quote is on that side of the
-  // boundary. A quote on the affirmative side keeps the entire restriction.
-  const exception = /\s*,?\s+\b(?:without|excluding|except(?: for)?|such as|for example|for instance|e\.g\.)(?![\p{L}\p{N}_])|(?:,|[–—-]|\bwith)\s+(?<no>no)\s+(?!(?:later|more|fewer|less|sooner|earlier|longer|other)\s+than\b|matter\b)/giu;
+  const exception = /\s*,?\s+\b(?:without|excluding|except for|such as|for example|for instance|e\.g\.)(?![\p{L}\p{N}_])/giu;
   for (const separator of raw.matchAll(exception)) {
     const separatorStart = sentence.start + separator.index;
-    const pivot = separatorStart + separator[0].search(separator.groups?.no ? /\bno\b/iu : /\p{L}/u);
-    // An exception to a prohibition is not an independently prohibited object.
-    if (/\bexcept\b/iu.test(separator[0]) &&
-      /\b(?:leave out|skip|omit|exclude|do not|without|no)\b/iu.test(raw.slice(start - sentence.start, separator.index))) continue;
+    const pivot = separatorStart + separator[0].search(/\p{L}/u);
     if (quote.start >= pivot && pivot > start && pivot < end) start = pivot;
   }
   return trimSpan(source, { start, end });

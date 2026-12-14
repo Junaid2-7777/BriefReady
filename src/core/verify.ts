@@ -4,7 +4,7 @@ import {
   shortWebsitePurposeGap, staffApprovalFeedback, vagueDeadline,
 } from './decisions.ts';
 import { enclosingSpan, indexEvidence, narrowClause, normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
-import { actorInClause, canonicalPhase, clauseParts, guardOf, hasAttachedRestriction, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
+import { actorInClause, canonicalPhase, clauseParts, guardOf, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
 import type { CandidateBatch, CandidateRecord, CheckedRecord, Commitment, Evidence, RecordStatus, RecordType, Review, Source } from './model.ts';
 import { sparseWebsiteIntake, WEBSITE_PURPOSE } from './website-intake.ts';
 
@@ -74,31 +74,15 @@ export function locate(source: Source, candidate: CandidateRecord, index: Return
   const candidates = matches.map((quote) => {
     const sentence = enclosingSpan(source.text, quote, index.passages);
     const context = contexts.find((span) => span.start <= quote.start && quote.end <= span.end);
-    let scoped = narrowClause(source.text, sentence, quote);
+    const scoped = narrowClause(source.text, sentence, quote);
     let focused = source.text.slice(scoped.start, scoped.end);
-    // A model may quote the complete instruction for an exclusion in its tail.
-    // Refocus only when the proposed subject occurs in that restriction alone.
-    if (candidate.commitment === 'excluded' && hasAttachedRestriction(focused)) {
-      const tail = narrowClause(source.text, scoped, { start: quote.end - 1, end: quote.end });
-      const wording = source.text.slice(tail.start, tail.end);
-      if (tail.start > scoped.start && tail.start >= quote.start && tail.start < quote.end &&
-        modality(wording) === 'excluded' && overlap(candidate.statement, wording) > 0 &&
-        !overlap(candidate.statement, source.text.slice(scoped.start, tail.start))) {
-        scoped = tail;
-        focused = wording;
-      }
-    }
     const prefix = source.text.slice(sentence.start, scoped.start);
     // A fronted condition governs coordinated promises with different subjects.
     // Preserve the qualifier while checking the actor of this promise on its own.
-    const restriction = /^(?:without|except|excluding|no)\b/iu.test(focused) && hasAttachedRestriction(prefix + focused);
-    if ((restriction || /\band\s+$/iu.test(prefix)) && !/\b(?:regardless|anyway|independently|either way)\b/iu.test(focused)) {
+    if (/\band\s+$/iu.test(prefix) && !/\b(?:regardless|anyway|independently|either way)\b/iu.test(focused)) {
       const guard = guardOf(prefix);
       if (guard && prefix.startsWith(guard) && !/\b(?:but|however|whereas)\b/iu.test(withoutQuotedContent(prefix.slice(guard.length)))) {
         focused = guard + ', ' + focused;
-      } else if (restriction && !phaseOf(focused)) {
-        const heading = prefix.match(/^([^,]{1,40}),\s+/u)?.[1];
-        if (heading && phaseOf(heading) === normalize(heading)) focused = heading + ', ' + focused;
       }
     }
     const continuation = scoped.start === sentence.start && scoped.end === sentence.end
@@ -145,19 +129,10 @@ function inferredPhase(candidate: CandidateRecord, focused: string, wide: string
 
 function inferredQuantity(candidate: CandidateRecord, focused: string): string | null {
   if (!candidate.quantity || candidate.commitment === 'missing') return null;
-  // A threshold in an approval condition is not a count of the deliverable.
-  focused = withoutQuotedContent(mainClause(focused));
   const proposed = numericValues(candidate.quantity);
   if (!proposed.size && !/\b(?:all|both|each|every|single|double|pair|dozen|half|quarter|hundred|thousand)\b/iu.test(candidate.quantity)) return null;
   const exact = quoteMatches(focused, candidate.quantity);
-  if (exact.length === 1) {
-    const { start, end } = exact[0];
-    const preceding = focused.slice(0, start);
-    if (/\b(?:phase|version|room|section|chapter|level|model|by|on)\s+$/iu.test(preceding)) return null;
-    const bound = /\b(?:up to|at most|at least|exactly|no (?:more|fewer|less) than|a maximum of|a minimum of)\s+$/iu.exec(preceding);
-    const unit = /^(?:\s+per\s+[\p{L}\p{M}-]+|\s+each)\b/iu.exec(focused.slice(end));
-    return focused.slice(bound?.index ?? start, end + (unit?.[0].length ?? 0));
-  }
+  if (exact.length === 1) return focused.slice(exact[0].start, exact[0].end);
 
   const source = numericValues(focused);
   if (proposed.size && ![...proposed].every((value) => source.has(value))) return null;
@@ -193,7 +168,7 @@ function approvalIsSettled(source: Source, guard: string): boolean {
   return sentences(source.text).some(({ start, end }) => {
     const clause = source.text.slice(start, end);
     if (modality(clause) !== null) return false;
-    const settled = /^(i|.{2,60}?)\s+(?:has |have )?(?:already )?(?:approved|rejected|declined)\s+([^.,;!?]{1,100})[.!]?$/iu.exec(clause);
+    const settled = /^(.{2,60}?)\s+(?:has |have )?(?:already )?(?:approved|rejected|declined)\s+([^.,;!?]{1,100})[.!]?$/iu.exec(clause);
     if (approval && settled) return normalize(settled[1]) === normalize(approval.approver) &&
       normalize(settled[2]) === normalize(approval.action);
     return overlap(clause, guard) >= 2 &&
@@ -203,7 +178,7 @@ function approvalIsSettled(source: Source, guard: string): boolean {
 
 const explicitFutureSupply = /\b(?:will|shall|must|should|is going to|are going to)\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*)\b|\b(?:we|i|you)'ll\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*)\b/u;
 const completedSupply = /\b(?:i|we|the client)\s+(?:(?:has|have|already)\s+)*(?:provided|supplied|sent|uploaded|shared|given)\b/u;
-const scopeClosure = /^(?:(?:this|that|it) is (?:the )?(?:(?:entire|whole|complete) (?:job|scope|request|specification)|only change)|nothing else is (?:needed|required)|(?:leave|keep) everything else unchanged|no other (?:text|copy|wording) needs changing)[.!]*$/u;
+const scopeClosure = /^(?:(?:this|that|it) is (?:the )?(?:(?:entire|whole|complete) (?:job|scope|request|specification)|only change)|nothing else is (?:needed|required))[.!]*$/u;
 
 function usesExistingInput(value: string): boolean {
   const text = normalize(withoutQuotedContent(value));
@@ -233,7 +208,7 @@ function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: 
   return candidate.type;
 }
 
-const quantityMarker = /\b(?:up to|at most|at least|exactly|no more than|no fewer than|no less than|a maximum of|a minimum of)\s+\S/iu;
+const quantityMarker = /\b(?:up to|at most|at least|exactly|no more than|no fewer than|a maximum of|a minimum of)\s+\S/iu;
 const semanticMarker = /\b(?:only|without|except|excluding|must|not|cannot|never|after|before|per|using|existing|unchanged|entire job|this release)\b/iu;
 const orderMarker = /\b(?:before|after|first|then|followed by|in (?:that|this|the specified|the given) order|respectively)\b/iu;
 const strengthWords = new Set(['always', 'never', 'automatically', 'immediately', 'unlimited', 'free', 'guarantee', 'only', 'all', 'every', 'before', 'after']);
@@ -256,9 +231,6 @@ function statementFor(candidate: CandidateRecord, commitment: Commitment, focuse
     return { statement: proposed, recovered: false };
   }
   if (commitment === 'undecided') return { statement: evidence.quote, recovered: true };
-  // A paraphrase can contain every source word and still reverse the relative
-  // exclusion or move it onto the main task. Preserve the source relationship.
-  if (hasAttachedRestriction(focused)) return { statement: focused, recovered: proposed !== focused };
 
   const statementTerms = terms(proposed);
   const sourceTerms = terms(focused);
@@ -324,8 +296,7 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
   const vague = (['quality', 'date', 'constraint', 'workflow'] as RecordType[]).includes(candidate.type) &&
     (vagueAttribute.test(selectedPhrase) || (styleField && !namedDesign && vagueStylePhrase.test(selectedPhrase)));
   const sourceWording = normalize(withoutQuotedContent(focused));
-  const wholeClosure = scopeClosure.test(sourceWording);
-  const explicitScopeClosure = wholeClosure ||
+  const explicitScopeClosure = scopeClosure.test(sourceWording) ||
     (selectedPhrase === "that's all" && /,\s+that's all[.!]*$/u.test(sourceWording));
   const related = overlap(candidate.statement, focused) > 0 || Boolean(candidate.field && overlap(candidate.field, focused));
   if (!related && !explicitScopeClosure && !(candidate.commitment === 'undecided' && separableDecision(candidate, evidence, focused, guard))) {
@@ -347,7 +318,7 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
   const status: RecordStatus = commitment === 'undecided' ? 'unclear' : commitment === 'context' ? 'context' : 'confirmed';
   const type = explicitScopeClosure ? 'constraint' : approval ? 'workflow' : checkedType(candidate, commitment, actor, focused);
   const inlineDate = commitment === 'required' && type === 'date' && !phase && inlineDateLabel(evidence.quote, focused);
-  const sourcedLabel = wholeClosure ? focused : explicitScopeClosure ? evidence.quote :
+  const sourcedLabel = explicitScopeClosure ? evidence.quote :
     timing && commitment === 'undecided' ? missingLabel(candidate) : inlineDate;
   const { statement, recovered } = sourcedLabel
     ? { statement: sourcedLabel, recovered: false }
@@ -386,10 +357,10 @@ function approvalGaps(source: Source, records: CheckedRecord[], usedIds: Readonl
     while (usedIds.has(id)) id += '_';
     const field = `prerequisite.approval ${approval.approver} ${approval.action}`;
     gaps.set(key, {
-      id, type: 'workflow', statement: `Approval from ${approval.label} is unconfirmed.`, quote: guard, context,
+      id, type: 'workflow', statement: `Approval from ${approval.approver} is unconfirmed.`, quote: guard, context,
       commitment: 'undecided', actor: null, quantity: null, phase: task.phase, guard: null, field,
       reason: 'The requested work depends on an explicit approval that the request has not confirmed.',
-      question: approval.question, affects: [task.id], alternatives: [],
+      question: `Has ${approval.approver} approved ${approval.action}?`, affects: [task.id], alternatives: [],
     });
   }
   return [...gaps.values()];

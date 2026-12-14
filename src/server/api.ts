@@ -1,20 +1,16 @@
 import { randomUUID } from 'node:crypto';
-import type { IntakeMode, IntakeResult, IntakeSpan } from '../core/intake.ts';
+import type { IntakeMode, IntakeResult } from '../core/intake.ts';
 import { exactEditIntake } from '../core/exact-edit-intake.ts';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
 import { reviewIntake } from '../core/relevance.ts';
 import { assessGuardedRequest } from '../core/guarded-request-intake.ts';
 import { assessRequest, maskExcluded, restoreProjectSource } from '../core/request-intake.ts';
-import { checkScopeRouting, scopePassages, type Passage } from '../core/scope-routing.ts';
 import { sparseProjectIntake } from '../core/sparse-project-intake.ts';
 import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
 import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
 import { EXTRACTOR_VERSION, extractAdaption, verificationRepairHints, type RepairReason, type VerificationRepairHint } from './extract.ts';
 import { BodyTooLargeError, readJson } from './json.ts';
 import { createReviewLimiter } from './rate-limit.ts';
-import {
-  bindScopeRecords, extractOnePassAdaption, extractRoutedAdaption, ONE_PASS_EXTRACTOR_VERSION, routeAdaption, ROUTED_EXTRACTOR_VERSION,
-} from './routed-extract.ts';
 import { productionSecurityHeaders } from './security-headers.ts';
 
 const MAX_REQUEST_BYTES = MAX_SOURCE_LENGTH * 6 + 1_024;
@@ -96,29 +92,24 @@ interface RequestPeer {
 export function createApiHandler({
   env = process.env,
   extract = extractAdaption,
-  routeScope = routeAdaption,
-  extractScope = extractRoutedAdaption,
-  extractCombined = extractOnePassAdaption,
   now = () => performance.now(),
   allowRepair = true,
 }: {
   env?: Record<string, string | undefined>;
   extract?: typeof extractAdaption;
-  routeScope?: typeof routeAdaption;
-  extractScope?: typeof extractRoutedAdaption;
-  extractCombined?: typeof extractOnePassAdaption;
   now?: () => number;
   allowRepair?: boolean;
 } = {}): (request: Request, peer?: RequestPeer) => Promise<Response> {
   const config = adaptionConfig(env);
   const preference = env.BRIEFREADY_INTAKE ?? 'guarded';
-  const intakeMode: IntakeMode = preference === 'v1' || preference === 'v2' || preference === 'routed' || preference === 'one-pass' || preference === 'screen' || preference === 'guarded' ||
+  const intakeMode: IntakeMode = preference === 'v1' || preference === 'v2' || preference === 'screen' || preference === 'guarded' ||
     preference === 'mixed' || preference === 'review' ? preference : 'off';
   const maxConcurrent = boundedInteger(env.BRIEFREADY_MAX_CONCURRENT_REVIEWS, 8, 1, 24);
   const startsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_MINUTE, 180, 1, 600);
   const clientStartsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_CLIENT_PER_MINUTE, 30, 1, 240);
   const bodyTimeoutMs = boundedInteger(env.BRIEFREADY_BODY_TIMEOUT_MS, 10_000, 1_000, 30_000);
   const reserve = createReviewLimiter(startsPerMinute, clientStartsPerMinute);
+  const offerLookup = env.BRIEFREADY_BANK_HOLIDAYS === '1' ? { bankHolidays: true } : {};
   let active = 0;
 
   return async function api(request, peer) {
@@ -129,8 +120,7 @@ export function createApiHandler({
         status: config.apiKey ? 'ready' : 'unconfigured',
         provider: 'Adaption',
         model: config.model,
-        configuration: intakeMode === 'one-pass' ? ONE_PASS_EXTRACTOR_VERSION
-          : intakeMode === 'routed' ? ROUTED_EXTRACTOR_VERSION : EXTRACTOR_VERSION,
+        configuration: EXTRACTOR_VERSION,
         intake: intakeMode,
       }, config.apiKey ? 200 : 503);
     }
@@ -187,17 +177,12 @@ export function createApiHandler({
 
     active += 1;
     const source: Source = { id: randomUUID(), text: body.text, revision: body.revision, kind: 'request' };
-    const onePass = mode === 'one-pass';
-    const routed = mode === 'routed' || onePass;
-    const modern = routed || mode === 'v2' || mode === 'screen' || mode === 'guarded';
+    const modern = mode === 'v2' || mode === 'screen' || mode === 'guarded';
     const legacyIntake = mode === 'v1' || mode === 'mixed' || mode === 'review';
-    const intake = mode === 'guarded' || routed ? assessGuardedRequest(source)
+    const intake = mode === 'guarded' ? assessGuardedRequest(source)
       : modern ? assessRequest(source, mode === 'v2') : { excluded: [] };
-    let excluded: IntakeSpan[] = 'excluded' in intake ? intake.excluded : [];
-    let project = maskExcluded(source, excluded);
-    let projectKind: 'project' | 'unclassified' = routed ? 'unclassified' : 'project';
-    let projectUnits: Passage[] | undefined;
-    const combinedUnits = onePass ? scopePassages(source) : [];
+    const excluded = 'excluded' in intake ? intake.excluded : [];
+    const project = maskExcluded(source, excluded);
     const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
     const modelDeadline = AbortSignal.timeout(Math.max(0, Math.ceil(deadlineAt - now())));
     const signal = AbortSignal.any([request.signal, modelDeadline]);
@@ -206,8 +191,7 @@ export function createApiHandler({
     let attempts = 0;
     let firstFailure: RepairReason | undefined;
     const metadata = (): ReviewMetadata => ({
-      provider: 'Adaption', model, extractor: onePass ? ONE_PASS_EXTRACTOR_VERSION : routed ? ROUTED_EXTRACTOR_VERSION
-        : `${EXTRACTOR_VERSION}${mode === 'v2' ? '-scope-v2' : legacyIntake ? '-intake-v1' : ''}`,
+      provider: 'Adaption', model, extractor: `${EXTRACTOR_VERSION}${mode === 'v2' ? '-scope-v2' : legacyIntake ? '-intake-v1' : ''}`,
       durationMs: Math.round(now() - startedAt), sourceCodeUnits: source.text.length, usage, attempts,
       ...(firstFailure ? { firstFailure } : {}),
     });
@@ -218,57 +202,19 @@ export function createApiHandler({
       if (error) throw error;
     };
     const recordUsage = (value: AdaptionUsage | null) => { usage = attempts === 1 ? value : combinedUsage(usage, value); };
-    const offerLookup = env.BRIEFREADY_BANK_HOLIDAYS === '1' ? { bankHolidays: true } : {};
     const checkedProject = (review: Review): IntakeResult | { review: Review } => {
       if (mode === 'off') return { review };
       return { outcome: 'reviewed', review: restoreProjectSource(review, source, excluded),
-        intake: { kind: excluded.length ? 'mixed' : projectKind, excluded } };
+        intake: { kind: excluded.length ? 'mixed' : 'project', excluded } };
     };
 
     async function attempt(repairReason?: RepairReason, repairHint?: VerificationRepairHint): Promise<IntakeResult | { review: Review }> {
       requireAvailableTime();
       attempts += 1;
       if (repairReason) firstFailure = repairReason;
-      if (onePass && combinedUnits.length > 0 && combinedUnits.length <= 96) {
-        let proposed: Awaited<ReturnType<typeof extractOnePassAdaption>>;
-        try {
-          proposed = await extractCombined(combinedUnits, config, { signal, ...(repairReason && { repair: repairHint ?? repairReason }) });
-        } catch (error) {
-          if (error instanceof AdaptionError) recordUsage(error.usage);
-          throw error;
-        }
-        model = proposed.model;
-        recordUsage(proposed.usage);
-        requireAvailableTime();
-        const originalIds = new Set(combinedUnits.map(unit => unit.id));
-        if (proposed.records.some(({ at, commitment }) => !at ? commitment !== 'missing' : !originalIds.has(at))) {
-          throw new VerificationError('quote-not-found');
-        }
-        const routing = proposed.roles ? checkScopeRouting(source, combinedUnits, proposed.roles) : null;
-        if (routing && 'outcome' in routing) return routing;
-        excluded = routing?.excluded ?? [];
-        projectKind = routing && proposed.roles?.includes('work') && !proposed.roles.some(role => role === 'aside' || role === 'unclear')
-          ? 'project' : 'unclassified';
-        project = maskExcluded(source, excluded);
-        const retained = combinedUnits.map((unit, i) => ({ ...unit, role: proposed.roles?.[i] })).filter(unit =>
-          !excluded.some(span => span.start <= unit.start && unit.end <= span.end));
-        const retainedIds = new Set(retained.map(unit => unit.id));
-        const records = proposed.records.filter(record => !record.at || retainedIds.has(record.at));
-        let candidates;
-        try {
-          candidates = bindScopeRecords(records, retained, project.text);
-        } catch {
-          throw new VerificationError('quote-not-found');
-        }
-        const result = checkedProject(verify(project, candidates));
-        requireAvailableTime();
-        return result;
-      }
       let extracted: Awaited<ReturnType<typeof extractAdaption>>;
       try {
-        extracted = routed ? await extractScope(project.text, projectUnits ?? scopePassages(project), config, {
-          signal, ...(repairReason && { repair: repairHint ?? repairReason }),
-        }) : await extract(project.text, config, {
+        extracted = await extract(project.text, config, {
           signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }),
           ...(legacyIntake && { intake: 'v1' }), ...(mode === 'v2' && { scopeOnly: true }),
         });
@@ -301,39 +247,11 @@ export function createApiHandler({
         }
       }
       if (local) {
-        if (routed) projectKind = 'project';
         return json({ ...checkedProject(local), meta: { ...metadata(), ...offerLookup, provider: 'BriefReady', model: null } });
       }
       if (!config.apiKey) {
         const error = new AdaptionError('not_configured');
         return failure(error.status, { code: error.code, message: error.message, retryable: true });
-      }
-      if (mode === 'routed') {
-        const units = scopePassages(source);
-        if (units.length > 0 && units.length <= 96) {
-          requireAvailableTime();
-          attempts += 1;
-          try {
-            const routing = await routeScope(units, config, { signal });
-            model = routing.model;
-            recordUsage(routing.usage);
-            requireAvailableTime();
-            const checked = checkScopeRouting(source, units, routing.roles);
-            if (checked && 'outcome' in checked) return json({ ...checked, meta: metadata() });
-            if (checked) {
-              excluded = checked.excluded;
-              project = maskExcluded(source, excluded);
-              const hints = new Map(units.map((unit, i) => [unit.start, routing.roles[i]]));
-              projectUnits = scopePassages(project).map(unit => ({ ...unit, role: hints.get(unit.start) }));
-              if (routing.roles.includes('work') && !routing.roles.some(role => role === 'aside' || role === 'unclear')) projectKind = 'project';
-            }
-          } catch (error) {
-            if (error instanceof AdaptionError) recordUsage(error.usage);
-            if (!(error instanceof ExtractionShapeError)) throw error;
-          }
-          const extraStart = reserve(null, now());
-          if (extraStart) return limitReached(extraStart.scope, extraStart.retryAfter);
-        }
       }
       let result: Awaited<ReturnType<typeof attempt>>;
       try {
