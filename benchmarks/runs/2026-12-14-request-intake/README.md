@@ -30,4 +30,4 @@ The initial guarded candidate passed 6/8 clear holds and 4/5 sparse-purpose cont
 
 A second independently authored targeted set initially passed 20/22. It exposed a missed standalone shopping wish and a failed placement exclusion on genuine work. The revised guarded route passed all 22 on the same frozen requests, including 12/12 standalone holds, 4/4 sparse first questions, 0/10 false holds and 10/10 genuine projects with the keyed scope in both exports. This replay used controlled extraction and no provider calls. [Second targeted report and pinned replay](targeted-b-README.md)
 
-Guarded intake qualifies for production on the targeted replay. It uses whole-input recognition and retains the established extraction prompt for ordinary briefs. Broad screening and automatic mixed filtering stay off. [Release decision](summary.json)
+Guarded intake shipped after the targeted replay, with 14/14 signed-out browser checks. It uses whole-input recognition and retains the established extraction prompt for ordinary briefs. Broad screening and automatic mixed filtering stay off. [Release decision](summary.json) · [Verified deployment](release.json)

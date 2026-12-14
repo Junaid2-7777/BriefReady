@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "recordDay": "2026-12-14",
+  "timezone": "Asia/Calcutta",
+  "sourceCommit": "70810737ad5428c4f7bec11843d64ccbfb78641a",
+  "deployment": "dpl_HoTYYZePgv4BTXVdAEteDkkNBCdL",
+  "productionUrl": "https://briefready.junaidahamed.cv",
+  "health": {
+    "status": "ready",
+    "provider": "Adaption",
+    "model": "glm-5.3-flash",
+    "configuration": "briefready-r3-v2",
+    "intake": "guarded"
+  },
+  "rollbackDeployment": "dpl_6ZcTWzKcFFMijYBMEhJixNfBQ1Ph",
+  "scope": {
+    "guardedWholeInputGuidance": true,
+    "localSparseProjectQuestions": true,
+    "automaticMixedFiltering": false,
+    "broadScreening": false,
+    "newBroadExtractionPrompt": false
+  },
+  "stagedEndpointChecks": {
+    "passed": 5,
+    "scheduled": 5,
+    "checks": ["health", "archive identity and counts", "standalone personal wish", "standalone arithmetic", "bare floor plan"],
+    "deploymentProtectionBypassed": true,
+    "providerCallsForThreeReviewProbes": 0
+  },
+  "signedOut": {
+    "checkedEndpoints": ["/api/health", "/benchmarks/agent.json"],
+    "archiveSourceCommitMatches": true,
+    "archiveIntakeMetricRows": 9,
+    "archiveV3PublicCases": 144,
+    "browser": {
+      "engine": "Chromium",
+      "startedAt": "2026-12-14T03:09:06.573Z",
+      "checked": 14,
+      "passed": 14,
+      "skipped": 0,
+      "specs": ["e2e/live.spec.ts", "e2e/benchmarks.spec.ts"],
+      "coverage": ["personal wish, arithmetic and unreadable input guidance", "source and copy after correcting a draft", "vehicle research with checked evidence", "booking amendment and exclusions", "vague and sparse website", "complete microjob without questions", "benchmark report and JSON parity"]
+    },
+    "filingPdf": {
+      "url": "https://raw.githubusercontent.com/Junaid2-7777/BriefReady/70810737ad5428c4f7bec11843d64ccbfb78641a/output/pdf/BriefReady_Round3_Crashout.pdf",
+      "sha256": "ecbfdb6b5282bee065c426d5036e0e4b78bab7d9a7852d2a575f8034a9b626ca",
+      "pages": 5,
+      "checkedAgainstCheckout": true
+    }
+  },
+  "cleanCheckout": {
+    "runtime": "Node 24.24.0",
+    "dependencyInstall": "npm ci",
+    "devServer": "npm run dev",
+    "workspaceHttpStatus": 200,
+    "modelFreeProbe": "The bare floor plan returned a checked local review and its purpose question without an Adaption key.",
+    "productionBuild": "passed",
+    "publicIntakeReplay": "matched committed receipt"
+  },
+  "related": {
+    "study": "summary.json",
+    "freshHoldout": "fresh-holdout.json",
+    "qualifiedReplay": "targeted-b-replay.json"
+  }
+}

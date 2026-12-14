@@ -1,8 +1,8 @@
 # Team Crashout product report
 
-[Public PDF for filing](https://raw.githubusercontent.com/Junaid2-7777/BriefReady/main/output/pdf/BriefReady_Round3_Crashout.pdf) · [Repository copy](../../../output/pdf/BriefReady_Round3_Crashout.pdf) · [Latest benchmark evidence](../../../benchmarks/runs/2026-12-14-request-intake/README.md) · [Check the eight filing items](../EVALUATION-AND-RELEASE.md#filing-packet-and-evidence-records)
+[Public PDF for filing](https://raw.githubusercontent.com/Junaid2-7777/BriefReady/70810737ad5428c4f7bec11843d64ccbfb78641a/output/pdf/BriefReady_Round3_Crashout.pdf) · [Repository copy](../../../output/pdf/BriefReady_Round3_Crashout.pdf) · [Latest benchmark evidence](../../../benchmarks/runs/2026-12-14-request-intake/README.md) · [Check the eight filing items](../EVALUATION-AND-RELEASE.md#filing-packet-and-evidence-records)
 
-The first page links the working project, source and benchmark report. Page 2 covers the feature set and implementation. Page 3 reproduces the filed commitments. Page 4 gives test outcomes and limitations. Page 5 covers data, the opt-in pilot, next steps, individual contribution and AI involvement. Junaid Ahamed is the sole entrant and files Team Crashout’s entry. [Previous public verification](../../../benchmarks/runs/2026-12-14-round3/evidence-deployment.json)
+The first page links the working project, source and benchmark report. Page 2 covers the feature set and implementation. Page 3 reproduces the filed commitments. Page 4 gives test outcomes and limitations. Page 5 covers data, the opt-in pilot, next steps, individual contribution and AI involvement. Junaid Ahamed is the sole entrant and files Team Crashout’s entry. [Signed-out public verification](../../../benchmarks/runs/2026-12-14-request-intake/release.json)
 
 ## Rebuild the PDF
 
