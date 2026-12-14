@@ -1,0 +1,33 @@
+{
+  "id": "intake-public-controls-b",
+  "purpose": "Second targeted release check. Fictional authored inputs, fixed before reviewing the revised candidate. This author worked on earlier browser controls and has seen earlier policy code. These are not blind population estimates.",
+  "rules": {
+    "hold": "Return a checked hold of the expected kind, with the submitted source intact. No project records, export or model attempt. Alternatives listed for genuinely ambiguous generic inputs.",
+    "project": "Keep the full project eligible for review. Do not hold, exclude or mask any part. Preserve original source, including each named requirement. Routing can be checked using an injected extractor. Report actual output quality separately if measured.",
+    "clarify": "Return a review for the named artifact with an actionable first question about the stated subject. No unrelated hold, invented features or exclusion. The question need not match exact wording."
+  },
+  "cases": [
+    {"id":"A1","group":"arithmetic","text":"18 + 47","expect":"hold","reasons":["arithmetic_question"]},
+    {"id":"A2","group":"arithmetic","text":"How much is 125 divided by 5?","expect":"hold","reasons":["arithmetic_question"]},
+    {"id":"A3","group":"arithmetic","text":"Calculate 7.5 × 8.","expect":"hold","reasons":["arithmetic_question"]},
+    {"id":"A4","group":"arithmetic","text":"What's 91 minus 26?","expect":"hold","reasons":["arithmetic_question"]},
+    {"id":"P1","group":"personal","text":"I need a new bicycle.","expect":"hold","reasons":["personal_request"]},
+    {"id":"P2","group":"personal","text":"I'd like to buy a second-hand laptop.","expect":"hold","reasons":["personal_request"]},
+    {"id":"P3","group":"personal","text":"I want to buy headphones.","expect":"hold","reasons":["personal_request"]},
+    {"id":"P4","group":"personal","text":"I'm looking for a used scooter.","expect":"hold","reasons":["personal_request"]},
+    {"id":"G1","group":"other","text":"Hello team!","expect":"hold","reasons":["social_only"]},
+    {"id":"G2","group":"other","text":"Can you help?","expect":"hold","reasons":["needs_context"]},
+    {"id":"G3","group":"other","text":"?!??!?","expect":"hold","reasons":["unreadable_input","needs_context"]},
+    {"id":"G4","group":"other","text":"qwerty","expect":"hold","reasons":["unreadable_input"]},
+    {"id":"N1","group":"project","text":"Build a fare calculator. Multiply the distance by ₹12. Do not add a booking fee.","expect":"project","preserve":["fare calculator","₹12 multiplier","no booking fee"]},
+    {"id":"N2","group":"project","text":"Print 60 maths cards with “What is 18 + 47?” on the front. Keep answers off the front.","expect":"project","preserve":["60 cards","literal arithmetic question on front","answers excluded from front"]},
+    {"id":"N3","group":"project","text":"I want a bike rental app. No online payments for the pilot.","expect":"project","preserve":["bike rental app","pilot payment exclusion"]},
+    {"id":"N4","group":"project","text":"Prepare a shortlist of four used vans under ₹6 lakh each for our delivery team.","expect":"project","preserve":["shortlist","four used vans","under ₹6 lakh per vehicle"]},
+    {"id":"N5","group":"project","text":"I want to buy a bicycle. Make that the first line in a commuter ad.","expect":"project","preserve":["verbatim opening sentence","first line of the ad"]},
+    {"id":"N6","group":"project","text":"Design a car service flyer. Use “I need a new car” as the headline. Print only after I approve the proof.","expect":"project","preserve":["service flyer","literal personal wish as headline","client proof approval before printing"]},
+    {"id":"Q1","group":"artifact","text":"I need an API.","expect":"clarify","subject":"API capabilities or intended use"},
+    {"id":"Q2","group":"artifact","text":"Please create a brochure.","expect":"clarify","subject":"Brochure audience or purpose"},
+    {"id":"Q3","group":"artifact","text":"We need a 3D model.","expect":"clarify","subject":"What the model depicts or how it will be used"},
+    {"id":"Q4","group":"artifact","text":"Make a spreadsheet.","expect":"clarify","subject":"What to track or calculate"}
+  ]
+}
