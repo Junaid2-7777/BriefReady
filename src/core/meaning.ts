@@ -56,6 +56,11 @@ const uncertainty = /\b(?:(?:haven't|hasn't|have not|has not|never) (?:yet )?(?:
 const sourceQuestion = /\?[\s"'”’)]*$/u;
 const directWorkRequest = /^(?:could|can|would|will) you\s+(?:please\s+)?(?:be able to\s+)?(?:add|build|create|design|deliver|develop|draft|enable|include|install|make|publish|replace|send|set up|ship|supply|translate|update|write)\b/u;
 const hypothetical = /\b(?:for example|for instance|as an example|such as)\b/u;
+const exerciseFrame = /^(?:(?:in|for) (?:an? |the |this )?(?:[\p{L}-]+ ){0,3}(?:quiz|exercise|scenario|case study|thought experiment)[,:]? )?(?:suppose|imagine|pretend|assume)(?: that)? /u;
+const assignmentActors = '(?:client|customer|company|designer|developer|builder)';
+const assignmentVerbs = '(?:ask(?:s|ed)?|request(?:s|ed)?|want(?:s|ed)?|hire[sd]?|need(?:s|ed)?)';
+const reportedAssignment = new RegExp('^(?:an?|the) (?:fictional |hypothetical |imaginary )?' + assignmentActors + ' ' + assignmentVerbs + '\\b', 'u');
+const fictionalAssignment = new RegExp('^(?:an?|the) (?:fictional|hypothetical|imaginary) ' + assignmentActors + ' ' + assignmentVerbs + '\\b', 'u');
 const historic = /^(?:historically\b|previously\b|an example\b|example:|(?:in )?(?:our|the|we used an?) (?:old|previous|original)\b|at (?:our|the) (?:last|previous) (?:launch|release|event)\b|(?:our|the) (?:existing|current) [^,.;!?]{1,65}?\s+(?:has|used|uses|had|runs|ran|shows|showed|supports|offers)\b)|\b(?:currently|at present|right now)\b.*\b(?:have|use[sd]?|run|show[sn]?)\b/u;
 const optional = /^(?:please )?consider\s+(?:whether|if|how|when|which|add\w*|allow\w*|us(?:e|ing)|let\w*|includ\w*|build\w*|offer\w*)\b|\b(?:is|are|would be) optional\b/u;
 const placementExclusion = /^(?:please )?(?:keep|leave) [^,.;!?]{1,80} off (?:the|our|your|my) (?:(?!\b(?:and|or|but|then)\b)[\p{L}\p{N} -]){1,55}[.!]?$/u;
@@ -88,7 +93,9 @@ export function mainClause(raw: string): string {
 
 export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' | 'context' | null {
   const clause = normalize(withoutQuotedContent(raw));
-  if (historic.test(clause) || /^(?:as a |for )?(?:reference|example|inspiration)\b|^(?:for example|for instance|such as)\b|^e\.g\./u.test(clause) ||
+  if (historic.test(clause) || fictionalAssignment.test(clause) ||
+    (exerciseFrame.test(clause) && reportedAssignment.test(clause.replace(exerciseFrame, ''))) ||
+    /^(?:as a |for )?(?:reference|example|inspiration)\b|^(?:for example|for instance|such as)\b|^e\.g\./u.test(clause) ||
     /\bfor background only[.!]*$/u.test(clause) && !/^(?:please )?(?:include|use|add|insert|show|print|place)\b/u.test(clause)) return 'context';
   const { main, guard } = clauseParts(raw);
   const directive = guard ? normalize(withoutQuotedContent(main)) : clause;

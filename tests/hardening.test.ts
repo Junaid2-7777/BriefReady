@@ -9,6 +9,66 @@ function read(source: string, change: Partial<CandidateRecord> & Pick<CandidateR
   return verify(sourceOf(source), { records: [candidate({ id: 'focus', ...change })] }).records[0];
 }
 
+test('keeps a reported hypothetical assignment out of builder tasks without losing literal titles or real conditions', () => {
+  const title = 'Create a worksheet titled “Suppose a client asks for posters”.';
+  const cases = [
+    ['In a classroom quiz, suppose a client asks a designer to print two posters for a festival.', 'print two posters for a festival', 'Print two posters for a festival.', 'context'],
+    ['A fictional customer asks the builder to install a new screen.', 'install a new screen', 'Install a new screen.', 'context'],
+    ['For a training scenario, imagine a company needs you to write an invoice template.', 'write an invoice template', 'Write an invoice template.', 'context'],
+    [title, title, title, 'required'],
+    ['Imagine you are the designer and build a label for our classroom kit.', 'build a label for our classroom kit', 'Build a label for our classroom kit.', 'required'],
+    ['Install the screen if the venue approves the bracket.', 'Install the screen', 'Install the screen.', 'conditional'],
+  ] as const;
+  for (const [text, quote, statement, commitment] of cases) {
+    const review = verify(sourceOf(text), { records: [candidate({ id: 'task', type: 'deliverable', statement, quote })] });
+    assert.equal(review.records[0].commitment, commitment, text);
+    assert.equal(derive(review, {}).lines.some(({ category }) => category === 'Builder tasks'), commitment !== 'context', text);
+  }
+});
+
+test('locates source words when an exact candidate’s terminal punctuation was supplied by the model', () => {
+  const cases = [
+    ['Prepare an onboarding guide!', 'Prepare an onboarding guide', 'required'],
+    ['Update the printed tax table', 'Update the printed tax table', 'required'],
+    ['Send the signed booklet?', 'Send the signed booklet', 'undecided'],
+    ['Export the quarterly balances;', 'Export the quarterly balances', 'required'],
+  ] as const;
+  for (const [text, words, commitment] of cases) {
+    const source = '📎 Notes\r\n' + text;
+    const checked = read(source, { statement: words + '.', quote: words + '.' });
+    assert.equal(checked.commitment, commitment, text);
+    assert.equal(checked.evidence?.quote, words, text);
+    assert.equal(source.slice(checked.evidence?.start, checked.evidence?.end), words, text);
+    assert.equal(source.slice(checked.evidence?.clauseStart, checked.evidence?.clauseEnd), text, text);
+  }
+  assert.throws(() => read(cases[0][0], { statement: 'Publish the speaker headshots.', quote: 'Publish the speaker headshots.' }),
+    /quote-not-found/);
+  assert.throws(() => read('Publish the speaker bios! Publish the speaker bios?', {
+    statement: 'Publish the speaker bios.', quote: 'Publish the speaker bios.',
+  }), /quote-occurrence-ambiguous/);
+});
+
+test('assisted reviews keep requested formats, materials and destinations in copied builder tasks', () => {
+  const cases = [
+    ['Export the audit totals as a TSV for payroll.', 'Export the audit totals.', ['TSV', 'payroll']],
+    ['Draw the curb plan in DXF for the south entrance.', 'Draw the curb plan.', ['DXF', 'south entrance']],
+    ['Prepare the label proof with the approved icon set.', 'Prepare the label proof.', ['approved icon set']],
+    ['Send the order sheet to the regional depot.', 'Send the order sheet.', ['regional depot']],
+    ['Ship the display sample from the Leeds studio.', 'Ship the display sample.', ['Leeds studio']],
+    ['Write an assembly guide for first-time installers.', 'Write an assembly guide.', ['first-time installers']],
+    ['Export a PNG preview with a transparent background.', 'Export a PNG preview.', ['transparent background']],
+    ['Deliver the final cabinet drawing as a CAD file.', 'Deliver the final cabinet drawing.', ['CAD file']],
+  ] as const;
+  for (const [text, statement, parts] of cases) {
+    const batch = { records: [candidate({ id: 'task', type: 'deliverable', statement, quote: text })] };
+    const review = verify(sourceOf(text), batch, { retainSourceDetails: true });
+    const { lines } = derive(review, {});
+    for (const view of ['brief', 'checklist'] as const) {
+      assert(parts.every((part) => serializeOutput(lines, view).includes(part)), text);
+    }
+  }
+});
+
 test('retains the exact placement limit on an exclusion', () => {
   const quote = 'Keep answer keys off the back cover.';
   const record = read(quote, { statement: 'Omit all answer keys.', quote, type: 'exclusion', commitment: 'excluded' });

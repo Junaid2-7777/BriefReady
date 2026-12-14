@@ -59,7 +59,14 @@ function adjacentTaskCondition(source: string, clause: string, end: number, inde
 }
 
 export function locate(source: Source, candidate: CandidateRecord, index: ReturnType<typeof indexEvidence>): { evidence: Evidence; focused: string; wide: string } {
-  let matches = index.find(candidate.quote ?? '');
+  const quotation = candidate.quote?.trim() ?? '';
+  let matches = index.find(quotation);
+  if (matches.length === 0 && /[.!?]$/u.test(quotation)) {
+    // A model supplied terminal mark is not source evidence. Re-locate the
+    // words and keep their exact source offsets and enclosing clause.
+    const wording = quotation.replace(/[.!?]+$/u, '');
+    if (terms(wording).size >= 2) matches = index.find(wording);
+  }
   if (matches.length === 0) throw new VerificationError('quote-not-found');
 
   const contexts = candidate.context ? index.find(candidate.context) : [];
@@ -210,6 +217,7 @@ function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: 
 
 const quantityMarker = /\b(?:up to|at most|at least|exactly|no more than|no fewer than|a maximum of|a minimum of)\s+\S/iu;
 const semanticMarker = /\b(?:only|without|except|excluding|must|not|cannot|never|after|before|per|using|existing|unchanged|entire job|this release)\b/iu;
+const deliveryDetail = /\b(?:as|for|from|in|into|through|to|via|with)\s+\S/iu;
 const orderMarker = /\b(?:before|after|first|then|followed by|in (?:that|this|the specified|the given) order|respectively)\b/iu;
 const strengthWords = new Set(['always', 'never', 'automatically', 'immediately', 'unlimited', 'free', 'guarantee', 'only', 'all', 'every', 'before', 'after']);
 
@@ -224,7 +232,7 @@ function reason(commitment: Commitment, evidence: Evidence, proposed: CandidateR
 }
 
 function statementFor(candidate: CandidateRecord, commitment: Commitment, focused: string, evidence: Evidence, actor: string | null,
-  phase: string | null, guard: string | null): { statement: string; recovered: boolean } {
+  phase: string | null, guard: string | null, retainSourceDetails: boolean): { statement: string; recovered: boolean } {
   const proposed = candidate.statement.trim();
   if (commitment === 'undecided' && candidate.commitment === 'undecided' && openValue.test(proposed) &&
     overlap(proposed, focused) > 0 && [...numericValues(proposed)].every((number) => numericValues(focused).has(number))) {
@@ -256,7 +264,9 @@ function statementFor(candidate: CandidateRecord, commitment: Commitment, focuse
   const literalsMatch = JSON.stringify(quotedWording(proposed)) === JSON.stringify(quotedWording(focused));
   const orderedSlots = numbers.size > 1 || /\b(?:replace|rename|swap|exchange|translate)\b|\bfrom\b.+\bto\b/iu.test(focused);
   const preservesOrder = !(orderMarker.test(focused) || orderedSlots) || normalized.replace(/[.!?]+$/u, '') === normalize(focused).replace(/[.!?]+$/u, '');
-  const keepsSpecificity = !semanticMarker.test(focused) ||
+  const includesDetails = retainSourceDetails && (candidate.type === 'deliverable' || candidate.type === 'feature') &&
+    (commitment === 'required' || commitment === 'conditional') && deliveryDetail.test(focused) && !vagueQualifier.test(focused);
+  const keepsSpecificity = (!semanticMarker.test(focused) && !includesDetails) ||
     (normalized === normalize(focused) || (!losesQuantity && [...sourceTerms].every((term) => statementTerms.has(term))));
   if (proposed && !addsContent && !losesQuantity && !addsNumbers && !addsForce && keepsPhase && compatibleActor &&
     keepsGuard && sameForce && keepsSpecificity && preservesOrder && keepsTiming && literalsMatch && retainsDates(focused, proposed)) return { statement: proposed, recovered: false };
@@ -268,7 +278,8 @@ export function verifyRecord(source: Source, candidate: CandidateRecord): Checke
   return verifyIndexedRecord(source, candidate, indexEvidence(source.text));
 }
 
-function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: ReturnType<typeof indexEvidence>): CheckedRecord | null {
+function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: ReturnType<typeof indexEvidence>,
+  retainSourceDetails = false): CheckedRecord | null {
   if (candidate.commitment === 'missing') return null;
 
   const { evidence, focused, wide } = locate(source, candidate, index);
@@ -322,7 +333,7 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
     timing && commitment === 'undecided' ? missingLabel(candidate) : inlineDate;
   const { statement, recovered } = sourcedLabel
     ? { statement: sourcedLabel, recovered: false }
-    : statementFor(candidate, commitment, focused, evidence, actor, phase, guard);
+    : statementFor(candidate, commitment, focused, evidence, actor, phase, guard, retainSourceDetails);
   const explanation = reason(commitment, evidence, candidate, recovered);
   return {
     id: candidate.id, type, statement, status, commitment,
@@ -473,7 +484,7 @@ export function verifySparseWebsite(source: Source): Review | null {
   }) };
 }
 
-export function verify(source: Source, candidates: CandidateBatch): Review {
+export function verify(source: Source, candidates: CandidateBatch, { retainSourceDetails = false } = {}): Review {
   const sparseWebsite = verifySparseWebsite(source);
   if (sparseWebsite) return sparseWebsite;
   const index = indexEvidence(source.text);
@@ -499,7 +510,7 @@ export function verify(source: Source, candidates: CandidateBatch): Review {
     if (duplicateIds.has(candidate.id)) throw new VerificationError('duplicate-candidate-id');
     duplicateIds.add(candidate.id);
     candidateById.set(candidate.id, candidate);
-    const record = verifyIndexedRecord(source, candidate, index);
+    const record = verifyIndexedRecord(source, candidate, index, retainSourceDetails);
     if (record && !(record.status === 'unclear' && fieldFor(candidate) === 'confirmation' && confirmationSettled(source, record.phase))) add(record);
   }
   for (const candidate of taskQualifierGaps(source, records, duplicateIds)) {

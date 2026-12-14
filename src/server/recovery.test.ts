@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { candidate } from '../../tests/fixtures/candidates.ts';
 import { AdaptionError, ExtractionShapeError, type ChatMessage } from './adaption.ts';
 import { createApiHandler } from './api.ts';
-import { EXTRACTOR_PROMPT, extractAdaption, type RepairReason } from './extract.ts';
+import { EXTRACTOR_PROMPT, QUALITY_PROMPT, extractAdaption, type RepairReason } from './extract.ts';
 
 const env = { ADAPTION_API_KEY: 'synthetic-test-key' };
 const text = 'Build a workshop page.';
@@ -24,6 +24,20 @@ function response(message: object, finishReason = 'stop') {
     model, usage: { prompt_tokens: 11, completion_tokens: 18 }, choices: [{ finish_reason: finishReason, message }],
   });
 }
+
+test('Assisted extraction keeps exact candidates when advisory question links are invalid', async () => {
+  const question = candidate({ id: 'audience', type: 'workflow', commitment: 'missing', quote: null,
+    statement: 'Workshop audience', question: 'Whom is the workshop for?', affects: ['unknown', 'audience', 'workshop', 'workshop'] });
+  const content = JSON.stringify({ records: [good, question] });
+  const config = { apiKey: env.ADAPTION_API_KEY, model, timeoutMs: 5_000, maxCompletionTokens: 2_000 };
+  const result = await extractAdaption(text, config, { quality: true, fetchImpl: async (_url, init) => {
+    assert.equal(JSON.parse(String(init?.body)).messages[0].content, QUALITY_PROMPT);
+    return response({ content });
+  } });
+  assert.deepEqual(result.candidates.records, [good, { ...question, affects: ['workshop'] }]);
+  await assert.rejects(extractAdaption(text, config, { quality: true, fetchImpl: async () =>
+    response({ content: JSON.stringify({ records: [{ ...good, quote: null }] }) }) }), ExtractionShapeError);
+});
 
 test('A schema failure retries with the unchanged request, strict schema and only a closed reason', async () => {
   const calls: { messages: ChatMessage[]; store: boolean; model: string; response_format: { json_schema: { strict: boolean } } }[] = [];

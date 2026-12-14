@@ -8,7 +8,7 @@ import { assessRequest, maskExcluded, restoreProjectSource } from '../core/reque
 import { sparseProjectIntake } from '../core/sparse-project-intake.ts';
 import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
 import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
-import { EXTRACTOR_VERSION, extractAdaption, verificationRepairHints, type RepairReason, type VerificationRepairHint } from './extract.ts';
+import { EXTRACTOR_VERSION, QUALITY_EXTRACTOR_VERSION, extractAdaption, verificationRepairHints, type RepairReason, type VerificationRepairHint } from './extract.ts';
 import { BodyTooLargeError, readJson } from './json.ts';
 import { createReviewLimiter } from './rate-limit.ts';
 import { productionSecurityHeaders } from './security-headers.ts';
@@ -102,7 +102,7 @@ export function createApiHandler({
 } = {}): (request: Request, peer?: RequestPeer) => Promise<Response> {
   const config = adaptionConfig(env);
   const preference = env.BRIEFREADY_INTAKE ?? 'guarded';
-  const intakeMode: IntakeMode = preference === 'v1' || preference === 'v2' || preference === 'screen' || preference === 'guarded' ||
+  const intakeMode: IntakeMode = preference === 'v1' || preference === 'v2' || preference === 'screen' || preference === 'guarded' || preference === 'assist' ||
     preference === 'mixed' || preference === 'review' ? preference : 'off';
   const maxConcurrent = boundedInteger(env.BRIEFREADY_MAX_CONCURRENT_REVIEWS, 8, 1, 24);
   const startsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_MINUTE, 180, 1, 600);
@@ -120,7 +120,7 @@ export function createApiHandler({
         status: config.apiKey ? 'ready' : 'unconfigured',
         provider: 'Adaption',
         model: config.model,
-        configuration: EXTRACTOR_VERSION,
+        configuration: intakeMode === 'assist' ? QUALITY_EXTRACTOR_VERSION : EXTRACTOR_VERSION,
         intake: intakeMode,
       }, config.apiKey ? 200 : 503);
     }
@@ -177,10 +177,11 @@ export function createApiHandler({
 
     active += 1;
     const source: Source = { id: randomUUID(), text: body.text, revision: body.revision, kind: 'request' };
-    const modern = mode === 'v2' || mode === 'screen' || mode === 'guarded';
+    const modern = mode === 'v2' || mode === 'screen' || mode === 'guarded' || mode === 'assist';
     const legacyIntake = mode === 'v1' || mode === 'mixed' || mode === 'review';
-    const intake = mode === 'guarded' ? assessGuardedRequest(source)
-      : modern ? assessRequest(source, mode === 'v2') : { excluded: [] };
+    const guarded = mode === 'guarded' || mode === 'assist' ? assessGuardedRequest(source) : null;
+    const intake = guarded && ('outcome' in guarded || mode === 'guarded') ? guarded
+      : modern ? assessRequest(source, mode === 'v2' || mode === 'assist', mode === 'assist') : { excluded: [] };
     const excluded = 'excluded' in intake ? intake.excluded : [];
     const project = maskExcluded(source, excluded);
     const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
@@ -191,7 +192,8 @@ export function createApiHandler({
     let attempts = 0;
     let firstFailure: RepairReason | undefined;
     const metadata = (): ReviewMetadata => ({
-      provider: 'Adaption', model, extractor: `${EXTRACTOR_VERSION}${mode === 'v2' ? '-scope-v2' : legacyIntake ? '-intake-v1' : ''}`,
+      provider: 'Adaption', model, extractor: mode === 'assist' ? QUALITY_EXTRACTOR_VERSION
+        : `${EXTRACTOR_VERSION}${mode === 'v2' ? '-scope-v2' : legacyIntake ? '-intake-v1' : ''}`,
       durationMs: Math.round(now() - startedAt), sourceCodeUnits: source.text.length, usage, attempts,
       ...(firstFailure ? { firstFailure } : {}),
     });
@@ -217,6 +219,7 @@ export function createApiHandler({
         extracted = await extract(project.text, config, {
           signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }),
           ...(legacyIntake && { intake: 'v1' }), ...(mode === 'v2' && { scopeOnly: true }),
+          ...(mode === 'assist' && { quality: true }),
         });
       } catch (error) {
         if (error instanceof AdaptionError) recordUsage(error.usage);
@@ -226,7 +229,7 @@ export function createApiHandler({
       recordUsage(extracted.usage);
       requireAvailableTime();
       const result = legacyIntake ? reviewIntake(source, extracted.candidates, extracted.relevance ?? [], mode)
-        : checkedProject(verify(project, extracted.candidates));
+        : checkedProject(verify(project, extracted.candidates, { retainSourceDetails: mode === 'assist' }));
       requireAvailableTime();
       return result;
     }

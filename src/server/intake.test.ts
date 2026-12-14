@@ -57,6 +57,60 @@ test('the bundled format is versioned, bounded and preserves legacy parsing', ()
   ]) assert.throws(() => parseIntake(JSON.stringify(invalid)), TypeError);
 });
 
+test('assist screens standalone questions and sends only checked project passages to one extraction', async () => {
+  const work = 'Import the signed contracts into the archive.';
+  const question = 'Should I take the train to my hotel?';
+  const original = `${work}\r\n${question}`;
+  const inputs: string[] = [];
+  const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'assist' }, extract: async (text, _config, options) => {
+    assert.equal(options?.quality, true);
+    inputs.push(text);
+    return { model, usage: null, candidates: { records: [candidate({ id: 'archive', quote: work, statement: work })] } };
+  } });
+  for (const text of [question, 'In a classroom quiz, suppose a client asks a designer to print a poster. What kind of work is this?']) {
+    const response = await api(request(text));
+    assert.equal(response.status, 200);
+    const result = parseReviewResponse(await response.json(), text, 7);
+    assert.equal(result.outcome, 'held');
+    if (result.outcome === 'held') assert.equal(result.source.text, text);
+  }
+  assert.deepEqual(inputs, []);
+  const response = await api(request(original));
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  const result = parseReviewResponse(body, original, 7);
+  assert.equal(result.outcome, 'reviewed');
+  if (result.outcome === 'reviewed') {
+    assert.equal(result.intake.kind, 'mixed');
+    assert.equal(result.intake.excluded[0].quote, question);
+    assert.equal(result.review.records[0].evidence?.quote, work);
+    assert.equal(result.review.source.text, original);
+  }
+  assert.deepEqual(inputs, [`${work}\r\n${' '.repeat(question.length)}`]);
+  assert.equal(body.meta.attempts, 1);
+});
+
+test('assist preserves questions, conditions and literal wording that can govern the project', async () => {
+  const work = 'Create the booking page.';
+  const received: string[] = [];
+  const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'assist' }, extract: async (text) => {
+    received.push(text);
+    return { model, usage: null, candidates: { records: [candidate({ id: 'page', quote: work, statement: work })] } };
+  } });
+  for (const context of [
+    'Who will supply the images?',
+    'How many seats should be available?',
+    'Use the following heading:\nWhich phone should I buy?',
+    'Separately:\nWhat is the target date?\nUse that question in the booking form.',
+  ]) {
+    const text = `${work}\n${context}`;
+    const response = await api(request(text));
+    assert.equal(response.status, 200, context);
+    assert.deepEqual((await response.json()).intake, { kind: 'project', excluded: [] }, context);
+    assert.equal(received.at(-1), text);
+  }
+});
+
 test('negotiation rejects unknown formats, keeps the exact legacy body and fast-paths the complete website message', async () => {
   const calls: (string | undefined)[] = [];
   const api = createApiHandler({ env, extract: async (_text, _config, options) => {
