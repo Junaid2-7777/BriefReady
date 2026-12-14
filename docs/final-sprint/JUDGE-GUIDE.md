@@ -4,7 +4,7 @@
 
 BriefReady turns a pasted client request into an editable brief, a builder checklist and ranked client questions. Follow a checked item back to the original wording before you quote the work.
 
-[Open the workspace](https://briefready.junaidahamed.cv/app) · [Current release scorecard](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up) · [Filing index](submission/README.md) · [Five-page filing PDF](https://raw.githubusercontent.com/Junaid2-7777/BriefReady/0c511e9680d27538693e751a9226cfb68fe97b7f/output/pdf/BriefReady_Round3_Crashout.pdf)
+[Open the workspace](https://briefready.junaidahamed.cv/app) · [Current release scorecard](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up) · [Filing index](submission/README.md) · [Five-page filing PDF](https://drive.google.com/file/d/1uQfHYRdDPAAW0Kyyh72TMuZh_EXYUWLX/view)
 
 ## Try it signed out in 60–90 seconds
 

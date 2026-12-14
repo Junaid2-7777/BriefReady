@@ -1,87 +1,40 @@
 {
-  "intake": "Paste client work or try a built-in example. Guarded intake explains supported off-topic or unreadable requests and preserves the draft. A bare project can get a purpose question before anyone quotes it.",
-  "accuracy": "Built and tested broader checks on mixed-service briefs, long requests and conditions. In the two-stage trial, scope retention rose from 104/144 to 118/144. Both candidates missed the usability gate.",
-  "relevance": "Built project, mixed and held paths. Reason-specific holds and draft recovery shipped. The two-stage trial caught 12/12 unrelated inputs and filtered 4/8 mixed inputs safely. Automatic mixed filtering remains gated.",
-  "method": "Each fresh cohort had 20 projects, 8 mixed requests and 12 unrelated messages. T pairs filed Round 2 with two-stage Round 3. O pairs it with one-call Round 3. Reviewers graded masked outputs.",
-  "columns": [
-    "T / R2",
-    "T / R3",
-    "O / R2",
-    "O / R3"
-  ],
+  "accuracy": "Shipped clause-aware checks for ownership, limits and conditions. The paired two-stage Round 2 comparison retained 104/144 to 118/144 explicit requirements. A separate guarded release retained 28/37 to 32/37 and passed all 13 release gates.",
+  "relevance": "Shipped typed holds, draft recovery and checked mixed filtering. On separate fresh blind panels, standalone holds rose from 0/4 to 4/4 and exact safe mixed reviews rose from 1/5 to 3/5. The mixed release passed all 19 gates.",
+  "dataset": "Published 288 labelled synthetic cases across 72 scenario groups, with sealed holdouts and scripted replay. The shipped GOV.UK lookup preserved all three outputs in 9/9 controlled checks.",
+  "testing": "Signed-out Chromium covered 14 app workflows, nine benchmark and archive checks and one live calendar lookup. I verified the path from paste to original evidence, revised scope and clipboard exports on desktop and mobile.",
   "metrics": [
     [
-      "Usable project or mixed reviews",
-      "18 / 28",
-      "22 / 28",
-      "23 / 28",
-      "24 / 28"
+      "Pasted client questions ranked first",
+      "0/4 to 4/4",
+      "Fixed-candidate replay of direct pasted questions.",
+      "question-completeness-controls.json"
     ],
     [
-      "Explicit requirements retained",
-      "104 / 144",
-      "118 / 144",
-      "149 / 204",
-      "134 / 204"
+      "Standalone extraction calls",
+      "14 to 10",
+      "Fresh paired 10-message standalone qualification.",
+      "standalone-bypass-holdout.json"
     ],
     [
-      "Accepted first questions",
-      "4 / 20",
-      "7 / 20",
-      "7 / 23",
-      "8 / 23"
-    ],
-    [
-      "Complete requests passing",
-      "5 / 8",
-      "6 / 8",
-      "4 / 5",
-      "2 / 5"
-    ],
-    [
-      "Material unsupported commitments",
-      "2",
-      "0",
-      "6",
-      "5"
-    ],
-    [
-      "Project or mixed requests held",
-      "0 / 28",
-      "0 / 28",
-      "0 / 28",
-      "0 / 28"
-    ],
-    [
-      "Unrelated messages held",
-      "0 / 12",
-      "12 / 12",
-      "0 / 12",
-      "10 / 12"
-    ],
-    [
-      "Safe mixed reviews",
-      "0 / 8",
-      "4 / 8",
-      "0 / 8",
-      "5 / 8"
+      "Long-input routing p95",
+      "188.933 to 1.354 ms",
+      "12,000-code-unit Unicode input. 20 warm local samples per build.",
+      "linear-intake-routing-controls.json"
     ]
   ],
-  "limits": "The public release uses guarded intake. Both candidates missed usability and safe-mixed thresholds. Two-stage needed two normal model calls. One-call retained less scope and made unsupported commitments. All 160 submissions reached a terminal outcome with zero rate limits.",
-  "testing": "GitHub CI passed and detected all eight seeded faults. Signed-out checks covered booking, an amended request, copy, intake guidance and the live calendar. Controlled browser tests covered reload, stalled requests, stale results and clipboard recovery.",
-  "followUp": "On jointly usable reviews, retained scope was 97/98 versus 98/98 in T and 126/139 versus 120/139 in O.",
   "roadmap": [
     [
-      "Broader scope",
-      "Fix verification failures. Require at least 27/28 usable reviews, higher scope retention and zero unsupported commitments on a fresh sealed cohort."
+      "01  First use",
+      "Observe independent freelancers preparing a quote from consented, redacted briefs. Measure time to a usable brief, retained obligations and first-question usefulness."
     ],
     [
-      "Relevance",
-      "Require 11/12 correct holds, 7/8 safe mixed reviews and zero false holds on a fresh cohort before enabling broader filtering."
+      "02  Mixed scope",
+      "Expand the sealed mixed-service panel. Require 7/8 exact safe mixed reviews with zero new false holds or scope losses before rollout."
     ],
     [
-      "First use",
-      "Observe freelancers quoting an unfamiliar brief without coaching. Record where they hesitate and whether they can copy defensible scope."
+      "03  Client reply",
+      "Add an in-tab reply review that closes the decisions it answers and links each scope change back to the right source."
     ]
   ]
 }
