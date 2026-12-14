@@ -39,6 +39,26 @@ test('Assisted extraction keeps exact candidates when advisory question links ar
     response({ content: JSON.stringify({ records: [{ ...good, quote: null }] }) }) }), ExtractionShapeError);
 });
 
+test('model identifiers cannot discard exact records or relink an ambiguous question', async () => {
+  const source = 'Build a workshop page. Use a print layout. Supply a room diagram. We will send the agenda.';
+  const batch = { records: [
+    { ...good, id: 'repeat' },
+    candidate({ id: 'repeat', statement: 'Use a print layout.', quote: 'Use a print layout.' }),
+    candidate({ id: 'room diagram', statement: 'Supply a room diagram.', quote: 'Supply a room diagram.' }),
+    candidate({ id: 'record-1', statement: 'We will send the agenda.', quote: 'We will send the agenda.' }),
+    candidate({ id: 'question', commitment: 'missing', statement: 'Workshop room', quote: null, question: 'Which room is it for?',
+      affects: ['repeat', 'room diagram', 'record-1', 'room diagram', 'question'] }),
+  ] };
+  const payload = JSON.stringify(batch);
+  const config = { apiKey: env.ADAPTION_API_KEY, model, timeoutMs: 5_000, maxCompletionTokens: 2_000 };
+  const fetchImpl = async () => response({ content: payload });
+  const checked = await extractAdaption(source, config, { quality: true, fetchImpl });
+  assert.deepEqual(checked.candidates.records.map(({ quote }) => quote), batch.records.map(({ quote }) => quote));
+  assert.deepEqual(checked.candidates.records.map(({ id }) => id), ['record-2', 'record-3', 'record-4', 'record-1', 'question']);
+  assert.deepEqual(checked.candidates.records.at(-1)?.affects, ['record-4', 'record-1']);
+  await assert.rejects(extractAdaption(source, config, { fetchImpl }), ExtractionShapeError);
+});
+
 test('A schema failure retries with the unchanged request, strict schema and only a closed reason', async () => {
   const calls: { messages: ChatMessage[]; store: boolean; model: string; response_format: { json_schema: { strict: boolean } } }[] = [];
   const malformed = 'Invalid synthetic model output that must never be forwarded.';
