@@ -278,7 +278,7 @@ function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: 
 
 const quantityMarker = /\b(?:up to|at most|at least|exactly|no more than|no fewer than|a maximum of|a minimum of)\s+\S/iu;
 const semanticMarker = /\b(?:only|without|except|excluding|must|not|cannot|never|after|before|per|using|existing|unchanged|entire job|this release)\b/iu;
-const affirmativeWork = /^(?:please )?(?:add|build|create|design|develop|draft|draw|edit|export|implement|install|make|prepare|print|produce|publish|replace|send|set up|ship|translate|update|write)\s+\S/iu;
+const affirmativeWork = /^(?:please\s+|(?:you|the (?:builder|designer|developer|installer))\s+(?:must|will|shall|should|need to)\s+)?(?:add|build|create|design|develop|draft|draw|edit|export|implement|install|make|prepare|print|produce|publish|replace|send|set up|ship|translate|update|write)\s+\S/iu;
 const deliveryDetail = /\b(?:as|for|from|in|into|through|to|via|with)\s+\S/iu;
 const orderMarker = /\b(?:before|after|first|then|followed by|in (?:that|this|the specified|the given) order|respectively)\b/iu;
 const strengthWords = new Set(['always', 'never', 'automatically', 'immediately', 'unlimited', 'free', 'guarantee', 'only', 'all', 'every', 'before', 'after']);
@@ -325,13 +325,14 @@ function statementFor(candidate: CandidateRecord, commitment: Commitment, focuse
     commitment === 'conditional' ? modality(proposed) === 'conditional' : modality(proposed) !== 'excluded';
   const literalsMatch = JSON.stringify(quotedWording(proposed)) === JSON.stringify(quotedWording(focused));
   const orderedSlots = numbers.size > 1 || /\b(?:replace|rename|swap|exchange|translate)\b|\bfrom\b.+\bto\b/iu.test(focused);
-  const preservesOrder = !(orderMarker.test(focused) || orderedSlots) || normalized.replace(/[.!?]+$/u, '') === normalize(focused).replace(/[.!?]+$/u, '');
+  const keepsExactWording = !(orderMarker.test(focused) || orderedSlots || /\bwith no\b/iu.test(focused)) ||
+    normalized.replace(/[.!?]+$/u, '') === normalize(focused).replace(/[.!?]+$/u, '');
   const includesDetails = retainSourceDetails && (candidate.type === 'deliverable' || candidate.type === 'feature') &&
     (commitment === 'required' || commitment === 'conditional') && deliveryDetail.test(focused) && !vagueQualifier.test(focused);
   const keepsSpecificity = (!semanticMarker.test(focused) && !includesDetails) ||
     (normalized === normalize(focused) || (!losesQuantity && [...sourceTerms].every((term) => statementTerms.has(term))));
   if (proposed && !addsContent && !losesQuantity && !addsNumbers && !addsForce && keepsPhase && compatibleActor &&
-    keepsGuard && sameForce && keepsSpecificity && preservesOrder && keepsTiming && literalsMatch && retainsDates(focused, proposed)) return { statement: proposed, recovered: false };
+    keepsGuard && sameForce && keepsSpecificity && keepsExactWording && keepsTiming && literalsMatch && retainsDates(focused, proposed)) return { statement: proposed, recovered: false };
 
   return { statement: focused, recovered: true };
 }

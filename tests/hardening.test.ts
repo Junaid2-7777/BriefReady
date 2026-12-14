@@ -581,6 +581,35 @@ test('keeps client equipment loans in client inputs and preserves their qualific
   }
 });
 
+test('confirms an affirmative delivery with an inline no-clause while preserving the restriction', () => {
+  const cases = [
+    ['Print the route map with no registration marks.', 'exclusion', 'excluded', 'Builder tasks'],
+    ['Send the invoice PDF with no contact details.', 'deliverable', 'required', 'Builder tasks', 'Send the invoice PDF.'],
+    ['Export the intake form with no health information.', 'deliverable', 'required', 'Builder tasks', 'Export the intake form with health information.'],
+    ['You must publish the instructor bio with no headshot.', 'exclusion', 'excluded', 'Builder tasks'],
+    ['Install the kiosk mount with no visible fasteners if the venue grants access.', 'deliverable', 'required', 'Builder tasks'],
+    ['Draft the guide with no more than five sections.', 'deliverable', 'required', 'Builder tasks'],
+    ['Do not send the draft invoice.', 'exclusion', 'excluded', 'Exclusions'],
+    ['No client contact details may be included in the output.', 'exclusion', 'excluded', 'Exclusions'],
+    ['Use the sign title “Print with no extras”.', 'deliverable', 'required', 'Builder tasks'],
+  ] as const;
+  for (const [quote, type, commitment, category, statement = quote] of cases) {
+    const review = verify(sourceOf(quote), { records: [candidate({ id: 'delivery', statement, quote, type, commitment })] });
+    const [line] = derive(review, {}).lines;
+    assert.equal(line?.category, category, quote);
+    assert.equal(line.text, quote);
+    assert.equal(review.records[0]?.evidence?.quote, quote);
+  }
+
+  const delivery = 'Print the labels with no border';
+  const prohibition = 'do not publish the source file.';
+  const review = verify(sourceOf(`${delivery}, but ${prohibition}`), { records: [
+    candidate({ id: 'delivery', statement: delivery, quote: delivery }),
+    candidate({ id: 'prohibition', statement: prohibition, quote: prohibition, type: 'exclusion', commitment: 'excluded' }),
+  ] });
+  assert.deepEqual(derive(review, {}).lines.map(line => line.category), ['Builder tasks', 'Exclusions']);
+});
+
 test('an approver in the condition does not replace the party providing the work', () => {
   for (const source of [
     'We will provide the images only if staff approve the design.',
