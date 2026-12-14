@@ -62,10 +62,16 @@ export function locate(source: Source, candidate: CandidateRecord, index: Return
   const quotation = candidate.quote?.trim() ?? '';
   let matches = index.find(quotation);
   if (matches.length === 0 && /[.!?]$/u.test(quotation)) {
-    // A model supplied terminal mark is not source evidence. Re-locate the
-    // words and keep their exact source offsets and enclosing clause.
+    // Only recover a complete source passage. Matching an embedded phrase can
+    // make an example or a report look like an independent assignment.
     const wording = quotation.replace(/[.!?]+$/u, '');
-    if (terms(wording).size >= 2) matches = index.find(wording);
+    if (terms(wording).size >= 2) {
+      const passageByStart = new Map(index.passages.map(passage => [passage.start, passage.end]));
+      matches = index.find(wording).filter(({ start, end }) => {
+        const passageEnd = passageByStart.get(start);
+        return passageEnd !== undefined && end <= passageEnd && /^[.!?;]*$/u.test(source.text.slice(end, passageEnd));
+      });
+    }
   }
   if (matches.length === 0) throw new VerificationError('quote-not-found');
 
