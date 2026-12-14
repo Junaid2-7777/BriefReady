@@ -109,6 +109,7 @@ export function createApiHandler({
   const clientStartsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_CLIENT_PER_MINUTE, 30, 1, 240);
   const bodyTimeoutMs = boundedInteger(env.BRIEFREADY_BODY_TIMEOUT_MS, 10_000, 1_000, 30_000);
   const reserve = createReviewLimiter(startsPerMinute, clientStartsPerMinute);
+  const offerLookup = env.BRIEFREADY_BANK_HOLIDAYS === '1' ? { bankHolidays: true } : {};
   let active = 0;
 
   return async function api(request, peer) {
@@ -246,7 +247,7 @@ export function createApiHandler({
         }
       }
       if (local) {
-        return json({ ...checkedProject(local), meta: { ...metadata(), provider: 'BriefReady', model: null } });
+        return json({ ...checkedProject(local), meta: { ...metadata(), ...offerLookup, provider: 'BriefReady', model: null } });
       }
       if (!config.apiKey) {
         const error = new AdaptionError('not_configured');
@@ -263,7 +264,7 @@ export function createApiHandler({
           ? error.message as VerificationRepairHint : undefined;
         result = await attempt(reason, hint);
       }
-      return json({ ...result, meta: metadata() });
+      return json({ ...result, meta: { ...metadata(), ...('outcome' in result && result.outcome === 'held' ? {} : offerLookup) } });
     } catch (caught) {
       const error = deadlineError() ?? caught;
       if (error instanceof AdaptionError) {
