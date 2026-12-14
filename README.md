@@ -33,7 +33,7 @@ Team Crashout · Junaid Ahamed · 14 December 2026. The points below are the [or
 | --- | ---: | --- |
 | Completeness of the product | 25 | [Review a request](https://briefready.junaidahamed.cv/app), inspect a quote, edit or restore it, then copy any of the three outputs. [Tested interactions](e2e/review.spec.ts) |
 | The three improvements delivered | 20 | [Filed wording and outcomes](docs/final-sprint/FILING-AUDIT.md) cover scope accuracy, input relevance and the dataset with calendar lookup. |
-| Reliability under normal use | 20 | [Release checks](benchmarks/runs/2026-12-14-routed-qualification/release.json) passed 136 unit and service tests, 45 controlled Chromium checks and 15 signed-out checks. All 8 seeded faults were caught. |
+| Reliability under normal use | 20 | The guarded release passed 161 unit and API tests, 45 controlled Chromium checks and 10/10 signed-out product journeys. All 8 seeded faults were caught. [Verified release receipt](benchmarks/runs/2026-12-14-quality-follow-up/publication.json) |
 | Usability and real-world fit | 20 | [Mobile and recovery checks](e2e/review.spec.ts) cover 320-pixel screens, interrupted reviews and blocked clipboard access. First-time freelancer outcomes remain unmeasured. |
 | Documentation and roadmap | 15 | [Run locally](#run-locally), [reproduce the benchmarks](benchmarks/REPRODUCE.md) or [inspect the next tests](#roadmap). |
 
@@ -46,6 +46,8 @@ The guarded release passed an independent eight-case audit. Typed holds rose fro
 The production verifier passed **20/20** fixed-candidate checks, up from **7/20**, and **15/15** harder follow-up checks, up from **7/15**. Further controls put client loans under Client inputs (**4/8 to 8/8**) and kept affirmative deliveries with inline restrictions under Builder tasks (**4/10 to 10/10**). [Verifier replay](benchmarks/runs/2026-12-14-quality-follow-up/verifier-controls.json) · [Harder follow-up](benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json) · [Ownership replay](benchmarks/runs/2026-12-14-quality-follow-up/ownership-controls.json) · [Inline restriction replay](benchmarks/runs/2026-12-14-quality-follow-up/inline-restriction-controls.json)
 
 The broad experimental path raised off-topic holds from **1/12 to 11/12**. An isolated standalone flag raised holds from **1/12 to 10/12** with no paired loss of scope or usable reviews. Both experimental routes remain gated. [Current scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
+
+An isolated mixed-intake revision improved public nominations from **25/36 to 30/36** with added guards. The blinded provider comparison passed **1/4** mixed reviews on each arm, below the release gate. [Mixed screening evidence](benchmarks/runs/2026-12-14-quality-follow-up/README.md#isolated-mixed-screening)
 
 On the [earlier 40-case holdout](benchmarks/runs/2026-12-14-scope-retention/README.md), the candidate put the right question first on **18/21 requests, up from 11/21**, and correctly held **8/12 unrelated inputs, up from 2/12**. It masked zero of 20 genuine project questions. Both candidates from that study were withheld under the release gates. The guarded verifier includes the targeted fixes for reported work and exact punctuation evidence. [Earlier live results](https://briefready.junaidahamed.cv/benchmarks#scope-retention)
 

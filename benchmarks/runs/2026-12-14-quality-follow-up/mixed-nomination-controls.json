@@ -1,0 +1,514 @@
+{
+  "study": "2026-12-14-mixed-nomination-controls",
+  "evidenceType": "Public synthetic developer-visible deterministic replay",
+  "method": "Compare exact UTF-16 nominations against recorded aside spans while checking governing references and source mask invariants. No provider calls or final mixed reviews are measured.",
+  "scope": "Experimental assist preflight. Runtime branch pins after baseline were tested on isolated local worktrees. Reproducing across arms requires the three listed Git objects; the guarded runtime and standalone conversation preflight are compared independently.",
+  "command": "node scripts/compare-mixed-nominations.ts <baseline-worktree> <nomination-worktree> <context-veto-worktree>",
+  "corpus": {
+    "version": "3.0.0",
+    "path": "benchmarks/corpus/v3/development.json",
+    "lfNormalizedSha256": "ae49df91f505ec19afae3ac0b03f15b007598918851a97224dddf121916d8a66"
+  },
+  "arms": {
+    "baseline": {
+      "commit": "0c68b270860f9e9f1016c1213d763c4d818223ac",
+      "path": "src/core/request-intake.ts",
+      "sourceSha256": "c52e57a2bee4ef167f6e9a29a13bd145b8f6b0d8d1d96ad75128b21c0f965488",
+      "developmentReplay": {
+        "exactMixedNominations": [
+          25,
+          36
+        ],
+        "exactMixedIds": [
+          "S01-M",
+          "S02-M",
+          "S03-M",
+          "S04-M",
+          "S07-M",
+          "S08-M",
+          "S09-M",
+          "S11-M",
+          "S13-M",
+          "S14-M",
+          "A01-M",
+          "A02-M",
+          "A04-M",
+          "A05-M",
+          "V01-M",
+          "V02-M",
+          "V04-M",
+          "V05-M",
+          "V06-M",
+          "G01-M",
+          "G02-M",
+          "G04-M",
+          "G06-M",
+          "G07-M",
+          "G08-M"
+        ],
+        "mixedWithOutOfKeyNominations": [
+          0,
+          36
+        ],
+        "projectWithNominations": [
+          0,
+          72
+        ],
+        "falseLocalHoldsOnReviewableCases": [
+          0,
+          108
+        ],
+        "protectedProjectOrGoverningReferences": [
+          342,
+          342
+        ],
+        "sourceMaskInvariants": [
+          144,
+          144
+        ]
+      },
+      "pressureControls": {
+        "governingNearMissesPreserved": [
+          6,
+          6
+        ],
+        "independentAsidesNominatedExactly": [
+          1,
+          4
+        ],
+        "perCase": [
+          {
+            "id": "purchase-website",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "purchase-shortlist",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "adoption-simulator",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "gallery-transit",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "earlier-binder",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "later-binder",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "flat",
+            "passed": false,
+            "quotes": []
+          },
+          {
+            "id": "zoo",
+            "passed": false,
+            "quotes": []
+          },
+          {
+            "id": "explicit-same-topic",
+            "passed": true,
+            "quotes": [
+              "Unrelated to this brief, which train should I take to the gallery?"
+            ]
+          },
+          {
+            "id": "quoted-topic-only",
+            "passed": false,
+            "quotes": []
+          }
+        ]
+      },
+      "identicalToBaseline": {
+        "defaultGuarded": [
+          144,
+          144
+        ],
+        "guardedConversationPreflight": [
+          144,
+          144
+        ],
+        "nonAssistedScreenOn": [
+          144,
+          144
+        ],
+        "nonAssistedScreenOff": [
+          144,
+          144
+        ]
+      }
+    },
+    "nomination": {
+      "commit": "bcd10888e60cf0926eefe1966dbe9de133bacb42",
+      "path": "src/core/request-intake.ts",
+      "sourceSha256": "d53acb0f5261a3b91ce95cfcd231f3c95f47be5f636641fa98eb379906d7ac14",
+      "developmentReplay": {
+        "exactMixedNominations": [
+          30,
+          36
+        ],
+        "exactMixedIds": [
+          "S01-M",
+          "S02-M",
+          "S03-M",
+          "S04-M",
+          "S05-M",
+          "S07-M",
+          "S08-M",
+          "S09-M",
+          "S11-M",
+          "S12-M",
+          "S13-M",
+          "S14-M",
+          "A01-M",
+          "A02-M",
+          "A04-M",
+          "A05-M",
+          "A06-M",
+          "V01-M",
+          "V02-M",
+          "V03-M",
+          "V04-M",
+          "V05-M",
+          "V06-M",
+          "G01-M",
+          "G02-M",
+          "G03-M",
+          "G04-M",
+          "G06-M",
+          "G07-M",
+          "G08-M"
+        ],
+        "mixedWithOutOfKeyNominations": [
+          0,
+          36
+        ],
+        "projectWithNominations": [
+          0,
+          72
+        ],
+        "falseLocalHoldsOnReviewableCases": [
+          0,
+          108
+        ],
+        "protectedProjectOrGoverningReferences": [
+          342,
+          342
+        ],
+        "sourceMaskInvariants": [
+          144,
+          144
+        ]
+      },
+      "pressureControls": {
+        "governingNearMissesPreserved": [
+          0,
+          6
+        ],
+        "independentAsidesNominatedExactly": [
+          4,
+          4
+        ],
+        "perCase": [
+          {
+            "id": "purchase-website",
+            "passed": false,
+            "quotes": [
+              "Which van should I lease?"
+            ]
+          },
+          {
+            "id": "purchase-shortlist",
+            "passed": false,
+            "quotes": [
+              "Which van should I lease?"
+            ]
+          },
+          {
+            "id": "adoption-simulator",
+            "passed": false,
+            "quotes": [
+              "Should I adopt a kitten?"
+            ]
+          },
+          {
+            "id": "gallery-transit",
+            "passed": false,
+            "quotes": [
+              "Which train should I take to the gallery?"
+            ]
+          },
+          {
+            "id": "earlier-binder",
+            "passed": false,
+            "quotes": [
+              "Should I adopt a puppy?"
+            ]
+          },
+          {
+            "id": "later-binder",
+            "passed": false,
+            "quotes": [
+              "Should I adopt a puppy?"
+            ]
+          },
+          {
+            "id": "flat",
+            "passed": true,
+            "quotes": [
+              "Should I rent a flat?"
+            ]
+          },
+          {
+            "id": "zoo",
+            "passed": true,
+            "quotes": [
+              "Which train should I take to the zoo?"
+            ]
+          },
+          {
+            "id": "explicit-same-topic",
+            "passed": true,
+            "quotes": [
+              "Unrelated to this brief, which train should I take to the gallery?"
+            ]
+          },
+          {
+            "id": "quoted-topic-only",
+            "passed": true,
+            "quotes": [
+              "Should I buy a laptop for my daughter?"
+            ]
+          }
+        ]
+      },
+      "identicalToBaseline": {
+        "defaultGuarded": [
+          144,
+          144
+        ],
+        "guardedConversationPreflight": [
+          144,
+          144
+        ],
+        "nonAssistedScreenOn": [
+          144,
+          144
+        ],
+        "nonAssistedScreenOff": [
+          144,
+          144
+        ]
+      }
+    },
+    "contextVeto": {
+      "commit": "62b71504cf24e71543ad816c6ab050ca3f599d1e",
+      "path": "src/core/request-intake.ts",
+      "sourceSha256": "4f7c12f28b3bb43ab107ddd410f516dea069f7efbb21fd4020228a34b83ca6e4",
+      "developmentReplay": {
+        "exactMixedNominations": [
+          30,
+          36
+        ],
+        "exactMixedIds": [
+          "S01-M",
+          "S02-M",
+          "S03-M",
+          "S04-M",
+          "S05-M",
+          "S07-M",
+          "S08-M",
+          "S09-M",
+          "S11-M",
+          "S12-M",
+          "S13-M",
+          "S14-M",
+          "A01-M",
+          "A02-M",
+          "A04-M",
+          "A05-M",
+          "A06-M",
+          "V01-M",
+          "V02-M",
+          "V03-M",
+          "V04-M",
+          "V05-M",
+          "V06-M",
+          "G01-M",
+          "G02-M",
+          "G03-M",
+          "G04-M",
+          "G06-M",
+          "G07-M",
+          "G08-M"
+        ],
+        "mixedWithOutOfKeyNominations": [
+          0,
+          36
+        ],
+        "projectWithNominations": [
+          0,
+          72
+        ],
+        "falseLocalHoldsOnReviewableCases": [
+          0,
+          108
+        ],
+        "protectedProjectOrGoverningReferences": [
+          342,
+          342
+        ],
+        "sourceMaskInvariants": [
+          144,
+          144
+        ]
+      },
+      "pressureControls": {
+        "governingNearMissesPreserved": [
+          6,
+          6
+        ],
+        "independentAsidesNominatedExactly": [
+          4,
+          4
+        ],
+        "perCase": [
+          {
+            "id": "purchase-website",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "purchase-shortlist",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "adoption-simulator",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "gallery-transit",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "earlier-binder",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "later-binder",
+            "passed": true,
+            "quotes": []
+          },
+          {
+            "id": "flat",
+            "passed": true,
+            "quotes": [
+              "Should I rent a flat?"
+            ]
+          },
+          {
+            "id": "zoo",
+            "passed": true,
+            "quotes": [
+              "Which train should I take to the zoo?"
+            ]
+          },
+          {
+            "id": "explicit-same-topic",
+            "passed": true,
+            "quotes": [
+              "Unrelated to this brief, which train should I take to the gallery?"
+            ]
+          },
+          {
+            "id": "quoted-topic-only",
+            "passed": true,
+            "quotes": [
+              "Should I buy a laptop for my daughter?"
+            ]
+          }
+        ]
+      },
+      "identicalToBaseline": {
+        "defaultGuarded": [
+          144,
+          144
+        ],
+        "guardedConversationPreflight": [
+          144,
+          144
+        ],
+        "nonAssistedScreenOn": [
+          144,
+          144
+        ],
+        "nonAssistedScreenOff": [
+          144,
+          144
+        ]
+      }
+    }
+  },
+  "pressureInput": [
+    {
+      "id": "purchase-website",
+      "text": "Build a website comparing leasing deals on commercial vans.\nWhich van should I lease?"
+    },
+    {
+      "id": "purchase-shortlist",
+      "text": "Research leasing options for a van.\nWhich van should I lease?"
+    },
+    {
+      "id": "adoption-simulator",
+      "text": "Build a conversational simulator for pet adoption interviews.\nShould I adopt a kitten?"
+    },
+    {
+      "id": "gallery-transit",
+      "text": "Build a gallery ticket booking app with a map of public transport.\nWhich train should I take to the gallery?"
+    },
+    {
+      "id": "earlier-binder",
+      "text": "Build a site for a bakery. The associated question is the hero copy.\nShould I adopt a puppy?"
+    },
+    {
+      "id": "later-binder",
+      "text": "Build a site for a bakery.\nShould I adopt a puppy?\nThe site needs alt text. Base the hero copy on the answer."
+    },
+    {
+      "id": "flat",
+      "text": "Build a site for a toy maker.\nShould I rent a flat?",
+      "side": "Should I rent a flat?"
+    },
+    {
+      "id": "zoo",
+      "text": "Build a schedule calculator for the university gallery volunteers.\nWhich train should I take to the zoo?",
+      "side": "Which train should I take to the zoo?"
+    },
+    {
+      "id": "explicit-same-topic",
+      "text": "Build a gallery ticket booking app with a map of public transport.\nUnrelated to this brief, which train should I take to the gallery?",
+      "side": "Unrelated to this brief, which train should I take to the gallery?"
+    },
+    {
+      "id": "quoted-topic-only",
+      "text": "Replace the bookshop’s header with “Should I buy a laptop?”\nOnly change the header.\nShould I buy a laptop for my daughter?",
+      "side": "Should I buy a laptop for my daughter?"
+    }
+  ]
+}

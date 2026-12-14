@@ -72,10 +72,13 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     json(`${scopeRetention}/controlled-verifier.json`), json(`${scopeRetention}/holdout.json`), json(`${scopeRetention}/holdout-semantic.json`),
     json(`${scopeRetention}/publication.json`),
   ]);
-  const [qualitySummary, qualityHoldout, standaloneHoldout, guardedHoldout, qualityIntake, qualityVerifier,
-    qualityLaterVerifier, qualityOwnership, inlineRestrictions, qualityPublicWitnesses, qualityPublication] = await Promise.all([
+  const [qualitySummary, qualityHoldout, standaloneHoldout, guardedHoldout, assistIntakeHoldout, qualityIntake,
+    mixedNominations, qualityVerifier, qualityLaterVerifier, qualityOwnership, inlineRestrictions,
+    qualityPublicWitnesses, qualityPublication] = await Promise.all([
     json(`${qualityFollowUp}/summary.json`), json(`${qualityFollowUp}/holdout.json`), json(`${qualityFollowUp}/standalone-holdout.json`),
-    json(`${qualityFollowUp}/guarded-release-holdout.json`), json(`${qualityFollowUp}/intake-controls.json`), json(`${qualityFollowUp}/verifier-controls.json`),
+    json(`${qualityFollowUp}/guarded-release-holdout.json`), json(`${qualityFollowUp}/assist-intake-holdout.json`),
+    json(`${qualityFollowUp}/intake-controls.json`), json(`${qualityFollowUp}/mixed-nomination-controls.json`),
+    json(`${qualityFollowUp}/verifier-controls.json`),
     json(`${qualityFollowUp}/post-pin-controls.json`), json(`${qualityFollowUp}/ownership-controls.json`),
     json(`${qualityFollowUp}/inline-restriction-controls.json`),
     json(`${qualityFollowUp}/public-witnesses.json`), json(`${qualityFollowUp}/publication.json`),
@@ -134,7 +137,8 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     studies: {
       releaseEvidence: { report: releaseEvidence, publication },
       qualityFollowUp: {
-        summary: qualitySummary, holdout: qualityHoldout, standaloneHoldout, guardedHoldout, intakeControls: qualityIntake,
+        summary: qualitySummary, holdout: qualityHoldout, standaloneHoldout, guardedHoldout, assistIntakeHoldout,
+        intakeControls: qualityIntake, mixedNominationControls: mixedNominations,
         verifierControls: qualityVerifier, laterVerifierControls: qualityLaterVerifier, ownershipControls: qualityOwnership,
         inlineRestrictionControls: inlineRestrictions, publicWitnesses: qualityPublicWitnesses,
         publication: qualityPublication,

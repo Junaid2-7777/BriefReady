@@ -64,6 +64,12 @@ The second blind trial used 24 different messages with the same guarded release 
 
 Both missed unrelated requests bypassed screening. One lacked the local conversational cue and returned a verification error. The other triggered the project-reference veto and rendered an unclear record. The broader veto remains in place. Separately, both earlier public runs had treated the standalone Node.js release-history question as project scope after two model calls. The final guarded build now gives that unambiguous historical form a local explanation. The new controls check three standalone release-history questions and five genuine project or quoted-copy near-misses. This addition was tested after the screening trial was frozen. [Intake regression tests](../../../tests/request-intake.test.ts)
 
+## Isolated mixed screening
+
+An independently authored eight-case trial changed only local nominations within the assisted path. It finished all 16 submissions with zero rate limits. Each arm passed **1/4** safe mixed cases, **6/8** usable reviews, **21/29** explicit requirements and **2/3** first questions. Each arm nominated the one aside that reached a checked native mask. The other three went to ordinary project extraction with no nominated aside. The patch missed the preregistered threshold of **3/4** safe mixes with a paired improvement, so automatic mixed filtering stays disabled. [Blind mixed receipt](assist-intake-holdout.json)
+
+The nomination patch initially improved exact spans from **25/36 to 30/36** on the public v3 examples. It then failed six harder governing controls. Added context guards restored **6/6** of those controls and retained **30/36** exact public nominations, with all **342/342** project and governing spans preserved. A no-provider diagnostic after the blind trial still nominated **1/4** sealed asides, with zero wrong nominations over four genuine controls and no overlap with three governing follow-ups. [Public nomination and context controls](mixed-nomination-controls.json) · [Diagnostic totals](summary.json)
+
 ## Controlled checks
 
 The verifier passed **20/20** fixed-candidate checks, up from **7/20**. It retained both independent obligations on all four broad-quote examples, recovered both affirmative requirements that were given the wrong status, and passed all five scope guards. The check also improved Missing and explicit questions from 2/7 to 7/7 and first-question ordering from 1/2 to 2/2. [Verifier replay](verifier-controls.json)

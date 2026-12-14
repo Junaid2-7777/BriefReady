@@ -10,6 +10,15 @@
     "conversationalHolds": false,
     "automaticMixedFiltering": false
   },
+  "verification": {
+    "testedDeployment": "dpl_CdW3BESUNjwG5WxLP3JKi8T6XSRg",
+    "testedPublicationCommit": "6e5d8d81d6457dcf2efee7c14f8c833e49d34198",
+    "ci": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49223052051",
+    "unitAndApiPassed": 161,
+    "controlledChromiumPassed": 45,
+    "seededFaults": { "detected": 8, "scheduled": 8 },
+    "signedOutJourneys": { "application": 9, "calendar": 1, "scheduled": 10 }
+  },
   "evidence": {
     "broadQualificationComparison": "benchmarks/runs/2026-12-14-quality-follow-up/holdout.json",
     "standaloneFlagComparison": "benchmarks/runs/2026-12-14-quality-follow-up/standalone-holdout.json",

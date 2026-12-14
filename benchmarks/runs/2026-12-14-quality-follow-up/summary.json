@@ -1,9 +1,22 @@
 {
   "study": "2026-12-14-quality-follow-up",
+  "mixedContextDiagnostic": {
+    "revision": "62b71504cf24e71543ad816c6ab050ca3f599d1e",
+    "priorContextRevision": "d47fb119d5f5ee2f241781f0d0b19a2bbc598562",
+    "fixture": "assist-intake-holdout.json",
+    "scope": "Post-trial deterministic replay of the previously sealed messages, with no provider calls.",
+    "exactNominations": { "count": 1, "denom": 4 },
+    "outsideGold": { "count": 0, "denom": 4 },
+    "genuineProjectsWronglyNominated": { "count": 0, "denom": 4 },
+    "governingFollowupsOverlapped": { "count": 0, "denom": 3 },
+    "providerCalls": 0
+  },
   "report": {
     "headline": "Quality follow-up scorecard",
     "description": "The guarded release passed its independent eight-case audit. Typed holds rose from 0/4 to 3/4, with 16/17 requirements and 3/3 first questions preserved. On separate experimental holdouts, assisted intake reached 11/12 holds and an isolated standalone flag reached 10/12. Guarded intake and the tested verifier fixes are live.",
     "rows": [
+      { "metric": "Guarded signed-out journeys · higher is better", "value": "10/10 (good)" },
+      { "metric": "Guarded seeded fault detection · higher is better", "value": "8/8 (good)" },
       { "metric": "Guarded blind holds · higher is better", "value": "0/4 → 3/4 (passed gate)" },
       { "metric": "Guarded blind scope retained · higher is better", "value": "16/17 → 16/17 (good)" },
       { "metric": "Guarded blind useful first questions · higher is better", "value": "3/3 → 3/3 (good)" },
@@ -15,6 +28,9 @@
       { "metric": "Guarded blind repairs · lower at equal quality", "value": "3/8 → 2/8 (improved)" },
       { "metric": "Guarded protected CLI p95 · lower is better", "value": "13.666 s → 20.792 s (slower with CLI overhead)" },
       { "metric": "Guarded blind HTTP 429 responses · lower is better", "value": "0/8 → 0/8 (good)" },
+      { "metric": "Isolated blind mixed filtering · higher is better", "value": "1/4 → 1/4 (missed gate)" },
+      { "metric": "Public mixed nominations with context guards · higher is better", "value": "25/36 → 30/36 (improved)" },
+      { "metric": "Governing controls after context guards · higher is better", "value": "0/6 → 6/6 (good)" },
       { "metric": "Unrelated holds · higher is better", "value": "1/12 → 11/12 (good)" },
       { "metric": "Close off-topic cases held · higher is better", "value": "0/8 → 8/8 (good)" },
       { "metric": "Standalone flag trials held · higher is better", "value": "1/12 → 10/12 (needs work)" },

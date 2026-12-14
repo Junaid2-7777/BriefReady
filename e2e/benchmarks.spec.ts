@@ -255,7 +255,9 @@ test('the human report links to the project reference and its complete benchmark
     holdout: readJsonFixture(`../${qualityFollowUpStudy}/holdout.json`),
     standaloneHoldout: readJsonFixture(`../${qualityFollowUpStudy}/standalone-holdout.json`),
     guardedHoldout: readJsonFixture(`../${qualityFollowUpStudy}/guarded-release-holdout.json`),
+    assistIntakeHoldout: readJsonFixture(`../${qualityFollowUpStudy}/assist-intake-holdout.json`),
     intakeControls: readJsonFixture(`../${qualityFollowUpStudy}/intake-controls.json`),
+    mixedNominationControls: readJsonFixture(`../${qualityFollowUpStudy}/mixed-nomination-controls.json`),
     verifierControls: readJsonFixture(`../${qualityFollowUpStudy}/verifier-controls.json`),
     laterVerifierControls: readJsonFixture(`../${qualityFollowUpStudy}/post-pin-controls.json`),
     ownershipControls: readJsonFixture(`../${qualityFollowUpStudy}/ownership-controls.json`),
@@ -279,6 +281,10 @@ test('the human report links to the project reference and its complete benchmark
   expect(qualityValues['Standalone flag trials held · higher is better']).toContain(comparison(quality.standaloneHoldout.arms, 'explicit_unrelated'));
   expect(qualityValues['Guarded blind holds · higher is better']).toContain(comparison(quality.guardedHoldout.arms, 'explicit_unrelated'));
   expect(qualityValues['Guarded blind scope retained · higher is better']).toContain(comparison(quality.guardedHoldout.arms, 'explicit_scope'));
+  expect(qualityValues['Isolated blind mixed filtering · higher is better']).toContain(comparison(quality.assistIntakeHoldout.arms, 'safe_mixed'));
+  const { baseline: earlyNomination, contextVeto } = quality.mixedNominationControls.arms;
+  expect(qualityValues['Public mixed nominations with context guards · higher is better']).toContain([earlyNomination, contextVeto]
+    .map(arm => arm.developmentReplay.exactMixedNominations.join('/')).join(' → '));
   const { baseline: priorOwnership, candidate: revisedOwnership, denom: ownershipDenom } = quality.ownershipControls.passed;
   expect(qualityValues['Equipment ownership controls · higher is better']).toContain(`${priorOwnership}/${ownershipDenom} → ${revisedOwnership}/${ownershipDenom}`);
   const { baseline: priorInline, candidate: revisedInline, denom: inlineDenom } = quality.inlineRestrictionControls.passed;

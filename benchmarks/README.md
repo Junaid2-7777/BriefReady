@@ -17,7 +17,7 @@ These are application and browser checks. Unaided first-time use by freelancers 
 
 ## Current scorecard
 
-The latest follow-up includes a 40-case comparison, a 24-case test of standalone screening and controlled verifier replays. Off-topic holds improved from **1/12 to 11/12** in the broad experiment and from **1/12 to 10/12** in the isolated flag trial. The guarded equipment ownership change passed **8/8**, up from **4/8**. [Latest follow-up](runs/2026-12-14-quality-follow-up/README.md) · [Website scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
+The guarded release passed an eight-case paired audit, raising typed off-topic holds from **0/4 to 3/4** while retaining **16/17** requirements on both arms. The follow-up covers broader intake experiments, a separate blind mixed test and controlled verifier improvements for equipment ownership and inline restrictions. [Latest follow-up](runs/2026-12-14-quality-follow-up/README.md) · [Website scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
 
 ## Scope retention and intake follow-up
 
