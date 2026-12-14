@@ -29,6 +29,15 @@ An atom is an independently checkable part of the client request. Count a qualif
 
 Use the exact source string and its revision. For a mechanical evidence check, require `0 <= clauseStart <= quoteStart < quoteEnd <= clauseEnd <= source.length` under the app's UTF-16 offsets, then compare the displayed quote with the original half-open substring. Look at the governing clause for the actor, status and qualifier. In the repeated-phrase case, both occurrences may match mechanically and only one may govern the chosen record. [Evidence specs](../tests/evidence.test.ts)
 
+## Read the score directions
+
+| Higher is better | Lower is better |
+| --- | --- |
+| Usable reviews, retained client requirements, useful first questions, complete controls and correctly handled intake cases | Material unsupported commitments, critical requirements missed, false holds, wrong exclusions and leaked unrelated output |
+| Correct evidence spans and passed assertions on the same scheduled cases | Response time, repair calls and throttling when completion and output quality hold |
+
+Use the complete scheduled cohort for scoring and the shared successful subset when comparing latency for the same cases. A larger test suite can add coverage. Compare its actual assertions, passed controls and denominator to understand what improved. A perfect observed count calls for fresh cases or harder controls before any wider claim. A low error count alongside more empty or failed reviews needs the completion result next to it.
+
 ## Match the comparison to the decision
 
 | Decision | Change deliberately | Keep fixed and disclose |

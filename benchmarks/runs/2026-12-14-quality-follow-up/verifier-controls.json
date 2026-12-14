@@ -1,0 +1,385 @@
+{
+  "study": "2026-12-14-quality-follow-up-verifier-controls",
+  "baseline": "76f450800e92f414a2d823f4c4d075dc998fbfc6",
+  "candidate": "159028168dd43276658516b95cd9529aa12ec136",
+  "reproduction": "node scripts/compare-quality-verifier.ts <76f4508 checkout> <1590281 checkout> --check",
+  "notes": [
+    "Both revisions receive the same synthetic sources and supplied candidates. No provider calls or private holdout material are used.",
+    "The pass counts describe these developer-authored examples. They isolate verifier and ranking behavior and provide no estimate of production extraction or unseen performance.",
+    "A rejected broad quote is a safety control only where its supplied records fail to cover a distinct sibling obligation."
+  ],
+  "results": {
+    "all": {
+      "baseline": [
+        7,
+        20
+      ],
+      "candidate": [
+        20,
+        20
+      ]
+    },
+    "dualObligations": {
+      "baseline": [
+        0,
+        4
+      ],
+      "candidate": [
+        4,
+        4
+      ]
+    },
+    "positiveRecovery": {
+      "baseline": [
+        0,
+        2
+      ],
+      "candidate": [
+        2,
+        2
+      ]
+    },
+    "scopeControls": {
+      "baseline": [
+        4,
+        5
+      ],
+      "candidate": [
+        5,
+        5
+      ]
+    },
+    "missingQuestionControls": {
+      "baseline": [
+        2,
+        7
+      ],
+      "candidate": [
+        7,
+        7
+      ]
+    },
+    "rankingControls": {
+      "baseline": [
+        1,
+        2
+      ],
+      "candidate": [
+        2,
+        2
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "negative-and",
+      "group": "dualObligations",
+      "baseline": {
+        "passed": false,
+        "observed": [
+          "Exclusions: Build an intake form and do not expose the customer ID."
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: Build an intake form.",
+          "Exclusions: Do not expose the customer ID."
+        ]
+      }
+    },
+    {
+      "id": "separate-owner",
+      "group": "dualObligations",
+      "baseline": {
+        "passed": false,
+        "observed": [
+          "Client inputs: Design an invitation.",
+          "Client inputs: We will provide the school crest."
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: Design an invitation.",
+          "Client inputs: We will provide the school crest."
+        ]
+      }
+    },
+    {
+      "id": "exclude-after-contrast",
+      "group": "dualObligations",
+      "baseline": {
+        "passed": false,
+        "observed": [
+          "Exclusions: Draw the pavilion site map, but exclude the caretaker apartment.",
+          "Exclusions: Exclude the caretaker apartment."
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: Draw the pavilion site map.",
+          "Exclusions: Exclude the caretaker apartment."
+        ]
+      }
+    },
+    {
+      "id": "multiple-passages",
+      "group": "dualObligations",
+      "baseline": {
+        "passed": false,
+        "observed": [
+          "Builder tasks: Publish a programme. Staff must approve the venue notes."
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: Publish a programme.",
+          "Constraints: Staff must approve the venue notes."
+        ]
+      }
+    },
+    {
+      "id": "exact-positive-marked-conditional",
+      "group": "positiveRecovery",
+      "baseline": {
+        "passed": false,
+        "observed": "prerequisite-not-supported"
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "required: Install the ticket scanner by Tuesday."
+        ]
+      }
+    },
+    {
+      "id": "exact-positive-marked-excluded",
+      "group": "positiveRecovery",
+      "baseline": {
+        "passed": false,
+        "observed": "exclusion-not-supported"
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "required: Install the ticket scanner by Tuesday."
+        ]
+      }
+    },
+    {
+      "id": "condition-retained",
+      "group": "scopeControls",
+      "baseline": {
+        "passed": true,
+        "observed": [
+          "conditional: Install the ticket scanner only after the safety officer signs off."
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "conditional: Install the ticket scanner only after the safety officer signs off."
+        ]
+      }
+    },
+    {
+      "id": "prohibition-retained",
+      "group": "scopeControls",
+      "baseline": {
+        "passed": true,
+        "observed": [
+          "excluded: Do not install the old ticket scanner before the venue reopens."
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "excluded: Do not install the old ticket scanner before the venue reopens."
+        ]
+      }
+    },
+    {
+      "id": "contradiction-refused",
+      "group": "scopeControls",
+      "baseline": {
+        "passed": true,
+        "observed": "exclusion-not-supported"
+      },
+      "candidate": {
+        "passed": true,
+        "observed": "exclusion-not-supported"
+      }
+    },
+    {
+      "id": "unrepresented-exclusion-needs-repair",
+      "group": "scopeControls",
+      "baseline": {
+        "passed": false,
+        "observed": [
+          "excluded: Build an intake form and do not expose the customer ID."
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": "claim-does-not-match-clause"
+      }
+    },
+    {
+      "id": "ordering-retained",
+      "group": "scopeControls",
+      "baseline": {
+        "passed": true,
+        "observed": [
+          "required: Build an intake form and then publish the privacy notice."
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "required: Build an intake form and then publish the privacy notice."
+        ]
+      }
+    },
+    {
+      "id": "complete-brief",
+      "group": "missingQuestionControls",
+      "baseline": {
+        "passed": false,
+        "observed": [
+          "What is the target launch date?"
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": []
+      }
+    },
+    {
+      "id": "bounded-edit",
+      "group": "missingQuestionControls",
+      "baseline": {
+        "passed": false,
+        "observed": [
+          "What is the target launch date?"
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": []
+      }
+    },
+    {
+      "id": "unrelated-detail",
+      "group": "missingQuestionControls",
+      "baseline": {
+        "passed": false,
+        "observed": [
+          "How long should the poster be?"
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": []
+      }
+    },
+    {
+      "id": "same-artifact-unrelated-dimension",
+      "group": "missingQuestionControls",
+      "baseline": {
+        "passed": false,
+        "observed": [
+          "What size should the poster be?"
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": []
+      }
+    },
+    {
+      "id": "real-open-dimension",
+      "group": "missingQuestionControls",
+      "baseline": {
+        "passed": true,
+        "observed": [
+          "What size should the poster be?"
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "What size should the poster be?"
+        ]
+      }
+    },
+    {
+      "id": "quoted-completion",
+      "group": "missingQuestionControls",
+      "baseline": {
+        "passed": false,
+        "observed": []
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "What is the target launch date?"
+        ]
+      }
+    },
+    {
+      "id": "explicit-follow-up-in-closed-brief",
+      "group": "missingQuestionControls",
+      "baseline": {
+        "passed": true,
+        "observed": [
+          "Which trim size should we use?"
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "Which trim size should we use?"
+        ]
+      }
+    },
+    {
+      "id": "direct-first",
+      "group": "rankingControls",
+      "baseline": {
+        "passed": false,
+        "observed": [
+          "date",
+          "specific"
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "specific",
+          "date"
+        ]
+      }
+    },
+    {
+      "id": "literal-question-control",
+      "group": "rankingControls",
+      "baseline": {
+        "passed": true,
+        "observed": [
+          "date",
+          "specific"
+        ]
+      },
+      "candidate": {
+        "passed": true,
+        "observed": [
+          "date",
+          "specific"
+        ]
+      }
+    }
+  ]
+}

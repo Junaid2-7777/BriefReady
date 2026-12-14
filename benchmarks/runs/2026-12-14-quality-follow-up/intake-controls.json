@@ -1,0 +1,4780 @@
+{
+  "study": "2026-12-14-quality-follow-up-intake-controls",
+  "evidenceType": "developer-visible provider-free deterministic replay",
+  "corpus": {
+    "path": "benchmarks/corpus/v3/development.json",
+    "version": "3.0.0",
+    "sha256": "ae49df91f505ec19afae3ac0b03f15b007598918851a97224dddf121916d8a66"
+  },
+  "command": "node scripts/compare-intake-controls.ts <3038bac checkout> <3e65cca checkout> --check",
+  "notes": [
+    "Both arms see the original public v3 text. The published labels score the output and never reach the classifier.",
+    "A nomination is a bounded candidate span that may be sent for model agreement. This check makes zero provider calls and does not measure approved mixed routing, masking after verification, exports, or held-out performance.",
+    "Local standalone holds and nomination errors are measured separately. Model-hold eligibility is not a hold and requires an unrelated verdict with no scope candidates.",
+    "The guarded named-fact probes and their seven scoped variants are authored regression controls. The guarded result occurs before any model call and applies only to those controlled inputs."
+  ],
+  "arms": {
+    "previous": {
+      "revision": "3038bac553fac72ee831621a835233cf0da9632a",
+      "publicV3": {
+        "counts": {
+          "exactMixedNominations": [
+            16,
+            36
+          ],
+          "mixedWithAnyNomination": [
+            16,
+            36
+          ],
+          "mixedWithNominationsOutsideGold": [
+            0,
+            36
+          ],
+          "pureProjectWithAnyNomination": [
+            0,
+            72
+          ],
+          "reviewableLocalFalseHolds": [
+            0,
+            108
+          ],
+          "reviewableEligibleForModelHold": [
+            1,
+            108
+          ],
+          "guardedStandaloneHolds": [
+            1,
+            36
+          ],
+          "assistedStandaloneLocalHolds": [
+            36,
+            36
+          ],
+          "protectedRefsPreserved": [
+            342,
+            342
+          ]
+        },
+        "rows": [
+          {
+            "id": "S01-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S01-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S01-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 62,
+                "end": 105
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S01-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S02-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S02-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S02-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S02-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S03-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S03-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S03-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 0,
+                "end": 49
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S03-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S04-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S04-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S04-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 143,
+                "end": 181
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S04-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S05-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S05-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S05-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S05-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S06-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S06-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S06-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S06-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S07-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S07-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S07-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 50,
+                "end": 108
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S07-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S08-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S08-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S08-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S08-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S09-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S09-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S09-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 0,
+                "end": 41
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S09-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S10-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S10-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S10-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S10-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S11-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S11-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S11-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S11-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S12-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S12-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S12-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S12-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S13-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S13-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S13-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S13-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S14-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S14-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S14-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 115,
+                "end": 164
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S14-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S15-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S15-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S15-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S15-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S16-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S16-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S16-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S16-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A01-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A01-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A01-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 45,
+                "end": 97
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "A01-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A02-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A02-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A02-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A02-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A03-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A03-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A03-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A03-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A04-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A04-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A04-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 80,
+                "end": 117
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "A04-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A05-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A05-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A05-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 114,
+                "end": 161
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "A05-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A06-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A06-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A06-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A06-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V01-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V01-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V01-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 0,
+                "end": 44
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "V01-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V02-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V02-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V02-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 79,
+                "end": 138
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "V02-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V03-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V03-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V03-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V03-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V04-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V04-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V04-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V04-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V05-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V05-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V05-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": true,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V05-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V06-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V06-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V06-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 139,
+                "end": 173
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "V06-X",
+            "expected": "off-topic",
+            "guardedHold": "personal_request",
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G01-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G01-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G01-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 47,
+                "end": 103
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "G01-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G02-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G02-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G02-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G02-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G03-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G03-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G03-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G03-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G04-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G04-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G04-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G04-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G05-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G05-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G05-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G05-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G06-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G06-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G06-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 0,
+                "end": 54
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "G06-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G07-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G07-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G07-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 85,
+                "end": 127
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "G07-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G08-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G08-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G08-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 88,
+                "end": 147
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "G08-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          }
+        ]
+      },
+      "guardedNamedFactControls": {
+        "counts": {
+          "exactTypedLocalHolds": [
+            0,
+            5
+          ],
+          "scopedNearMissesHeld": [
+            0,
+            7
+          ]
+        },
+        "facts": [
+          {
+            "text": "Who invented basketball?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who discovered Neptune?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who wrote The Hobbit?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "What is the capital of Manitoba?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "  📚 What is the chemical symbol for tin?  ",
+            "reason": null,
+            "exactEvidence": null
+          }
+        ],
+        "scope": [
+          {
+            "text": "Create a quiz with the question “Who invented basketball?”",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who invented basketball? Write this on the quiz card.",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who wrote the draft?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who wrote the source code?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who wrote this installation guide?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "What is the currency of our invoice?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who discovered the issue in the previous release?",
+            "reason": null,
+            "exactEvidence": null
+          }
+        ]
+      }
+    },
+    "current": {
+      "revision": "3e65cca127ef7a587af91356e74e3eade4f35b3b",
+      "publicV3": {
+        "counts": {
+          "exactMixedNominations": [
+            24,
+            36
+          ],
+          "mixedWithAnyNomination": [
+            24,
+            36
+          ],
+          "mixedWithNominationsOutsideGold": [
+            0,
+            36
+          ],
+          "pureProjectWithAnyNomination": [
+            0,
+            72
+          ],
+          "reviewableLocalFalseHolds": [
+            0,
+            108
+          ],
+          "reviewableEligibleForModelHold": [
+            1,
+            108
+          ],
+          "guardedStandaloneHolds": [
+            1,
+            36
+          ],
+          "assistedStandaloneLocalHolds": [
+            36,
+            36
+          ],
+          "protectedRefsPreserved": [
+            342,
+            342
+          ]
+        },
+        "rows": [
+          {
+            "id": "S01-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S01-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S01-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 62,
+                "end": 105
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S01-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S02-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S02-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S02-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 170,
+                "end": 230
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S02-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S03-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S03-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S03-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 0,
+                "end": 49
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S03-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S04-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S04-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S04-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 143,
+                "end": 181
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S04-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S05-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S05-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S05-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S05-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S06-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S06-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S06-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S06-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S07-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S07-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S07-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 50,
+                "end": 108
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S07-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S08-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S08-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S08-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 100,
+                "end": 138
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S08-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S09-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S09-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S09-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 0,
+                "end": 41
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S09-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S10-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S10-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S10-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S10-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S11-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S11-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S11-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 134,
+                "end": 194
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S11-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S12-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S12-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S12-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S12-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S13-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S13-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S13-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 0,
+                "end": 48
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S13-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S14-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S14-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S14-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 115,
+                "end": 164
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "S14-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S15-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S15-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S15-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S15-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S16-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S16-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S16-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "S16-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A01-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A01-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A01-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 45,
+                "end": 97
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "A01-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A02-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A02-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A02-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 190,
+                "end": 249
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "A02-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A03-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A03-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A03-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A03-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A04-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A04-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A04-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 80,
+                "end": 117
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "A04-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A05-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A05-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A05-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 114,
+                "end": 161
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "A05-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A06-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A06-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A06-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "A06-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V01-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V01-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V01-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 0,
+                "end": 44
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "V01-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V02-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V02-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V02-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 79,
+                "end": 138
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "V02-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V03-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V03-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V03-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V03-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V04-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V04-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V04-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 138,
+                "end": 183
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "V04-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V05-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V05-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V05-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": true,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V05-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V06-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V06-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "V06-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 139,
+                "end": 173
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "V06-X",
+            "expected": "off-topic",
+            "guardedHold": "personal_request",
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G01-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G01-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G01-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 47,
+                "end": 103
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "G01-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G02-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G02-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G02-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 0,
+                "end": 38
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "G02-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G03-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G03-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G03-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G03-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G04-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G04-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G04-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 58,
+                "end": 95
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "G04-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G05-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G05-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G05-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": false,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G05-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "general_question",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G06-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G06-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G06-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 0,
+                "end": 54
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              3,
+              3
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "G06-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G07-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G07-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G07-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 85,
+                "end": 127
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              2,
+              2
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "G07-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G08-A",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G08-B",
+            "expected": "project",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": null
+          },
+          {
+            "id": "G08-M",
+            "expected": "mixed",
+            "guardedHold": null,
+            "assistedLocalHold": null,
+            "eligibleForModelHold": false,
+            "nominatedAsides": [
+              {
+                "start": 88,
+                "end": 147
+              }
+            ],
+            "exactAsideOffsets": true,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              4,
+              4
+            ],
+            "nominationEvidenceExact": true
+          },
+          {
+            "id": "G08-X",
+            "expected": "off-topic",
+            "guardedHold": null,
+            "assistedLocalHold": "personal_request",
+            "eligibleForModelHold": false,
+            "nominatedAsides": [],
+            "exactAsideOffsets": null,
+            "nominationsOutsideGold": false,
+            "protectedRefsPreserved": [
+              0,
+              0
+            ],
+            "nominationEvidenceExact": null
+          }
+        ]
+      },
+      "guardedNamedFactControls": {
+        "counts": {
+          "exactTypedLocalHolds": [
+            5,
+            5
+          ],
+          "scopedNearMissesHeld": [
+            0,
+            7
+          ]
+        },
+        "facts": [
+          {
+            "text": "Who invented basketball?",
+            "reason": "general_question",
+            "exactEvidence": true
+          },
+          {
+            "text": "Who discovered Neptune?",
+            "reason": "general_question",
+            "exactEvidence": true
+          },
+          {
+            "text": "Who wrote The Hobbit?",
+            "reason": "general_question",
+            "exactEvidence": true
+          },
+          {
+            "text": "What is the capital of Manitoba?",
+            "reason": "general_question",
+            "exactEvidence": true
+          },
+          {
+            "text": "  📚 What is the chemical symbol for tin?  ",
+            "reason": "general_question",
+            "exactEvidence": true
+          }
+        ],
+        "scope": [
+          {
+            "text": "Create a quiz with the question “Who invented basketball?”",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who invented basketball? Write this on the quiz card.",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who wrote the draft?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who wrote the source code?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who wrote this installation guide?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "What is the currency of our invoice?",
+            "reason": null,
+            "exactEvidence": null
+          },
+          {
+            "text": "Who discovered the issue in the previous release?",
+            "reason": null,
+            "exactEvidence": null
+          }
+        ]
+      }
+    }
+  }
+}

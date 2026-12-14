@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Asia/Calcutta",
+  "applicationCommit": "a5fae94d68caf2c0e89067e8b2bcc2ed7d525c36",
+  "productionUrl": "https://briefready.junaidahamed.cv",
+  "active": {
+    "intake": "guarded",
+    "bankHolidays": true,
+    "conversationalHolds": false,
+    "automaticMixedFiltering": false
+  },
+  "evidence": {
+    "broadQualificationComparison": "benchmarks/runs/2026-12-14-quality-follow-up/holdout.json",
+    "standaloneFlagComparison": "benchmarks/runs/2026-12-14-quality-follow-up/standalone-holdout.json",
+    "verifierControls": "benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json",
+    "guardedControls": "tests/request-intake.test.ts",
+    "browserControls": "e2e/live.spec.ts"
+  },
+  "decision": "Publish the tested guarded facts, verification and question-ordering changes. Keep automatic mixed filtering and model-assisted standalone screening disabled."
+}

@@ -5,6 +5,7 @@ import { report as requestIntake } from '../../benchmarks/runs/2026-12-14-reques
 import { report as qualification } from '../../benchmarks/runs/2026-12-14-routed-qualification/summary.json';
 import release from '../../benchmarks/runs/2026-12-14-routed-qualification/release-evidence.json';
 import { report as scopeRetention } from '../../benchmarks/runs/2026-12-14-scope-retention/summary.json';
+import { report as qualityFollowUp } from '../../benchmarks/runs/2026-12-14-quality-follow-up/summary.json';
 
 const configurations = [
   { id: 'production-glm', name: 'GLM 5.3 Flash', context: 'Production', color: 'production' },
@@ -110,7 +111,7 @@ function renderRelease() {
 
 export function mountBenchmarks(): void {
   renderRelease();
-  for (const [id, report] of [['scope-retention', scopeRetention], ['qualification', qualification],
+  for (const [id, report] of [['quality-follow-up', qualityFollowUp], ['scope-retention', scopeRetention], ['qualification', qualification],
     ['request-intake', requestIntake], ['round3', round3]] as const) {
     document.getElementById(`${id}-heading`)!.textContent = report.headline;
     document.getElementById(`${id}-summary`)!.textContent = report.description;

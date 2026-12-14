@@ -38,10 +38,11 @@ const round3 = 'benchmarks/runs/2026-12-14-round3';
 const requestIntake = 'benchmarks/runs/2026-12-14-request-intake';
 const qualification = 'benchmarks/runs/2026-12-14-routed-qualification';
 const scopeRetention = 'benchmarks/runs/2026-12-14-scope-retention';
+const qualityFollowUp = 'benchmarks/runs/2026-12-14-quality-follow-up';
 const releaseEvidenceSource = `${qualification}/release-evidence.json`;
 const benchmarkModulePaths = new Set([
   `/${trainedExtractor}/summary.json`, `/${websiteRelease}`, `/${round3}/summary.json`, `/${requestIntake}/summary.json`, `/${qualification}/summary.json`,
-  `/${releaseEvidenceSource}`, `/${scopeRetention}/summary.json`,
+  `/${releaseEvidenceSource}`, `/${scopeRetention}/summary.json`, `/${qualityFollowUp}/summary.json`,
 ]);
 
 type Json = null | boolean | string | number | Json[] | { [key: string]: Json };
@@ -70,6 +71,11 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     json(`${scopeRetention}/summary.json`), json(`${scopeRetention}/public-routing.json`),
     json(`${scopeRetention}/controlled-verifier.json`), json(`${scopeRetention}/holdout.json`), json(`${scopeRetention}/holdout-semantic.json`),
     json(`${scopeRetention}/publication.json`),
+  ]);
+  const [qualitySummary, qualityHoldout, standaloneHoldout, qualityIntake, qualityVerifier, qualityLaterVerifier, qualityPublicWitnesses, qualityPublication] = await Promise.all([
+    json(`${qualityFollowUp}/summary.json`), json(`${qualityFollowUp}/holdout.json`), json(`${qualityFollowUp}/standalone-holdout.json`),
+    json(`${qualityFollowUp}/intake-controls.json`), json(`${qualityFollowUp}/verifier-controls.json`),
+    json(`${qualityFollowUp}/post-pin-controls.json`), json(`${qualityFollowUp}/public-witnesses.json`), json(`${qualityFollowUp}/publication.json`),
   ]);
   const [qualificationSummary, qualificationHoldout, onePassHoldout, qualificationControls, browserPilot, hostedPilot] = await Promise.all([
     json(`${qualification}/summary.json`),
@@ -124,6 +130,11 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     documents: Object.fromEntries(guides),
     studies: {
       releaseEvidence: { report: releaseEvidence, publication },
+      qualityFollowUp: {
+        summary: qualitySummary, holdout: qualityHoldout, standaloneHoldout, intakeControls: qualityIntake,
+        verifierControls: qualityVerifier, laterVerifierControls: qualityLaterVerifier, publicWitnesses: qualityPublicWitnesses,
+        publication: qualityPublication,
+      },
       scopeRetention: {
         summary: scopeSummary, publicRouting: scopePublicRouting, controlledVerifier: scopeVerifier,
         initialHoldout: scopeHoldout, semanticHoldout, publication: scopePublication,

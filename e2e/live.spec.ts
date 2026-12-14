@@ -145,6 +145,7 @@ test.describe('signed-out guarded intake', () => {
     const checks = [
       ['I want a car', 'personal_request', 'What work would you like someone to do?', 'mobile-personal-wish.png'],
       ["What's 2+2", 'arithmetic_question', 'This is a maths question.', 'mobile-arithmetic.png'],
+      ['Which version of Node.js introduced the built-in test runner?', 'general_question', 'This looks like a general question.', 'mobile-release-history.png'],
       ['!!! ### @@@', 'unreadable_input', 'We couldn’t read a request here.', 'mobile-unreadable.png'],
     ] as const;
     for (const [text, reason, message, screenshot] of checks) {
@@ -188,5 +189,25 @@ test.describe('signed-out guarded intake', () => {
     expect(documents.some(item => /shortlist/i.test(item.evidence!.quote))).toBeTruthy();
     expect(documents.every(item => text.slice(item.evidence!.start, item.evidence!.end) === item.evidence!.quote)).toBeTruthy();
     await expect(page.getByRole('tab', { name: 'Brief' })).toBeVisible();
+  });
+
+  test('holds a standalone fact and keeps the same words when the client requests a title edit', async ({ page }) => {
+    await page.goto('/app');
+    const input = page.getByRole('textbox', { name: 'Paste your client’s message' });
+    const fact = 'Who invented the saxophone?';
+    await input.fill(fact);
+    const pending = page.waitForResponse(response => new URL(response.url()).pathname === '/api/reviews' &&
+      response.request().method() === 'POST');
+    await page.getByRole('button', { name: 'Review request' }).click();
+    expect(await (await pending).json()).toMatchObject({ outcome: 'held', intake: { reason: 'general_question' },
+      source: { text: fact }, meta: { attempts: 0 } });
+    await expect(page.getByRole('heading', { name: 'This looks like a general question.' })).toBeFocused();
+    await page.getByRole('button', { name: 'Edit request', exact: true }).click();
+    const task = `Please change “${fact}” to “Which family includes the saxophone?” in the quiz-page headline by Wednesday. Keep the rest of the page as it is.`;
+    await input.fill(task);
+    const { body } = await generate(page);
+    expect(body.meta).toMatchObject({ attempts: 0 });
+    expect(body.review.records.some(record => record.status === 'confirmed' && record.type === 'deliverable' &&
+      record.evidence?.quote.includes(fact))).toBeTruthy();
   });
 });

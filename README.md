@@ -41,7 +41,9 @@ The 15 signed-out checks comprise 14 app and benchmark checks plus one live cale
 
 ## Benchmarks
 
-On the [latest 40-case holdout](benchmarks/runs/2026-12-14-scope-retention/README.md), the candidate put the right question first on **18/21 requests, up from 11/21**, and correctly held **8/12 unrelated inputs, up from 2/12**. It masked zero of 20 genuine project questions. Both follow-up candidates were withheld under the release gates. The guarded verifier includes the targeted fixes for reported work and exact punctuation evidence. [Live results](https://briefready.junaidahamed.cv/benchmarks#scope-retention)
+The [current scorecard](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up) shows the direction and interpretation of each metric. The new broad holdout raised off-topic holds from **1/12 to 11/12**. An isolated standalone flag raised holds from **1/12 to 10/12** with no paired loss of scope or usable reviews. Both experimental routes remain gated. The [verifier replay](benchmarks/runs/2026-12-14-quality-follow-up/verifier-controls.json) passed **20/20 checks, up from 7/20**. The [harder follow-up](benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json) improved from **7/15 to 15/15**.
+
+On the [earlier 40-case holdout](benchmarks/runs/2026-12-14-scope-retention/README.md), the candidate put the right question first on **18/21 requests, up from 11/21**, and correctly held **8/12 unrelated inputs, up from 2/12**. It masked zero of 20 genuine project questions. Both candidates from that study were withheld under the release gates. The guarded verifier includes the targeted fixes for reported work and exact punctuation evidence. [Earlier live results](https://briefready.junaidahamed.cv/benchmarks#scope-retention)
 
 ### Three improvements built and tested
 

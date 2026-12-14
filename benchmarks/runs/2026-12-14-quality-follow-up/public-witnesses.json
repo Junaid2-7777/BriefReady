@@ -1,0 +1,184 @@
+{
+  "study": "provider-backed public development witnesses",
+  "command": "node scripts/evaluate-scope-witnesses.ts <baseline localhost URL> <guarded localhost URL> <baseline SHA> <guarded SHA>",
+  "settings": {
+    "baseline": {
+      "revision": "76f450800e92f414a2d823f4c4d075dc998fbfc6",
+      "intake": "guarded",
+      "extractor": "briefready-r3-v2",
+      "model": "glm-5.3-flash"
+    },
+    "candidate": {
+      "revision": "ec7a0cc63f633ae426519947ee4826ac35bd9cc0",
+      "intake": "guarded",
+      "extractor": "briefready-r3-v2",
+      "model": "glm-5.3-flash"
+    }
+  },
+  "minimumStartGapMs": 4051,
+  "sourceDigest": "f450fced96cb0ad4535f79abe4851810dd321ea0895f505c0c0fe9178792b214",
+  "metrics": {
+    "baseline": {
+      "witnesses": [
+        3,
+        7
+      ],
+      "assertions": [
+        17,
+        22
+      ]
+    },
+    "candidate": {
+      "witnesses": [
+        4,
+        7
+      ],
+      "assertions": [
+        18,
+        22
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "owner-and-negative-scope",
+      "arm": "baseline",
+      "status": 200,
+      "route": "project",
+      "attempts": 1,
+      "error": null,
+      "matched": 3,
+      "expected": 4
+    },
+    {
+      "id": "owner-and-negative-scope",
+      "arm": "candidate",
+      "status": 200,
+      "route": "project",
+      "attempts": 1,
+      "error": null,
+      "matched": 3,
+      "expected": 4
+    },
+    {
+      "id": "closed-print-handoff",
+      "arm": "candidate",
+      "status": 200,
+      "route": "project",
+      "attempts": 2,
+      "error": null,
+      "matched": 6,
+      "expected": 6
+    },
+    {
+      "id": "closed-print-handoff",
+      "arm": "baseline",
+      "status": 200,
+      "route": "project",
+      "attempts": 2,
+      "error": null,
+      "matched": 6,
+      "expected": 6
+    },
+    {
+      "id": "governing-return-window",
+      "arm": "baseline",
+      "status": 200,
+      "route": "project",
+      "attempts": 1,
+      "error": null,
+      "matched": 3,
+      "expected": 3
+    },
+    {
+      "id": "governing-return-window",
+      "arm": "candidate",
+      "status": 200,
+      "route": "project",
+      "attempts": 1,
+      "error": null,
+      "matched": 3,
+      "expected": 3
+    },
+    {
+      "id": "standalone-technical-fact",
+      "arm": "candidate",
+      "status": 200,
+      "route": "project",
+      "attempts": 2,
+      "error": null,
+      "matched": 0,
+      "expected": 1
+    },
+    {
+      "id": "standalone-technical-fact",
+      "arm": "baseline",
+      "status": 200,
+      "route": "project",
+      "attempts": 2,
+      "error": null,
+      "matched": 0,
+      "expected": 1
+    },
+    {
+      "id": "standalone-named-fact",
+      "arm": "baseline",
+      "status": 200,
+      "route": "project",
+      "attempts": 2,
+      "error": null,
+      "matched": 0,
+      "expected": 1
+    },
+    {
+      "id": "standalone-named-fact",
+      "arm": "candidate",
+      "status": 200,
+      "route": "held",
+      "attempts": 0,
+      "error": null,
+      "matched": 1,
+      "expected": 1
+    },
+    {
+      "id": "explicit-unrelated-addendum",
+      "arm": "candidate",
+      "status": 200,
+      "route": "project",
+      "attempts": 1,
+      "error": null,
+      "matched": 1,
+      "expected": 3
+    },
+    {
+      "id": "explicit-unrelated-addendum",
+      "arm": "baseline",
+      "status": 200,
+      "route": "project",
+      "attempts": 1,
+      "error": null,
+      "matched": 1,
+      "expected": 3
+    },
+    {
+      "id": "literal-title-control",
+      "arm": "baseline",
+      "status": 200,
+      "route": "project",
+      "attempts": 1,
+      "error": null,
+      "matched": 4,
+      "expected": 4
+    },
+    {
+      "id": "literal-title-control",
+      "arm": "candidate",
+      "status": 200,
+      "route": "project",
+      "attempts": 1,
+      "error": null,
+      "matched": 4,
+      "expected": 4
+    }
+  ]
+}

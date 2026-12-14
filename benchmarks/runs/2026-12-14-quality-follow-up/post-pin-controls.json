@@ -1,0 +1,303 @@
+{
+  "study": "2026-12-14-quality-follow-up-post-pin-controls",
+  "frozenCandidate": "159028168dd43276658516b95cd9529aa12ec136",
+  "postPin": "ec7a0cc63f633ae426519947ee4826ac35bd9cc0",
+  "reproduction": "node scripts/compare-post-pin-controls.ts <1590281 checkout> <ec7a0cc checkout> --check",
+  "notes": [
+    "These public supplied-candidate witnesses compare the frozen blind branch with separate post-pin changes.",
+    "Both arms receive identical source and candidates. The check uses no provider or blind holdout material.",
+    "Qualified delivery passes only if the affirmed task and exact limitation appear together under Builder tasks. Ranking uses the first displayed question."
+  ],
+  "results": {
+    "all": {
+      "frozenCandidate": [
+        7,
+        15
+      ],
+      "postPin": [
+        15,
+        15
+      ]
+    },
+    "qualifiedDeliveries": {
+      "frozenCandidate": [
+        0,
+        6
+      ],
+      "postPin": [
+        6,
+        6
+      ]
+    },
+    "qualificationControls": {
+      "frozenCandidate": [
+        4,
+        5
+      ],
+      "postPin": [
+        5,
+        5
+      ]
+    },
+    "rankingControls": {
+      "frozenCandidate": [
+        3,
+        4
+      ],
+      "postPin": [
+        4,
+        4
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "send",
+      "group": "qualifiedDeliveries",
+      "frozenCandidate": {
+        "passed": false,
+        "observed": [
+          "Exclusions: Send the volunteer pack without home addresses."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: Send the volunteer pack without home addresses."
+        ]
+      }
+    },
+    {
+      "id": "print",
+      "group": "qualifiedDeliveries",
+      "frozenCandidate": {
+        "passed": false,
+        "observed": [
+          "Exclusions: Print the direction cards without the sponsor logo."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: Print the direction cards without the sponsor logo."
+        ]
+      }
+    },
+    {
+      "id": "publish",
+      "group": "qualifiedDeliveries",
+      "frozenCandidate": {
+        "passed": false,
+        "observed": [
+          "Exclusions: Publish the site map excluding the service entrance."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: Publish the site map excluding the service entrance."
+        ]
+      }
+    },
+    {
+      "id": "translate",
+      "group": "qualifiedDeliveries",
+      "frozenCandidate": {
+        "passed": false,
+        "observed": [
+          "Exclusions: Translate the public guide except for the emergency contact card."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: Translate the public guide except for the emergency contact card."
+        ]
+      }
+    },
+    {
+      "id": "install",
+      "group": "qualifiedDeliveries",
+      "frozenCandidate": {
+        "passed": false,
+        "observed": [
+          "Exclusions: Install the route signs without adhesive."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: Install the route signs without adhesive."
+        ]
+      }
+    },
+    {
+      "id": "export",
+      "group": "qualifiedDeliveries",
+      "frozenCandidate": {
+        "passed": false,
+        "observed": [
+          "Exclusions: Export the donation totals without donor IDs."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: Export the donation totals without donor IDs."
+        ]
+      }
+    },
+    {
+      "id": "explicit-prohibition",
+      "group": "qualificationControls",
+      "frozenCandidate": {
+        "passed": true,
+        "observed": [
+          "Exclusions: Do not print the direction cards without approval."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Exclusions: Do not print the direction cards without approval."
+        ]
+      }
+    },
+    {
+      "id": "no-export",
+      "group": "qualificationControls",
+      "frozenCandidate": {
+        "passed": true,
+        "observed": [
+          "Exclusions: No export without staff approval."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Exclusions: No export without staff approval."
+        ]
+      }
+    },
+    {
+      "id": "permission",
+      "group": "qualificationControls",
+      "frozenCandidate": {
+        "passed": true,
+        "observed": [
+          "Exclusions: You may publish the optional directory without the extended index."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Exclusions: You may publish the optional directory without the extended index."
+        ]
+      }
+    },
+    {
+      "id": "conditional",
+      "group": "qualificationControls",
+      "frozenCandidate": {
+        "passed": false,
+        "observed": [
+          "Exclusions: If the site lead approves, install the route signs without adhesive."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Builder tasks: If the site lead approves, install the route signs without adhesive."
+        ]
+      }
+    },
+    {
+      "id": "hypothetical",
+      "group": "qualificationControls",
+      "frozenCandidate": {
+        "passed": true,
+        "observed": [
+          "Context: Imagine a developer asks you to export the donation totals without donor IDs."
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "Context: Imagine a developer asks you to export the donation totals without donor IDs."
+        ]
+      }
+    },
+    {
+      "id": "full-question",
+      "group": "rankingControls",
+      "frozenCandidate": {
+        "passed": true,
+        "observed": [
+          "open",
+          "date"
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "open",
+          "date"
+        ]
+      }
+    },
+    {
+      "id": "exact-subspan",
+      "group": "rankingControls",
+      "frozenCandidate": {
+        "passed": false,
+        "observed": [
+          "date",
+          "open"
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "open",
+          "date"
+        ]
+      }
+    },
+    {
+      "id": "literal-quote",
+      "group": "rankingControls",
+      "frozenCandidate": {
+        "passed": true,
+        "observed": [
+          "date",
+          "open"
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "date",
+          "open"
+        ]
+      }
+    },
+    {
+      "id": "adjacent-question",
+      "group": "rankingControls",
+      "frozenCandidate": {
+        "passed": true,
+        "observed": [
+          "date",
+          "open"
+        ]
+      },
+      "postPin": {
+        "passed": true,
+        "observed": [
+          "date",
+          "open"
+        ]
+      }
+    }
+  ]
+}

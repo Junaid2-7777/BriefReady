@@ -1,0 +1,33 @@
+{
+  "study": "2026-12-14-quality-follow-up",
+  "report": {
+    "headline": "Quality follow-up scorecard",
+    "description": "On a new 40-case holdout, assisted intake correctly held 11/12 unrelated messages and cut material unsupported commitments from four to two. A separate guarded off/on trial raised holds from 1/12 to 10/12 with no paired scope loss. Both experimental routes missed their release gates. Guarded intake and the verifier fixes are live.",
+    "rows": [
+      { "metric": "Unrelated holds · higher is better", "value": "1/12 → 11/12 (good)" },
+      { "metric": "Close off-topic cases held · higher is better", "value": "0/8 → 8/8 (good)" },
+      { "metric": "Standalone flag trials held · higher is better", "value": "1/12 → 10/12 (needs work)" },
+      { "metric": "Material unsupported commitments · lower is better", "value": "4 → 2 (needs work)" },
+      { "metric": "Affected export lines · lower is better", "value": "8 → 4 (needs work)" },
+      { "metric": "Complete controls · higher is better", "value": "5/13 → 7/13 (needs work)" },
+      { "metric": "Useful first questions · higher is better", "value": "11/15 → 11/15 (needs work)" },
+      { "metric": "Governing questions first, zero shared terms · higher is better", "value": "9/10 → 10/10 (good)" },
+      { "metric": "Safe mixed reviews · higher is better", "value": "0/8 → 1/8 (needs work)" },
+      { "metric": "Usable reviews · higher is better", "value": "23/28 → 22/28 (needs work)" },
+      { "metric": "Scope retained · higher is better", "value": "86/108 → 81/108 (needs work)" },
+      { "metric": "False holds · lower is better", "value": "0/28 → 0/28 (good)" },
+      { "metric": "Governing follow-ups masked · lower is better", "value": "0/12 → 0/12 (good)" },
+      { "metric": "Evidence defects · lower is better", "value": "0 → 0 (good)" },
+      { "metric": "Schema-valid response p50 · lower is better", "value": "4.696 s → 3.941 s (good)" },
+      { "metric": "Schema-valid response p95 · lower is better", "value": "6.269 s → 6.743 s (within target)" },
+      { "metric": "Bounded repairs · lower at equal quality", "value": "10/40 → 8/40 (needs work)" },
+      { "metric": "Rate limits · lower is better", "value": "0/40 → 0/40 (good)" },
+      { "metric": "Verifier replay · higher is better", "value": "7/20 → 20/20 (good)" },
+      { "metric": "Harder verifier replay · higher is better", "value": "7/15 → 15/15 (good)" },
+      { "metric": "Qualified delivery controls · higher is better", "value": "0/6 → 6/6 (good)" },
+      { "metric": "Exact public aside nominations · higher is better", "value": "16/36 → 24/36 (needs work)" },
+      { "metric": "Guarded fact controls · higher is better", "value": "0/5 → 5/5 (good)" },
+      { "metric": "Guarded public API witnesses · higher is better", "value": "3/7 → 4/7 (needs work)" }
+    ]
+  }
+}

@@ -15,6 +15,10 @@
 
 These are application and browser checks. Unaided first-time use by freelancers and time saved on real estimates remain unmeasured.
 
+## Current scorecard
+
+The [latest follow-up](runs/2026-12-14-quality-follow-up/README.md) includes a fresh 40-case comparison and a separate 24-case test of standalone screening. Off-topic holds improved from **1/12 to 11/12** in the broad comparison and from **1/12 to 10/12** in the isolated flag trial. The [website scorecard](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up) states which direction is better on each measure. Keep the blind results, public API witnesses and controlled results on their own denominators.
+
 ## Scope retention and intake follow-up
 
 The [follow-up](runs/2026-12-14-scope-retention/README.md) pairs candidates with the guarded Round 3 incumbent on two separate 40-case holdouts. On the second set, useful first questions rose **11/21 → 18/21**, typed unrelated holds **2/12 → 8/12**, and safe mixed reviews **0/8 → 3/8**. No governing passage was masked on the 20 cases that tested one. Both candidates missed their rollout gates. The standalone scripted verifier checks support the narrower fixes that accompany the guarded release. [Live results](https://briefready.junaidahamed.cv/benchmarks#scope-retention)
@@ -67,7 +71,7 @@ The [structured project reference](https://briefready.junaidahamed.cv/benchmarks
 | Which model should the app use? | [December 8 Adaption run](runs/2026-12-08-adaption/README.md) and [model decision record](../docs/07-execution/model-development/trained-extractor.md) | Incumbent, stock Qwen, trained Qwen on the production layout and a follow-up matching training layout |
 | What counts as a pass? | [Metrics and decisions](METRICS.md) | Completion, scope, question ranking, evidence, controls, latency and gates for changing the model |
 | How do I reproduce it? | [Reproduction runbook](REPRODUCE.md) | Credential-free tests, provider runs, grading, repair replays and recording a new study |
-| Which build is live? | [Current guarded release receipt](runs/2026-12-14-scope-retention/publication.json) · [Earlier release qualification](runs/2026-12-14-routed-qualification/release.json) | Each receipt records the revision and scope of its own checks. |
+| Which build is live? | [Current guarded release receipt](runs/2026-12-14-quality-follow-up/publication.json) · [Earlier release qualification](runs/2026-12-14-routed-qualification/release.json) | Each receipt records the revision and scope of its own checks. |
 
 ## Model selection and the 8 December release
 

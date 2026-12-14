@@ -13,6 +13,7 @@ const auditReceipt = 'benchmarks/runs/2026-12-09-audit/summary.json';
 const requestIntakeStudy = 'benchmarks/runs/2026-12-14-request-intake';
 const qualificationStudy = 'benchmarks/runs/2026-12-14-routed-qualification';
 const scopeRetentionStudy = 'benchmarks/runs/2026-12-14-scope-retention';
+const qualityFollowUpStudy = 'benchmarks/runs/2026-12-14-quality-follow-up';
 
 function readFixture(path: string): string {
   return readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\r\n/g, '\n').trimEnd();
@@ -142,6 +143,7 @@ test('release checks, blind experiments and earlier reports keep separate measur
     await expect(studies.nth(index).locator('dd')).toContainText(detail);
   }
   for (const [label, anchor, directory] of [
+    ['Scorecard', 'quality-follow-up', qualityFollowUpStudy],
     ['Scope retention', 'scope-retention', scopeRetentionStudy],
     ['Qualification', 'qualification', qualificationStudy],
     ['Request intake', 'request-intake', requestIntakeStudy],
@@ -246,12 +248,30 @@ test('the human report links to the project reference and its complete benchmark
     semanticHoldout: readJsonFixture(`../${scopeRetentionStudy}/holdout-semantic.json`),
     publication: readJsonFixture(`../${scopeRetentionStudy}/publication.json`),
   });
-  expect(archive.catalog.latestVerifiedRelease.sourceCommit).toBe(archive.studies.scopeRetention.publication.applicationCommit);
+  expect(archive.studies.qualityFollowUp).toEqual({
+    summary: readJsonFixture(`../${qualityFollowUpStudy}/summary.json`),
+    holdout: readJsonFixture(`../${qualityFollowUpStudy}/holdout.json`),
+    standaloneHoldout: readJsonFixture(`../${qualityFollowUpStudy}/standalone-holdout.json`),
+    intakeControls: readJsonFixture(`../${qualityFollowUpStudy}/intake-controls.json`),
+    verifierControls: readJsonFixture(`../${qualityFollowUpStudy}/verifier-controls.json`),
+    laterVerifierControls: readJsonFixture(`../${qualityFollowUpStudy}/post-pin-controls.json`),
+    publicWitnesses: readJsonFixture(`../${qualityFollowUpStudy}/public-witnesses.json`),
+    publication: readJsonFixture(`../${qualityFollowUpStudy}/publication.json`),
+  });
+  expect(archive.catalog.latestVerifiedRelease.sourceCommit).toBe(archive.studies.qualityFollowUp.publication.applicationCommit);
   const { summary: scopeReport, initialHoldout, semanticHoldout, controlledVerifier } = archive.studies.scopeRetention;
   const scopeValues = Object.fromEntries(scopeReport.report.rows.map(({ metric, value }: { metric: string; value: string }) => [metric, value]));
   const comparison = (arms: { baseline: Record<string, { kept?: number; count?: number; denom: number }>;
     candidate: Record<string, { kept?: number; count?: number; denom: number }> }, metric: string) =>
     [arms.baseline[metric], arms.candidate[metric]].map(value => `${value.kept ?? value.count}/${value.denom}`).join(' → ');
+  const quality = archive.studies.qualityFollowUp;
+  const qualityValues = Object.fromEntries(quality.summary.report.rows.map(({ metric, value }: { metric: string; value: string }) => [metric, value]));
+  for (const [metric, result] of [['Unrelated holds', 'explicit_unrelated'], ['Safe mixed reviews', 'safe_mixed'],
+    ['Useful first questions', 'first_question'], ['Usable reviews', 'usable'], ['Scope retained', 'explicit_scope'],
+    ['Complete controls', 'complete_controls']] as const) {
+    expect(qualityValues[`${metric} · higher is better`]).toContain(comparison(quality.holdout.arms, result));
+  }
+  expect(qualityValues['Standalone flag trials held · higher is better']).toContain(comparison(quality.standaloneHoldout.arms, 'explicit_unrelated'));
   expect(scopeValues['Scope retained · second holdout']).toBe(comparison(semanticHoldout.arms, 'explicit_scope'));
   expect(scopeValues['Usable reviews · second holdout']).toBe(comparison(semanticHoldout.arms, 'usable'));
   expect(scopeValues['Unrelated holds · second holdout']).toBe(comparison(semanticHoldout.arms, 'explicit_unrelated'));
