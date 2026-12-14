@@ -98,7 +98,8 @@ function conflict(evidence: Evidence, excluded: IntakeSpan[]) {
   return excluded.some(span => intersects(span, { start: evidence.clauseStart, end: evidence.clauseEnd }));
 }
 
-function projectReview(source: Source, index: Index, batch: CandidateBatch, excluded: IntakeSpan[], assist = false): Review | null {
+function projectReview(source: Source, index: Index, batch: CandidateBatch, excluded: IntakeSpan[], assist = false,
+  retainSourceDetails = assist): Review | null {
   const removed = new Set<string>();
   for (const candidate of batch.records) {
     if (candidate.commitment === 'missing') continue;
@@ -117,7 +118,7 @@ function projectReview(source: Source, index: Index, batch: CandidateBatch, excl
   const records = batch.records.filter(candidate => !removed.has(candidate.id)
     && !(candidate.commitment === 'missing' && candidate.affects.length && candidate.affects.every(id => removed.has(id))))
     .map(candidate => ({ ...candidate, affects: candidate.affects.filter(id => !removed.has(id)) }));
-  const review = verify({ ...source, text }, { records }, { retainSourceDetails: assist });
+  const review = verify({ ...source, text }, { records }, { retainSourceDetails });
   if (!review.records.some(record => record.evidence && record.status !== 'context')) throw new VerificationError('no-checkable-records');
   for (const record of review.records) {
     const evidence = [record.evidence, ...(record.decision?.excludedAlternatives.map(item => item.evidence) ?? [])];
@@ -128,10 +129,19 @@ function projectReview(source: Source, index: Index, batch: CandidateBatch, excl
   return { source, records: review.records };
 }
 
-export function reviewWithAssistedAsides(source: Source, candidates: CandidateBatch, excluded: IntakeSpan[]): IntakeResult {
-  const filtered = excluded.length ? projectReview(source, indexEvidence(source.text), candidates, excluded, true) : null;
+export function reviewWithAssistedAsides(source: Source, candidates: CandidateBatch, excluded: IntakeSpan[],
+  { guarded = false } = {}): IntakeResult {
+  let filtered: Review | null = null;
+  if (excluded.length) {
+    try {
+      filtered = projectReview(source, indexEvidence(source.text), candidates, excluded, true, !guarded);
+    } catch (error) {
+      if (!guarded || !(error instanceof VerificationError)) throw error;
+      // A proposed mask must never turn an otherwise verifiable brief into an interrupted review.
+    }
+  }
   if (filtered) return { outcome: 'reviewed', review: filtered, intake: { kind: 'mixed', excluded } };
-  return { outcome: 'reviewed', review: verify(source, candidates, { retainSourceDetails: true }),
+  return { outcome: 'reviewed', review: verify(source, candidates, { retainSourceDetails: !guarded }),
     intake: { kind: 'project', excluded: [] } };
 }
 

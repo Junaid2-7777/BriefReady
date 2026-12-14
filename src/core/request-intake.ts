@@ -36,6 +36,10 @@ const hypotheticalQuestion = /^(?:what (?:kind|type|sort|would|is|does|should)|w
 const projectPointer = /\b(?:for (?:us|this|that|it)|(?:in|on|at) (?:our|this|that|the same)|(?:its|our|above|below|same|existing) [\p{L}-]+|(?:can|will|does|should|would) (?:it|this|that|they|we)\b|(?:it|this|that) (?:work|support|need|apply|cost|take)\b|(?:the|this|that|our) (?:delivery|handover|proof|approval|budget|scope|deadline|launch|deposit)\b|who (?:will|must|can|should|is meant to) (?:supply|provide|approve|deliver|own|send|confirm)|how many\b.{0,70}\b(?:are needed|should be|will be available))\b/u;
 const connective = /^(?:also|and|but|however|before|after|once|if|when|unless|only|until|as (?:long|soon) as|provided)\b/u;
 const conversationalLead = /^(?:(?:quick|random|personal) question[:, ]+|(?:who|what|when|where|why|how|which)\b|(?:can|could|would) you (?:tell|explain|suggest|recommend)\b|(?:does|is|are|would|should)\b.{1,100}\?|(?:explain|define|recommend|suggest|tell me|i(?:'m| am) curious|i wonder|i just read|fun fact|any idea)\b)/u;
+const boundedQuestion = /^(?:who|what|when|where|why|how|which|whose|is|are|can|could|should|would|will|do|does|did|was|were|has|have)\b.{1,220}\?$/u;
+const informationRequest = /^(?:(?:please )?(?:tell me|explain|define|recommend|suggest|give me (?:some |a )?(?:tips|advice|examples?|ideas?|recipes?|jokes?)|help me (?:understand|decide|choose))\b|(?:anyone|anybody) (?:know|got|have)\b|(?:i(?:'d| would) (?:like|love)|i (?:want|need)) to (?:know|understand|learn|find out|hear)\b)/u;
+const additionalDisconnection = /^(?:(?:outside|apart from) (?:this|the|our) (?:work|job|project|brief|request)|(?:a |one |another )?(?:separate|purely personal) question (?:unrelated to|outside) (?:this|the|our) (?:work|job|project|brief|request))[\s:.,!–—-]+/u;
+const bindsQuestion = /\b(?:the (?:answer|question|wording|example|prompt) (?:above|below|before|after|from|as|goes|belongs|determines|sets|will)|(?:use|include|put|insert|quote|translate|address|answer|incorporate) (?:the (?:answer|question|prompt|wording)|(?:this|that) (?:answer|question|prompt|wording))|(?:base|build|design|set|decide)\b.{0,65}\b(?:on|using|from) the (?:answer|question|wording)|(?:the|our|this) (?:answer|question|prompt|wording) (?:is|will be) (?:for|the|used|shown))\b/u;
 const realWorkContext = /\b(?:client message|client request|work request|scope of work|project brief|acceptance criteria|paid assignment)\b|\b(?:deliverables?|requirements?)\s*[:–-]/u;
 const workHeading = /^(?:deliverables?|requirements?|work request|project brief|scope of work|ticket)\s*[:–-]/u;
 const math = /^(?:(?:what(?:'s| is)|calculate|compute|solve|evaluate|how much is|work out)\s+)?-?\d+(?:[.,]\d+)?(?:\s*(?:[+*/×÷−-]|plus|minus|times|divided by)\s*-?\d+(?:[.,]\d+)?)+\s*(?:=\s*)?[.?!]*$/u;
@@ -112,6 +116,41 @@ export function possibleConversationalHold(source: Source): Held | null {
     return !informational && (projectContext.test(part) || realWorkContext.test(part));
   })) return null;
   return { outcome: 'held', source, intake: { reason: 'unrelated_ask', evidence } };
+}
+
+/** Suggest whole passages for same-call classification. The original stays intact until evidence is checked. */
+export function guardedRelevance(source: Source): { hold: Held | null; asides: IntakeSpan[] } {
+  const spans = sourcePassages(source);
+  const visible = spans.map(span => clean(withoutQuotedContent(span.quote)));
+  const content = visible.map(part => afterAside(part.replace(additionalDisconnection, ''), true).replace(generalInformation, ''));
+  const work = content.map(part => projectSignal(part, true) || realWorkContext.test(part));
+  const asks = content.map(part => boundedQuestion.test(part) || informationRequest.test(part) || standaloneFact.test(part));
+  if (!work.includes(true)) {
+    const plausibleQuestion = asks.includes(true) && spans.length <= 8 && spans.every(span => span.quote.length <= 240) &&
+      !visible.some((part, i) => !part && quotedWording(spans[i].quote).length > 0);
+    return { hold: plausibleQuestion ? { outcome: 'held', source, intake: { reason: 'unrelated_ask', evidence: spans } } : null, asides: [] };
+  }
+
+  // If the brief uses another passage as copy or an answer as an input, keep the text together.
+  if (visible.some(part => bindsQuestion.test(part))) return { hold: null, asides: [] };
+  const workText = content.filter((_, i) => work[i]).join(' ');
+  const scopeTerms = terms(workText);
+  const marker = (i: number) => Boolean(visible[i] && !content[i]);
+  const asides: IntakeSpan[] = [];
+  for (const [i, span] of spans.entries()) {
+    const part = content[i];
+    const priorMarker = marker(i - 1);
+    const lead = priorMarker ? visible[i - 1] : visible[i];
+    const detached = explicitDisconnection.test(lead) || scopeSwitch.test(lead) || additionalDisconnection.test(lead);
+    if (work[i] || !part || quotedWording(span.quote).length || span.quote.length > 240 ||
+        projectPointer.test(part) || boundContext.test(part) || decisionObject.test(part) ||
+        connective.test(part) || couldGovern(visible[i - (priorMarker ? 2 : 1)] ?? '', visible[i], visible[i + 1] ?? '')) continue;
+    const direct = asks[i] || math.test(part) || personalWish.test(part);
+    if (!direct || !detached && [...terms(part)].some(word => scopeTerms.has(word))) continue;
+    const start = priorMarker ? spans[i - 1].start : span.start;
+    if (span.end - start <= 240) asides.push({ ...span, start, clauseStart: start, quote: source.text.slice(start, span.end) });
+  }
+  return { hold: null, asides: asides.length <= 8 ? asides : [] };
 }
 
 export function assessRequest(source: Source, filterMixed = true, assist = false): RequestIntake {

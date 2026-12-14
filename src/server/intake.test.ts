@@ -143,6 +143,89 @@ test('guarded conversation screening does not add a second normal call or filter
   assert.deepEqual(calls, [{ text: unrelated, screen: true, asides: [] }, { text: mixed, screen: undefined, asides: undefined }]);
 });
 
+test('contextual guarded intake agrees on broader asides in the ordinary extraction call', async () => {
+  const work = 'Reconcile the gate-entry worksheet against the entry log.';
+  const asides = [
+    'How deep can emperor penguins dive?',
+    'Apart from this request, how do sundials show the hour?',
+    'Switching subjects:\r\nIs pottery difficult to learn?',
+    'Recommend a board game for my weekend.',
+  ];
+  for (const aside of asides) {
+    const source = `${work}\r\n${aside}`;
+    let calls = 0;
+    const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'guarded', BRIEFREADY_CONTEXTUAL_INTAKE: '1' },
+      extract: (text, config, options) => extractAdaption(text, config, { ...options, fetchImpl: async (_url, init) => {
+        calls++;
+        const { messages, response_format } = JSON.parse(String(init?.body));
+        assert.equal(response_format.json_schema.name, 'briefready_scoped_assist');
+        assert.match(messages[0].content, /^You are BriefReady's scope extractor/);
+        assert.deepEqual(JSON.parse(messages[1].content), { clientRequest: source, possibleAsides: [{ id: 'a1', text: aside }] });
+        const content = JSON.stringify({ reviewKind: 'work', asideIds: ['a1', 'other'], records: [
+          candidate({ id: 'reconcile', statement: work, quote: work }),
+        ] });
+        return Response.json({ model, choices: [{ finish_reason: 'stop', message: { content } }] });
+      } }),
+    });
+    const response = await api(request(source));
+    assert.equal(response.status, 200, aside);
+    const body = await response.json();
+    const result = parseReviewResponse(body, source, 7);
+    assert.equal(result.outcome, 'reviewed');
+    if (result.outcome !== 'reviewed') continue;
+    assert.equal(result.intake.kind, 'mixed');
+    assert.equal(result.intake.excluded[0].quote, aside);
+    assert.equal(result.review.source.text, source);
+    assert.equal(result.review.records[0].evidence?.quote, work);
+    assert.equal(body.meta.attempts, 1);
+    assert.equal(calls, 1);
+  }
+});
+
+test('contextual guarded intake keeps sourced work even when a tagged model approves the question', async () => {
+  const work = 'Build a luggage returns form.';
+  const question = 'How long can a bag be collected after a flight?';
+  const unrelated = 'Give me advice about my first pottery lesson.';
+  const letModelDecide = new Map([
+    [unrelated, { records: [], unrelated: true }],
+    [`${work}\n${question}`, { records: [candidate({ id: 'form', statement: work, quote: work }), candidate({
+      id: 'collection', type: 'workflow', commitment: 'undecided', statement: question, quote: question,
+      question, field: 'returns.window', affects: ['form'],
+    })], approvedAsides: [0] }],
+    [`${work}\n${question}\nBase the instructions on the answer.`, { records: [candidate({ id: 'form', statement: work, quote: work })] }],
+  ]);
+  const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'guarded', BRIEFREADY_CONTEXTUAL_INTAKE: '1' },
+    extract: async (text, _config, options) => {
+      const chosen = letModelDecide.get(text);
+      assert(chosen);
+      if (text === unrelated) {
+        assert.equal(options?.screenConversation, true);
+      } else if (chosen.approvedAsides) {
+        assert.deepEqual(options?.possibleAsides, [question]);
+      } else {
+        assert.equal(options?.guardedRelevance, undefined);
+      }
+      return { model, usage: null, candidates: { records: chosen.records }, unrelated: chosen.unrelated, approvedAsides: chosen.approvedAsides };
+    },
+  });
+  for (const [text, chosen] of letModelDecide) {
+    const response = await api(request(text));
+    assert.equal(response.status, 200, text);
+    const body = await response.json();
+    assert.equal(body.meta.attempts, 1);
+    const parsed = parseReviewResponse(body, text, 7);
+    if (chosen.unrelated) {
+      assert.equal(parsed.outcome, 'held');
+      continue;
+    }
+    assert.equal(parsed.outcome, 'reviewed');
+    if (parsed.outcome === 'reviewed') {
+      assert.deepEqual(parsed.intake, { kind: 'project', excluded: [] });
+      if (chosen.approvedAsides) assert(parsed.review.records.some(record => record.evidence?.quote === question));
+    }
+  }
+});
+
 test('assist preserves questions, conditions and literal wording that can govern the project', async () => {
   const work = 'Create the booking page.';
   const received: string[] = [];

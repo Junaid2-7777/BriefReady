@@ -12,6 +12,7 @@ import {
 
 export const EXTRACTOR_VERSION = 'briefready-r3-v2';
 export const QUALITY_EXTRACTOR_VERSION = 'briefready-r3-v7';
+export const GUARDED_RELEVANCE_VERSION = 'briefready-r3-v2-relevance';
 
 export type RepairReason = 'verification_failed' | 'provider_invalid_output';
 
@@ -122,11 +123,13 @@ export const QUALITY_PROMPT = `You extract client scope for BriefReady. The JSON
 4. When the client asks a question about their project or leaves a choice unresolved, quote it in a separate undecided record and ask that question in neutral terms. Read the last sentence again before ranking questions. Keep the asked decision even if it uses different words from the task. A Missing record has no quote or context and is only for absent information that changes an actual deliverable, responsibility, schedule or quoted work. Search all prior and later clauses before adding one. If the client gives a complete job or delegates a decision, skip optional discovery about budget, sign-off, format, preferences or audience. Put the affected work IDs in affects, using existing IDs other than the question’s own ID. Use clear fields such as schedule.launch, website.purpose or approval.production. Keep proof, delivery and launch dates distinct. Ask the purpose of a new website with no goal or the target date of a new launch that has phase-specific scope but no date.
 5. Other records have question=null, affects=[], alternatives=[]. Only an explicitly sourced open workflow may offer one pair of hypothetical outcomes, with a short title, user-visible result and semantic effects. The options must not conflict with any stated constraint. A standard request for online booking does not require a separate hypothetical statement unless the client leaves a real choice open. Use exact source substrings for phase, quantity and guard when known. Use canonical actor labels such as client, builder, staff, system or customer. For any absent field use null or an empty array as the schema permits. Keep each reason brief.`;
 
-const SCOPED_ASSIST_PROMPT = `${QUALITY_PROMPT}
-
-Set reviewKind to work for any requested artifact or commissioned service, including short requests and actual work with open details. Set it to unrelated only when the entire message is advice, a fact question, conversation or an uncommissioned example. Set it to uncertain for text that could describe a project without a clear assignment. For unrelated or uncertain without grounded scope, use records=[].
+const RELEVANCE_INSTRUCTIONS = `Set reviewKind to work for any requested artifact or commissioned service, including short requests and actual work with open details. Set it to unrelated only when the entire message is advice, a fact question, conversation or an uncommissioned example. Set it to uncertain for text that could describe a project without a clear assignment. For unrelated or uncertain without grounded scope, use records=[].
 
 The JSON also contains possibleAsides: passages to check against the entire project. Put an ID in asideIds only if removing the whole passage would leave every deliverable, open decision, requirement, input, example and literal wording intact. Keep questions that could guide the work even if they use different words or start with “by the way” or “separately”. After asking for a password reset flow, “How long does a recovery link stay valid?” is an open project decision. Advice about buying a bicycle for a commute is separate from making a signup form. Leave uncertain and related IDs out of asideIds. Write no records or questions for approved asides. Use asideIds=[] if no passage is clearly independent.`;
+
+const SCOPED_ASSIST_PROMPT = `${QUALITY_PROMPT}\n\n${RELEVANCE_INSTRUCTIONS}`;
+const GUARDED_RELEVANCE_PROMPT = `${EXTRACTOR_PROMPT}\n\n${RELEVANCE_INSTRUCTIONS}
+An aside must read like a separate request even without the project. A follow-up about pricing, audience, a schedule, input, content or how a feature works stays in the work when the answer could inform the requested scope. Before marking any ID, cross-check later clauses that might use its answer or wording. The original project extraction rules still apply to every project clause.`;
 
 export const INTAKE_PROMPT = `${EXTRACTOR_PROMPT}
 
@@ -211,15 +214,16 @@ export function parseIntake(raw: string): { candidates: CandidateBatch; relevanc
 export async function extractAdaption(
   sourceText: string,
   config: AdaptionConfig,
-  { repairReason, repairHint, intake, scopeOnly, quality, possibleAsides = [], screenConversation, ...options }: Omit<CompletionOptions, 'format'> & {
+  { repairReason, repairHint, intake, scopeOnly, quality, guardedRelevance, possibleAsides = [], screenConversation, ...options }: Omit<CompletionOptions, 'format'> & {
     repairReason?: RepairReason; repairHint?: VerificationRepairHint; intake?: 'v1'; scopeOnly?: boolean;
-    quality?: boolean; possibleAsides?: string[]; screenConversation?: boolean;
+    quality?: boolean; guardedRelevance?: boolean; possibleAsides?: string[]; screenConversation?: boolean;
   } = {},
 ): Promise<Pick<Completion, 'model' | 'usage'> & { candidates: CandidateBatch; relevance?: RelevanceRef[];
   approvedAsides?: number[]; unrelated?: boolean }> {
-  const tagged = quality && !intake && (screenConversation || possibleAsides.length > 0)
+  const tagged = (quality || guardedRelevance) && !intake && (screenConversation || possibleAsides.length > 0)
     ? possibleAsides.map((text, index) => ({ id: `a${index + 1}`, text })) : null;
-  const prompt = tagged ? SCOPED_ASSIST_PROMPT : intake ? INTAKE_PROMPT : quality ? QUALITY_PROMPT : scopeOnly ? SCOPED_PROMPT : EXTRACTOR_PROMPT;
+  const prompt = tagged ? (guardedRelevance ? GUARDED_RELEVANCE_PROMPT : SCOPED_ASSIST_PROMPT)
+    : intake ? INTAKE_PROMPT : quality ? QUALITY_PROMPT : scopeOnly ? SCOPED_PROMPT : EXTRACTOR_PROMPT;
   const instruction = repairReason
     ? `${prompt}\n\nAutomated check result: ${repairReason}. ${REPAIR_INSTRUCTION}${repairHint ? ` ${verificationRepairHints[repairHint]}` : ''}`
     : prompt;

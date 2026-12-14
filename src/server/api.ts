@@ -4,11 +4,11 @@ import { exactEditIntake } from '../core/exact-edit-intake.ts';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
 import { reviewIntake, reviewWithAssistedAsides } from '../core/relevance.ts';
 import { assessGuardedRequest } from '../core/guarded-request-intake.ts';
-import { assessRequest, maskExcluded, possibleConversationalHold, restoreProjectSource } from '../core/request-intake.ts';
+import { assessRequest, guardedRelevance, maskExcluded, possibleConversationalHold, restoreProjectSource } from '../core/request-intake.ts';
 import { sparseProjectIntake } from '../core/sparse-project-intake.ts';
 import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
 import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
-import { EXTRACTOR_VERSION, QUALITY_EXTRACTOR_VERSION, extractAdaption, verificationRepairHints, type RepairReason, type VerificationRepairHint } from './extract.ts';
+import { EXTRACTOR_VERSION, GUARDED_RELEVANCE_VERSION, QUALITY_EXTRACTOR_VERSION, extractAdaption, verificationRepairHints, type RepairReason, type VerificationRepairHint } from './extract.ts';
 import { BodyTooLargeError, readJson } from './json.ts';
 import { createReviewLimiter } from './rate-limit.ts';
 import { productionSecurityHeaders } from './security-headers.ts';
@@ -111,6 +111,7 @@ export function createApiHandler({
   const reserve = createReviewLimiter(startsPerMinute, clientStartsPerMinute);
   const offerLookup = env.BRIEFREADY_BANK_HOLIDAYS === '1' ? { bankHolidays: true } : {};
   const guardedConversation = env.BRIEFREADY_CONVERSATIONAL_HOLDS === '1';
+  const contextualIntake = env.BRIEFREADY_CONTEXTUAL_INTAKE === '1';
   let active = 0;
 
   return async function api(request, peer) {
@@ -124,6 +125,7 @@ export function createApiHandler({
         configuration: intakeMode === 'assist' ? QUALITY_EXTRACTOR_VERSION : EXTRACTOR_VERSION,
         intake: intakeMode,
         ...(intakeMode === 'guarded' && guardedConversation && { conversationalHolds: true }),
+        ...(intakeMode === 'guarded' && contextualIntake && { contextualIntake: true }),
       }, config.apiKey ? 200 : 503);
     }
     if (pathname !== '/api/reviews') {
@@ -185,11 +187,14 @@ export function createApiHandler({
     const intake = guarded && ('outcome' in guarded || mode === 'guarded') ? guarded
       : modern ? assessRequest(source, mode === 'v2' || mode === 'assist', mode === 'assist') : { excluded: [] };
     const exclusions = 'excluded' in intake ? intake.excluded : [];
-    const possibleAsides = mode === 'assist' ? exclusions : [];
+    const contextual = mode === 'guarded' && contextualIntake && !('outcome' in intake) ? guardedRelevance(source) : null;
+    const possibleAsides = mode === 'assist' ? exclusions : contextual?.asides ?? [];
     const excluded = mode === 'assist' ? [] : exclusions;
     const conversationAllowed = mode === 'assist' || mode === 'guarded' && guardedConversation;
-    const possibleHold = conversationAllowed && !('outcome' in intake) && possibleAsides.length === 0 ? possibleConversationalHold(source) : null;
-    const assistedExtraction = mode === 'assist' || possibleHold !== null;
+    const possibleHold = contextual?.hold ?? (conversationAllowed && !('outcome' in intake) && possibleAsides.length === 0
+      ? possibleConversationalHold(source) : null);
+    const guardedExtraction = contextual !== null && Boolean(contextual.hold || contextual.asides.length);
+    const assistedExtraction = !guardedExtraction && (mode === 'assist' || possibleHold !== null);
     const project = maskExcluded(source, excluded);
     const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
     const modelDeadline = AbortSignal.timeout(Math.max(0, Math.ceil(deadlineAt - now())));
@@ -199,7 +204,8 @@ export function createApiHandler({
     let attempts = 0;
     let firstFailure: RepairReason | undefined;
     const metadata = (): ReviewMetadata => ({
-      provider: 'Adaption', model, extractor: mode === 'assist' || assistedExtraction && attempts > 0 ? QUALITY_EXTRACTOR_VERSION
+      provider: 'Adaption', model, extractor: guardedExtraction && attempts > 0 ? GUARDED_RELEVANCE_VERSION
+        : mode === 'assist' || assistedExtraction && attempts > 0 ? QUALITY_EXTRACTOR_VERSION
         : `${EXTRACTOR_VERSION}${mode === 'v2' ? '-scope-v2' : legacyIntake ? '-intake-v1' : ''}`,
       durationMs: Math.round(now() - startedAt), sourceCodeUnits: source.text.length, usage, attempts,
       ...(firstFailure ? { firstFailure } : {}),
@@ -226,7 +232,8 @@ export function createApiHandler({
         extracted = await extract(project.text, config, {
           signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }),
           ...(legacyIntake && { intake: 'v1' }), ...(mode === 'v2' && { scopeOnly: true }),
-          ...(assistedExtraction && { quality: true, possibleAsides: possibleAsides.map(span => span.quote), screenConversation: Boolean(possibleHold) }),
+          ...((assistedExtraction || guardedExtraction) && { quality: assistedExtraction, guardedRelevance: guardedExtraction,
+            possibleAsides: possibleAsides.map(span => span.quote), screenConversation: Boolean(possibleHold) }),
         });
       } catch (error) {
         if (error instanceof AdaptionError) recordUsage(error.usage);
@@ -237,8 +244,8 @@ export function createApiHandler({
       requireAvailableTime();
       if (possibleHold && extracted.unrelated && extracted.candidates.records.length === 0) return possibleHold;
       const result = legacyIntake ? reviewIntake(source, extracted.candidates, extracted.relevance ?? [], mode)
-        : mode === 'assist' ? reviewWithAssistedAsides(source, extracted.candidates,
-          possibleAsides.filter((_, index) => extracted.approvedAsides?.includes(index)))
+        : mode === 'assist' || guardedExtraction && possibleAsides.length > 0 ? reviewWithAssistedAsides(source, extracted.candidates,
+          possibleAsides.filter((_, index) => extracted.approvedAsides?.includes(index)), { guarded: guardedExtraction })
         : checkedProject(verify(project, extracted.candidates));
       requireAvailableTime();
       return result;
