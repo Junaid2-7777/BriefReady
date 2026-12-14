@@ -1,7 +1,7 @@
 {
-  "intake": "Short website requests and tightly specified edits to quoted text can run without a model. For other requests the server sends the full message to Adaption. Automatic holds and mixed filtering are disabled in production.",
+  "intake": "Guarded intake explains supported standalone maths, personal wishes and unreadable messages without inference. Supported bare projects get a purpose question. Ordinary requests go to Adaption. Automatic mixed filtering stays off.",
   "accuracy": "The checker recovered the condition on page 1. The first held-out test retained fewer requirements overall, so a broader accuracy gain remains unproven.",
-  "relevance": "The v2 public trial held 2/3 unrelated messages and identified 2/3 mixed ones. Both initial blind trials scored 0/12 and 0/8. The release disables both actions.",
+  "relevance": "The fresh paired trial scored 0/12 explicit holds and 0/8 safe mixed reviews. Guarded input guidance ships on targeted checks. Broad holds and automatic mixed filtering stay off.",
   "method": "Two separate sets of 40 fictional messages each included 20 projects, 8 mixed inputs and 12 unrelated questions. Masked AI grading compared Round 2 (b9d4bc4) with Round 3 v1 (cdee691) on set A and v2 (159eacb) on set B.",
   "columns": [
     "A / R2",
@@ -68,8 +68,8 @@
     ]
   ],
   "limits": "Both trials failed the release criteria. Provider and application rate limits disrupted many requests. Some responses also failed verification. A failed review retained no scope and made no promises. On the six usable pairs in A, both builds retained 26/29 items. The two unsupported promises in A affected four copied lines.",
-  "testing": "The public app passed 4/4 signed-out journeys. Setup worked from a clean clone. The local release passed 4/4 signed-out journeys, 33/33 controlled Chromium checks and 121/121 unit and service tests. Tests caught 8/8 seeded faults. With scripted inputs, v2 passed 72/72 offline checks. All 18 mixed outputs matched the project alone. These automated checks leave first-time use by freelancers untested.",
-  "followUp": "Paced set B had 0/80 rate limits and 18/28 usable reviews each. R2 kept 102/163 items and v2 kept 109/163. Both kept 92/101 on matched pairs. V2 held 0/12 unrelated inputs and passed 3/8 mixed cases.",
+  "testing": "The fresh intake trial completed all 80 calls with zero rate limits. It yielded 10/28 usable reviews on both builds, 0/12 explicit holds and 0/8 safe mixed reviews per build. Chromium and controlled intake checks cover input guidance, original evidence, edits, copying and retry. First-time use by freelancers remains unmeasured.",
+  "followUp": "Paced set B yielded 18/28 usable reviews each. R2 retained 102/163 requirements and v2 retained 109/163. Both retained 92/101 on pairs with usable reviews. V2 held 0/12 and passed 3/8 mixed cases.",
   "roadmap": [
     [
       "Reliability",

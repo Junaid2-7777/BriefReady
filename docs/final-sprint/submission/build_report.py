@@ -18,12 +18,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OUT = ROOT / 'output/pdf/BriefReady_Round3_Crashout.pdf'
 REPO = 'https://github.com/Junaid2-7777/BriefReady'
-REVISION = '70f52305a1f061eae715d85e415932b1689693b6'
+REVISION = 'fda0699fc2e2341a1498a843e96aaedb4d327fe0'
 RELEASE = REPO + '/tree/' + REVISION
 APP = 'https://briefready.junaidahamed.cv/app'
 REPORT = 'https://briefready.junaidahamed.cv/benchmarks'
 STUDY = 'benchmarks/runs/2026-12-14-round3/'
-DATA = 'benchmarks/corpus/v2/'
+INTAKE_STUDY = 'benchmarks/runs/2026-12-14-request-intake/'
+DATA = 'benchmarks/corpus/v3/'
 W, H = A4
 M = 42
 R = W - M
@@ -202,8 +203,8 @@ def commitments(info):
     block(M, 172, COL, 'The wording below comes from the Round 2 entry. Each result links to a way to inspect it.', 11.4, 16, MUTED)
     outcomes = [
         ('Broader reviews', info['accuracy'], 'Inspect the comparison', REPORT),
-        ('Input relevance', info['relevance'], 'Inspect the public paired run', REPO + '/blob/main/' + STUDY + 'public-pairs-v2.json'),
-        ('Dataset and pilot', 'The corpus adds 144 synthetic cases. Lookup stayed off pending a browser test of the end-to-end workflow.', 'Inspect labels and replay', REPO + '/tree/main/' + DATA),
+        ('Input relevance', info['relevance'], 'Inspect the intake follow-up', REPO + '/tree/main/' + INTAKE_STUDY),
+        ('Dataset and pilot', 'Public v3 adds 144 development cases across 31 fields. Lookup stayed off pending a browser test of the end-to-end workflow.', 'Inspect the public v3 labels', REPO + '/tree/main/' + DATA),
     ]
     for i, ((heading, quote), (_, note, action, url)) in enumerate(zip(promises(), outcomes)):
         y = 207 + 192*i
@@ -253,7 +254,8 @@ def results(info):
     tag(M, 638, 'Workflow checks')
     end = block(M, 661, COL, info['testing'], 11.25, 15.6)
     assert end < 745
-    link(M, 774, 'Read the dated evidence and limitations', REPO + '/tree/main/' + STUDY)
+    link(M, 774, 'Round 3 comparison', REPO + '/tree/main/' + STUDY)
+    link(M+177, 774, 'Request intake follow-up', REPO + '/tree/main/' + INTAKE_STUDY)
     page.showPage()
 
 
@@ -267,7 +269,7 @@ def roadmap(info):
         x = M + i*174
         text(x, 205, str(value), 35.5, 'Title', BLUE)
         text(x, 225, label, 11.5, 'Bold')
-    end = block(M, 257, COL, 'Each group has a request, a controlled change, a mixed message and an unrelated question. Codex wrote and checked the labels. The 72 development cases and 72 potential training cases use separate groups. None entered the held-out set or a training run.', 11.3, 15.1)
+    end = block(M, 257, COL, 'Public v3 covers software, architecture, vehicle procurement and general work. Each group has a request, a controlled change, a mixed message and an unrelated question. Codex wrote and checked the development labels. The held-out study used independently authored inputs.', 11.3, 15.1)
     assert end <= 337
     link(M, 343, 'Review the public dataset', REPO + '/tree/main/' + DATA)
     link(M+198, 343, 'Read the pilot receipt', REPO + '/blob/main/' + STUDY + 'holiday-pilot.json')
