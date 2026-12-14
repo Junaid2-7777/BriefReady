@@ -130,19 +130,35 @@ function projectReview(source: Source, index: Index, batch: CandidateBatch, excl
 }
 
 export function reviewWithAssistedAsides(source: Source, candidates: CandidateBatch, excluded: IntakeSpan[],
-  { guarded = false } = {}): IntakeResult {
-  let filtered: Review | null = null;
-  if (excluded.length) {
+  { guarded = false, fallback }: { guarded?: boolean; fallback?: IntakeSpan[] } = {}): IntakeResult {
+  const index = excluded.length ? indexEvidence(source.text) : null;
+  const checkedMask = (spans: IntakeSpan[]): Review | null => {
+    if (!index || !spans.length) return null;
     try {
-      filtered = projectReview(source, indexEvidence(source.text), candidates, excluded, true, !guarded);
+      return projectReview(source, index, candidates, spans, true, !guarded);
     } catch (error) {
       if (!guarded || !(error instanceof VerificationError)) throw error;
       // A proposed mask must never turn an otherwise verifiable brief into an interrupted review.
+      return null;
     }
+  };
+  const mixed = (review: Review, spans: IntakeSpan[]): IntakeResult =>
+    ({ outcome: 'reviewed', review, intake: { kind: 'mixed', excluded: spans } });
+  const filtered = checkedMask(excluded);
+  if (filtered && !fallback) return mixed(filtered, excluded);
+
+  const ordinaryMask = fallback ? checkedMask(fallback) : null;
+  const ordinary = ordinaryMask ?? verify(source, candidates, { retainSourceDetails: !guarded });
+  if (filtered && fallback) {
+    const additional = excluded.filter(span => !fallback.includes(span));
+    const retained = ordinary.records.filter(({ status, evidence }) =>
+      status !== 'context' || !evidence || !additional.some(span =>
+        contains(span, { start: evidence.clauseStart, end: evidence.clauseEnd })));
+    // A broader nomination may remove context within its span, but cannot change checked project records.
+    if (JSON.stringify(retained) === JSON.stringify(filtered.records)) return mixed(filtered, excluded);
   }
-  if (filtered) return { outcome: 'reviewed', review: filtered, intake: { kind: 'mixed', excluded } };
-  return { outcome: 'reviewed', review: verify(source, candidates, { retainSourceDetails: !guarded }),
-    intake: { kind: 'project', excluded: [] } };
+  return ordinaryMask && fallback ? mixed(ordinaryMask, fallback) :
+    { outcome: 'reviewed', review: ordinary, intake: { kind: 'project', excluded: [] } };
 }
 
 const vague = /^(?:please(?: help(?: me)?)?|help(?: me)?|can you help(?: me)?|what about (?:the |our )?[\p{L}\p{M} -]{1,45}|(?:our|my|the) (?:site|app|website) is (?:still )?(?:slow|broken)|faq|not sure|[?!]+)[.!?…]*$/u;

@@ -280,6 +280,42 @@ test('contextual guarded intake keeps sourced work even when a tagged model appr
   }
 });
 
+test('broad nominations can filter overlapping asides while preserving checked project questions and source', async () => {
+  const work = 'Build a car maintenance tracker.';
+  const personal = 'What maintenance can I do on my old car?';
+  const governing = 'Who should approve maintenance reminders?';
+  const boundary = 'Print the question as the tracker heading.';
+  const api = createApiHandler({
+    env: { ...env, BRIEFREADY_INTAKE: 'guarded', BRIEFREADY_CONTEXTUAL_INTAKE: '1', BRIEFREADY_BROAD_RELEVANCE: '1' },
+    extract: async (text, _config, options) => {
+      const passage = text.split('\n')[1];
+      const literal = text.endsWith(boundary);
+      assert.deepEqual(options?.possibleAsides, literal ? undefined : [passage]);
+      assert.equal(options?.broaderAsides, literal ? undefined : true);
+      const records = [candidate({ id: 'tracker', statement: work, quote: work })];
+      if (!literal && passage === governing) records.push(candidate({
+        id: 'owner', type: 'workflow', commitment: 'undecided', statement: governing, quote: governing,
+        question: governing, field: 'reminders.approval', affects: ['tracker'],
+      }));
+      return { model, usage: null, candidates: { records }, approvedAsides: [0] };
+    },
+  });
+  for (const [suffix, mixed] of [[personal, true], [governing, false], [`${personal}\n${boundary}`, false]] as const) {
+    const text = `${work}\n${suffix}`;
+    const response = await api(request(text));
+    assert.equal(response.status, 200, text);
+    const body = await response.json();
+    assert.equal(body.meta.attempts, 1);
+    const parsed = parseReviewResponse(body, text, 7);
+    assert.equal(parsed.outcome, 'reviewed');
+    if (parsed.outcome !== 'reviewed') continue;
+    assert.equal(parsed.review.source.text, text);
+    assert.equal(parsed.intake?.kind, mixed ? 'mixed' : 'project');
+    assert.deepEqual(parsed.intake?.excluded.map(span => span.quote), mixed ? [personal] : []);
+    if (suffix === governing) assert(parsed.review.records.some(record => record.evidence?.quote === governing));
+  }
+});
+
 test('assist preserves questions, conditions and literal wording that can govern the project', async () => {
   const work = 'Create the booking page.';
   const received: string[] = [];

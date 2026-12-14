@@ -13,6 +13,7 @@ import {
 export const EXTRACTOR_VERSION = 'briefready-r3-v2';
 export const QUALITY_EXTRACTOR_VERSION = 'briefready-r3-v7';
 export const GUARDED_RELEVANCE_VERSION = 'briefready-r3-v2-relevance';
+export const BROAD_RELEVANCE_VERSION = 'briefready-r3-v2-relevance-broad';
 
 export type RepairReason = 'verification_failed' | 'provider_invalid_output';
 
@@ -131,6 +132,7 @@ const SCOPED_ASSIST_PROMPT = `${QUALITY_PROMPT}\n\n${RELEVANCE_INSTRUCTIONS}`;
 const GUARDED_RELEVANCE_PROMPT = `${EXTRACTOR_PROMPT}\n\n${RELEVANCE_INSTRUCTIONS}
 An aside must read like a separate request even without the project. A follow-up about pricing, audience, a schedule, input, content or how a feature works stays in the work when the answer could inform the requested scope. Before marking any ID, cross-check later clauses that might use its answer or wording. The original project extraction rules still apply to every project clause.`;
 const STANDALONE_RELEVANCE_CHECK = `First decide what the person is asking someone to do. A topic they want explained, a personal choice they want advice on, or an artifact they mention in a story supplies no commissioned scope by itself. Return unrelated with no records for a standalone information or advice request. Keep real assignments such as a commissioned comparison, a requested research output or an edit using quoted wording. Use uncertain when a brief is plausible but the message lacks enough context to tell.`;
+const BROADER_ASIDE_CHECK = `An independent passage can be a personal remark or an information request, and it need not announce a topic change. Compare its subject, whose situation it describes, and what the answer or statement would change. A shared word alone does not establish a connection. Preserve any passage whose content or answer bears on the work, including a later dependency, written copy, a client-supplied input, or who owns a decision.`;
 
 export const INTAKE_PROMPT = `${EXTRACTOR_PROMPT}
 
@@ -215,16 +217,19 @@ export function parseIntake(raw: string): { candidates: CandidateBatch; relevanc
 export async function extractAdaption(
   sourceText: string,
   config: AdaptionConfig,
-  { repairReason, repairHint, intake, scopeOnly, quality, guardedRelevance, recoverAdvisoryIds, possibleAsides = [], screenConversation,
+  { repairReason, repairHint, intake, scopeOnly, quality, guardedRelevance, recoverAdvisoryIds, possibleAsides = [], screenConversation, broaderAsides,
     ...options }: Omit<CompletionOptions, 'format'> & {
     repairReason?: RepairReason; repairHint?: VerificationRepairHint; intake?: 'v1'; scopeOnly?: boolean;
     quality?: boolean; guardedRelevance?: boolean; recoverAdvisoryIds?: boolean; possibleAsides?: string[]; screenConversation?: boolean;
+    broaderAsides?: boolean;
   } = {},
 ): Promise<Pick<Completion, 'model' | 'usage'> & { candidates: CandidateBatch; relevance?: RelevanceRef[];
   approvedAsides?: number[]; unrelated?: boolean }> {
   const tagged = (quality || guardedRelevance) && !intake && (screenConversation || possibleAsides.length > 0)
     ? possibleAsides.map((text, index) => ({ id: `a${index + 1}`, text })) : null;
-  const prompt = tagged ? (guardedRelevance ? `${GUARDED_RELEVANCE_PROMPT}${screenConversation ? `\n\n${STANDALONE_RELEVANCE_CHECK}` : ''}` : SCOPED_ASSIST_PROMPT)
+  const prompt = tagged ? (guardedRelevance ?
+    [GUARDED_RELEVANCE_PROMPT, ...(broaderAsides ? [BROADER_ASIDE_CHECK] : []), ...(screenConversation ? [STANDALONE_RELEVANCE_CHECK] : [])].join('\n\n')
+    : SCOPED_ASSIST_PROMPT)
     : intake ? INTAKE_PROMPT : quality ? QUALITY_PROMPT : scopeOnly ? SCOPED_PROMPT : EXTRACTOR_PROMPT;
   const instruction = repairReason
     ? `${prompt}\n\nAutomated check result: ${repairReason}. ${REPAIR_INSTRUCTION}${repairHint ? ` ${verificationRepairHints[repairHint]}` : ''}`
