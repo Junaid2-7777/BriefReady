@@ -43,6 +43,7 @@ const releaseEvidenceSource = `${qualification}/release-evidence.json`;
 const benchmarkModulePaths = new Set([
   `/${trainedExtractor}/summary.json`, `/${websiteRelease}`, `/${round3}/summary.json`, `/${requestIntake}/summary.json`, `/${qualification}/summary.json`,
   `/${releaseEvidenceSource}`, `/${scopeRetention}/summary.json`, `/${qualityFollowUp}/summary.json`,
+  `/${qualityFollowUp}/publication.json`,
 ]);
 
 type Json = null | boolean | string | number | Json[] | { [key: string]: Json };
