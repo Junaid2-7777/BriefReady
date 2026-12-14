@@ -55,6 +55,7 @@ export function canonicalPhase(value: string): string {
 const uncertainty = /\b(?:(?:haven't|hasn't|have not|has not|never) (?:yet )?(?:decided|specified|chosen|picked|selected|settled|confirmed|determined|agreed)|(?:have|has) yet to (?:decide|specify|choose|pick|select|settle|confirm|determine|agree)|(?:still |currently )?(?:discussing|debating|considering|deciding|figuring out) (?:if|whether|how|when|which)|(?:not sure|not certain|uncertain|unsure|don't know|do not know|need to (?:know|decide|confirm)) (?:if|whether|how|when|which|what|who)|(?:undecided|unresolved|tbd|not yet (?:known|decided|agreed)|to be (?:confirmed|determined|decided|agreed)|to follow|up in the air|jury (?:is|'s) still out|still (?:open|unknown|unclear)|remains (?:open|unknown|unclear)|maybe|perhaps|possibly|potentially|tentatively|might|could discuss|can discuss|may go|may want|would like to (?:consider|explore)))\b/u;
 const sourceQuestion = /\?[\s"'”’)]*$/u;
 const directWorkRequest = /^(?:could|can|would|will) you\s+(?:please\s+)?(?:be able to\s+)?(?:add|build|create|design|deliver|develop|draft|enable|include|install|make|publish|replace|send|set up|ship|supply|translate|update|write)\b/u;
+const qualifiedDelivery = /^(?:,\s*)?(?:please\s+|(?:you|the (?:builder|designer|developer|installer))\s+(?:must|will|shall|should|need to)\s+)?(?:export|install|print|publish|send|translate)\b/u;
 const hypothetical = /\b(?:for example|for instance|as an example|such as)\b/u;
 const exerciseFrame = /^(?:(?:in|for) (?:an? |the |this )?(?:[\p{L}-]+ ){0,3}(?:quiz|exercise|scenario|case study|thought experiment)[,:]? )?(?:suppose|imagine|pretend|assume)(?: that)? /u;
 const assignmentActors = '(?:client|customer|company|designer|developer|builder)';
@@ -112,7 +113,9 @@ export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' 
   if (exclusionMatch) {
     const prefix = clause.slice(0, exclusionMatch.index);
     const qualifier = /^(?:without|excluding|except for)$/u.test(exclusionMatch[0]);
-    if (!qualifier || !/\b(?:build|create|add|implement|develop|deliver|make|design|replace|include|enable|support|should work|must work|works)\b/u.test(prefix)) return 'excluded';
+    const positive = /\b(?:build|create|add|implement|develop|deliver|make|design|replace|include|enable|support|should work|must work|works)\b/u.test(prefix) ||
+      qualifiedDelivery.test(prefix) || politeCommand;
+    if (!qualifier || !positive) return 'excluded';
   }
   return null;
 }

@@ -110,6 +110,34 @@ test('retains the exact placement limit on an exclusion', () => {
   assert.equal(read(task, { statement: task, quote: task }).commitment, 'required');
 });
 
+test('delivery tasks remain positive when their exact clause limits materials or scope', () => {
+  const tasks = [
+    ['Send the volunteer pack without home addresses.', 'Send the volunteer pack.'],
+    ['Print the direction cards without the sponsor logo.', 'Print the direction cards.'],
+    ['Publish the site map excluding the service entrance.', 'Publish the site map.'],
+    ['Translate the public guide except for the emergency contact card.', 'Translate the public guide.'],
+    ['Install the route signs without adhesive.', 'Install the route signs.'],
+    ['Export the donation totals without donor IDs.', 'Export the donation totals.'],
+  ];
+  for (const [text, shortened] of tasks) {
+    const review = verify(sourceOf(text), { records: [candidate({ id: 'task', type: 'deliverable', statement: shortened, quote: text })] });
+    assert.equal(review.records[0]?.commitment, 'required', text);
+    assert.deepEqual(derive(review, {}).lines.map(line => [line.category, line.text]), [['Builder tasks', text]], text);
+  }
+  for (const text of ['Do not print the direction cards without approval.', 'No export without staff approval.',
+    'You may publish the optional directory without the extended index.']) {
+    const result = verify(sourceOf(text), { records: [candidate({ id: 'negative', statement: text, quote: text })] });
+    assert.deepEqual(derive(result, {}).lines.filter(line => line.category === 'Builder tasks'), [], text);
+  }
+  const conditional = 'If the site lead approves, install the route signs without adhesive.';
+  const review = verify(sourceOf(conditional), { records: [candidate({ id: 'task', type: 'deliverable', statement: conditional, quote: conditional })] });
+  assert.equal(review.records[0].commitment, 'conditional');
+  assert.equal(derive(review, {}).lines[0].category, 'Builder tasks');
+  assert.match(derive(review, {}).lines[0].text, /without adhesive/u);
+  const hypothetical = 'Imagine a developer asks you to export the donation totals without donor IDs.';
+  assert.equal(read(hypothetical, { statement: hypothetical, quote: hypothetical }).commitment, 'context');
+});
+
 test('checks an exact statement in the correct clause when its quote covers independent obligations', () => {
   const cases = [
     ['Build an intake form and do not expose the customer ID.', 'Build an intake form.', 'Do not expose the customer ID.', 'exclusion', 'Exclusions'],
@@ -191,28 +219,35 @@ test('a directly asked project question ranks above an inferred missing date wit
   const site = 'Build a website for the public exhibit.';
   const map = 'Prepare a printed map.';
   const question = 'Which labels should appear on the printed map?';
-  const review = verify(sourceOf(`${site} ${map} ${question}`), { records: [
+  const common = [
     candidate({ id: 'site', type: 'deliverable', statement: site, quote: site }),
     candidate({ id: 'map', type: 'deliverable', statement: map, quote: map }),
     candidate({ id: 'date', type: 'date', commitment: 'missing', statement: 'Launch date', quote: null,
       field: 'schedule.launch', question: 'When should it launch?', affects: ['site', 'map'] }),
-    candidate({ id: 'labels', type: 'workflow', commitment: 'undecided', statement: question, quote: question,
+  ];
+  for (const quote of [question, 'labels']) {
+    const review = verify(sourceOf(`${site} ${map} ${question}`), { records: [...common,
+      candidate({ id: 'labels', type: 'workflow', commitment: 'undecided', statement: question, quote,
       field: 'map.labels', question, affects: ['map'] }),
-  ] });
-  const ranked = derive(review, {}).questions;
-  assert.deepEqual(ranked.map(item => item.record.id), ['labels', 'date']);
-  assert.deepEqual(ranked.map(item => item.affected.length), [1, 2]);
+    ] });
+    const ranked = derive(review, {}).questions;
+    assert.deepEqual(ranked.map(item => item.record.id), ['labels', 'date'], quote);
+    assert.deepEqual(ranked.map(item => item.affected.length), [1, 2], quote);
+  }
 
   const heading = 'We haven’t decided which heading to use, “Visit now?”';
-  const literal = verify(sourceOf(`${site} ${map} ${heading}`), { records: [
-    candidate({ id: 'site', type: 'deliverable', statement: site, quote: site }),
-    candidate({ id: 'map', type: 'deliverable', statement: map, quote: map }),
-    candidate({ id: 'date', type: 'date', commitment: 'missing', statement: 'Launch date', quote: null,
-      field: 'schedule.launch', question: 'When should it launch?', affects: ['site', 'map'] }),
+  const literal = verify(sourceOf(`${site} ${map} ${heading}`), { records: [...common,
     candidate({ id: 'heading', type: 'workflow', commitment: 'undecided', statement: 'Which heading should we use?', quote: '“Visit now?”',
       field: 'map.heading', question: 'Which heading should we use?', affects: ['map'] }),
   ] });
   assert.deepEqual(derive(literal, {}).questions.map(item => item.record.id), ['date', 'heading']);
+
+  const adjacent = 'We haven’t decided which map heading to use. Who is running the setup?';
+  const separated = verify(sourceOf(`${site} ${map} ${adjacent}`), { records: [...common,
+    candidate({ id: 'heading', type: 'workflow', commitment: 'undecided', statement: 'Which map heading should we use?', quote: 'map heading',
+      context: adjacent, field: 'map.heading', question: 'Which map heading should we use?', affects: ['map'] }),
+  ] });
+  assert.deepEqual(derive(separated, {}).questions.map(item => item.record.id), ['date', 'heading']);
 });
 
 test('preserves the requested field order when the candidate swaps it', () => {

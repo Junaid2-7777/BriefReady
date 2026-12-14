@@ -1,11 +1,14 @@
 import type { CheckedRecord, Review } from './model.ts';
-import { normalize, quotedWording, quoteMatches, withoutQuotedContent } from './evidence.ts';
+import { normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
+import { modality } from './meaning.ts';
 import { WEBSITE_PURPOSE } from './website-intake.ts';
 
 export const categories = [
   'Builder tasks', 'Constraints', 'Client inputs', 'Exclusions',
   'Dates', 'To be confirmed', 'Context', 'User notes',
 ] as const;
+
+const directQuestion = /^(?:(?:also|and|but|please)[\s,]+)*(?:what|which|who|whom|whose|when|where|why|how|can|could|would|should|may|will|do|does|did|is|are|was|were|has|have|must)\b.*\?$/u;
 
 type Category = typeof categories[number];
 
@@ -143,9 +146,20 @@ export function derive(review: Review, edits: Readonly<Record<string, Edit>>) {
     return [{ record: { ...record, decision }, text: decision.question, affected }];
   });
 
-  const askedByClient = (question: RankedQuestion) => question.record.status === 'unclear' &&
-    /\?\s*$/u.test(withoutQuotedContent(question.record.evidence?.quote ?? ''));
-  questions.sort((a, b) => Number(askedByClient(b)) - Number(askedByClient(a))
+  const askedByClient = new Set<string>();
+  if (questions.length > 1) {
+    const { text } = review.source;
+    const passages = sentences(text);
+    for (const { record } of questions) {
+      const evidence = record.evidence;
+      if (record.status !== 'unclear' || !record.decision || !evidence) continue;
+      const passage = passages.find(({ start, end }) => start <= evidence.start && end >= evidence.end);
+      if (!passage) continue;
+      const sourceSentence = text.slice(passage.start, passage.end);
+      if (directQuestion.test(normalize(withoutQuotedContent(sourceSentence))) && modality(sourceSentence) === 'undecided') askedByClient.add(record.id);
+    }
+  }
+  questions.sort((a, b) => Number(askedByClient.has(b.record.id)) - Number(askedByClient.has(a.record.id))
     || b.affected.length - a.affected.length
     || (a.affected.length ? Number(b.record.field === WEBSITE_PURPOSE) - Number(a.record.field === WEBSITE_PURPOSE) : 0)
     || (a.record.evidence?.start ?? Infinity) - (b.record.evidence?.start ?? Infinity));
