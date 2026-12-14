@@ -13,8 +13,17 @@
   },
   "report": {
     "headline": "Quality follow-up scorecard",
-    "description": "The guarded contextual build passed all 18 gates on fresh cases. Typed holds rose from 0/6 to 5/6 and safe mixed reviews from 0/4 to 2/4, with 33/33 explicit requirements retained. The narrower grant fix passed its own release gate with 16/16 requirements, up from 13/16.",
+    "description": "The mixed-request follow-up passed all 19 release gates. Exact safe mixed reviews rose from 1/5 to 3/5 and complete reviews from 3/5 to 4/5, with zero paired scope losses. The earlier contextual release raised typed holds from 0/6 to 5/6 and retained 33/33 explicit requirements.",
     "rows": [
+      { "metric": "Qualified mixed follow-up release gates · higher is better", "value": "19/19 (qualified)" },
+      { "metric": "Qualified follow-up mixed reviews · higher is better", "value": "1/5 → 3/5 (qualified)" },
+      { "metric": "Qualified follow-up complete controls · higher is better", "value": "3/5 → 4/5 (improved)" },
+      { "metric": "Qualified follow-up scope retained · higher is better", "value": "30/34 → 30/34 (unchanged)" },
+      { "metric": "Qualified mixed follow-up first questions · higher is better", "value": "4/4 → 4/4 (good)" },
+      { "metric": "Qualified mixed follow-up typed holds · higher is better", "value": "1/2 → 1/2 (unchanged)" },
+      { "metric": "Qualified mixed follow-up false holds, wrong masks and evidence defects · lower is better", "value": "0 → 0 each (good)" },
+      { "metric": "Qualified mixed follow-up extraction calls · lower at equal quality", "value": "13 → 13 (unchanged)" },
+      { "metric": "Qualified mixed follow-up schema-valid HTTP p95 · lower is better", "value": "8.094 s → 7.462 s (descriptive)" },
       { "metric": "Released contextual scope retained · higher is better", "value": "33/33 → 33/33 (good)" },
       { "metric": "Released contextual blind holds · higher is better", "value": "0/6 → 5/6 (qualified)" },
       { "metric": "Released contextual safe mixed reviews · higher is better", "value": "0/4 → 2/4 (qualified)" },

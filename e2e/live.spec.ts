@@ -259,6 +259,26 @@ test.describe('signed-out guarded intake', () => {
     expect(copy).not.toContain('sundials');
   });
 
+  test('checks an overlapping aside without a topic-change cue and copies only the project work', async ({ page, context, request }) => {
+    test.skip(!process.env.BRIEFREADY_VERIFY_BROAD_RELEVANCE, 'Enable for the qualified mixed relevance release.');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const health = await request.get('/api/health');
+    expect(await health.json()).toMatchObject({ intake: 'guarded', contextualIntake: true, broadRelevance: true });
+    const work = 'Create an archive for the city rowing club. Include searchable race results.';
+    const aside = 'Did club soda get its name from a club?';
+    const original = `${work}\n${aside}`;
+    await page.goto('/app');
+    await page.getByRole('textbox', { name: 'Paste your client’s message' }).fill(original);
+    const { body } = await generate(page);
+    expect(body.review.source.text).toBe(original);
+    expect(body).toMatchObject({ intake: { kind: 'mixed', excluded: [{ quote: aside, start: work.length + 1, end: original.length }] } });
+    await page.getByRole('tab', { name: 'Checklist' }).click();
+    await page.getByRole('button', { name: 'Copy checklist' }).click();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(copied).toMatch(/searchable race results/i);
+    expect(copied).not.toMatch(/club soda/i);
+  });
+
   test('copies a requested capability with its inline restriction under builder work', async ({ page, context }) => {
     test.skip(!process.env.BRIEFREADY_VERIFY_QUALIFIED_GRANT, 'Enable for the qualified grant release.');
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);

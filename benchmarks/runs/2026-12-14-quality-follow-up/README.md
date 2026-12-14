@@ -56,6 +56,10 @@ The narrow candidate at `8eba5fe` passed all **15/15** gates on a fresh matched 
 
 On an independently sealed 11-message panel, the same-call fallback raised exact safe mixed reviews from **0/5 to 1/5** and complete controls from **2/5 to 3/5**. Both arms retained **31/32** obligations, with **4/4** first questions, **2/2** typed holds and zero false holds, wrong masks or evidence defects. The build passed **18/19** gates and missed the prespecified **2/5** mixed threshold. A selector replay traced the other four misses to two unchecked statement asides and two requests whose work appeared without a recognised local commission cue. [Sealed fallback evaluation](same-call-relevance-fallback-holdout.json)
 
+The revised intake passed **19/19** gates on a separate sealed 11-message panel. Exact safe mixed reviews rose from **1/5 to 3/5**, mixed reviews with leaking exports fell from **2/5 to 1/5**, and complete controls rose from **3/5 to 4/5**. Both arms retained **30/34** obligations, asked **4/4** useful first questions, gave **1/2** correct typed holds and used 13 extraction calls with two repairs. No candidate lost paired scope, masked governing text or broke source evidence. All **22/22** submissions finished, and both graders agreed on all 60 retained-scope judgments. [Sealed mixed-intake qualification](same-call-relevance-follow-up-holdout.json)
+
+An offline replay found exact nominations for **5/5** asides, up from **1/5**. Of the two remaining mixed misses, one rendered a review without a checked mask and one failed verification. The other standalone case bypassed screening and returned the request-details state. [Nomination and terminal-route audit](same-call-relevance-follow-up-holdout.json)
+
 ## Fresh 40-case comparison
 
 All 80 submissions finished with zero HTTP 429 responses. The assisted candidate met the standalone hold, false-hold, evidence and latency gates. Its overall usability, retained scope, complete controls, material errors and safe mixed results kept it from replacing guarded intake. [Sealed receipt](holdout.json)

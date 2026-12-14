@@ -76,7 +76,8 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     mixedNominations, qualityVerifier, qualityLaterVerifier, qualityOwnership, inlineRestrictions,
     qualityPublicWitnesses, qualityPublication, unifiedIntakeHoldout, datedDeliveryControls, guardedThroughput,
     closedJobHoldout, contextualConfirmation, precisionControls, targetedFollowUp, structuralControls, structuralHoldout,
-    qualifiedGrantControls, qualifiedGrantHoldout, questionCompletenessControls, fallbackRelevanceHoldout] = await Promise.all([
+    qualifiedGrantControls, qualifiedGrantHoldout, questionCompletenessControls, fallbackRelevanceHoldout,
+    followUpRelevanceHoldout] = await Promise.all([
     json(`${qualityFollowUp}/summary.json`), json(`${qualityFollowUp}/holdout.json`), json(`${qualityFollowUp}/standalone-holdout.json`),
     json(`${qualityFollowUp}/guarded-release-holdout.json`), json(`${qualityFollowUp}/assist-intake-holdout.json`),
     json(`${qualityFollowUp}/intake-controls.json`), json(`${qualityFollowUp}/mixed-nomination-controls.json`),
@@ -96,6 +97,7 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     json(`${qualityFollowUp}/imperative-polarity-holdout.json`),
     json(`${qualityFollowUp}/question-completeness-controls.json`),
     json(`${qualityFollowUp}/same-call-relevance-fallback-holdout.json`),
+    json(`${qualityFollowUp}/same-call-relevance-follow-up-holdout.json`),
   ]);
   const [qualificationSummary, qualificationHoldout, onePassHoldout, qualificationControls, browserPilot, hostedPilot] = await Promise.all([
     json(`${qualification}/summary.json`),
@@ -156,7 +158,7 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
         verifierControls: qualityVerifier, laterVerifierControls: qualityLaterVerifier, ownershipControls: qualityOwnership,
         inlineRestrictionControls: inlineRestrictions, publicWitnesses: qualityPublicWitnesses, datedDeliveryControls,
         guardedThroughput, closedJobHoldout, contextualConfirmation, precisionControls, targetedFollowUp, structuralControls, structuralHoldout,
-        qualifiedGrantControls, qualifiedGrantHoldout, questionCompletenessControls, fallbackRelevanceHoldout,
+        qualifiedGrantControls, qualifiedGrantHoldout, questionCompletenessControls, fallbackRelevanceHoldout, followUpRelevanceHoldout,
         publication: qualityPublication,
       },
       scopeRetention: {

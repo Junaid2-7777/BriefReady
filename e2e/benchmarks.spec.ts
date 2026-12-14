@@ -275,6 +275,7 @@ test('the human report links to the project reference and its complete benchmark
     qualifiedGrantHoldout: readJsonFixture(`../${qualityFollowUpStudy}/imperative-polarity-holdout.json`),
     questionCompletenessControls: readJsonFixture(`../${qualityFollowUpStudy}/question-completeness-controls.json`),
     fallbackRelevanceHoldout: readJsonFixture(`../${qualityFollowUpStudy}/same-call-relevance-fallback-holdout.json`),
+    followUpRelevanceHoldout: readJsonFixture(`../${qualityFollowUpStudy}/same-call-relevance-follow-up-holdout.json`),
     publicWitnesses: readJsonFixture(`../${qualityFollowUpStudy}/public-witnesses.json`),
     publication: readJsonFixture(`../${qualityFollowUpStudy}/publication.json`),
   });
@@ -324,7 +325,12 @@ test('the human report links to the project reference and its complete benchmark
     ['scope retained', 'explicit_scope']] as const) {
     expect(qualityValues[`Same-call fallback ${metric} · higher is better`])
       .toContain(comparison(quality.fallbackRelevanceHoldout.arms, key));
+    expect(qualityValues[`Qualified follow-up ${metric} · higher is better`])
+      .toContain(comparison(quality.followUpRelevanceHoldout.arms, key));
   }
+  const mixedGates = Object.values(quality.followUpRelevanceHoldout.gates);
+  expect(qualityValues['Qualified mixed follow-up release gates · higher is better'])
+    .toContain(`${mixedGates.filter(Boolean).length}/${mixedGates.length}`);
   const questionControls = quality.questionCompletenessControls.arms;
   for (const [metric, key] of [['Pasted client questions ranked first', 'firstQuestionThroughPasteMarkers'],
     ['Settled launches with no redundant question', 'settledLaunchWithoutRedundantQuestions'],

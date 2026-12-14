@@ -41,6 +41,8 @@ The 21 signed-out checks cover 12 app workflows, eight scorecard and archive che
 
 ## Benchmarks
 
+The revised mixed intake passed **19/19** release gates on a fresh 11-message blind panel. Exact safe mixed reviews rose from **1/5 to 3/5** and complete reviews from **3/5 to 4/5**. Both builds kept **30/34** scope obligations and used 13 extraction calls. The panel found zero false holds, wrong masks or evidence defects. [Fresh mixed-intake qualification](benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json)
+
 In fixed-candidate replays, pasted list questions ranked first in **4/4** cases, up from **0/4**. Settled launch dates stayed in scope with zero surplus questions on **4/4** controls, up from **0/4**. Explicit launch questions appeared once on **3/3** controls, up from **0/3**. These checks use the same candidate records on each revision. [Question completeness replay](benchmarks/runs/2026-12-14-quality-follow-up/question-completeness-controls.json)
 
 Guarded contextual intake passed **18/18** frozen gates. It retained **33/33** explicit obligations and produced **8/8** usable reviews. Correct off-topic holds improved from **0/6 to 5/6**, safe mixed reviews from **0/4 to 2/4**, and useful first questions from **3/4 to 4/4**. The contextual candidate had zero false holds, wrong masks, evidence defects and provider repairs on that panel. [Fresh blind confirmation](benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json)
