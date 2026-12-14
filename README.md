@@ -41,6 +41,8 @@ The 24 signed-out checks cover 14 app workflows, nine scorecard and archive chec
 
 ## Benchmarks
 
+The measured checkout contains **110,000+ tracked text lines**, including **21,362 lines in source and script files**. The total also includes datasets, benchmark records and documentation. [Line count and method](benchmarks/repository-size.json)
+
 On a synthetic 12,000-code-unit Unicode input, warm local guarded-routing p95 fell from **188.933 ms to 1.354 ms** over 20 samples per arm. All **588/588** paired routing decisions agreed. This measurement covers the local parser and selector. [Local routing replay](benchmarks/runs/2026-12-14-quality-follow-up/linear-intake-routing-controls.json)
 
 Standalone fragment screening passed **18/18** release gates on ten fresh blind requests. Correct holds rose from **0/4 to 4/4** and extraction calls fell from **14 to 10**. Both builds kept **18/18** scope obligations and returned **6/6** usable reviews. The panel found zero false holds, wrong masks or evidence defects. [Standalone screening qualification](benchmarks/runs/2026-12-14-quality-follow-up/standalone-bypass-holdout.json)

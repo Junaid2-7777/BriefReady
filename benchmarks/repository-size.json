@@ -1,0 +1,29 @@
+{
+  "revision": "31bd143bb9ed74cac5fd5ea8886df81a7d594da3",
+  "headline": "110,000+ tracked text lines",
+  "trackedTextLines": 120125,
+  "trackedTextFiles": 308,
+  "sourceAndScriptLines": 21362,
+  "sourceAndScriptFiles": 119,
+  "sourceExtensions": [
+    ".cjs",
+    ".css",
+    ".go",
+    ".html",
+    ".js",
+    ".jsx",
+    ".mjs",
+    ".ps1",
+    ".py",
+    ".rs",
+    ".scss",
+    ".sh",
+    ".sql",
+    ".svelte",
+    ".ts",
+    ".tsx",
+    ".vue"
+  ],
+  "method": "Physical lines in regular UTF-8 text files from git archive. Counts blank lines, comments and the last line without a newline. The source and script count uses the listed extensions.",
+  "reproduce": "python scripts/count-repository-lines.py 31bd143bb9ed74cac5fd5ea8886df81a7d594da3"
+}

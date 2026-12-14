@@ -130,9 +130,11 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     json(`${round3}/public-pairs-v2.json`),
     json(`${round3}/release.json`),
   ]);
-  const [projectContext, catalog, guides, historical, browser, summary, caseOutcomes, scoringKeys, websitePurposeRelease, publicLedger, plainScore] = await Promise.all([
+  const [projectContext, catalog, repositorySize, guides, historical, browser, summary, caseOutcomes, scoringKeys,
+    websitePurposeRelease, publicLedger, plainScore] = await Promise.all([
     buildProjectContext(root),
     json('benchmarks/catalog.json'),
+    json('benchmarks/repository-size.json'),
     Promise.all(Object.entries(guideSources).map(async ([id, source]) => [id, { source, markdown: await read(source) }] as const)),
     Promise.all(Object.entries(historicalSources).map(async ([id, source]) => [id, { source, data: await json(source) }] as const)),
     Promise.all(Object.entries(browserSources).map(async ([id, source]) => [id, { source, data: parseBrowserReceipt(await read(source)) }] as const)),
@@ -153,6 +155,7 @@ async function serializeBenchmarkArchive(root: string): Promise<string> {
     scope: 'Public project context, implementation, history and source materials, followed by the benchmark catalog, guides, studies and historical evidence. Repository-relative paths start at the checkout root.',
     projectContext,
     catalog,
+    repositorySize,
     documents: Object.fromEntries(guides),
     studies: {
       releaseEvidence: { report: releaseEvidence, publication },

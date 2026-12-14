@@ -251,6 +251,16 @@ test('the human report links to the project reference and its complete benchmark
   expect(response.headers()['content-type']).toMatch(/^application\/json\b/iu);
   expect(response.headers()['x-robots-tag'] ?? '').not.toMatch(/\b(?:noindex|none)\b/iu);
   const archive = await response.json();
+  const repositorySize = readJsonFixture(`${benchmarkArchive}repository-size.json`);
+  expect(archive.repositorySize).toEqual(repositorySize);
+  expect(archive.repositorySize.trackedTextLines).toBeGreaterThanOrEqual(110_000);
+  const countedSource = `${new Intl.NumberFormat('en-US').format(archive.repositorySize.sourceAndScriptLines)} lines in source and script files`;
+  const sizeNote = page.locator('#repository-size');
+  await expect(sizeNote).toContainText(archive.repositorySize.headline);
+  await expect(sizeNote).toContainText(countedSource);
+  const readme = readFixture('../README.md');
+  expect(readme).toContain(archive.repositorySize.headline);
+  expect(readme).toContain(countedSource);
 
   const qualification = `../${qualificationStudy}/`;
   const bankHolidays = '../benchmarks/runs/2026-12-14-bank-holidays/';
