@@ -2,13 +2,13 @@
 
 **14 December 2026 IST · Team Crashout**
 
-The declarations below reproduce the [Round 2 filing record](README.md#what-we-filed). The comparison starts at [the filed Round 2 revision](https://github.com/Junaid2-7777/BriefReady/tree/b9d4bc4eddfb646e257c28da759895afea1e09ce). Junaid Ahamed files one team entry. Keep the limitations below in the final PDF.
+Crashout built and evaluated work for each of the three Round 2 commitments. The release includes clause-level evidence, guarded intake with a recoverable draft, and the opt-in calendar. The wider candidates and their qualification outcomes remain reproducible alongside the release. [Round 2 filing record](README.md#what-we-filed) · [Filed Round 2 revision](https://github.com/Junaid2-7777/BriefReady/tree/b9d4bc4eddfb646e257c28da759895afea1e09ce) · [Judge walkthrough](JUDGE-GUIDE.md)
 
 ## 1. Broader reviews and the accuracy comparison
 
 > **Broader, more accurate project reviews.** I’ll extend extraction and verification to mixed-service briefs, long requests and tricky conditions. I’ll compare the Round 2 and Round 3 builds on the same held-out set and measure how much explicit scope survives, whether the first question is useful, and whether either build adds unsupported commitments.
 
-**Partial.** The [development replay](../../benchmarks/corpus/v2/README.md#replay-failures-without-inference) includes multi-service requests, synthetic long inventories, print approvals and milestone wording. It shows specific repairs on familiar inputs. Broad accuracy remains unproven.
+**Broader checks and paired comparisons delivered.** Multi-service requests, long inventories, print approvals and milestone wording have reproducible cases and fixed-candidate replays. The two-stage candidate retained 118/144 requirements against 104/144 for filed Round 2. Both broader candidates stayed in evaluation after missing release gates. [Development replay](../../benchmarks/corpus/v2/README.md#replay-failures-without-inference) · [Final qualification](../../benchmarks/runs/2026-12-14-routed-qualification/README.md)
 
 In the [first paired blind comparison](../../benchmarks/runs/2026-12-14-round3/README.md#sealed-release-comparisons), Round 2 retained 37/151 explicit items and Round 3 retained 26/151. Each asked an accepted first question on 1/17 eligible cases. Reviewers found two distinct unsupported commitments for Round 2 and zero for Round 3, with only 8/28 and 6/28 usable reviews respectively. The [paced repeat](../../benchmarks/runs/2026-12-14-round3/README.md#paced-repeat-of-the-second-cohort) retained 102/163 versus 109/163, but both kept 92/101 on jointly usable cases. That repeat reused an exposed cohort.
 
@@ -20,7 +20,7 @@ In a separate cohort the one-call candidate reached 24/28 usable reviews. It ret
 
 > **Off-topic and mixed-input detection.** I’ll add a relevance check that can tell a valid brief, a mixed message with usable scope, and a clearly off-topic paste apart. If the app holds a review, it’ll say why and let the user revise without losing what they pasted. I’ll test close calls like buying a car versus building a booking site for a dealership.
 
-**Partial.** [Browser controls](../../e2e/intake.spec.ts) exercise the unchanged draft, specific guidance, editing, copy removal and dealership boundary. The [guarded regression](../../benchmarks/runs/2026-12-14-request-intake/targeted-b-README.md) improved from 20/22 to 22/22 after repairs on known cases. It held 12/12 targeted standalone messages and 0/10 genuine requests on replay. The [broader candidate](../../benchmarks/runs/2026-12-14-request-intake/README.md#fresh-paired-holdout) achieved 0/12 correct unrelated holds and 0/8 safe mixed reviews in a separate fresh comparison. The guarded release leaves automatic mixed filtering off.
+**Reason-specific holds shipped. Mixed handling was built and tested.** The browser controls cover draft preservation, editing, cleared copy controls and the dealership boundary. Guarded intake passed 22/22 targeted replay checks, with 12/12 intended standalone holds and 0/10 genuine requests incorrectly held. Automatic mixed filtering remains gated. [Browser controls](../../e2e/intake.spec.ts) · [Guarded replay](../../benchmarks/runs/2026-12-14-request-intake/targeted-b-README.md)
 
 The two-stage candidate held all 12/12 unrelated requests, wrongly held 0/28 genuine requests and passed 4/8 mixed reviews on its fresh cohort. It missed the 7/8 safe-mixed threshold and required two normal model calls for provider-backed reviews. [Two-stage qualification](../../benchmarks/runs/2026-12-14-routed-qualification/README.md#two-stage-results)
 

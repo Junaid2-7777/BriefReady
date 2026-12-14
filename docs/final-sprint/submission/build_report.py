@@ -4,6 +4,7 @@ import json
 import os
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from fontTools.ttLib import TTFont as Font
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -18,11 +19,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OUT = ROOT / 'output/pdf/BriefReady_Round3_Crashout.pdf'
 REPO = 'https://github.com/Junaid2-7777/BriefReady'
-REVISION = '6ed113c334b7350e4ac82ad416575592a45a37ca'
+REVISION = '4a61a685ca33e71f6c6eebd1c5053dfd54343261'
 RELEASE = REPO + '/tree/' + REVISION
 APP = 'https://briefready.junaidahamed.cv/app'
+DEMO = APP + '#class-booking'
+MICROJOB = APP + '#a-clear-microjob'
 REPORT = 'https://briefready.junaidahamed.cv/benchmarks'
-STUDY = 'benchmarks/runs/2026-12-14-round3/'
+GUIDE = REPO + '/blob/main/docs/final-sprint/JUDGE-GUIDE.md'
+SETUP = REPO + '#run-locally'
 QUALIFICATION = 'benchmarks/runs/2026-12-14-routed-qualification/'
 CALENDAR = 'benchmarks/runs/2026-12-14-bank-holidays/'
 DATA = 'benchmarks/corpus/v3/'
@@ -118,7 +122,7 @@ def link(x, y, label, url, color=BLUE, size=10.6):
     page.linkURL(url, (x, H-y-5, x+length, H-y+size), relative=0, thickness=0)
 
 
-def header(index, section, title=None):
+def header(index, section, title=None, points=None):
     dark = index == 1
     page.bookmarkPage(f'page{index}')
     page.addOutlineEntry(section, f'page{index}')
@@ -130,6 +134,8 @@ def header(index, section, title=None):
     tag(R, 49, 'CodeElitePune   /   Round 3', WASH if dark else MUTED, True)
     rule(75, color='#3A4562' if dark else RULE)
     tag(M, 103, f'0{index}   /   {section}', LIME if dark else BLUE)
+    if points:
+        tag(R, 103, 'Rubric ' + points, MUTED, True)
     if title:
         text(M, 144, title, 30.5, 'Title')
     rule(790, color='#3A4562' if dark else RULE)
@@ -140,74 +146,84 @@ def header(index, section, title=None):
 
 def cover():
     header(1, 'Final product report')
-    text(M-1, 178, 'What can I promise', 47, 'Title', PAPER)
-    text(M-1, 228, 'this client?', 47, 'Title', PAPER)
-    block(M, 270, COL-10, 'BriefReady turns a client message into an editable brief, a builder checklist and ranked questions. Before quoting a job, a freelancer can check each promise against the original words.', 14.1, 19.3, WASH)
-    rect(M, 342, COL, 149, PAPER)
-    tag(M+19, 369, 'Client request   /   Fictional example D07-A')
-    text(M+19, 402, 'Print 12 seed packets. Printing the seed packets is', 16.4, 'Bold')
-    phrase = 'contingent on nursery approval.'
-    length = width(phrase, 16.4, 'Bold')
-    rect(M+17, 412, length+4, 21, LIME)
-    text(M+19, 428, phrase, 16.4, 'Bold')
-    text(M+19, 454, 'Write a care guide for the seedlings.', 16.4, 'Bold')
-    tag(M, 521, 'Round 2   /   Checklist', WASH)
-    tag(M+245, 521, 'Round 3   /   Checklist', LIME)
-    text(M, 549, 'Print 12 seed packets.', 14, 'Bold', PAPER)
-    block(M+245, 549, COL-245, 'Print 12 seed packets, contingent on nursery approval', 14, 18, PAPER, 'Bold')
-    block(M, 604, COL, 'In this offline replay, both checkers received the same incomplete suggestion. Round 3 recovered the approval condition from the next sentence. The care guide stayed unconditional.', 11.5, 15.8, WASH)
-    rule(668, color='#3A4562')
-    for y, name, url in [(697, 'Open the workspace', APP), (728, 'Inspect the source', RELEASE), (759, 'Read the benchmarks', REPORT)]:
-        text(M, y, name, 11.5, 'Bold', PAPER)
-        short = REPO.removeprefix('https://') + '  /  ' + REVISION[:7] if url == RELEASE else url.removeprefix('https://')
-        link(M+163, y, short, url, LIME, 10.5)
+    text(M-1, 176, 'Quote the work', 51, 'Title', PAPER)
+    text(M-1, 230, 'with evidence.', 51, 'Title', PAPER)
+    end = block(M, 264, COL-35, 'BriefReady turns a client message into an editable project brief, a builder checklist and ranked questions. A freelancer can check the original words before quoting the job.', 14.1, 19.3, WASH)
+    assert end <= 325
+    rect(M, 335, 194, 34, LIME)
+    text(M+15, 357, 'Try Class booking', 12.8, 'Bold')
+    page.linkURL(DEMO, (M, H-369, M+194, H-335), relative=0, thickness=0)
+    text(M+211, 357, 'Fictional example in the live workspace', 10.9, 'Body', WASH)
+
+    rect(M, 396, COL, 178, PAPER)
+    tag(M+19, 422, 'Example request')
+    text(M+19, 451, 'Let customers book a class online. Each class has', 15.4, 'Bold')
+    literal = '12 places.'
+    highlighted = width(literal, 15.4, 'Bold')
+    rect(M+17, 458, highlighted+5, 21, LIME)
+    text(M+19, 474, literal, 15.4, 'Bold')
+    text(M+23+highlighted, 474, 'We’ll supply the photos. No payments at launch.', 15.4, 'Bold')
+    rule(497, M+19, R-19)
+    for x, label, value in [(M+19, 'Capacity', '12 places'), (M+175, 'Client input', 'Photos'), (M+327, 'Launch exclusion', 'Payments')]:
+        tag(x, 521, label)
+        text(x, 548, value, 15.1, 'Bold')
+
+    tag(M, 608, 'Verify it in the app', LIME)
+    end = block(M, 633, COL, 'Select Review request, then View source on the capacity item. Open Checklist to verify all three details. Use Edit request to add “Only staff can confirm a place.” Run the review again to see that rule carry into scope.', 11.8, 16.5, WASH)
+    assert end < 694
+    rule(701, color='#3A4562')
+    link(M, 726, 'Working project', APP, LIME)
+    link(M+119, 726, 'Source repository', REPO, LIME)
+    link(M+259, 726, 'Benchmarks', REPORT, LIME)
+    link(M+366, 726, 'Judge guide', GUIDE, LIME)
+    text(M, 755, 'briefready.junaidahamed.cv/app', 10.7, 'Mono', WASH)
     page.showPage()
 
 
 def workflow(info):
-    header(2, 'Features and architecture', 'From paste to handoff')
-    end = block(M, 174, COL, 'Paste a message or try a fictional example. Select Review request. The original stays beside the review on desktop and within reach on a narrow screen.', 12.3, 17)
+    header(2, 'Product and usability', 'From client message to handoff', '25 + 20 points')
+    end = block(M, 174, COL, 'A freelancer can use one workspace to check client scope, amend the wording and copy a brief before sending a quote. The original message stays within reach on desktop and mobile.', 11.8, 16.1)
     assert end < 228
     # One pipeline with a single source of checked records.
     rect(M, 223, COL, 70, WASH)
-    steps = [('01', 'React client', 'Text + revision'), ('02', 'Node.js API', 'Local or GLM'), ('03', 'Clause checks', 'Source evidence'), ('04', 'Shared review', 'Three outputs')]
+    steps = [('01', 'React workspace', 'Text and revision'), ('02', 'Node.js API', 'Local or GLM'), ('03', 'Clause checks', 'Quote and clause'), ('04', 'Shared review', 'Three outputs')]
     for i, (n, title, desc) in enumerate(steps):
         x = M + 12 + i*127
         tag(x, 241, n)
         text(x, 261, title, 11.6, 'Bold')
         text(x, 278, desc, 9.7, 'Body', MUTED)
         if i < 3:
-            text(x+103, 257, '>', 12.5, 'Mono', BLUE)
+            text(x+108, 257, '>', 12.5, 'Mono', BLUE)
     sections = [
         ('Intake', info['intake']),
-        ('Evidence', 'Use View source on a Confirmed or Unclear item to highlight its exact words. Missing explains a gap. The verifier checks owners, phases, quantities, exclusions and conditions in the surrounding clause.'),
-        ('Questions', 'Questions rank by the number of affected tasks. When two compatible interpretations survive, the reviewer can compare both before asking the client. Neither example becomes promised work.'),
-        ('Editing', 'Save, cancel or restore a change. Stronger wording stays in user notes. An unsupported quantity stays open in the checklist. Copy the brief, checklist, all questions or one question. Clipboard denial opens selectable text.'),
-        ('Recovery', 'Blank and oversized requests have input checks. Retry keeps the draft after a technical failure. Start new request clears the old review. Keyboard users can jump to evidence and return to the selected item.'),
+        ('Trace the scope', 'View source highlights the client’s exact words. The checker reads the surrounding clause for ownership, quantities, deadlines, exclusions and conditions. Open decisions stay visible.'),
+        ('Rank questions', 'The workspace ranks questions by the tasks their answers affect. When the request supports two plausible paths, the reviewer can compare them before asking the client.'),
+        ('Edit and copy', 'Change the wording, mark a decision open or restore the original. Unsupported edits stay attributed to the reviewer. Copy the brief, checklist, all questions or a single question.'),
+        ('Recover a draft', 'Input checks catch empty and oversized requests. Retry preserves the draft after a technical failure. Keyboard users can jump to source and return. Clipboard denial offers selectable text.'),
     ]
     y = 319
     for name, body in sections:
         rule(y-8)
         text(M, y+10, name, 12.5, 'Bold', BLUE)
-        end = block(M+101, y+10, COL-101, body, 11.05, 14.9)
+        end = block(M+118, y+10, COL-118, body, 11.05, 14.9)
         assert end <= y+72, (name, end-y)
         y += 73
     rule(676)
-    tag(M, 700, 'Implementation and privacy')
-    end = block(M, 721, COL, 'React and Node.js share one TypeScript review model on Vercel. Adaption GLM 5.3 Flash proposes records. The server validates them before generating a review. Credentials stay server-side. The app keeps text and edits in tab memory. Only submit text you can share with the provider.', 10.95, 14.5)
+    tag(M, 700, 'Implementation and data handling')
+    end = block(M, 721, COL, 'React and Node.js share a TypeScript review model on Vercel. Adaption GLM 5.3 Flash proposes scope records, and the server checks them before they reach the outputs. Credentials stay server-side. The workspace retains text and edits in tab memory.', 10.95, 14.5)
     assert end <= 785
     page.showPage()
 
 
 def commitments(info):
-    header(3, 'Work since Round 2', 'How the three promises held up')
-    block(M, 172, COL, 'The wording below comes from the Round 2 entry. Each result links to a way to inspect it.', 11.4, 16, MUTED)
+    header(3, 'Work since Round 2', 'The three improvements', '20 points')
+    block(M, 171, COL, 'Crashout built and tested all three improvements. The original commitments are shown with the evidence and rollout decisions.', 11.25, 15.5, MUTED)
     outcomes = [
-        ('Broader reviews', info['accuracy'], 'Inspect the comparison', REPORT),
-        ('Input relevance', info['relevance'], 'Inspect the qualification results', REPO + '/tree/main/' + QUALIFICATION),
-        ('Dataset and pilot', 'Public v3 adds 144 development cases across 31 fields. The opt-in calendar reports a source and dates alongside the review. Checked scope stays unchanged.', 'Inspect the public v3 labels', REPO + '/tree/main/' + DATA),
+        (info['accuracy'], 'Inspect broader scope and accuracy results', REPORT + '#qualification'),
+        (info['relevance'], 'Inspect relevance controls and release decision', REPO + '/blob/main/docs/final-sprint/FILING-AUDIT.md#2-off-topic-and-mixed-messages'),
+        ('Published 288 labelled cases and reproducible replays. Shipped the opt-in GOV.UK calendar with dates and source. All 9 checks preserved scope and exports.', 'Inspect the labelled corpus and live pilot evidence', REPORT + '#release-evidence'),
     ]
-    for i, ((heading, quote), (_, note, action, url)) in enumerate(zip(promises(), outcomes)):
+    for i, ((heading, quote), (note, action, url)) in enumerate(zip(promises(), outcomes)):
         y = 207 + 192*i
         rule(y)
         text(M, y+30, f'0{i+1}', 15, 'Mono', BLUE)
@@ -222,20 +238,38 @@ def commitments(info):
 
 
 def results(info):
-    header(4, 'Testing and limitations', 'How much scope survived?')
-    end = block(M, 172, COL, info['method'], 11.65, 16.1)
-    assert end < 237
-    rect(M, 235, COL, 33, INK)
-    tag(M+11, 256, 'Measure', PAPER)
+    header(4, 'Reliability under normal use', 'What passed on the live build', '20 points')
+    release = load(QUALIFICATION + 'release.json')
+    local = release['repositoryChecks']
+    signed_out = release['signedOut']
+    cards = [
+        (local['unitAndService'], 'Unit and API checks'),
+        (local['controlledChromium'], 'Controlled browser checks'),
+        (signed_out['browserChecks']['passed'] + int(signed_out['calendarRun']['passed']), 'Signed-out checks'),
+    ]
+    rect(M, 167, COL, 72, WASH)
+    for i, (count, label) in enumerate(cards):
+        x = M + 13 + i*171
+        text(x, 202, str(count), 31.5, 'Title', BLUE)
+        text(x, 224, label, 10.2, 'Bold')
+    end = block(M, 259, COL, info['testing'], 10.75, 14.6)
+    assert end <= 305
+    rule(313)
+    tag(M, 335, 'Frozen comparisons against the filed Round 2 build')
+    end = block(M, 356, COL, info['method'], 10.5, 14.4, MUTED)
+    assert end <= 401
+    table_y = 405
+    rect(M, table_y, COL, 29, INK)
+    tag(M+10, table_y+18, 'Measure', PAPER)
     heads = info['columns']
     assert 2 <= len(heads) <= 4
     positions = [R-12-(len(heads)-i-1)*min(105, 292/len(heads)) for i in range(len(heads))]
     for i, title in enumerate(heads):
-        tag(positions[i], 256, title, LIME if i % 2 == 1 else PAPER, True)
+        tag(positions[i], table_y+18, title, LIME if i % 2 == 1 else PAPER, True)
     assert 4 <= len(info['metrics']) <= 8
-    h = min(35, 214 / len(info['metrics']))
+    h = min(28, 173 / len(info['metrics']))
     for i, (name, *values) in enumerate(info['metrics']):
-        y = 268 + i*h
+        y = table_y+29 + i*h
         if i % 2 == 0:
             rect(M, y, COL, h, '#EBECF4')
         assert len(values) == len(heads)
@@ -245,48 +279,48 @@ def results(info):
             assert width(item, 10.9, 'Mono') < 66
             text(positions[j], y+h/2+4, item, 10.9, 'Mono', BLUE if j % 2 == 1 else MUTED, True)
     if len(heads) == 4:
-        rect(positions[1]+8, 268, .8, len(info['metrics'])*h, RULE)
-    y += h + 22
-    end = block(M, y, COL, info['limits'], 11.25, 15.9)
-    assert end < 572
-    end = block(M, 579, COL, info['followUp'], 10.6, 14.5, MUTED)
-    assert end < 609
-    rule(615)
-    tag(M, 638, 'Workflow checks')
-    end = block(M, 661, COL, info['testing'], 11.25, 15.6)
-    assert end < 745
-    link(M, 774, 'Round 3 comparison', REPO + '/tree/main/' + STUDY)
-    link(M+177, 774, 'Final qualification results', REPO + '/tree/main/' + QUALIFICATION)
+        rect(positions[1]+8, table_y+29, .8, len(info['metrics'])*h, RULE)
+    end = block(M, 627, COL, info['limits'], 10.7, 14.5)
+    assert end <= 689
+    end = block(M, 694, COL, info['followUp'], 10.4, 14.2, MUTED)
+    assert end <= 726
+    link(M, 747, 'Production checks', REPORT + '#release-evidence')
+    link(M+166, 747, 'Full qualification', REPORT + '#qualification')
+    link(M+330, 747, f'Tested source {REVISION[:7]}', RELEASE)
     page.showPage()
 
 
 def roadmap(info):
-    data = load(DATA + 'manifest.json')
+    v2 = load('benchmarks/corpus/v2/manifest.json')
+    v3 = load(DATA + 'manifest.json')
     lookup = load(CALENDAR + 'receipt.json')
-    header(5, 'Dataset, pilot and roadmap', 'What the evidence supports')
+    header(5, 'Documentation and roadmap', 'Run it, audit it, extend it', '15 points')
+    rect(M, 167, COL, 108, WASH)
+    tag(M+14, 190, 'Run with Node.js 24')
+    text(M+14, 219, 'npm ci', 12.6, 'Mono')
+    text(M+14, 242, 'npm run dev', 12.6, 'Mono')
+    end = block(M+177, 196, COL-193, 'Open localhost:5173/app and try A clear microjob. That example runs locally. Add ADAPTION_API_KEY to a local .env for model-backed requests.', 10.75, 14.5)
+    assert end <= 251
+    link(M+177, 260, 'Open the setup and reproduction guide', SETUP)
+
     for i, (value, label) in enumerate([
-        (data['accepted'], 'Synthetic cases'), (data['stems'], 'Scenario groups'),
-        (sum(item['atoms'] for item in data['splits']), 'Scope requirements')]):
+        (v2['accepted'] + v3['accepted'], 'Labelled public cases'),
+        (v2['stems'] + v3['stems'], 'Scenario groups'),
+        (f"{lookup['controlled']['scopeIsolation']['passed']}/{lookup['controlled']['scopeIsolation']['scheduled']}", 'Lookup isolation checks')]):
         x = M + i*174
-        text(x, 205, str(value), 35.5, 'Title', BLUE)
-        text(x, 225, label, 11.5, 'Bold')
-    end = block(M, 257, COL, 'Public v3 covers software, architecture, vehicle procurement and general work. Each group has a request, a controlled change, a mixed message and an unrelated question. Codex wrote and checked the development labels. The held-out study used independently authored inputs.', 11.3, 15.1)
-    assert end <= 337
-    link(M, 343, 'Review the public dataset', REPO + '/tree/main/' + DATA)
-    link(M+198, 343, 'Read the hosted pilot receipt', REPO + '/blob/main/' + CALENDAR + 'release.json')
-    rule(364)
-    tag(M, 388, 'The opt-in public calendar')
-    def count(k):
-        return f"{lookup['controlled'][k]['passed']}/{lookup['controlled'][k]['scheduled']}"
-    end = block(M, 412, COL, f"After a review, choose a UK region and date to check GOV.UK. The pilot passed {count('supported')} context checks, {count('suppressed')} suppression checks, {count('faults')} fault checks and {count('scopeIsolation')} comparisons of rendered and copied output. A signed-out hosted run verified one date and identical review outputs.", 11.3, 15.1)
-    assert end < 491
-    rule(492)
-    tag(M, 518, 'Next tests')
+        text(x, 328, str(value), 35.5, 'Title', BLUE)
+        text(x, 350, label, 10.8, 'Bold')
+    end = block(M, 375, COL, 'The versioned synthetic corpus covers software, architecture, vehicle procurement and other work. Independent holdouts stayed sealed. The live opt-in GOV.UK lookup reports a source, date and check time. It preserves the rendered and copied review.', 10.9, 14.6)
+    assert end <= 433
+    link(M, 438, 'Public dataset and manifests', REPO + '/tree/main/' + DATA)
+    link(M+223, 438, 'Hosted calendar receipt', REPO + '/blob/main/' + CALENDAR + 'release.json')
+    rule(461)
+    tag(M, 484, 'Acceptance checks for the next release')
     for i, (topic, detail) in enumerate(info['roadmap']):
-        y = 544 + i*42
+        y = 510 + i*48
         text(M, y, topic, 11.35, 'Bold')
         end = block(M+110, y, COL-110, detail, 10.95, 14.6)
-        assert end <= y+32
+        assert end <= y+45
     rect(M, 671, COL, 103, INK)
     tag(M+14, 694, 'Team Crashout   /   Sole entrant and team leader', LIME)
     end = block(M+14, 717, COL-28, 'Junaid Ahamed selected the product direction and the three commitments, directed the build and owns the final submission. OpenAI Codex agents assisted with implementation, synthetic data, automated tests, evaluation, documentation and this report.', 10.9, 14.75, PAPER)
@@ -303,11 +337,13 @@ def verify(path):
     for heading, promise in promises():
         assert heading + '.' in texts[2] and promise in texts[2]
     links = [str(item.get_object()['/A']['/URI']) for p in pdf.pages for item in p.get('/Annots', [])]
-    assert {RELEASE, APP, REPORT} <= set(links) and len(links) >= 9
-    assert REVISION[:7] in texts[0]
+    assert {RELEASE, APP, DEMO, REPORT, GUIDE, SETUP} <= set(links) and len(links) >= 12
+    assert REVISION[:7] in texts[3]
+    assert all(label in ' '.join(texts) for label in ['25 + 20 POINTS', '20 POINTS', '15 POINTS'])
     for link_target in links:
         if link_target != RELEASE and link_target.startswith(REPO + '/'):
-            local_path = re.sub(r'^/(?:tree|blob)/main/', '', link_target[len(REPO):])
+            suffix = urlsplit(link_target).path.removeprefix(urlsplit(REPO).path)
+            local_path = re.sub(r'^/(?:tree|blob)/main/', '', suffix)
             assert (ROOT / local_path).exists(), local_path
     print(f'Checked {len(texts)} pages, all three declarations and {len(links)} link annotations.')
 

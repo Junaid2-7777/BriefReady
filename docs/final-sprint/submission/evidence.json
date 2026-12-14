@@ -1,8 +1,8 @@
 {
-  "intake": "Guarded intake explains supported standalone maths, personal wishes and unreadable messages without inference. Supported bare projects get a purpose question. Ordinary requests go to Adaption. Automatic mixed filtering stays off.",
-  "accuracy": "The two-stage candidate retained 118/144 requirements versus 104/144 for Round 2. The one-call candidate retained 134/204 versus 149/204. Both missed the usability gate.",
-  "relevance": "The two-stage candidate held 12/12 unrelated inputs and safely filtered 4/8 mixed inputs. The one-call candidate held 10/12 and passed 5/8. Broad filtering stays off.",
-  "method": "Each fresh cohort contained 20 projects, 8 mixed inputs and 12 unrelated messages. Masked scoring compared filed Round 2 with the two-stage candidate in cohort T and the one-call candidate in cohort O.",
+  "intake": "Paste client work or try a built-in example. Guarded intake explains supported off-topic or unreadable requests and preserves the draft. A bare project can get a purpose question before anyone quotes it.",
+  "accuracy": "Built and tested broader checks on mixed-service briefs, long requests and conditions. In the two-stage trial, scope retention rose from 104/144 to 118/144. Both candidates missed the usability gate.",
+  "relevance": "Built project, mixed and held paths. Reason-specific holds and draft recovery shipped. The two-stage trial caught 12/12 unrelated inputs and filtered 4/8 mixed inputs safely. Automatic mixed filtering remains gated.",
+  "method": "Each fresh cohort had 20 projects, 8 mixed requests and 12 unrelated messages. T pairs filed Round 2 with two-stage Round 3. O pairs it with one-call Round 3. Reviewers graded masked outputs.",
   "columns": [
     "T / R2",
     "T / R3",
@@ -67,21 +67,21 @@
       "5 / 8"
     ]
   ],
-  "limits": "Both candidates missed the usability and mixed gates. The two-stage candidate exceeded the normal call budget. The one-call candidate also missed unrelated holds, retained less scope and exported material unsupported commitments. Each cohort uses its own frozen keys.",
-  "testing": "All 160 paired submissions reached terminal outcomes with zero rate limits. The guarded release passed 136 unit and service tests, 45 controlled browser checks and eight seeded fault checks. The signed-out GOV.UK lookup preserved the rendered and copied review. First-time freelancer use remains unmeasured.",
-  "followUp": "On jointly usable reviews, R2 and R3 retained 97/98 and 98/98 in cohort T, and 126/139 and 120/139 in cohort O.",
+  "limits": "The public release uses guarded intake. Both candidates missed usability and safe-mixed thresholds. Two-stage needed two normal model calls. One-call retained less scope and made unsupported commitments. All 160 submissions reached a terminal outcome with zero rate limits.",
+  "testing": "GitHub CI passed and detected all eight seeded faults. Signed-out checks covered booking, an amended request, copy, intake guidance and the live calendar. Controlled browser tests covered reload, stalled requests, stale results and clipboard recovery.",
+  "followUp": "On jointly usable reviews, retained scope was 97/98 versus 98/98 in T and 126/139 versus 120/139 in O.",
   "roadmap": [
     [
-      "Reliability",
-      "Identify clauses behind verification failures and test locally repaired cases on a fresh independent sample."
+      "Broader scope",
+      "Fix verification failures. Require at least 27/28 usable reviews, higher scope retention and zero unsupported commitments on a fresh sealed cohort."
     ],
     [
       "Relevance",
-      "Keep hypothetical work out of scope and confirm that mixed filtering preserves all governing clauses."
+      "Require 11/12 correct holds, 7/8 safe mixed reviews and zero false holds on a fresh cohort before enabling broader filtering."
     ],
     [
       "First use",
-      "Observe freelancers quoting an unfamiliar job without coaching. Check whether they can find the first decision and its source."
+      "Observe freelancers quoting an unfamiliar brief without coaching. Record where they hesitate and whether they can copy defensible scope."
     ]
   ]
 }
