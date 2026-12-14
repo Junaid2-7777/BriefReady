@@ -274,17 +274,20 @@ test('the human report links to the project reference and its complete benchmark
     qualifiedGrantControls: readJsonFixture(`../${qualityFollowUpStudy}/qualified-grant-controls.json`),
     qualifiedGrantHoldout: readJsonFixture(`../${qualityFollowUpStudy}/imperative-polarity-holdout.json`),
     questionCompletenessControls: readJsonFixture(`../${qualityFollowUpStudy}/question-completeness-controls.json`),
+    fallbackRelevanceHoldout: readJsonFixture(`../${qualityFollowUpStudy}/same-call-relevance-fallback-holdout.json`),
     publicWitnesses: readJsonFixture(`../${qualityFollowUpStudy}/public-witnesses.json`),
     publication: readJsonFixture(`../${qualityFollowUpStudy}/publication.json`),
   });
   const activeRelease = archive.catalog.latestVerifiedRelease;
   const currentPublication = archive.studies.qualityFollowUp.publication;
-  const { hostedChecks: previousHosted, currentHostedChecks: currentHosted } = currentPublication.verification;
+  const { hostedChecks: contextualHosted, previousHostedChecks: previousHosted, currentHostedChecks: currentHosted } = currentPublication.verification;
   expect(activeRelease.sourceCommit).toBe(currentPublication.applicationCommit);
   expect(currentHosted.applicationCommit).toBe(activeRelease.sourceCommit);
   expect(currentHosted.publicationCommit).toBe(activeRelease.publicationCommit);
   expect(previousHosted.applicationCommit).toBe(currentPublication.previousApplicationCommit);
   expect(previousHosted.publicationCommit).not.toBe(currentHosted.publicationCommit);
+  expect(contextualHosted.applicationPassed + contextualHosted.calendarPassed + contextualHosted.benchmarkPagesPassed)
+    .toBe(contextualHosted.totalScheduled);
   expect(previousHosted.applicationPassed + previousHosted.calendarPassed + previousHosted.benchmarkPagesPassed)
     .toBe(previousHosted.totalScheduled);
   expect(currentHosted.applicationPassed + currentHosted.calendarPassed + currentHosted.benchmarkPagesPassed)
@@ -317,9 +320,18 @@ test('the human report links to the project reference and its complete benchmark
   expect(qualityValues['Released grant holdout scope retained · higher is better']).toContain(comparison(quality.qualifiedGrantHoldout.arms, 'explicit_scope'));
   expect(qualityValues['Verified signed-out app, scorecard and calendar checks · higher is better'])
     .toContain(`${currentHosted.totalPassed}/${currentHosted.totalScheduled}`);
+  for (const [metric, key] of [['mixed reviews', 'safe_mixed'], ['complete controls', 'complete_controls'],
+    ['scope retained', 'explicit_scope']] as const) {
+    expect(qualityValues[`Same-call fallback ${metric} · higher is better`])
+      .toContain(comparison(quality.fallbackRelevanceHoldout.arms, key));
+  }
   const questionControls = quality.questionCompletenessControls.arms;
-  expect(qualityValues['Settled launches with no redundant question · higher is better']).toContain(
-    [questionControls.baseline, questionControls.candidate].map(arm => arm.settledLaunchWithoutRedundantQuestions.score.join('/')).join(' → '));
+  for (const [metric, key] of [['Pasted client questions ranked first', 'firstQuestionThroughPasteMarkers'],
+    ['Settled launches with no redundant question', 'settledLaunchWithoutRedundantQuestions'],
+    ['Explicit launch questions with no inferred duplicate', 'explicitLaunchQuestionWithoutDuplicate']] as const) {
+    expect(qualityValues[`${metric} · higher is better`])
+      .toContain([questionControls.baseline, questionControls.candidate].map(arm => arm[key].score.join('/')).join(' → '));
+  }
   const { baseline: earlierStructure, candidate: laterStructure } = quality.structuralControls.arms;
   expect(qualityValues['Imperative capability controls · higher is better']).toContain([earlierStructure, laterStructure]
     .map(arm => arm.imperativeGrants.fullContract.join('/')).join(' → '));

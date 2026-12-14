@@ -2,7 +2,7 @@
 
 [Live scorecard](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up) · [Current release receipt](publication.json) · [Benchmark JSON](https://briefready.junaidahamed.cv/benchmarks/agent.json)
 
-Publication `6227d00` serves application source `8eba5fe`. All **21/21** signed-out checks passed, covering 12 application workflows, eight scorecard checks, and one live GOV.UK calendar lookup. The scorecard suite checked 24 published files. Repository checks passed **172** unit and API tests and **45** controlled Chromium checks. The receipt also records the previous publication’s 20 signed-out checks under its own commit pins. [Publication and verification](publication.json)
+Publication `50e72f0` serves application source `b7987d9`. All **21/21** signed-out checks passed, covering 12 application workflows, eight scorecard checks, and one live GOV.UK calendar lookup. The scorecard suite checked 25 archived receipts. Repository checks passed **175** unit and API tests and **45** controlled Chromium checks. The receipt retains the earlier hosted results under their original commit pins. [Publication and verification](publication.json)
 
 The incumbent is the guarded production source at `76f4508`. This run uses a separate 40-message synthetic panel with 20 project requests, 8 mixed messages and 12 unrelated messages. The key includes 108 explicit requirements, 15 first-question cases, 13 complete controls, 8 close off-topic cases and 12 governing follow-ups. Ten governing follow-ups use different vocabulary from the surrounding assignment.
 
@@ -51,6 +51,10 @@ On a separate nine-case blind panel, the structural variant produced one exact l
 The next experiment isolated affirmative instructions with an inline restriction. The checker expands an exact restriction subquote to its governing grant and restores the original work wording. It passed **4/4** affirmative cases and **3/3** prohibition and historical-context checks. The public negotiated replay remained **72/72**. [Fixed-candidate grant controls](qualified-grant-controls.json)
 
 The narrow candidate at `8eba5fe` passed all **15/15** gates on a fresh matched five-case panel. Scope rose from **13/16 to 16/16**, usable reviews from **4/5 to 5/5**, and complete controls from **3/4 to 4/4**. One baseline provider failure accounted for all three gains. The candidate completed that case on its second attempt. On the four matched usable pairs the two arms retained the same scope. The candidate used one extra extraction call and its schema-valid local HTTP p95 was **14.483 s** across five responses, compared with **6.209 s** across four. The supplied-candidate controls above isolate the polarity correction. [Narrow release qualification](imperative-polarity-holdout.json)
+
+## Broader mixed-request screening
+
+On an independently sealed 11-message panel, the same-call fallback raised exact safe mixed reviews from **0/5 to 1/5** and complete controls from **2/5 to 3/5**. Both arms retained **31/32** obligations, with **4/4** first questions, **2/2** typed holds and zero false holds, wrong masks or evidence defects. The build passed **18/19** gates and missed the prespecified **2/5** mixed threshold. A selector replay traced the other four misses to two unchecked statement asides and two requests whose work appeared without a recognised local commission cue. [Sealed fallback evaluation](same-call-relevance-fallback-holdout.json)
 
 ## Fresh 40-case comparison
 

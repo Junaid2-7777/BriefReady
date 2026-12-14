@@ -1,8 +1,8 @@
 {
   "date": "2026-12-14",
   "timezone": "Asia/Calcutta",
-  "applicationCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
-  "previousApplicationCommit": "0fd94f3eea770bb1ad9df3ab26c00ffa727400ff",
+  "applicationCommit": "b7987d9c5f14795e2d010d71263a139359bca925",
+  "previousApplicationCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
   "productionUrl": "https://briefready.junaidahamed.cv",
   "active": {
     "intake": "guarded",
@@ -12,8 +12,8 @@
     "automaticMixedFiltering": true
   },
   "verification": {
-    "testedApplicationCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
-    "unitAndApiPassed": 172,
+    "testedApplicationCommit": "b7987d9c5f14795e2d010d71263a139359bca925",
+    "unitAndApiPassed": 175,
     "controlledChromiumPassed": 45,
     "seededFaults": { "detected": 8, "scheduled": 8 },
     "hostedChecks": {
@@ -26,7 +26,7 @@
       "benchmarkPagesPassed": 8,
       "totalScheduled": 20
     },
-    "currentHostedChecks": {
+    "previousHostedChecks": {
       "applicationCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
       "publicationCommit": "6227d005e36a1383d0effe022439a5bef48cd75d",
       "deployment": "dpl_EsvQmYaeaPQQ14r8bGAAG9EHond9",
@@ -37,6 +37,19 @@
       "totalPassed": 21,
       "totalScheduled": 21,
       "publicReceiptsVerified": 24
+    },
+    "currentHostedChecks": {
+      "applicationCommit": "b7987d9c5f14795e2d010d71263a139359bca925",
+      "publicationCommit": "50e72f02be86242b126969b49d096ea3cff3b8a6",
+      "deployment": "dpl_8jniRD3MP6hiR9eaJDGyZv2NpCaX",
+      "ci": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49233754932",
+      "applicationPassed": 12,
+      "calendarPassed": 1,
+      "benchmarkPagesPassed": 8,
+      "totalPassed": 21,
+      "totalScheduled": 21,
+      "publicReceiptsVerified": 25,
+      "verificationNote": "Two browser checks were rerun in isolated artifact directories after overlapping Playwright processes collided during trace cleanup."
     }
   },
   "evidence": {
@@ -46,6 +59,8 @@
     "closedQualification": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-closed-job-holdout.json",
     "contextualQualification": "benchmarks/runs/2026-12-14-quality-follow-up/contextual-intake-confirmatory-holdout.json",
     "grantQualification": "benchmarks/runs/2026-12-14-quality-follow-up/imperative-polarity-holdout.json",
+    "questionCompletenessControls": "benchmarks/runs/2026-12-14-quality-follow-up/question-completeness-controls.json",
+    "fallbackRelevanceHoldout": "benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-fallback-holdout.json",
     "guardedThroughput": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-throughput-controls.json",
     "datedDeliveries": "benchmarks/runs/2026-12-14-quality-follow-up/dated-delivery-controls.json",
     "verifierControls": "benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json",
@@ -54,5 +69,5 @@
     "guardedControls": "tests/request-intake.test.ts",
     "browserControls": "e2e/live.spec.ts"
   },
-  "decision": "Enable contextual classification for guarded intake and keep affirmative grants with their inline restrictions after independent qualification. The application retains the source and accepts an automatic exclusion only when the scoped extractor approves the passage and verification preserves the remaining work."
+  "decision": "Release the checked question and launch-date fixes alongside the qualified contextual intake and affirmative grant handling."
 }

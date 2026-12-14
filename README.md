@@ -33,7 +33,7 @@ Team Crashout · Junaid Ahamed · 14 December 2026. The points below are the [or
 | --- | ---: | --- |
 | Completeness of the product | 25 | [Review a request](https://briefready.junaidahamed.cv/app), inspect a quote, edit or restore it, then copy any of the three outputs. [Tested interactions](e2e/review.spec.ts) |
 | The three improvements delivered | 20 | [Filed wording and outcomes](docs/final-sprint/FILING-AUDIT.md) cover scope accuracy, input relevance and the dataset with calendar lookup. |
-| Reliability under normal use | 20 | The guarded release passed 21 signed-out checks, 172 unit and API tests and 45 controlled Chromium checks. All 8 seeded faults were caught. The guarded workflow, contextual intake and narrow grant releases passed their independent preregistered gates. [Verified release receipt](benchmarks/runs/2026-12-14-quality-follow-up/publication.json) |
+| Reliability under normal use | 20 | The guarded release passed 21 signed-out checks, 175 unit and API tests and 45 controlled Chromium checks. All 8 seeded faults were caught. The guarded workflow, contextual intake and narrow grant releases passed their independent preregistered gates. [Verified release receipt](benchmarks/runs/2026-12-14-quality-follow-up/publication.json) |
 | Usability and real-world fit | 20 | [Mobile and recovery checks](e2e/review.spec.ts) cover 320-pixel screens, interrupted reviews and blocked clipboard access. First-time freelancer outcomes remain unmeasured. |
 | Documentation and roadmap | 15 | [Run locally](#run-locally), [reproduce the benchmarks](benchmarks/REPRODUCE.md) or [inspect the next tests](#roadmap). |
 
@@ -58,6 +58,8 @@ The production verifier passed **20/20** fixed-candidate checks, up from **7/20*
 The broad experimental path raised off-topic holds from **1/12 to 11/12**. An isolated standalone flag raised holds from **1/12 to 10/12** with no paired loss of scope or usable reviews. Both experimental routes remain gated. [Current scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
 
 An isolated mixed-intake revision improved public nominations from **25/36 to 30/36** with added guards. The blinded provider comparison passed **1/4** mixed reviews on each arm, below the release gate. [Mixed screening evidence](benchmarks/runs/2026-12-14-quality-follow-up/README.md#isolated-mixed-screening)
+
+A separate same-call fallback raised exact safe mixed reviews from **0/5 to 1/5** on 11 fresh messages, below the release gate of **2/5**. Both arms retained **31/32** obligations and held **2/2** unrelated messages. [Sealed fallback evaluation](benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-fallback-holdout.json)
 
 On the [earlier 40-case holdout](benchmarks/runs/2026-12-14-scope-retention/README.md), the candidate put the right question first on **18/21 requests, up from 11/21**, and correctly held **8/12 unrelated inputs, up from 2/12**. It masked zero of 20 genuine project questions. Both candidates from that study were withheld under the release gates. The guarded verifier includes the targeted fixes for reported work and exact punctuation evidence. [Earlier live results](https://briefready.junaidahamed.cv/benchmarks#scope-retention)
 
