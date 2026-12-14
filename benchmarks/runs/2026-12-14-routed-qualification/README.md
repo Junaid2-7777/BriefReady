@@ -2,6 +2,8 @@
 
 This follow-up tests the broader-review and relevance commitments against the filed Round 2 build. It also records the separate qualification of the opt-in GOV.UK browser lookup. The previous guarded-intake comparison remains a dated result. [Filed commitments and audit](../../../docs/final-sprint/FILING-AUDIT.md) · [Previous intake study](../2026-12-14-request-intake/README.md)
 
+Both broad candidates were withheld. The benchmark publication preserved the guarded application with the opt-in calendar. The public report, API archive, filing PDF and review workflow passed signed-out verification. [Publication receipt](release.json)
+
 ## Candidate designs
 
 | Run | Mechanism | Evidence |

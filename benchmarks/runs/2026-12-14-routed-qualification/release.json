@@ -1,0 +1,58 @@
+{
+  "formatVersion": 1,
+  "date": "2026-12-14",
+  "timezone": "Asia/Calcutta",
+  "publicationCommit": "4a61a685ca33e71f6c6eebd1c5053dfd54343261",
+  "deployment": "dpl_BjWZUioqiA8TV15GyXqE8BoQsN4E",
+  "productionUrl": "https://briefready.junaidahamed.cv",
+  "rollbackDeployment": "dpl_4wK3rD2iLaQuCBmuf5ScLkZSChUm",
+  "applicationSourceUnchangedSince": "6ed113c334b7350e4ac82ad416575592a45a37ca",
+  "active": {
+    "intake": "guarded",
+    "bankHolidays": true,
+    "broadHolds": false,
+    "automaticMixedFiltering": false
+  },
+  "candidatesPublishedAsEvidenceOnly": true,
+  "study": {
+    "twoStageTerminals": 80,
+    "oneCallTerminals": 80,
+    "twoStageResult": "withheld",
+    "oneCallResult": "withheld"
+  },
+  "publicArchive": "/benchmarks/agent.json",
+  "publicReport": "/benchmarks#qualification",
+  "signedOut": {
+    "browserRunStarted": "2026-12-14T03:57:02.340Z",
+    "browserChecks": {
+      "passed": 14,
+      "unexpected": 0,
+      "skipped": 0,
+      "specs": [
+        "e2e/benchmarks.spec.ts",
+        "e2e/live.spec.ts"
+      ]
+    },
+    "calendarRun": {
+      "passed": true,
+      "at": "2026-12-14T03:57:09.081Z",
+      "publisherTimestamp": "2026-12-14T03:57:07.009Z",
+      "publisher": "GOV.UK",
+      "modelCalls": 0,
+      "serializedOutputsSha256": "cc4d9c4e2025a82db13b72d84d3a9679838af85c57b61bf6c9401c5ae058d95a"
+    },
+    "pdf": {
+      "url": "https://raw.githubusercontent.com/Junaid2-7777/BriefReady/0161d33a52736f68d5cba4569061ff933af81da0/output/pdf/BriefReady_Round3_Crashout.pdf",
+      "sha256": "37a170d352a9c6b4d606375cf5e2e1bd2780e167dd18bb49a05177e4ae5b829d",
+      "downloadMatched": true,
+      "pages": 5
+    }
+  },
+  "repositoryChecks": {
+    "unitAndService": 136,
+    "controlledChromium": 45,
+    "seededFaultsDetected": 8,
+    "ci": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49208641056",
+    "ciConclusion": "success"
+  }
+}
