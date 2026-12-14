@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { assessRequest, maskExcluded, restoreProjectSource } from '../src/core/request-intake.ts';
+import { assessGuardedRequest } from '../src/core/guarded-request-intake.ts';
+import { assessRequest, maskExcluded, possibleConversationalHold, restoreProjectSource } from '../src/core/request-intake.ts';
 import { sparseProjectIntake } from '../src/core/sparse-project-intake.ts';
 import { createApiHandler } from '../src/server/api.ts';
 import { parseReviewResponse } from '../src/ui/reviewRequest.ts';
@@ -46,6 +47,75 @@ test('commissioned services, quoted directions and ambiguous references stay rev
     `${work} Unrelated. Can you design a workshop leaflet?`,
     'I want a car. Build a dashboard that helps me compare borrowing costs.',
   ]) assert.deepEqual(assessRequest(sourceOf(text)), { excluded: [] }, text);
+});
+
+test('guarded intake holds whole named facts locally and preserves commissioned and scoped near-misses', async () => {
+  const api = createApiHandler({ env: { BRIEFREADY_INTAKE: 'guarded' },
+    extract: async () => assert.fail('a local fact hold must not use the provider') });
+  for (const text of [
+    'Who invented basketball?',
+    'Who discovered Neptune?',
+    'Who wrote The Hobbit?',
+    'What is the capital of Manitoba?',
+    '  📚 What is the chemical symbol for tin?  ',
+  ]) {
+    const response = await api(post(text));
+    const body = await response.json();
+    assert.equal(response.status, 200, text);
+    assert.equal(body.outcome, 'held', text);
+    assert.equal(body.intake.reason, 'general_question', text);
+    assert.equal(body.meta.attempts, 0, text);
+    const [span] = body.intake.evidence;
+    assert.equal(span.quote, text.trim(), text);
+    assert.equal(span.quote, text.slice(span.start, span.end), text);
+  }
+  for (const text of [
+    'Create a quiz with the question “Who invented basketball?”',
+    'Who invented basketball? Write this on the quiz card.',
+    'Who wrote the draft?',
+    'Who wrote the source code?',
+    'Who wrote this installation guide?',
+    'What is the currency of our invoice?',
+    'Who discovered the issue in the previous release?',
+  ]) assert.deepEqual(assessGuardedRequest(sourceOf(text)), { excluded: [] }, text);
+});
+
+test('assisted intake nominates bounded independent passages for model agreement', () => {
+  for (const [text, expected] of [
+    ['🗄️ Import the signed waivers.\r\nSwitching topics.\r\nWhat causes an eclipse?', 'Switching topics.\r\nWhat causes an eclipse?'],
+    ['Build a booking form. On a different subject, can you tell me how echoes work?', 'On a different subject, can you tell me how echoes work?'],
+    ['Correct the search icon in the portal. Which keyboard should I get for my music lessons?', 'Which keyboard should I get for my music lessons?'],
+    ['Convert the inventory list to CSV. What is the difference between sewing and quilting?', 'What is the difference between sewing and quilting?'],
+    ['- Revise the permission table.\nWhat is the capital of Alberta?', 'What is the capital of Alberta?'],
+  ]) {
+    const result = assessRequest(sourceOf(text), true, true);
+    assert('excluded' in result, text);
+    assert.deepEqual(result.excluded.map(span => span.quote), [expected], text);
+    const [span] = result.excluded;
+    assert.equal(text.slice(span.start, span.end), expected, text);
+  }
+  for (const text of [
+    'Build an onboarding form. By the way, how long should the access invitation be valid?',
+    'Create a mural using oil and acrylic paint. What is the difference between oil and acrylic paint?',
+    'Create a quiz card. Use the following question:\nWhat is the capital of Alberta?',
+    'Build a capacity dashboard. On a different subject, who will approve the capacity?',
+    'Export the waiting list.\nSwitching topics.\nWhat is the capital of Alberta?\nUse this as the final title.',
+    'Create a quiz card. Who invented basketball? That is the prompt.',
+  ]) assert.deepEqual(assessRequest(sourceOf(text), true, true), { excluded: [] }, text);
+});
+
+test('explicitly informational framing invites a checked hold without hiding actual assignments', () => {
+  const source = sourceOf('Out of curiosity, what is the difference between a project brief and an invoice?');
+  const possible = possibleConversationalHold(source);
+  assert.equal(possible?.intake.reason, 'unrelated_ask');
+  assert.equal(possible?.source.text, source.text);
+  assert.equal(possible?.intake.evidence[0].quote, source.text);
+  for (const text of [
+    'Out of curiosity, can you draw a floor plan for this warehouse?',
+    'In general, what is a project brief? Make an editable version for our partner by Friday.',
+    'Project brief: our inventory needs a searchable list.',
+    'Out of curiosity, how long should it take to validate the entries for our project?',
+  ]) assert.equal(possibleConversationalHold(sourceOf(text)), null, text);
 });
 
 test('verified mixed review keeps full source and exact UTF-16 offsets while withholding the aside from inference', async () => {
