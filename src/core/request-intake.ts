@@ -26,7 +26,8 @@ const hypotheticalFrame = /^(?:(?:in|for) (?:a|an|the) (?:class(?:room)?(?: quiz
 const hypotheticalQuestion = /^(?:what (?:kind|type|sort|would|is|does|should)|which (?:category|type|kind|would)|who (?:would|is)|why |how (?:would|does|should))\b/u;
 const projectPointer = /\b(?:for (?:us|this|that|it)|(?:in|on|at) (?:our|this|that|the same)|(?:its|our|above|below|same|existing) [\p{L}-]+|(?:can|will|does|should|would) (?:it|this|that|they|we)\b|(?:it|this|that) (?:work|support|need|apply|cost|take)\b|(?:the|this|that|our) (?:delivery|handover|proof|approval|budget|scope|deadline|launch|deposit)\b|who (?:will|must|can|should|is meant to) (?:supply|provide|approve|deliver|own|send|confirm)|how many\b.{0,70}\b(?:are needed|should be|will be available))\b/u;
 const connective = /^(?:also|and|but|however|before|after|once|if|when|unless|only|until|as (?:long|soon) as|provided)\b/u;
-const comparisonWords = new Set(['about', 'above', 'also', 'another', 'before', 'could', 'couldn', 'every', 'first', 'please', 'should', 'still', 'there', 'these', 'thing', 'those', 'today', 'tomorrow', 'using', 'where', 'which', 'while', 'would']);
+const conversationalLead = /^(?:(?:quick|random|personal) question[:, ]+|(?:who|what|when|where|why|how|which)\b|(?:can|could|would) you (?:tell|explain|suggest|recommend)\b|(?:does|is|are|would|should)\b.{1,100}\?|(?:explain|define|recommend|suggest|tell me|i(?:'m| am) curious|i wonder|i just read|fun fact|any idea)\b)/u;
+const realWorkContext = /\b(?:client message|client request|work request|scope of work|project brief|acceptance criteria|paid assignment)\b|\b(?:deliverables?|requirements?)\s*[:–-]/u;
 const math = /^(?:(?:what(?:'s| is)|calculate|compute|solve|evaluate|how much is|work out)\s+)?-?\d+(?:[.,]\d+)?(?:\s*(?:[+*/×÷−-]|plus|minus|times|divided by)\s*-?\d+(?:[.,]\d+)?)+\s*(?:=\s*)?[.?!]*$/u;
 const bareUnknown = /^(?:help(?: me)?|please help(?: me)?|can you help(?: me)?|not sure|any thoughts|any ideas|a project|what about (?:the |our )?[\p{L}\p{M} -]{1,40})[.?!]*$/u;
 const unreadable = /^(?:[^\p{L}\p{N}]+|(?:asdfghjkl|asdf|qwertyuiop|qwerty|zxcvbnm|zxcv|hjkl|jkl|aaaa|test)(?:\s*(?:asdf|qwerty|zxcv|hjkl|jkl|aaaa|test))*[.?!]*|([a-z])\1{5,}[.?!]*)$/u;
@@ -59,9 +60,10 @@ function couldGovern(previous: string, current: string, next: string): boolean {
     || reference.test(next) || /\b(?:for the (?:project|deliverable)|the (?:job|client|scope|task|deliverable)|(?:same|above|below|preceding) (?:project|request|brief|job))\b/u.test(current);
 }
 
-function topicWords(text: string): string[] {
-  const words = text.match(/[\p{L}][\p{L}\p{M}-]{3,}/gu) ?? [];
-  return words.filter(word => !comparisonWords.has(word));
+function sourcePassages(source: Source): IntakeSpan[] {
+  return indexEvidence(source.text).passages.map(({ start, end }) => ({
+    sourceId: source.id, start, end, clauseStart: start, clauseEnd: end, quote: source.text.slice(start, end),
+  }));
 }
 
 type Held = Extract<IntakeResult, { outcome: 'held' }>;
@@ -73,13 +75,20 @@ export function supportedByGuardedIntake(result: Held): boolean {
     (result.intake.reason === 'personal_request' && personalWish.test(normalize(result.source.text)));
 }
 
+/** A model may confirm a hold only for a bounded conversational paste without local assignment cues. */
+export function possibleConversationalHold(source: Source): Held | null {
+  const evidence = sourcePassages(source);
+  if (!evidence.length || evidence.length > 8 || evidence.some(span => span.quote.length > 240)) return null;
+  const parts = evidence.map(span => clean(withoutQuotedContent(span.quote)).replace(aside, ''));
+  if (!parts.some(part => conversationalLead.test(part) || generalPersonalContext.test(part)) ||
+    parts.some(part => projectSignal(part, true) || projectPointer.test(part) || realWorkContext.test(part))) return null;
+  return { outcome: 'held', source, intake: { reason: 'unrelated_ask', evidence } };
+}
+
 export function assessRequest(source: Source, filterMixed = true, assist = false): RequestIntake {
   const { text } = source;
   const original = normalize(text);
-  const { passages } = indexEvidence(text);
-  const spans = passages.map(({ start, end }): IntakeSpan => ({
-    sourceId: source.id, start, end, clauseStart: start, clauseEnd: end, quote: text.slice(start, end),
-  }));
+  const spans = sourcePassages(source);
   const hold = (reason: HoldReason, evidence = spans): Held => ({ outcome: 'held', source, intake: { reason, evidence } });
   if (original.length <= 80 && (unreadable.test(original) || /^[\p{Cc}\p{Cf}\p{Z}\p{S}\p{P}]+$/u.test(original))) {
     return hold('unreadable_input', spans.slice(0, 8));
@@ -104,18 +113,17 @@ export function assessRequest(source: Source, filterMixed = true, assist = false
   }
   const projectParts = parts.filter((part, i) => !reasons[i] && projectSignal(normalize(withoutQuotedContent(part)), assist));
   if (!filterMixed || !projectParts.length) return { excluded: [] };
-  const projectTopics = assist ? new Set(topicWords(projectParts.join(' '))) : null;
   const removable = spans.map((span, i) => {
     const marker = markerAt(i);
     if (marker) return false;
     const explicit = aside.test(parts[i]) || markerAt(i - 1);
-    if (span.quote.length > 240 || !reasons[i] || reasons[i] === 'social_only') return false;
     const text = parts[i].replace(aside, '');
-    const overlap = projectTopics && topicWords(text).some(word => projectTopics.has(word));
+    const conversational = assist && conversationalLead.test(text) && !connective.test(text) && !projectSignal(text, true);
+    if (span.quote.length > 240 || (!reasons[i] && !conversational) || reasons[i] === 'social_only') return false;
     const personal = reasons[i] === 'personal_request' && (text.endsWith('?') || personalAsk.test(text) || assist && personalSetting.test(text));
-    const independentQuestion = projectTopics && reasons[i] === 'general_question' && text.endsWith('?') && !connective.test(text);
-    if (!explicit && reasons[i] !== 'arithmetic_question' && !personal && !independentQuestion) return false;
-    if (assist && (projectPointer.test(text) || quotedWording(span.quote).length > 0 || !explicit && overlap && !personalSetting.test(text))) return false;
+    const independentQuestion = assist && reasons[i] === 'general_question' && text.endsWith('?') && !connective.test(text);
+    if (!explicit && reasons[i] !== 'arithmetic_question' && !personal && !independentQuestion && !conversational) return false;
+    if (assist && (projectPointer.test(text) || quotedWording(span.quote).length > 0)) return false;
     return !couldGovern(parts[i - (markerAt(i - 1) ? 2 : 1)] ?? '', parts[i], parts[i + 1] ?? '');
   });
   const excluded: IntakeSpan[] = [];

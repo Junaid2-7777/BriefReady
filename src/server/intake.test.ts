@@ -67,9 +67,9 @@ test('assist screens standalone questions and gets aside agreement within one ex
       const { messages, response_format } = JSON.parse(String(init?.body));
       const { clientRequest, possibleAsides } = JSON.parse(messages[1].content);
       inputs.push(clientRequest);
-      assert.equal(response_format.json_schema.name, 'briefready_candidates_with_asides');
+      assert.equal(response_format.json_schema.name, 'briefready_scoped_assist');
       assert.deepEqual(possibleAsides, [{ id: 'a1', text: question }]);
-      const content = JSON.stringify({ records: [candidate({ id: 'archive', quote: work, statement: work })], asideIds: ['a1', 'a2'] });
+      const content = JSON.stringify({ reviewKind: 'work', records: [candidate({ id: 'archive', quote: work, statement: work })], asideIds: ['a1', 'a2'] });
       return Response.json({ model, choices: [{ finish_reason: 'stop', message: { content } }] });
     } }) });
   for (const text of [question, 'In a classroom quiz, suppose a client asks a designer to print a poster. What kind of work is this?']) {
@@ -93,6 +93,30 @@ test('assist screens standalone questions and gets aside agreement within one ex
   }
   assert.deepEqual(inputs, [original]);
   assert.equal(body.meta.attempts, 1);
+});
+
+test('a confirmed conversational hold needs both a local cue and an empty model review', async () => {
+  const conversation = 'I recently read about streetlights. Would old bulbs make a humming sound?';
+  const work = 'Move paper invoices to a searchable archive.';
+  const checked: string[] = [];
+  const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'assist' }, extract: (text, config, options) =>
+    extractAdaption(text, config, { ...options, fetchImpl: async (_url, init) => {
+      const { messages, response_format } = JSON.parse(String(init?.body));
+      const { clientRequest, possibleAsides } = JSON.parse(messages[1].content);
+      const tagged = clientRequest === conversation;
+      checked.push(clientRequest);
+      assert.equal(response_format.json_schema.name, tagged ? 'briefready_scoped_assist' : 'briefready_candidates');
+      assert.deepEqual(possibleAsides, tagged ? [] : undefined);
+      const content = JSON.stringify(tagged ? { reviewKind: 'unrelated', records: [], asideIds: [] }
+        : { records: [candidate({ id: 'move', quote: work, statement: work })] });
+      return Response.json({ model, choices: [{ finish_reason: 'stop', message: { content } }] });
+    } }) });
+  const held = await (await api(request(conversation))).json();
+  assert.equal(held.outcome, 'held');
+  assert.equal(held.intake.reason, 'unrelated_ask');
+  assert.equal(held.meta.attempts, 1);
+  assert.equal((await (await api(request(work))).json()).outcome, 'reviewed');
+  assert.deepEqual(checked, [conversation, work]);
 });
 
 test('assist preserves questions, conditions and literal wording that can govern the project', async () => {

@@ -4,7 +4,7 @@ import { exactEditIntake } from '../core/exact-edit-intake.ts';
 import { MAX_SOURCE_LENGTH, type Review, type ReviewError, type Source } from '../core/model.ts';
 import { reviewIntake, reviewWithAssistedAsides } from '../core/relevance.ts';
 import { assessGuardedRequest } from '../core/guarded-request-intake.ts';
-import { assessRequest, maskExcluded, restoreProjectSource } from '../core/request-intake.ts';
+import { assessRequest, maskExcluded, possibleConversationalHold, restoreProjectSource } from '../core/request-intake.ts';
 import { sparseProjectIntake } from '../core/sparse-project-intake.ts';
 import { VerificationError, verify, verifySparseWebsite } from '../core/verify.ts';
 import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, isObject, type AdaptionUsage } from './adaption.ts';
@@ -185,6 +185,7 @@ export function createApiHandler({
     const exclusions = 'excluded' in intake ? intake.excluded : [];
     const possibleAsides = mode === 'assist' ? exclusions : [];
     const excluded = mode === 'assist' ? [] : exclusions;
+    const possibleHold = mode === 'assist' && !('outcome' in intake) && possibleAsides.length === 0 ? possibleConversationalHold(source) : null;
     const project = maskExcluded(source, excluded);
     const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
     const modelDeadline = AbortSignal.timeout(Math.max(0, Math.ceil(deadlineAt - now())));
@@ -221,7 +222,7 @@ export function createApiHandler({
         extracted = await extract(project.text, config, {
           signal, ...(repairReason && { repairReason }), ...(repairHint && { repairHint }),
           ...(legacyIntake && { intake: 'v1' }), ...(mode === 'v2' && { scopeOnly: true }),
-          ...(mode === 'assist' && { quality: true, possibleAsides: possibleAsides.map(span => span.quote) }),
+          ...(mode === 'assist' && { quality: true, possibleAsides: possibleAsides.map(span => span.quote), screenConversation: Boolean(possibleHold) }),
         });
       } catch (error) {
         if (error instanceof AdaptionError) recordUsage(error.usage);
@@ -230,6 +231,7 @@ export function createApiHandler({
       model = extracted.model;
       recordUsage(extracted.usage);
       requireAvailableTime();
+      if (possibleHold && extracted.unrelated && extracted.candidates.records.length === 0) return possibleHold;
       const result = legacyIntake ? reviewIntake(source, extracted.candidates, extracted.relevance ?? [], mode)
         : mode === 'assist' ? reviewWithAssistedAsides(source, extracted.candidates,
           possibleAsides.filter((_, index) => extracted.approvedAsides?.includes(index)))

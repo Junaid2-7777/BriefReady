@@ -11,7 +11,7 @@ import {
 } from './adaption.ts';
 
 export const EXTRACTOR_VERSION = 'briefready-r3-v2';
-export const QUALITY_EXTRACTOR_VERSION = 'briefready-r3-v4';
+export const QUALITY_EXTRACTOR_VERSION = 'briefready-r3-v5';
 
 export type RepairReason = 'verification_failed' | 'provider_invalid_output';
 
@@ -61,7 +61,11 @@ const recordsSchema = array(object({
     }), 2),
   }), 32);
 const candidateSchema = object({ records: recordsSchema });
-const asideSchema = object({ records: recordsSchema, asideIds: array(string(8), 8) });
+const scopedAssistSchema = object({
+  reviewKind: { type: 'string', enum: ['work', 'unrelated', 'uncertain'] },
+  asideIds: array(string(8), 8),
+  records: recordsSchema,
+});
 const intakeSchema = object({
   relevance: array(object({
     role: { type: 'string', enum: relevanceRoles },
@@ -76,9 +80,9 @@ export const EXTRACTOR_FORMAT: CompletionFormat = {
   json_schema: { name: 'briefready_candidates', strict: true, schema: candidateSchema },
 };
 
-const ASIDE_FORMAT: CompletionFormat = {
+const SCOPED_ASSIST_FORMAT: CompletionFormat = {
   type: 'json_schema',
-  json_schema: { name: 'briefready_candidates_with_asides', strict: true, schema: asideSchema },
+  json_schema: { name: 'briefready_scoped_assist', strict: true, schema: scopedAssistSchema },
 };
 
 export const INTAKE_FORMAT: CompletionFormat = {
@@ -118,9 +122,11 @@ export const QUALITY_PROMPT = `You extract client scope for BriefReady. The JSON
 4. When the wording explicitly leaves a project choice unresolved, give it its own undecided record and exact quote. Ask one specific, neutral question on it. A Missing record has no quote or context and is only for absent information needed to quote or carry out the requested work. Search the whole message before adding one. A complete edit, defined output or delegated choice needs no questions. Prefer an explicitly unresolved blocker over generic budget, audience or timeline questions. Put the affected work IDs in affects; use existing IDs only and never the question’s own ID. Use a clear specific field, e.g. schedule.launch, website.purpose or approval.production. Preserve separate dates for proofs, delivery and launch. In a new website project with no stated goal, ask what the site should help visitors do. If new work has a launch-specific constraint and no target date, ask for the launch date.
 5. Other records have question=null, affects=[], alternatives=[]. Only an explicitly sourced open workflow may offer one pair of hypothetical outcomes, with a short title, user-visible result and semantic effects. The options must not conflict with any stated constraint. A standard request for online booking does not require a separate hypothetical statement unless the client leaves a real choice open. Use exact source substrings for phase, quantity and guard when known. Use canonical actor labels such as client, builder, staff, system or customer. For any absent field use null or an empty array as the schema permits. Keep each reason brief.`;
 
-const ASIDE_PROMPT = `${QUALITY_PROMPT}
+const SCOPED_ASSIST_PROMPT = `${QUALITY_PROMPT}
 
-The user JSON also contains possibleAsides: passages the app wants you to check against the entire project. They may be relevant. Put an ID in asideIds only if removing its whole text would leave every requested deliverable, open decision, requirement, input, example and literal wording intact. Keep questions that could guide how the work is done even if they use different words or start with “by the way” or “separately”. For example, after asking for a password reset flow, “How long does a recovery link stay valid?” is an open project decision. Advice about buying a bicycle for a commute is separate from making a signup form. Leave uncertain and related IDs out of asideIds. Write no records or questions for approved asides. Return asideIds=[] when these passages should stay.`;
+Set reviewKind to work for any requested artifact or commissioned service, including short requests and actual work with open details. Set it to unrelated only when the entire message is advice, a fact question, conversation or an uncommissioned example. Set it to uncertain for text that could describe a project without a clear assignment. For unrelated or uncertain without grounded scope, use records=[].
+
+The JSON also contains possibleAsides: passages to check against the entire project. Put an ID in asideIds only if removing the whole passage would leave every deliverable, open decision, requirement, input, example and literal wording intact. Keep questions that could guide the work even if they use different words or start with “by the way” or “separately”. After asking for a password reset flow, “How long does a recovery link stay valid?” is an open project decision. Advice about buying a bicycle for a commute is separate from making a signup form. Leave uncertain and related IDs out of asideIds. Write no records or questions for approved asides. Use asideIds=[] if no passage is clearly independent.`;
 
 export const INTAKE_PROMPT = `${EXTRACTOR_PROMPT}
 
@@ -190,29 +196,31 @@ export function parseIntake(raw: string): { candidates: CandidateBatch; relevanc
 export async function extractAdaption(
   sourceText: string,
   config: AdaptionConfig,
-  { repairReason, repairHint, intake, scopeOnly, quality, possibleAsides, ...options }: Omit<CompletionOptions, 'format'> & {
+  { repairReason, repairHint, intake, scopeOnly, quality, possibleAsides = [], screenConversation, ...options }: Omit<CompletionOptions, 'format'> & {
     repairReason?: RepairReason; repairHint?: VerificationRepairHint; intake?: 'v1'; scopeOnly?: boolean;
-    quality?: boolean; possibleAsides?: string[];
+    quality?: boolean; possibleAsides?: string[]; screenConversation?: boolean;
   } = {},
-): Promise<Pick<Completion, 'model' | 'usage'> & { candidates: CandidateBatch; relevance?: RelevanceRef[]; approvedAsides?: number[] }> {
-  const tagged = quality && !intake && possibleAsides?.length
+): Promise<Pick<Completion, 'model' | 'usage'> & { candidates: CandidateBatch; relevance?: RelevanceRef[];
+  approvedAsides?: number[]; unrelated?: boolean }> {
+  const tagged = quality && !intake && (screenConversation || possibleAsides.length > 0)
     ? possibleAsides.map((text, index) => ({ id: `a${index + 1}`, text })) : null;
-  const prompt = tagged ? ASIDE_PROMPT : intake ? INTAKE_PROMPT : quality ? QUALITY_PROMPT : scopeOnly ? SCOPED_PROMPT : EXTRACTOR_PROMPT;
+  const prompt = tagged ? SCOPED_ASSIST_PROMPT : intake ? INTAKE_PROMPT : quality ? QUALITY_PROMPT : scopeOnly ? SCOPED_PROMPT : EXTRACTOR_PROMPT;
   const instruction = repairReason
     ? `${prompt}\n\nAutomated check result: ${repairReason}. ${REPAIR_INSTRUCTION}${repairHint ? ` ${verificationRepairHints[repairHint]}` : ''}`
     : prompt;
   const { content, model, usage } = await completeAdaption([
     { role: 'system', content: instruction },
     { role: 'user', content: JSON.stringify({ clientRequest: sourceText, ...(tagged && { possibleAsides: tagged }) }) },
-  ], config, { ...options, format: tagged ? ASIDE_FORMAT : intake ? INTAKE_FORMAT : EXTRACTOR_FORMAT });
+  ], config, { ...options, format: tagged ? SCOPED_ASSIST_FORMAT : intake ? INTAKE_FORMAT : EXTRACTOR_FORMAT });
   try {
     if (intake) return { ...parseIntake(content), model, usage };
     if (tagged) {
       const result: unknown = JSON.parse(content);
-      if (!matchesSchema(result, asideSchema)) throw new TypeError('Invalid aside structure');
-      const { records, asideIds } = result as CandidateBatch & { asideIds: string[] };
-      const approvedAsides = tagged.flatMap(({ id }, index) => asideIds.includes(id) ? [index] : []);
-      return { candidates: validateCandidates({ records }, true), model, usage, approvedAsides };
+      if (!matchesSchema(result, scopedAssistSchema)) throw new TypeError('Invalid scoped review structure');
+      const { records, asideIds, reviewKind } = result as CandidateBatch & { asideIds: string[]; reviewKind: string };
+      const approvedAsides = reviewKind === 'work' ? tagged.flatMap(({ id }, index) => asideIds.includes(id) ? [index] : []) : [];
+      return { candidates: validateCandidates({ records }, true), model, usage, approvedAsides,
+        unrelated: reviewKind === 'unrelated' && records.length === 0 };
     }
     return { candidates: validateCandidates(JSON.parse(content), quality), model, usage };
   } catch {
