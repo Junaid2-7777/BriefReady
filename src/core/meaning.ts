@@ -70,6 +70,7 @@ export function reportedHypotheticalAssignment(clause: string): boolean {
 
 const historic = /^(?:historically\b|previously\b|an example\b|example:|(?:in )?(?:our|the|we used an?) (?:old|previous|original)\b|at (?:our|the) (?:last|previous) (?:launch|release|event)\b|(?:our|the) (?:existing|current) [^,.;!?]{1,65}?\s+(?:has|used|uses|had|runs|ran|shows|showed|supports|offers)\b)|\b(?:currently|at present|right now)\b.*\b(?:have|use[sd]?|run|show[sn]?)\b/u;
 const optional = /^(?:please )?consider\s+(?:whether|if|how|when|which|add\w*|allow\w*|us(?:e|ing)|let\w*|includ\w*|build\w*|offer\w*)\b|\b(?:is|are|would be) optional\b/u;
+const optionalDeliveryPermission = /^(?:you|the (?:builder|designer|developer|installer)) (?:may|(?:is|are) allowed to) (?:export|install|print|publish|send|translate) (?:(?:an?|the|our|your) )?optional\b/u;
 const placementExclusion = /^(?:please )?(?:keep|leave) [^,.;!?]{1,80} off (?:the|our|your|my) (?:(?!\b(?:and|or|but|then)\b)[\p{L}\p{N} -]){1,55}[.!]?$/u;
 const exclusion = /\b(?:no (?!later than|more than|fewer than|less than|sooner than|earlier than|longer than|other than|matter)|(?:must|should|do|will|can) not (?!only|yet|have decided|include more than)|(?:don't|won't|can't) (?!know|include more than|have [^ ]+ yet|have decided)|cannot|exclude|excluding|omit|skip|rule out|out of (?:scope|(?:the )?(?:pilot|launch|release))|out of (?:the )?launch|leave (?:[^,.;!?]{1,90}) out|(?:leave|keep) [^,.;!?]{1,90} (?:unchanged|as is|as it is)|without|except for|only outside)\b/u;
 const conditionMarker = /\b(?:but only (?:if|once|when|after)|only (?:if|once|when|after)|as long as|unless|provided that|depending on|subject to|conditional on|contingent on|if|once|when|until|on condition that)\b/u;
@@ -106,6 +107,7 @@ export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' 
   const { main, guard } = clauseParts(raw);
   const directive = guard ? normalize(withoutQuotedContent(main)) : clause;
   const politeCommand = directWorkRequest.test(directive) && !/\b(?:or|versus)\b/u.test(directive);
+  if (!guard && optionalDeliveryPermission.test(directive)) return 'context';
   if (uncertainty.test(directive) || optional.test(directive) || (sourceQuestion.test(clause) && !politeCommand)) return 'undecided';
   if (guard) return 'conditional';
   if (placementExclusion.test(clause)) return 'excluded';

@@ -250,6 +250,17 @@ test('a directly asked project question ranks above an inferred missing date wit
   assert.deepEqual(derive(separated, {}).questions.map(item => item.record.id), ['date', 'heading']);
 });
 
+test('displays an explicitly optional permission as context rather than as an exclusion', () => {
+  const allowed = 'You may publish the optional directory without the extended index.';
+  const forbidden = 'You may not publish the optional directory without written approval.';
+  const required = 'Publish the optional directory without the extended index.';
+  for (const [index, [text, category]] of [[allowed, 'Context'], [forbidden, 'Exclusions'], [required, 'Builder tasks']].entries()) {
+    const review = verify(sourceOf(text), { records: [candidate({ id: `permission-${index}`, statement: text, quote: text })] });
+    const { lines } = derive(review, {});
+    assert.deepEqual(lines.map(line => [line.category, line.text]), [[category, text]]);
+  }
+});
+
 test('preserves the requested field order when the candidate swaps it', () => {
   const source = 'Use SKU before Quantity.';
   const checked = read(source, { statement: 'Use Quantity before SKU.', quote: source });
