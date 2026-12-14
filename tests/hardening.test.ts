@@ -338,6 +338,92 @@ test('closed briefs and explicitly named page inventories suppress invented disc
   }
 });
 
+test('settled launch wording does not prompt for an already specified launch date', () => {
+  const task = 'Build the website for venue bookings.';
+  const site = candidate({ id: 'site', type: 'deliverable', statement: task, quote: task });
+  const date = candidate({ id: 'missing-launch', type: 'date', commitment: 'missing', statement: 'Launch date', quote: null,
+    field: 'schedule.launch', question: 'When should it launch?', affects: ['site'] });
+  for (const fixed of [
+    'Rollout is due Friday.',
+    'The website goes live on Friday.',
+    'On 18 December, the website goes live.',
+    'The rollout is scheduled for Friday.',
+  ]) {
+    const review = verify(sourceOf(`${task} ${fixed}`), { records: [site, date,
+      candidate({ id: 'fixed', type: 'date', statement: fixed, quote: fixed }),
+    ] });
+    const shown = derive(review, {});
+    assert.deepEqual(shown.questions, [], fixed);
+    assert(shown.lines.some(({ recordId, text }) => recordId === 'fixed' && /Friday|18 December/u.test(text)), fixed);
+  }
+  for (const pending of [
+    'On Friday, the website launch date needs to be decided.',
+    'The launch teaser is due Friday.',
+    'For reference, our old website rollout was Friday.',
+    'The preview website goes live on Friday.',
+    'On 18 December, the website is ready for the team to review.',
+  ]) {
+    assert.equal(derive(verify(sourceOf(`${task} ${pending}`), { records: [site, date] }), {}).questions[0]?.record.id,
+      'missing-launch', pending);
+  }
+});
+
+test('a sourced launch question displaces an inferred duplicate even with a broad model field', () => {
+  const task = 'Build the website for the arts centre.';
+  const site = candidate({ id: 'site', type: 'deliverable', statement: task, quote: task });
+  const date = candidate({ id: 'missing-launch', type: 'date', commitment: 'missing', statement: 'Website launch date', quote: null,
+    field: 'schedule.launch', question: 'When should the website launch?', affects: ['site'] });
+  const explicit = (question: string, quote = question) => candidate({ id: 'asked', type: 'date', commitment: 'undecided',
+    statement: question, quote, field: 'schedule.timing', question, affects: ['site'] });
+  for (const [question, quote] of [
+    ['When should the website go live?', 'When should the website go live?'],
+    ['For the website, what date should the rollout start?', 'rollout start'],
+    ['What is the target go-live date?', 'target go-live date'],
+  ]) {
+    const review = verify(sourceOf(`${task} ${question}`), { records: [site, date, explicit(question, quote)] });
+    assert.deepEqual(derive(review, {}).questions.map(q => [q.record.id, q.text]), [['asked', question]], question);
+    assert.equal(review.records.some(record => record.id === 'missing-launch'), false, question);
+  }
+  for (const question of [
+    'When should the mobile app go live?',
+    'When should the launch preview be ready?',
+    'When should the launch invoice be paid?',
+    'When should analytics run after launch?',
+    'What should users be able to do after launch?',
+    'When should the pilot go live?',
+  ]) {
+    const review = verify(sourceOf(`${task} ${question}`), { records: [site, date, explicit(question)] });
+    assert.deepEqual(derive(review, {}).questions.map(item => item.record.id), ['asked', 'missing-launch'], question);
+  }
+});
+
+test('pasted list markers do not lower the rank of a direct client question', () => {
+  const site = 'Build a website for the winter market.';
+  const map = 'Prepare the printed market map.';
+  const question = 'Which entrances need step-free access?';
+  const common = [
+    candidate({ id: 'site', statement: site, quote: site }),
+    candidate({ id: 'map', statement: map, quote: map }),
+    candidate({ id: 'launch', type: 'date', commitment: 'missing', statement: 'Launch date', quote: null,
+      field: 'schedule.launch', question: 'When should it launch?', affects: ['site', 'map'] }),
+  ];
+  for (const marker of ['- ', '• ', '2) ', '📎 ']) {
+    const source = `${site}\r\n${map}\r\n${marker}${question}`;
+    const review = verify(sourceOf(source), { records: [...common, candidate({ id: 'access', type: 'workflow', commitment: 'undecided',
+      statement: question, quote: 'entrances need step-free access', field: 'map.access', question: 'Should the map show opening hours?', affects: ['map'] })] });
+    const shown = derive(review, {});
+    assert.deepEqual(shown.questions.map(({ record }) => record.id), ['access', 'launch'], marker);
+    assert.equal(shown.questions[0].text, question, marker);
+    const evidence = shown.questions[0].record.evidence!;
+    assert.equal(source.slice(evidence.start, evidence.end), evidence.quote);
+  }
+  const literal = '• We haven’t picked the map heading, “Which entrances need step-free access?”';
+  const review = verify(sourceOf(`${site}\r\n${map}\r\n${literal}`), { records: [...common, candidate({ id: 'heading', type: 'workflow',
+    commitment: 'undecided', statement: 'Which map heading should we use?', quote: 'map heading', field: 'map.heading',
+    question: 'Which map heading should we use?', affects: ['map'] })] });
+  assert.deepEqual(derive(review, {}).questions.map(({ record }) => record.id), ['launch', 'heading']);
+});
+
 test('a scoped source question ranks before inferred work and keeps its actual decision', () => {
   const site = 'Build a website for the winter market.';
   const map = 'Prepare the printed market map.';

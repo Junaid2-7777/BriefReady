@@ -9,7 +9,18 @@ const unresolvedInput = /\b(?:missing|left blank|haven't included|will send late
 const inputDimension = /\b(?:quantity|owner|location|length|size|format|metric|criterion|contact|address)\b/u;
 const dateValue = /\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?|(?:mon|tues|wednes|thurs|fri|satur|sun)day|today|tomorrow|next week|end of (?:this|next) (?:week|month)|q[1-4])\b/u;
 const namedDatedDelivery = new RegExp(String.raw`^(?:please )?(?:(?:you|the (?:builder|designer|developer|installer)) (?:must|will|shall|need to) )?(?:deliver|forward|hand off|hand over|return|send|share|ship|submit|transfer|upload) (?<object>[^;?!]{2,160}?) (?<deadline>(?:(?:by|on|no later than) ${dateValue.source}|today|tomorrow)(?: at \d{1,2}(?::\d{2})?(?: [ap]m)?)?)[.!;]*$`, 'u');
-const launchTiming = new RegExp(String.raw`\b(?:launch(?: date)?|rollout(?: date)?|go[- ]live|(?:publish|launch) (?:the |our |this )?(?:web ?site|site|storefront|portal|app))\s*(?::\s*|(?:(?:is(?: set for)?|will be|on|by|no later than)\s+){0,2})${dateValue.source}`, 'u');
+const releaseProduct = String.raw`(?:web ?site|site|storefront|portal|app(?:lication)?)`;
+const publicRelease = String.raw`(?:the|our|this) (?:new |public )?${releaseProduct} (?:goes live|will go live|launches|will launch)`;
+const launchTiming = new RegExp([
+  String.raw`\b(?:launch(?: date)?|rollout(?: date)?|go[- ]live|(?:publish|launch) (?:the |our |this )?${releaseProduct})\s*(?::\s*|(?:(?:is(?: (?:set|scheduled|planned) for)?|will be|due|on|by|no later than)\s+){0,2})${dateValue.source}`,
+  String.raw`^(?:${publicRelease} (?:(?:on|by) )?${dateValue.source}|(?:on|by) ${dateValue.source},? ${publicRelease}\b)`,
+].join('|'), 'u');
+const launchQuestion = /(?:^|[,:]\s*)(?:when\b|what (?:date|day|time)\b|what (?:is|will be) (?:the )?(?:(?:target|planned|public) )?(?:launch|rollout|go[- ]live) (?:date|day|time)\b)/u;
+const launchQuestionTarget = /\b(?:(?:launch|rollout|go[- ]live) (?:date|day|time)|(?:launch(?:es|ing)?|rollout)(?: (?:start|begin|happen|take place|due))?|go(?:es|ing)?[- ]live)\s*(?:(?:at|for|in|on) [^!?]{1,55})?\?$/u;
+const launchReference = /\b(?:before|after|since|following|prior to) (?:the )?(?:launch|rollout|go[- ]live)\b/u;
+const preliminaryMilestone = /\b(?:preview|pilot|draft|prototype|proof|teaser|staging|beta)\b/u;
+const launchProducts = [/\b(?:web ?site|site)\b/u, /\bapp(?:lication)?\b/u, /\bportal\b/u, /\bstorefront\b/u];
+const pastedListMarkers = /^(?:(?:[-*•◦▪‣–—]|\d{1,3}[.)])\s+|[\p{Extended_Pictographic}\p{Emoji_Modifier}\u200D\uFE0F]+\s*)+/u;
 const websiteProject = /\b(?:build|create|design|develop|make|need|want|like|redesign)\s+(?:(?:me|us|a|an|the|our|my)\s+){0,2}(?:(?!(?:to|on|in|of|for|the|an?|our|my)\b)[\p{L}-]+\s+){0,3}(?:web ?site|site)(?=\s*(?:[.;!?]|$)|\s+(?:for|to|so|with|where|that|which|quickly|soon|asap)\b)/iu;
 const websiteProjectNote = /^(?:a |an )?(?:new )?web ?site (?:for|to|with)\b/iu;
 const websiteGoal = /\b(?:purpose|goal|objective|main aim)\s*(?:is|will be|should be|:)\s*|\b(?:web ?site|site)\b[^.;!?]{0,65}\b(?:so (?:that )?(?:people|visitors|users|customers|clients) can|to\s+(?!be ready\b|be live\b|go live\b|launch\b)\p{L})|\b(?:let|allow|enable) (?:our |the )?(?:visitors|users|customers|guests|clients)\b|\b(?:visitors|users|customers|guests|clients) (?:can|need to|should be able to|must be able to)\b/iu;
@@ -139,6 +150,33 @@ function closesScope(source: string, passages = sentences(source)): boolean {
   });
 }
 
+export function directQuestionFromSource(source: string, evidence: Pick<Evidence, 'start' | 'end'>,
+  passages = sentences(source)): string | null {
+  const passage = passages.find(({ start, end }) => start <= evidence.start && end >= evidence.end);
+  if (!passage) return null;
+  const question = source.slice(passage.start, passage.end).replace(pastedListMarkers, '');
+  return isDirectClientQuestion(question) ? question : null;
+}
+
+function asksForLaunch(source: string, passages: ReturnType<typeof sentences>, records: CheckedRecord[], candidate: CandidateRecord): boolean {
+  const linked = records.filter(record => record.status === 'confirmed' && candidate.affects.includes(record.id));
+  const expected = normalize([candidate.question, candidate.statement, candidate.phase, ...linked.map(record => record.statement)].join(' '));
+  const expectedProducts = launchProducts.filter(product => product.test(expected));
+  return records.some(record => {
+    const evidence = record.evidence;
+    if (record.status !== 'unclear' || !evidence) return false;
+    const question = directQuestionFromSource(source, evidence, passages);
+    if (!question) return false;
+    const text = normalize(withoutQuotedContent(question));
+    if (!launchQuestion.test(text) || !launchQuestionTarget.test(text) || launchReference.test(text)) return false;
+    const milestone = preliminaryMilestone.exec(text)?.[0];
+    if (milestone && preliminaryMilestone.exec(expected)?.[0] !== milestone) return false;
+    const askedProducts = launchProducts.filter(product => product.test(text));
+    return askedProducts.length === 0 || expectedProducts.length === 0 ||
+      expectedProducts.every(product => askedProducts.includes(product));
+  });
+}
+
 export function missingMatters(candidate: CandidateRecord, source: string, records: CheckedRecord[]): boolean {
   const field = fieldFor(candidate);
   const text = normalize(withoutQuotedContent(source));
@@ -150,6 +188,7 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
   const passages = sentences(source);
   const closed = closesScope(source, passages);
   if (/\b(?:date|deadline)\b/u.test(field)) {
+    if (field === 'launch date' && asksForLaunch(source, passages, records, candidate)) return false;
     if (settledDate(source, field) || records.some((record) => record.field !== null && canonicalField(record.field) === field &&
       (record.status === 'unclear' || record.status === 'missing' || (record.status === 'confirmed' && record.type === 'date')))) return false;
     if (/\b(?:website|web site|launch|landing page|book a (?:class|place|seat)|migration|redesign|application|storefront|ecommerce)\b/u.test(text)) {
@@ -562,9 +601,8 @@ export function buildDecision(
   }
 
   const evidence = record.evidence;
-  const passage = evidence && sentences(source.text).find(({ start, end }) => start <= evidence.start && end >= evidence.end);
-  const direct = passage && source.text.slice(passage.start, passage.end);
-  const question = direct && isDirectClientQuestion(direct) &&
+  const direct = evidence && directQuestionFromSource(source.text, evidence);
+  const question = direct &&
     !/\b(?:confirm that|agree that|surely|obviously|don't you)\b/u.test(normalize(withoutQuotedContent(direct)))
     ? direct : questionFor(candidate, field, clause, evidence?.quote ?? '');
   return { question, affects: [...affects], ...compatibleAlternatives(candidate, field, source, records, record.phase) };

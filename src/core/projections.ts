@@ -1,6 +1,6 @@
 import type { CheckedRecord, Review } from './model.ts';
 import { normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
-import { isDirectClientQuestion } from './meaning.ts';
+import { directQuestionFromSource } from './decisions.ts';
 import { WEBSITE_PURPOSE } from './website-intake.ts';
 
 export const categories = [
@@ -151,10 +151,7 @@ export function derive(review: Review, edits: Readonly<Record<string, Edit>>) {
     for (const { record } of questions) {
       const evidence = record.evidence;
       if (record.status !== 'unclear' || !record.decision || !evidence) continue;
-      const passage = passages.find(({ start, end }) => start <= evidence.start && end >= evidence.end);
-      if (!passage) continue;
-      const sourceSentence = text.slice(passage.start, passage.end);
-      if (isDirectClientQuestion(sourceSentence)) askedByClient.add(record.id);
+      if (directQuestionFromSource(text, evidence, passages)) askedByClient.add(record.id);
     }
   }
   questions.sort((a, b) => Number(askedByClient.has(b.record.id)) - Number(askedByClient.has(a.record.id))
