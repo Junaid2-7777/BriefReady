@@ -44,6 +44,7 @@ test('commissioned services, quoted directions and ambiguous references stay rev
     `${work} Use the following as the headline. ${side}`,
     `${work} ${side} Use this as the title.`,
     `${work} Unrelated. Can you design a workshop leaflet?`,
+    'I want a car. Build a dashboard that helps me compare borrowing costs.',
   ]) assert.deepEqual(assessRequest(sourceOf(text)), { excluded: [] }, text);
 });
 

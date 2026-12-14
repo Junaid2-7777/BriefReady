@@ -7,7 +7,8 @@ const aside = /^(?:(?:unrelated|off[- ]topic)(?: (?:personal|side))?(?: (?:quest
 const decoration = /^[\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D\s]+/u;
 const courtesy = /^(?:(?:hi|hey|hello|hiya|thanks?|thank you|good (?:morning|afternoon|evening)|goodbye|how are you|hope you(?:'re| are) well)(?: (?:team|there|everyone|so much))?[\s.,!?]+)*(?:hi|hey|hello|hiya|thanks?|thank you|good (?:morning|afternoon|evening)|goodbye|how are you|hope you(?:'re| are) well)(?: (?:team|there|everyone|so much))?[\s.,!?]*$/u;
 const action = 'add|analyse|analyze|audit|automate|build|change|configure|convert|create|deploy|design|develop|document|draw|edit|enable|fix|implement|inspect|install|integrate|inventory|launch|make|migrate|monitor|plan|prepare|print|produce|proofread|prototype|publish|record|redesign|refactor|remove|render|replace|report|research|review|rewrite|run|set up|shortlist|summari[sz]e|test|translate|update|validate|write';
-const recipientAction = new RegExp(String.raw`\b(?:can|could|would|will|please) you (?:please )?(?:${action})\b|\b(?:you (?:must|need to|should)|(?:i|we) (?:need|want) you to) (?:${action})\b|(?:^|[.?!:;]|\b(?:and|then)\b)\s*(?:please )?(?:${action})\s+(?:the |an? |our |my |one |two |\d|[“"']|[^?]{1,160}\b(?:for|into|from|by)\b)`, 'u');
+const recipientAction = new RegExp(String.raw`\b(?:can|could|would|will|please) you (?:please )?(?:${action})\b|\b(?:you (?:can|could|must|need to|should)|(?:i|we) (?:need|want) you to) (?:${action})\b|(?:^|[.?!:;]|\b(?:and|then)\b)\s*(?:please )?(?:${action})\s+(?:the |an? |our |my |one |two |\d|["']|[^?]{1,160}\b(?:for|into|from|by)\b)`, 'u');
+const artifactAsk = /^(?:i|we) (?:want|need|would like) (?:a|an) (?:api|app|mobile app|web app|dashboard|data pipeline|floor plan|site plan|logo|brochure|report|spreadsheet)\b/u;
 const projectContext = /\b(?:the client|for (?:a|an|the|our|my) (?:client|project|team|product|deliverable|ticket|site|app|presentation|report|deck|release|design|document|review|specification|renovation|extension|build|sprint|handover)|(?:our|the|this) (?:project|brief|scope|sprint|release|deliverable|contract|current implementation)|figma|acceptance criteria|user stor(?:y|ies))\b/u;
 const boundContext = /\b(?:the (?:date|deadline|budget|scope|requirements)|(?:can|should|will|must) (?:our|the) (?:site|website|portal|app|form|system|builder|contractor)|(?:this|our|the) (?:design|drawing|site|website|app|implementation|code|repo|layout|prototype|dashboard|portal|form|deadline|approval|booking))\b/u;
 const personalThing = String.raw`(?:(?:a |an |the )?(?:(?:new|used|second[- ]hand|electric|hybrid|compact|cheap|family|better|good|reliable|small|big) )?(?:car|vehicle|truck|suv|sedan|hatchback|motorbike|motorcycle|van|bike|bicycle|boat|phone|laptop|headphones|house|flat|apartment|cat|dog|pet|holiday|vacation|coffee|pizza))(?:\b|$)`;
@@ -25,7 +26,7 @@ function clean(text: string): string {
 }
 
 function projectSignal(text: string): boolean {
-  return recipientAction.test(text) || projectContext.test(text);
+  return recipientAction.test(text) || projectContext.test(text) || artifactAsk.test(text);
 }
 
 function outsideReason(raw: string): HoldReason | null {
@@ -86,7 +87,8 @@ export function assessRequest(source: Source, filterMixed = true): RequestIntake
     if (marker) return reasons[i + 1] !== null && reasons[i + 1] !== undefined && reasons[i + 1] !== 'social_only' && !couldGovern(parts[i - 1] ?? '', parts[i + 1], parts[i + 2] ?? '');
     const explicit = aside.test(parts[i]) || markerAt(i - 1);
     if (span.quote.length > 240 || !reasons[i] || reasons[i] === 'social_only') return false;
-    if (!explicit && reasons[i] !== 'personal_request' && reasons[i] !== 'arithmetic_question') return false;
+    if (!explicit && reasons[i] !== 'arithmetic_question' && !(reasons[i] === 'personal_request' &&
+      (parts[i].endsWith('?') || personalAsk.test(parts[i])))) return false;
     return !couldGovern(parts[i - (markerAt(i - 1) ? 2 : 1)] ?? '', parts[i], parts[i + 1] ?? '');
   });
   return { excluded: excluded.length < spans.length && excluded.length <= 8 ? excluded : [] };
