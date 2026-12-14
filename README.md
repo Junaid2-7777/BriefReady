@@ -1,26 +1,101 @@
 [![BriefReady · Scope you can trace. A highlighted request links to the words “12 places”.](branding/readme/masthead.png)](https://briefready.junaidahamed.cv)
 
-# Turn a client request into a project brief
+# BriefReady
 
-BriefReady helps freelancers decide what they can quote. Paste a client’s message and get an **editable brief**, a **builder checklist**, and **questions to send back**, ranked by the work their answers affect. Select a scope item to read the client’s exact words in context.
+A freelancer quoting a booking site needs to know who confirms a place, who supplies the photos and whether payments belong in the first release. BriefReady turns a client’s message into an **editable brief**, a **builder checklist** and **ranked client questions**. Each sourced item links back to the client’s wording.
 
-**[Open the workspace →](https://briefready.junaidahamed.cv/app)** · [Try class booking](https://briefready.junaidahamed.cv/app#class-booking) · [See the benchmarks](#benchmarks) · [Run locally](#run-locally)
+**[Try BriefReady without signing in](https://briefready.junaidahamed.cv/app#class-booking)** · [Judge guide](docs/final-sprint/JUDGE-GUIDE.md) · [Product PDF](docs/final-sprint/submission/README.md) · [Live benchmarks](https://briefready.junaidahamed.cv/benchmarks#qualification) · [Local setup](#run-locally)
 
-## Four sentences before a quote
+## Try one change to a brief
 
 > Let customers book a class online. Each class has 12 places. We’ll supply the photos. No payments at launch.
 
-From this fictional request, the builder can quote **online class booking with a 12-place limit**. The client supplies the photos. Payments are excluded at launch. The first question settles the booking workflow. **What should happen immediately after someone presses Book?**
+1. Open [Class booking](https://briefready.junaidahamed.cv/app#class-booking) and select **Review request**. Expand **Two possible builds** to compare confirmation options. Under **Why this is open**, select **View source** to find the words behind the first question.
+2. Open **Checklist** and select **Copy checklist**. Check the 12-place limit, the client’s responsibility for photos and the launch exclusion for payments.
+3. Select **Edit request**, add “Only staff can confirm a place.” and review again. Staff approval now rules out instant confirmation. The capacity, ownership and payment terms should stay in place.
 
-![The Brief tab beside the original class-booking request. Selecting the capacity record highlights “Each class has 12 places.” The brief lists the builder task, client-owned photos and launch exclusion.](branding/readme/class-booking-review.png)
+For a quick review that needs no model call, try [A clear microjob](https://briefready.junaidahamed.cv/app#a-clear-microjob). The copy change, deadline and boundary are already specified, so no follow-up question is needed.
 
-Add **“Only staff can confirm a place.”** to the request and review it again. BriefReady rules out instant confirmation while keeping the class limit, photo ownership, and payment exclusion. The screenshot uses the archived fictional review. [Open the example](https://briefready.junaidahamed.cv/app#class-booking) · [Inspect the before-and-after review](docs/08-release/evidence/live-booking.json)
+<details>
+<summary>See the class-booking example and its original evidence</summary>
 
-BriefReady explains why it holds a standalone calculation or personal wish and keeps the message ready to edit. A bare project such as **“Draw a floor plan.”** opens a review with a specific question about what the work should cover.
+![Archived booking review showing the selected capacity record, the original “12 places” clause, client-owned photos and launch exclusion.](branding/readme/class-booking-review.png)
 
-After a review, **Check a UK bank holiday** can look up an explicitly selected region and date. It shows the GOV.UK source and check time beside the review. Calendar results stay out of scope records and copied outputs. [Verified calendar lookup](benchmarks/runs/2026-12-14-bank-holidays/release.json)
+The screenshot uses a fictional archived review. [Before and after staff confirmation](docs/08-release/evidence/live-booking.json) · [Signed-out browser assertions](e2e/live.spec.ts)
 
-## How a request becomes a brief
+</details>
+
+## Round 3 evidence
+
+Team Crashout · Junaid Ahamed · 14 December 2026. The points below are the [organiser’s weights](docs/01-event/rounds-and-rules.md#round-3--the-finish).
+
+| Criterion | Points | What to inspect |
+| --- | ---: | --- |
+| Completeness of the product | 25 | [Review a request](https://briefready.junaidahamed.cv/app), inspect a quote, edit or restore it, then copy any of the three outputs. [Tested interactions](e2e/review.spec.ts) |
+| The three improvements delivered | 20 | [Filed wording and outcomes](docs/final-sprint/FILING-AUDIT.md) cover scope accuracy, input relevance and the dataset with calendar lookup. |
+| Reliability under normal use | 20 | [Release checks](benchmarks/runs/2026-12-14-routed-qualification/release.json) passed 136 unit and service tests, 45 controlled Chromium checks and 15 signed-out checks. All 8 seeded faults were caught. |
+| Usability and real-world fit | 20 | [Mobile and recovery checks](e2e/review.spec.ts) cover 320-pixel screens, interrupted reviews and blocked clipboard access. First-time freelancer outcomes remain unmeasured. |
+| Documentation and roadmap | 15 | [Run locally](#run-locally), [reproduce the benchmarks](benchmarks/REPRODUCE.md) or [inspect the next tests](#roadmap). |
+
+The 15 signed-out checks comprise 14 app and benchmark checks plus one live calendar check. The [release receipt](benchmarks/runs/2026-12-14-routed-qualification/release.json) also verifies the five-page PDF download.
+
+## Benchmarks
+
+### What shipped after Round 2
+
+| Filed improvement | Available in the signed-out app | What the evidence supports |
+| --- | --- | --- |
+| Broader project reviews | The verifier checks the surrounding clause for limits, ownership, approval conditions and phases. Try changing an approval or a quantity. | **Partial.** [Controlled replay](benchmarks/corpus/v2/README.md#replay-failures-without-inference) reproduces specific fixes. The two broader candidates both missed the required 27/28 usable reviews. |
+| Off-topic and mixed inputs | Try “I want a car”, then **Edit request** and try “Draw a floor plan.” The first keeps the draft and asks for a task. The second asks what space the plan should cover. | **Partial.** [Guarded intake](benchmarks/runs/2026-12-14-request-intake/targeted-b-README.md) passed 22/22 known cases after repairs. Broader holds and automatic mixed filtering remain off. Remove unrelated text before quoting. |
+| Larger dataset and opt-in lookup | The [v2](benchmarks/corpus/v2/README.md) and [v3](benchmarks/corpus/v3/README.md) datasets add **288 labelled synthetic messages in 72 scenario groups**. After a review, open **Check UK bank holidays** and select a region and date. | **Delivered.** [Nine of nine checks](benchmarks/runs/2026-12-14-bank-holidays/receipt.json) kept the rendered and copied outputs unchanged. The [live GOV.UK check](benchmarks/runs/2026-12-14-bank-holidays/release.json) showed the publisher and retrieval date. |
+
+### How the two candidates compared
+
+Each candidate faced the filed Round 2 build on a different set of 40 fictional messages. Of those, 28 contained reviewable work and 12 were unrelated. All **160/160** scheduled submissions returned a result or an error, with zero HTTP 429 responses. These were serial trials. They do not measure production load.
+
+| Candidate, withheld from production | Usable reviews, Round 2 → candidate | Requirements kept, Round 2 → candidate | Candidate correctly held | Candidate safely filtered |
+| --- | ---: | ---: | ---: | ---: |
+| [Two-stage](benchmarks/runs/2026-12-14-routed-qualification/README.md#two-stage-results) | 18/28 → 22/28 | 104/144 → 118/144 | 12/12 | 4/8 |
+| [One-call](benchmarks/runs/2026-12-14-routed-qualification/README.md#one-call-results) | 23/28 → 24/28 | 149/204 → 134/204 | 10/12 | 5/8 |
+
+When given the correct labels and candidate records, the one-call checker kept the brief, checklist and ordered questions identical on [36/36 mixed examples](benchmarks/runs/2026-12-14-routed-qualification/README.md#public-fixed-label-replay). The held-out trials include the harder step of finding the right labels and extracting the work.
+
+[Benchmark index](benchmarks/README.md) · [Study catalog](benchmarks/catalog.json) · [Round 3 qualification report](benchmarks/runs/2026-12-14-routed-qualification/README.md)
+
+## Run locally
+
+Use Node.js 24, npm and Git.
+
+```sh
+git clone https://github.com/Junaid2-7777/BriefReady.git
+cd BriefReady
+npm ci
+npm run dev
+```
+
+Open the [local workspace](http://127.0.0.1:5173/app) and choose **A clear microjob** or paste “Draw a floor plan.” Both run locally without a provider key.
+
+For fuller reviews, create a local `.env` from [.env.example](.env.example), set `ADAPTION_API_KEY` and restart the server. To enable the separate GOV.UK option, set `BRIEFREADY_BANK_HOLIDAYS=1`. Keep credentials on the server. Model-backed requests send the submitted text to Adaption, so use fictional or authorised text. The tab keeps the draft and edits in memory. Copy what you need before refreshing.
+
+```sh
+npm run typecheck
+npm test
+npm run test:mutations
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+## Roadmap
+
+1. **Protect mixed requests.** Reproduce failures where a hypothetical assignment becomes a promise or a condition changes the scope. Retest both against new, independently keyed cases before widening automatic filtering.
+2. **Test an unaided handoff.** Ask freelancers to check a new message, locate the first decision and copy a safe checklist. Record where they hesitate or lose a qualification.
+3. **Follow a client reply.** If users return with answers, trial a session-only update that links the reply to the affected question and preserves the original source. [Roadmap and decision criteria](docs/final-sprint/FURTHER-IMPROVEMENTS.md)
+
+## Technical reference
+
+<details>
+<summary><strong>How the source, scope records, and exports fit together</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -42,55 +117,6 @@ flowchart TD
     class check checked
 ```
 
-All three outputs are ready when the review opens. Select a quoted item to see the client’s words. If you edit its wording, the outputs update together.
-
-## Benchmarks
-
-Two fresh 40-case qualification studies compared the filed Round 2 build with new intake candidates. The two-stage candidate retained **118/144** explicit requirements against **104/144**, held **12/12** unrelated requests and safely filtered **4/8** mixed inputs. The one-call candidate completed **24/28** usable reviews, held **10/12**, and passed **5/8** mixed cases. Both missed the broad release gate. The optional calendar passed its separate browser gate and shipped. [Qualification results](benchmarks/runs/2026-12-14-routed-qualification/README.md) · [Website report](https://briefready.junaidahamed.cv/benchmarks#qualification)
-
-The fresh intake comparison reached **10/28 usable reviews** on both builds, with **0/12 explicit unrelated holds** and **0/8 safe mixed reviews** each. The candidate missed the broad release gate. A separate developer-visible v3 replay covers **144 cases across 31 fields** and exactly masked **12/36** mixed asides before extraction. [Intake results and release decision](benchmarks/runs/2026-12-14-request-intake/README.md) · [Public v3 datasets](benchmarks/corpus/v3/README.md) · [Website benchmark](https://briefready.junaidahamed.cv/benchmarks#request-intake)
-
-The guarded release passed a **22/22** targeted regression, with **12/12** intended holds, **0/10** genuine projects wrongly held and **4/4** bare projects getting a purpose question. Automatic mixed filtering stays off. [Targeted checks](benchmarks/runs/2026-12-14-request-intake/targeted-b-README.md)
-
-The Round 3 evidence includes paired comparisons against the filed Round 2 release, a versioned synthetic corpus and an isolated publisher lookup pilot. Use the dated receipts to distinguish tested candidate behavior from the release configuration. [Round 3 evidence](benchmarks/runs/2026-12-14-round3/README.md) · [Open the event-and-print example](https://briefready.junaidahamed.cv/app#event-site-and-print)
-
-### Does a request make it through with its evidence intact?
-
-The **9 December 2026 product audit** ran 20 public, fictional client requests through the application’s review handler. On the final tested revision, 19 used Adaption and one used the local website-intake path.
-
-| What the audit measured | Result |
-| --- | ---: |
-| Requests that returned a checked review | **20 / 20** |
-| Provider-backed reviews that succeeded on the first attempt | **19 / 19** |
-| Quoted spans that matched the original request | **66 / 66** |
-| Time through the handler, including inference | **2.40 s median · 4.53 s at the 95th percentile** |
-
-The timings cover all 20 requests. Each inspected quote reproduced the client’s text at its recorded position. The model comparison below asks how much of the requested work made it into the review. [Audit measurements and limits](benchmarks/runs/2026-12-09-audit/summary.json)
-
-### How much scope survives extraction?
-
-In the **8 December model comparison**, GLM 5.3 Flash and tuned Qwen 3.5 4B both returned usable reviews on **34/34** model-backed requests with the production prompt. GLM retained **81/81** explicit requirements. Tuned Qwen retained **35/81** with that prompt and **56/81** with its training prompt. A completed review can still drop a deadline or a client responsibility.
-
-![Explicit requirements retained out of 81 on the synthetic development suite. GLM 5.3 Flash retained 81, tuned Qwen with its training prompt retained 56, and tuned Qwen with the production prompt retained 35.](branding/readme/scope-retention.png)
-
-GLM also surfaced **18/18** expected open decisions and asked an accepted, neutral first question on **13/13** eligible requests. These results on developer-visible cases informed the choice to keep GLM. On an earlier sealed test, the checked product exported fewer unsupported promises than the same-model plain prompt. It finished **8/12** requests and missed more explicit work. [Model study and frozen keys](benchmarks/runs/2026-12-08-adaption/README.md) · [Sealed comparison](docs/08-release/evidence/sealed-comparison.md) · [Interactive benchmarks](https://briefready.junaidahamed.cv/benchmarks)
-
-## Run locally
-
-From a checkout, use **Node.js 24** and npm.
-
-```sh
-npm ci
-npm run dev
-```
-
-Open the [local workspace](http://127.0.0.1:5173/app). Try **“Draw a floor plan.”** or **A clear microjob** for reviews that run entirely on the local server. For model-backed examples such as class booking, copy `.env.example` to a new `.env`, set `ADAPTION_API_KEY`, and restart the server. [Environment settings](.env.example)
-
-## Technical reference
-
-<details>
-<summary><strong>How the source, scope records, and exports fit together</strong></summary>
-
 The browser snapshots the message and its revision when you select **Review request**. Guarded intake can explain why a supported standalone input needs revision. The server handles supported sparse project requests and narrowly defined quoted copy edits locally. For fuller requests, Adaption proposes structured records. Both review paths use the same checked model. [Review endpoint](src/server/api.ts) · [Guarded intake](src/core/guarded-request-intake.ts) · [Sparse projects](src/core/sparse-project-intake.ts) · [Extractor and schema](src/server/extract.ts)
 
 1. **Locate the evidence.** A checked quote has a source ID, start and end offsets, and the bounds of its enclosing clause. Offsets are half-open JavaScript UTF-16 positions. `source.text.slice(start, end)` must recover the exact quote. The enclosing words matter when “payments” occurs in “No payments at launch.” [Evidence matching](src/core/evidence.ts) · [Data types](src/core/model.ts)
@@ -102,6 +128,8 @@ The browser snapshots the message and its revision when you select **Review requ
 
 <details>
 <summary><strong>Read the complete model comparison and the sealed result</strong></summary>
+
+![Scope retained on the 8 December synthetic development suite across the GLM and tuned Qwen configurations.](branding/readme/scope-retention.png)
 
 The December 8 schedule contained 36 fictional requests. Two went through the shared model-free route. This table covers the other 34 first attempts on the pinned verifier. “Complete controls” are requests whose answer key calls for fully covered work and no unnecessary questions.
 
@@ -129,21 +157,11 @@ The audit tested revision [82c87cc](https://github.com/Junaid2-7777/BriefReady/t
 
 A separate December 8 replay explains a change you can try in the app. On four short website requests with an unstated purpose, asking the right first question went from **0/4 to 4/4**. All seven controls retained their questions and checked records. [Website-purpose release receipt](benchmarks/runs/2026-12-08-release/website-purpose.json)
 
-The December 9 revision passed **96/96** unit and server tests, caught **8/8** seeded faults, and passed **24/24** controlled and **4/4** live Chromium workflows against the production build. Two instrumented Firefox checks terminated on both the baseline and the candidate. Standalone Firefox keyboard and pointer checks passed at both tested widths. The live audit ran the same 20 development inputs on three revisions. The headline numbers above use the final run.
+The December 9 revision passed **96/96** unit and server tests, caught **8/8** seeded faults, and passed **24/24** controlled and **4/4** live Chromium workflows against the production build. Two instrumented Firefox checks terminated on both the baseline and the candidate. Standalone Firefox keyboard and pointer checks passed at both tested widths. The live audit ran the same 20 development inputs on three revisions. The [dated audit](benchmarks/runs/2026-12-09-audit/summary.json) reports the final run separately.
 
 After deployment, signed-out Chromium sessions passed **9/9** browser checks on the public site, including a revised class booking, draft restoration, and the benchmark chart at mobile width. Both API checks passed, confirming the configured GLM model and the December 9 archive. [Public release receipt](benchmarks/runs/2026-12-09-audit/release.json)
 
-Run these checks from the repository root after `npm ci`. The controlled tests use synthetic fixtures and can run without a provider key.
-
-```sh
-npm run typecheck
-npm test
-npm run test:replay
-npm run test:mutations
-npm run build
-npx playwright install chromium
-npm run test:e2e
-```
+Use the [local setup commands](#run-locally) for credential-free checks. Run `npm run test:replay` for a source-verification example.
 
 For a fresh provider run, configure `ADAPTION_API_KEY` and run `npm run eval:public -- --run --baseline none --repair`. This consumes provider credits. For signed-out browser verification against a running instance, set `BRIEFREADY_LIVE_URL` and run `npx playwright test e2e/live.spec.ts`. The historical 36-case audit replay depends on its private synthetic capture. The public checkout includes regression tests, the scoring keys, case-level results, and hashes for comparing runs. [Reproduction runbook](benchmarks/REPRODUCE.md) · [Fixture inventory](benchmarks/FIXTURES.md) · [Continuous verification](.github/workflows/verify.yml)
 
@@ -158,7 +176,7 @@ For a fresh provider run, configure `ADAPTION_API_KEY` and run `npm run eval:pub
 {"text":"I want a good website","revision":1}
 ```
 
-A success returns `review.source`, `review.records`, and operational `meta`, including the route used, attempt count, and duration. Model-backed reviews include the configured model name. Local intake reports `provider: "BriefReady"` and `model: null`. The browser validates record structure, quote offsets, and the submitted text and revision before accepting a response. Failures return a typed `error` with a retryability flag. `GET /api/health` reports provider configuration without making an inference call. [API handler](src/server/api.ts) · [Browser response validation](src/ui/reviewRequest.ts)
+A completed review returns `review.source`, `review.records`, and operational `meta`, including the route used, attempt count, and duration. Model-backed reviews include the configured model name. Local intake reports `provider: "BriefReady"` and `model: null`. The browser validates record structure, quote offsets, and the submitted text and revision before accepting a response. Failures return a typed `error` with a retryability flag. `GET /api/health` reports provider configuration without making an inference call. [API handler](src/server/api.ts) · [Browser response validation](src/ui/reviewRequest.ts)
 
 The workspace requests the negotiated format with `intake: "v1"`. When enabled, a reviewed response adds `outcome: "reviewed"` and an intake classification. A held response has `outcome: "held"`, the unchanged source and a checked reason. The workspace offers revision directly from that response. The legacy shape remains available. Check the `intake` field in health for the effective capability mode. [Intake modes](.env.example) · [Review outcomes](docs/final-sprint/02-input-relevance.md#integrate-through-the-ordinary-review-route)
 
@@ -178,7 +196,7 @@ The repository catalog tracks published studies. The hosted JSON tracks the revi
 | If you need… | Start here |
 | --- | --- |
 | The current inventory of studies, fixture sets, and receipts | [Machine-readable catalog](benchmarks/catalog.json) · [Benchmark index](benchmarks/README.md) |
-| The data behind a specific reported result | [December 9 audit JSON](benchmarks/runs/2026-12-09-audit/summary.json) · [December 8 model comparison JSON](benchmarks/runs/2026-12-08-adaption/summary.json) |
+| The data behind a specific reported result | [Round 3 qualification](benchmarks/runs/2026-12-14-routed-qualification/README.md) · [December 9 audit JSON](benchmarks/runs/2026-12-09-audit/summary.json) · [December 8 model comparison JSON](benchmarks/runs/2026-12-08-adaption/summary.json) |
 | The complete public project reference for AI agents, including the underlying benchmark data | [Hosted project JSON](https://briefready.junaidahamed.cv/benchmarks/agent.json) · [Archive builder](src/build/benchmark-archive.ts) |
 | A worked example or a regression to reproduce | [Worked cases](docs/03-product/worked-cases.md) · [Improvement witnesses](benchmarks/IMPROVEMENTS.md) · [Benchmark history](benchmarks/HISTORY.md) |
 | The evidence rules and implementation boundaries | [Product contract](docs/07-execution/build-contract.md) · [Shared types](src/core/model.ts) · [Verifier tests](tests/evidence.test.ts) |

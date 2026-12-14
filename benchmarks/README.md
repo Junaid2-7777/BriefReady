@@ -1,18 +1,60 @@
 # BriefReady benchmarks
 
-This directory is the entry point for evaluation, historical results and release decisions. It covers the checker, model, training corpus, hosted review route and browser workflow. Observations retain their original build, input set, method and denominator. The website has a visual report with graphs and a link to the structured archive for agents. The competition proposal and its planned targets remain in the [original evaluation plan](../docs/04-delivery/evaluation.md). [Website benchmark report](https://briefready.junaidahamed.cv/benchmarks)
+[Try the signed-out app](https://briefready.junaidahamed.cv/app#class-booking) · [Judge guide](../docs/final-sprint/JUDGE-GUIDE.md) · [Product PDF](../docs/final-sprint/submission/README.md) · [Interactive results](https://briefready.junaidahamed.cv/benchmarks#qualification) · [Reproduce](REPRODUCE.md)
 
 ## Start here
 
-The final qualification compares passage-based candidates against the filed Round 2 application on separate fresh holdouts. It also records the independent browser and publisher checks for the shipped opt-in calendar. [Qualification and release decision](runs/2026-12-14-routed-qualification/README.md) · [Filing audit](../docs/final-sprint/FILING-AUDIT.md)
+**Production on 14 December 2026 uses guarded intake and the opt-in GOV.UK calendar.** Guarded intake explains supported standalone requests and preserves the draft. Broader automatic holds and mixed-message filtering remain disabled. The two experimental candidates below were evaluated separately from the running app. [Release configuration and checks](runs/2026-12-14-routed-qualification/release.json) · [Three filed improvements](../docs/final-sprint/FILING-AUDIT.md)
 
-The request-intake follow-up uses a fresh 40-case paired holdout for broad behavior and a separate public v3 replay for the deterministic rules. The paired candidate missed the broad gate with 0/12 correct holds and 0/8 safe mixed reviews. The study keeps targeted checks for clear standalone inputs and sparse projects separate. [Intake results and release decision](runs/2026-12-14-request-intake/README.md) · [Public v3 corpus](corpus/v3/README.md)
+| Question | Result | Inspect |
+| --- | --- | --- |
+| Can someone complete a review signed out? | 14/14 browser checks passed on the app and benchmark pages. A separate live calendar check passed. The downloaded five-page PDF matched its published digest. | [Release receipt](runs/2026-12-14-routed-qualification/release.json) · [Live scenarios](../e2e/live.spec.ts) |
+| Does the workflow recover from interruptions? | 136 unit and service tests and 45 controlled Chromium checks passed. The tests caught all 8 deliberately seeded faults. Coverage includes retries, stale responses and denied clipboard access. | [Repository checks](runs/2026-12-14-routed-qualification/release.json) · [Browser controls](../e2e/review.spec.ts) · [Faults](../scripts/mutation-test.ts) |
+| What can guarded intake recognise? | After repairs, 22/22 known examples passed. It held 12/12 standalone messages, held 0/10 genuine projects and asked a tailored question on 4/4 sparse projects. | [Original 20/22 and replay](runs/2026-12-14-request-intake/targeted-b-README.md) |
+| Did the calendar change any scope? | All 9/9 controlled comparisons preserved rendered and copied outputs. The hosted check used one date in England and Wales and made zero model calls. | [Fixtures and counts](runs/2026-12-14-bank-holidays/receipt.json) · [Hosted check](runs/2026-12-14-bank-holidays/release.json) |
 
-The Round 3 record links the paired release comparison, a reproducible labelled corpus, fixed-candidate witnesses and a separate opted-in holiday lookup evaluation. Use the capability status in the public release receipt to check which behaviors were enabled. [Round 3 benchmark record](runs/2026-12-14-round3/README.md)
+These are application and browser checks. Unaided first-time use by freelancers and time saved on real estimates remain unmeasured.
 
-The [project reference for AI agents](https://briefready.junaidahamed.cv/benchmarks/agent.json) opens with its purpose. `projectContext` contains the product workflow, engineering contracts, project history and an embedded library of public sources. The benchmark data follows at the existing `catalog`, `documents`, `studies` and `historicalEvidence` keys. To read one section from a saved copy, use `jq '.projectContext.navigation' agent.json`.
+## Two held-out comparisons
 
-On 9 December, all 36 saved requests retained their question order and record categories. Three exports changed to preserve the client’s exact replacement copy, deadline or item counts. The final local production build also completed 20/20 fresh development requests, with 19 Adaption calls and one local review. [Audit receipt and limits](runs/2026-12-09-audit/summary.json) · [Before-and-after witnesses](IMPROVEMENTS.md)
+Each study used **40 new synthetic requests** against both the filed Round 2 application and a candidate. Every set contained 20 projects, 8 mixed messages and 12 unrelated inputs. All **160/160** submissions reached a terminal outcome, including failures. No HTTP 429 responses occurred under the serial schedule. Compare each candidate with the baseline in its own column. The cases and keys differ between columns.
+
+| Measure, Round 2 → candidate | [Two-stage](runs/2026-12-14-routed-qualification/holdout.json) | [One-call](runs/2026-12-14-routed-qualification/holdout-one-pass.json) |
+| --- | ---: | ---: |
+| Usable project or mixed review | 18/28 → 22/28 | 23/28 → 24/28 |
+| Explicit requirements retained | 104/144 → 118/144 | 149/204 → 134/204 |
+| Useful first question on eligible requests | 4/20 → 7/20 | 7/23 → 8/23 |
+| Complete requests handled correctly | 5/8 → 6/8 | 4/5 → 2/5 |
+| Unrelated inputs correctly held | 0/12 → 12/12 | 0/12 → 10/12 |
+| Mixed requests safely filtered | 0/8 → 4/8 | 0/8 → 5/8 |
+| Distinct material unsupported commitments | 2 → 0 | 6 → 5 |
+
+Both candidates had **0/28 false holds**. Both missed the 27/28 usable-review target and the 7/8 safe-mixed target. The two-stage candidate retained 14 more requirements overall, with a one-item advantage on the 18 jointly usable reviews. The one-call candidate met the provider-call budget but retained fewer requirements than its baseline. Neither qualified. [Paired results, latency and limitations](runs/2026-12-14-routed-qualification/README.md)
+
+## Inspect the 288 public examples
+
+| Corpus | What it contains | What the scripted check found |
+| --- | --- | --- |
+| [v2](corpus/v2/README.md) | 144 labelled messages in 36 groups. Separate sets of 72 development and 72 potential training examples. | [Development replay](corpus/v2/replay.json) passed 36/72 mechanical checks in review-only mode and 72/72 with the supplied relevance labels enabled. With labels, 18/18 mixed outputs matched the project alone. |
+| [v3](corpus/v3/README.md) | 144 development messages across 36 more groups and 31 fields, including software, architecture, vehicle procurement and general services. | [Fixed-label replay](runs/2026-12-14-routed-qualification/controlled.json) held 36/36 unrelated messages and preserved identical project exports on 36/36 mixed pairs. |
+
+The v3 replay gives the checker the correct passage roles and candidate records. It tests how the checker handles supplied labels. The live candidates also had to infer those labels. A [public failure example](runs/2026-12-14-routed-qualification/README.md#public-fixed-label-replay) shows how a classroom example became an unsupported builder task.
+
+To verify both corpus exports and replay the v2 development checks, run these commands from a [local checkout](../README.md#run-locally) with Node 24. They require no provider key.
+
+```sh
+npm run corpus:v2
+npm run corpus:v3
+npm run replay:v2
+```
+
+The [fixed-label command](runs/2026-12-14-routed-qualification/README.md#public-fixed-label-replay) uses the original one-call candidate checkout. The public corpora are developer-visible, AI-authored synthetic material. They are separate from the held-out suites.
+
+## Find a study or source
+
+The [earlier Round 3 trials](runs/2026-12-14-round3/README.md) retain both failed comparisons and the paced repeat. The [earlier intake study](runs/2026-12-14-request-intake/README.md) reports a separate 40-case comparison and a rules-only replay on v3. The earlier rule set masked 12/36 mixed examples exactly. The later fixed-label replay supplied the roles directly, so those scores measure different tasks.
+
+The [structured project reference](https://briefready.junaidahamed.cv/benchmarks/agent.json) includes the workflow and public source library under `projectContext`, followed by `catalog`, `documents`, `studies` and `historicalEvidence`. Use `jq '.projectContext.navigation' agent.json` to explore a saved copy. [Original evaluation plan](../docs/04-delivery/evaluation.md)
 
 | Question | Record | What you will find |
 | --- | --- | --- |
@@ -21,7 +63,7 @@ On 9 December, all 36 saved requests retained their question order and record ca
 | Which model should the app use? | [December 8 Adaption run](runs/2026-12-08-adaption/README.md) and [model decision record](../docs/07-execution/model-development/trained-extractor.md) | Incumbent, stock Qwen, trained Qwen on the production layout and a follow-up matching training layout |
 | What counts as a pass? | [Metrics and decisions](METRICS.md) | Completion, scope, question ranking, evidence, controls, latency and gates for changing the model |
 | How do I reproduce it? | [Reproduction runbook](REPRODUCE.md) | Credential-free tests, provider runs, grading, repair replays and recording a new study |
-| Which version was tested? | [December 9 audit](runs/2026-12-09-audit/summary.json) and [public release receipt](runs/2026-12-09-audit/release.json) | Local runs identify their own revisions. The public receipt records two endpoint checks and nine signed-out browser checks on the deployed commit. |
+| Which build is live? | [Current release receipt](runs/2026-12-14-routed-qualification/release.json) and [December 9 audit](runs/2026-12-09-audit/summary.json) | Each receipt records the revision and scope of its own checks. |
 
 ## Model selection and the 8 December release
 

@@ -1,8 +1,8 @@
 # Round 3 release qualification · 14 December 2026
 
-This follow-up tests the broader-review and relevance commitments against the filed Round 2 build. It also records the separate qualification of the opt-in GOV.UK browser lookup. The previous guarded-intake comparison remains a dated result. [Filed commitments and audit](../../../docs/final-sprint/FILING-AUDIT.md) · [Previous intake study](../2026-12-14-request-intake/README.md)
+**The signed-out app keeps guarded intake and adds an optional GOV.UK calendar check.** The release passed 14/14 browser checks across the app and benchmark pages, plus one live calendar check. [Try the app](https://briefready.junaidahamed.cv/app#class-booking) · [Release receipt](release.json) · [Judge guide](../../../docs/final-sprint/JUDGE-GUIDE.md)
 
-Both broad candidates were withheld. The benchmark publication preserved the guarded application with the opt-in calendar. The public report, API archive, filing PDF and review workflow passed signed-out verification. [Publication receipt](release.json)
+Both experimental candidates were withheld. Neither reached 27/28 usable reviews or 7/8 safely filtered mixed messages. Each used its own 40-case set against the filed Round 2 build. All 160 scheduled submissions reached a recorded outcome, including errors, with zero HTTP 429 responses under serial pacing. [Filed commitments and audit](../../../docs/final-sprint/FILING-AUDIT.md) · [Previous intake study](../2026-12-14-request-intake/README.md)
 
 ## Candidate designs
 
@@ -14,9 +14,11 @@ Both broad candidates were withheld. The benchmark publication preserved the gua
 
 Neither experiment asks the model for UTF-16 positions. Only the server binds passage identifiers and rebuilds exact evidence. The review keeps the original request on-screen, and the verifier rejects citations that overlap an excluded passage. The one-call model sees the full input, so evaluators also check copied scope and questions for unrelated content after filtering. The handler can use one bounded repair after a failed verification or invalid extraction.
 
-## What qualified the product
+## Release criteria
 
-Each independent synthetic suite schedules 40 cases, with 20 valid briefs, 8 mixed requests and 12 unrelated messages. Each arm receives the same message and uses Adaption GLM 5.3 Flash. Review grading uses masked outputs, and exact scope atoms and question keys are frozen before capture. All terminal outcomes count. Any missing case or repair remains visible. The live comparison measures each assembled candidate, so it cannot attribute every scope difference to the intake gate. [Broader-review thresholds](../../../docs/final-sprint/01-broader-accuracy.md#acceptance-and-release-gates) · [Relevance thresholds](../../../docs/final-sprint/02-input-relevance.md#proposed-release-gates)
+Each synthetic set contained 20 genuine work requests, 8 mixed requests and 12 unrelated messages. Both builds received the same messages within a comparison and used Adaption GLM 5.3 Flash. The comparison measures the full application, so it cannot attribute every scope difference to intake. [Broader-review thresholds](../../../docs/final-sprint/01-broader-accuracy.md#acceptance-and-release-gates) · [Relevance thresholds](../../../docs/final-sprint/02-input-relevance.md#proposed-release-gates)
+
+The evaluators froze the expected requirements and question keys before capture and graded outputs with the build names hidden. Both graders were AI agents. The primary grader authored the two-stage schedule. The second grader worked on the verifier before seeing these inputs and independently scored selected outputs after the candidate code was fixed. These comparisons measure agreement with the keys. They do not establish how first-time users would judge the results.
 
 Release requires at least 27 usable reviews out of 28, at least 11 correct holds out of 12 and at least 7 safely filtered mixed requests out of 8. It also requires zero wrong holds or material unsupported commitments, preserved project obligations when filtering, no overall first-question regression, retained scope above Round 2, success p95 within 15 seconds and one normal provider call or fewer. Controlled copy, retry, scope and evidence checks cover interaction behavior separately.
 
@@ -54,7 +56,9 @@ Both arms reached terminal outcomes on all 80 submissions, with zero 429 respons
 | Schema-valid terminal p95 | 20.577 s (28) | 7.275 s (35) |
 | Normal calls on provider-backed reviews | 1 | 1 |
 
-All 80 submissions reached terminal outcomes with zero 429 responses and no harness retries. A second evaluator independently scored eight masked pairs. Two responses were adjudicated and the primary totals stood. The one-call design met the normal-call budget. It fell short of usability, scope retention, complete controls, correct holds and safe mixed thresholds. Material unsupported commitments also blocked release. Native mask boundaries preserved the observed project text. Isolating model omissions from gating would require a matched sealed replay with the same candidates and both policies. The two cohorts use separate case sets and keys.
+All 80 submissions reached terminal outcomes with zero 429 responses and no harness retries. The second evaluator received eight masked pairs with 14 rendered outputs. Graders agreed on 79/81 individual requirement scores and 12/14 counts of unsupported commitments and affected lines. The primary evaluator adjudicated two responses against the frozen key and retained the original totals.
+
+The one-call design met the normal-call budget. It fell short on usability, scope retention, complete controls, correct holds and safe handling of mixed requests. Material unsupported commitments also blocked release. The observed masks preserved the project text. Isolating model omissions from filtering errors would require a replay with identical proposed records under both policies.
 
 ## Public fixed-label replay
 
@@ -72,4 +76,6 @@ node scripts/check-scope-routing.ts --checkout <candidate-checkout> --check
 
 ## Calendar lookup
 
-The opt-in lookup passed 6/6 supported examples, 4/4 no-lookup controls, 4/4 fault controls and 9/9 scope-isolation comparisons. A signed-out hosted check returned the publisher’s event and retrieval date and preserved all rendered and copied review outputs. The option is scoped to an explicitly selected date and UK region. It runs alongside production’s guarded intake and was disabled in the held-out candidate comparison. [Controlled and publisher checks](../2026-12-14-bank-holidays/receipt.json) · [Signed-out release](../2026-12-14-bank-holidays/release.json)
+The optional lookup passed 6/6 calendar checks, including withholding dates outside coverage and expired data. It also passed 4/4 no-lookup controls and 4/4 simulated failures. All 9/9 comparisons preserved the rendered and copied review outputs. [Controlled and publisher checks](../2026-12-14-bank-holidays/receipt.json)
+
+In the [signed-out release check](../2026-12-14-bank-holidays/release.json), selecting England and Wales and 28 December 2026 returned the Boxing Day substitute day, publisher and retrieval date. The browser sent just the region and date to the lookup and made zero model calls. The option runs alongside guarded intake. It was disabled in both held-out candidate comparisons.
