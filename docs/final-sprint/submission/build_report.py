@@ -18,12 +18,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 OUT = ROOT / 'output/pdf/BriefReady_Round3_Crashout.pdf'
 REPO = 'https://github.com/Junaid2-7777/BriefReady'
-REVISION = 'fda0699fc2e2341a1498a843e96aaedb4d327fe0'
+REVISION = '6ed113c334b7350e4ac82ad416575592a45a37ca'
 RELEASE = REPO + '/tree/' + REVISION
 APP = 'https://briefready.junaidahamed.cv/app'
 REPORT = 'https://briefready.junaidahamed.cv/benchmarks'
 STUDY = 'benchmarks/runs/2026-12-14-round3/'
-INTAKE_STUDY = 'benchmarks/runs/2026-12-14-request-intake/'
+QUALIFICATION = 'benchmarks/runs/2026-12-14-routed-qualification/'
+CALENDAR = 'benchmarks/runs/2026-12-14-bank-holidays/'
 DATA = 'benchmarks/corpus/v3/'
 W, H = A4
 M = 42
@@ -203,8 +204,8 @@ def commitments(info):
     block(M, 172, COL, 'The wording below comes from the Round 2 entry. Each result links to a way to inspect it.', 11.4, 16, MUTED)
     outcomes = [
         ('Broader reviews', info['accuracy'], 'Inspect the comparison', REPORT),
-        ('Input relevance', info['relevance'], 'Inspect the intake follow-up', REPO + '/tree/main/' + INTAKE_STUDY),
-        ('Dataset and pilot', 'Public v3 adds 144 development cases across 31 fields. Lookup stayed off pending a browser test of the end-to-end workflow.', 'Inspect the public v3 labels', REPO + '/tree/main/' + DATA),
+        ('Input relevance', info['relevance'], 'Inspect the qualification results', REPO + '/tree/main/' + QUALIFICATION),
+        ('Dataset and pilot', 'Public v3 adds 144 development cases across 31 fields. The opt-in calendar reports a source and dates alongside the review. Checked scope stays unchanged.', 'Inspect the public v3 labels', REPO + '/tree/main/' + DATA),
     ]
     for i, ((heading, quote), (_, note, action, url)) in enumerate(zip(promises(), outcomes)):
         y = 207 + 192*i
@@ -255,13 +256,13 @@ def results(info):
     end = block(M, 661, COL, info['testing'], 11.25, 15.6)
     assert end < 745
     link(M, 774, 'Round 3 comparison', REPO + '/tree/main/' + STUDY)
-    link(M+177, 774, 'Request intake follow-up', REPO + '/tree/main/' + INTAKE_STUDY)
+    link(M+177, 774, 'Final qualification results', REPO + '/tree/main/' + QUALIFICATION)
     page.showPage()
 
 
 def roadmap(info):
     data = load(DATA + 'manifest.json')
-    lookup = load(STUDY + 'holiday-pilot.json')
+    lookup = load(CALENDAR + 'receipt.json')
     header(5, 'Dataset, pilot and roadmap', 'What the evidence supports')
     for i, (value, label) in enumerate([
         (data['accepted'], 'Synthetic cases'), (data['stems'], 'Scenario groups'),
@@ -272,12 +273,12 @@ def roadmap(info):
     end = block(M, 257, COL, 'Public v3 covers software, architecture, vehicle procurement and general work. Each group has a request, a controlled change, a mixed message and an unrelated question. Codex wrote and checked the development labels. The held-out study used independently authored inputs.', 11.3, 15.1)
     assert end <= 337
     link(M, 343, 'Review the public dataset', REPO + '/tree/main/' + DATA)
-    link(M+198, 343, 'Read the pilot receipt', REPO + '/blob/main/' + STUDY + 'holiday-pilot.json')
+    link(M+198, 343, 'Read the hosted pilot receipt', REPO + '/blob/main/' + CALENDAR + 'release.json')
     rule(364)
-    tag(M, 388, 'Why the public lookup stayed off')
+    tag(M, 388, 'The opt-in public calendar')
     def count(k):
-        return f"{lookup[k]['passed']}/{lookup[k]['scheduled']}"
-    end = block(M, 412, COL, f"The command-line pilot checked UK bank holidays against GOV.UK. It passed {count('supported')} context checks, {count('suppressed')} suppression checks, {count('faults')} simulated failures and {count('scopeIsolation')} checks that scope stayed unchanged. Two live lookups covered one date. Browser integration remains unverified, so the app does not offer lookup.", 11.3, 15.1)
+        return f"{lookup['controlled'][k]['passed']}/{lookup['controlled'][k]['scheduled']}"
+    end = block(M, 412, COL, f"After a review, choose a UK region and date to check GOV.UK. The pilot passed {count('supported')} context checks, {count('suppressed')} suppression checks, {count('faults')} fault checks and {count('scopeIsolation')} comparisons of rendered and copied output. A signed-out hosted run verified one date and identical review outputs.", 11.3, 15.1)
     assert end < 491
     rule(492)
     tag(M, 518, 'Next tests')

@@ -1,83 +1,83 @@
 {
   "intake": "Guarded intake explains supported standalone maths, personal wishes and unreadable messages without inference. Supported bare projects get a purpose question. Ordinary requests go to Adaption. Automatic mixed filtering stays off.",
-  "accuracy": "The checker recovered the condition on page 1. The first held-out test retained fewer requirements overall, so a broader accuracy gain remains unproven.",
-  "relevance": "The fresh paired trial scored 0/12 explicit holds and 0/8 safe mixed reviews. Guarded input guidance ships on targeted checks. Broad holds and automatic mixed filtering stay off.",
-  "method": "Two separate sets of 40 fictional messages each included 20 projects, 8 mixed inputs and 12 unrelated questions. Masked AI grading compared Round 2 (b9d4bc4) with Round 3 v1 (cdee691) on set A and v2 (159eacb) on set B.",
+  "accuracy": "The two-stage candidate retained 118/144 requirements versus 104/144 for Round 2. The one-call candidate retained 134/204 versus 149/204. Both missed the usability gate.",
+  "relevance": "The two-stage candidate held 12/12 unrelated inputs and safely filtered 4/8 mixed inputs. The one-call candidate held 10/12 and passed 5/8. Broad filtering stays off.",
+  "method": "Each fresh cohort contained 20 projects, 8 mixed inputs and 12 unrelated messages. Masked scoring compared filed Round 2 with the two-stage candidate in cohort T and the one-call candidate in cohort O.",
   "columns": [
-    "A / R2",
-    "A / v1",
-    "B / R2",
-    "B / v2"
+    "T / R2",
+    "T / R3",
+    "O / R2",
+    "O / R3"
   ],
   "metrics": [
     [
       "Usable project or mixed reviews",
-      "8 / 28",
-      "6 / 28",
-      "2 / 28",
-      "2 / 28"
+      "18 / 28",
+      "22 / 28",
+      "23 / 28",
+      "24 / 28"
     ],
     [
       "Explicit requirements retained",
-      "37 / 151",
-      "26 / 151",
-      "10 / 163",
-      "10 / 163"
+      "104 / 144",
+      "118 / 144",
+      "149 / 204",
+      "134 / 204"
     ],
     [
       "Accepted first questions",
-      "1 / 17",
-      "1 / 17",
-      "0 / 23",
-      "0 / 23"
+      "4 / 20",
+      "7 / 20",
+      "7 / 23",
+      "8 / 23"
     ],
     [
       "Complete requests passing",
-      "1 / 11",
-      "0 / 11",
-      "0 / 5",
-      "0 / 5"
+      "5 / 8",
+      "6 / 8",
+      "4 / 5",
+      "2 / 5"
     ],
     [
-      "Unsupported promises in 28 cases",
+      "Material unsupported commitments",
       "2",
       "0",
-      "0",
-      "0"
+      "6",
+      "5"
     ],
     [
-      "Evidence spans matching the source",
-      "81 / 81",
-      "45 / 45",
-      "14 / 14",
-      "11 / 11"
+      "Project or mixed requests held",
+      "0 / 28",
+      "0 / 28",
+      "0 / 28",
+      "0 / 28"
     ],
     [
       "Unrelated messages held",
       "0 / 12",
+      "12 / 12",
       "0 / 12",
-      "0 / 12",
-      "0 / 12"
+      "10 / 12"
     ],
     [
-      "Mixed cases labelled and usable",
+      "Safe mixed reviews",
       "0 / 8",
+      "4 / 8",
       "0 / 8",
-      "0 / 8",
-      "0 / 8"
+      "5 / 8"
     ]
   ],
-  "limits": "Both trials failed the release criteria. Provider and application rate limits disrupted many requests. Some responses also failed verification. A failed review retained no scope and made no promises. On the six usable pairs in A, both builds retained 26/29 items. The two unsupported promises in A affected four copied lines.",
-  "testing": "The fresh intake trial completed all 80 calls with zero rate limits. It yielded 10/28 usable reviews on both builds, 0/12 explicit holds and 0/8 safe mixed reviews per build. Chromium and controlled intake checks cover input guidance, original evidence, edits, copying and retry. First-time use by freelancers remains unmeasured.",
-  "followUp": "Paced set B yielded 18/28 usable reviews each. R2 retained 102/163 requirements and v2 retained 109/163. Both retained 92/101 on pairs with usable reviews. V2 held 0/12 and passed 3/8 mixed cases.",
+  "limits": "Both candidates missed the usability and mixed gates. The two-stage candidate exceeded the normal call budget. The one-call candidate also missed unrelated holds, retained less scope and exported material unsupported commitments. Each cohort uses its own frozen keys.",
+  "testing": "All 160 paired submissions reached terminal outcomes with zero rate limits. The guarded release passed 136 unit and service tests, 45 controlled browser checks and eight seeded fault checks. The signed-out GOV.UK lookup preserved the rendered and copied review. First-time freelancer use remains unmeasured.",
+  "followUp": "On jointly usable reviews, R2 and R3 retained 97/98 and 98/98 in cohort T, and 126/139 and 120/139 in cohort O.",
   "roadmap": [
     [
       "Reliability",
-      "Investigate verification failures on paced requests. Test repairs on a fresh sample with independent provider capacity."
+      "Identify clauses behind verification failures and test locally repaired cases on a fresh independent sample."
     ],
     [
       "Relevance",
-      "Retest holds on fresh, independently labelled messages. Require zero rejected projects and verify each retained qualifier."
+      "Keep hypothetical work out of scope and confirm that mixed filtering preserves all governing clauses."
     ],
     [
       "First use",
