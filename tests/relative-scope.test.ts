@@ -113,8 +113,10 @@ test('quantity ceilings, allocation units and frequency stay attached to the cor
 });
 
 test('standalone prohibitions, exceptions to exclusions and literal text retain their direction', () => {
-  for (const text of ['At launch, no payments.', 'Do not export invoices without permission.', 'Exclude all fees except delivery charges.']) {
-    const row = verifyRecord(sourceOf(text), candidate({ id: 'item', statement: text, quote: text.includes('delivery') ? 'delivery charges' : text }))!;
+  for (const text of ['At launch, no payments.', 'For the order, no delivery on Sundays.',
+    'For the print version, no animation.', 'In the final design, no branding.',
+    'Do not export invoices without permission.', 'Exclude all fees except delivery charges.']) {
+    const row = verifyRecord(sourceOf(text), candidate({ id: 'item', statement: text, quote: text.includes('delivery charges') ? 'delivery charges' : text }))!;
     assert.equal(row.commitment, 'excluded');
     assert.equal(row.statement, text);
   }

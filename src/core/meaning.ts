@@ -88,7 +88,7 @@ export function mainClause(raw: string): string {
 
 // A trailing restriction narrows an affirmative instruction. A standalone
 // negative, including a phase heading followed by "no ...", is still excluded.
-const affirmative = /\b(?:need|want|require|must|should|shall|will|can|build|create|add|implement|develop|deliver|make|design|replace|include|enable|support|works?|allow|accept|keep|retain|use|show|display|send|provide|supply|draft|prepare|draw|model|render|print|publish|export|import|return|process|produce|translate|edit|write|record|update|migrate|set up|configure|compare|list|source|order|cover|move)\b/u;
+const affirmative = /(?:^|[,;:]\s+)(?:please )?(?:build|create|add|implement|develop|deliver|make|design|replace|include|enable|support|allow|accept|keep|retain|use|show|display|send|provide|supply|draft|prepare|draw|model|render|print|publish|export|import|return|process|produce|translate|edit|write|record|update|migrate|set up|configure|compare|list|source|order|cover|move)\s+\S|\b(?:needs?|wants?|requires?|must|should|shall|will|can)\s+\S|\bworks$/u;
 function attachedRestriction(clause: string, match: RegExpExecArray): boolean {
   const before = clause.slice(0, match.index).trimEnd();
   const modifier = /^(?:without|excluding|except(?: for)?)$/u.test(match[0]);
