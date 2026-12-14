@@ -41,6 +41,8 @@ The 22 signed-out checks cover 13 app workflows, eight scorecard and archive che
 
 ## Benchmarks
 
+Standalone fragment screening passed **18/18** release gates on ten fresh blind requests. Correct holds rose from **0/4 to 4/4** and extraction calls fell from **14 to 10**. Both builds kept **18/18** scope obligations and returned **6/6** usable reviews. The panel found zero false holds, wrong masks or evidence defects. [Standalone screening qualification](benchmarks/runs/2026-12-14-quality-follow-up/standalone-bypass-holdout.json)
+
 The revised mixed intake passed **19/19** release gates on a fresh 11-message blind panel. Exact safe mixed reviews rose from **1/5 to 3/5** and complete reviews from **3/5 to 4/5**. Both builds kept **30/34** scope obligations and used 13 extraction calls. The panel found zero false holds, wrong masks or evidence defects. [Fresh mixed-intake qualification](benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json)
 
 In fixed-candidate replays, pasted list questions ranked first in **4/4** cases, up from **0/4**. Settled launch dates stayed in scope with zero surplus questions on **4/4** controls, up from **0/4**. Explicit launch questions appeared once on **3/3** controls, up from **0/3**. These checks use the same candidate records on each revision. [Question completeness replay](benchmarks/runs/2026-12-14-quality-follow-up/question-completeness-controls.json)

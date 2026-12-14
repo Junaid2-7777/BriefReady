@@ -17,6 +17,8 @@ These are application and browser checks. Unaided first-time use by freelancers 
 
 ## Current scorecard
 
+Short indirect requests now reach standalone screening even when the source lacks a standard question cue. On ten fresh blind cases, typed holds rose from **0/4 to 4/4**, extraction calls fell from **14 to 10**, and scope stayed at **18/18** with zero false holds. The candidate passed **18/18** frozen gates. [Standalone screening qualification](runs/2026-12-14-quality-follow-up/standalone-bypass-holdout.json)
+
 The released contextual intake passed **18/18** frozen gates on 14 fresh messages. It kept all **33/33** explicit requirements and raised correct standalone holds from **0/6 to 5/6** and exact safe mixed reviews from **0/4 to 2/4**. The separate closed-work panel passed **13/13** gates. The current release also includes the affirmative-grant fix, which passed **15/15** gates on a five-case panel. All four matched usable pairs retained the same scope. The candidate recovered the remaining baseline failure with one additional extraction call. [Latest follow-up](runs/2026-12-14-quality-follow-up/README.md) · [Website scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
 
 The deployed mixed-intake follow-up passed **19/19** gates on its own 11-message panel. Exact safe mixed reviews rose from **1/5 to 3/5**, and complete controls rose from **3/5 to 4/5**, with no paired loss of scope. [Sealed mixed-intake qualification](runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json)

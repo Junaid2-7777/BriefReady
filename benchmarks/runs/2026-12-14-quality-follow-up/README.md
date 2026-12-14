@@ -10,6 +10,7 @@ The owner froze the inputs, keys, schedule and gates before collecting outputs. 
 
 ## What changed
 
+- **Short indirect requests.** Screen bounded fragments with no clear project signal in the same extraction call. The model must return an unrelated verdict with zero records before BriefReady holds the request. Explicit assignments and constraints keep their ordinary review path. [Paired fragment screening](standalone-bypass-holdout.json)
 - **Pasted questions and launch dates.** Recognise an explicitly asked question after a pasted list marker. Preserve settled launch dates and avoid inferring a duplicate of a sourced launch question. Replaying the same records on both revisions raised pasted questions ranked first from **0/4 to 4/4**, settled launches with no surplus question from **0/4 to 4/4**, and explicit launch questions with no inferred duplicate from **0/3 to 3/3**. [Paired question controls](question-completeness-controls.json)
 - **Scope and ownership.** Check each independent positive task in its own clause when the extraction cites several actions with different owners or qualifications. A narrower location is allowed when the rest of the cited scope is independently represented. Keep explicit exclusions in the export.
 - **Questions.** Keep an explicitly asked project question above inferred gaps. Ask about an unstated input when the source supports why that input matters. A closed, fully specified job needs no new discovery question.
@@ -85,6 +86,12 @@ All 80 submissions finished with zero HTTP 429 responses. The assisted candidate
 Five of six candidate reviews that missed the mixed label kept the unrelated material out of the exports. Those outcomes still missed the exact source-span and mixed disposition check. One unmarked mixed review leaked unrelated content, and one failed verification. That additional failed review accounts for three of the five missing scope atoms. The two remaining material errors put positive work under Exclusions. [Paired counts, grading and timing populations](holdout.json)
 
 In a separate real-provider development check, the later guarded source passed 4/7 complete witnesses, up from 3/7, and 18/22 assertions, up from 17/22. The named fact produced a local hold on the new guarded route. Differences on this small known set do not estimate an effect on the blind cohort. [Public API witnesses](public-witnesses.json)
+
+## Standalone fragment qualification
+
+An independently sealed 10-message panel compared the deployed mixed-intake release with fragment screening enabled. Typed holds rose from **0/4 to 4/4**. Both arms retained **18/18** scope obligations, completed **6/6** usable reviews, ranked the right question first on **3/3** and passed **3/3** complete controls. Both preserved the **1/1** mixed review. The candidate made **10** extraction calls, down from **14**, with zero repairs, false holds, wrong masks, evidence defects or rate limits. All **20/20** submissions finished and the candidate met all **18/18** frozen gates. [Sealed standalone qualification](standalone-bypass-holdout.json)
+
+Schema-valid local HTTP p95 moved from **6.261 s to 5.638 s** across seven and ten responses, including holds. The matched usable pairs showed the same p95 movement over six responses per arm. An offline replay showed the previously missed standalone fragment now reaches screening. [Timing populations and routing audit](standalone-bypass-holdout.json)
 
 ## Isolated standalone screening
 

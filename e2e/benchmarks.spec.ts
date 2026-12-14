@@ -83,6 +83,34 @@ test('the review app opens benchmarks in the same tab and Back restores its draf
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
 });
 
+test('benchmark masthead and section links stay readable at narrow and wide widths', async ({ page }) => {
+  await page.goto(humanPath);
+  const header = page.getByRole('banner');
+  const toc = page.getByRole('navigation', { name: 'On this page' });
+  const links = toc.getByRole('link');
+  await expect(header.getByRole('link')).toHaveCount(2);
+  await expect(links).toHaveCount(10);
+  for (const width of [320, 768, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => document.fonts.ready);
+    const buttons = await header.getByRole('link').evaluateAll(elements =>
+      elements.map(element => ({ top: element.getBoundingClientRect().top, height: element.getBoundingClientRect().height })));
+    expect(Math.abs(buttons[0].top - buttons[1].top)).toBeLessThanOrEqual(1);
+    expect(buttons[1].height).toBe(44);
+    expect(await links.evaluateAll(elements => elements.every(element => {
+      const text = document.createRange();
+      text.selectNodeContents(element);
+      return text.getClientRects().length === 1 && element.getBoundingClientRect().height >= 44;
+    }))).toBeTruthy();
+    if (width >= 1440) {
+      expect(await links.evaluateAll(elements => new Set(elements.map(element => element.getBoundingClientRect().top)).size)).toBe(1);
+    }
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  }
+  await toc.getByRole('link', { name: 'Scope retention', exact: true }).click();
+  await expect(page).toHaveURL(/#scope-retention$/u);
+});
+
 test('comparison charts switch metrics and fit a 320px viewport', async ({ page }) => {
   const errors: Error[] = [];
   page.on('pageerror', (error) => errors.push(error));
@@ -276,6 +304,7 @@ test('the human report links to the project reference and its complete benchmark
     questionCompletenessControls: readJsonFixture(`../${qualityFollowUpStudy}/question-completeness-controls.json`),
     fallbackRelevanceHoldout: readJsonFixture(`../${qualityFollowUpStudy}/same-call-relevance-fallback-holdout.json`),
     followUpRelevanceHoldout: readJsonFixture(`../${qualityFollowUpStudy}/same-call-relevance-follow-up-holdout.json`),
+    standaloneBypassHoldout: readJsonFixture(`../${qualityFollowUpStudy}/standalone-bypass-holdout.json`),
     publicWitnesses: readJsonFixture(`../${qualityFollowUpStudy}/public-witnesses.json`),
     publication: readJsonFixture(`../${qualityFollowUpStudy}/publication.json`),
   });
@@ -331,6 +360,17 @@ test('the human report links to the project reference and its complete benchmark
   const mixedGates = Object.values(quality.followUpRelevanceHoldout.gates);
   expect(qualityValues['Qualified mixed follow-up release gates · higher is better'])
     .toContain(`${mixedGates.filter(Boolean).length}/${mixedGates.length}`);
+  const fragments = quality.standaloneBypassHoldout;
+  const fragmentGates = Object.values(fragments.gates);
+  expect(qualityValues['Qualified fragment screening release gates · higher is better'])
+    .toContain(`${fragmentGates.filter(Boolean).length}/${fragmentGates.length}`);
+  expect(qualityValues['Qualified fragment screening typed holds · higher is better'])
+    .toContain(comparison(fragments.arms, 'explicit_unrelated'));
+  expect(qualityValues['Qualified fragment screening scope retained · higher is better'])
+    .toContain(comparison(fragments.arms, 'explicit_scope'));
+  const calls = [fragments.arms.baseline, fragments.arms.candidate].map(arm =>
+    Object.entries(arm.attempts).reduce((total, [attempts, requests]) => total + Number(attempts) * Number(requests), 0));
+  expect(qualityValues['Qualified fragment screening extraction calls · lower at equal quality']).toContain(calls.join(' → '));
   const questionControls = quality.questionCompletenessControls.arms;
   for (const [metric, key] of [['Pasted client questions ranked first', 'firstQuestionThroughPasteMarkers'],
     ['Settled launches with no redundant question', 'settledLaunchWithoutRedundantQuestions'],

@@ -191,6 +191,29 @@ test.describe('signed-out guarded intake', () => {
     await expect(page.getByRole('tab', { name: 'Brief' })).toBeVisible();
   });
 
+  test('explains a short indirect advice request and keeps it ready to edit', async ({ page, request }) => {
+    test.skip(!process.env.BRIEFREADY_VERIFY_SCREEN_FRAGMENTS, 'Enable for the qualified standalone screening release.');
+    const health = await request.get('/api/health');
+    expect(await health.json()).toMatchObject({ intake: 'guarded', screenFragments: true });
+    await page.goto('/app');
+    const text = 'Stainless steel pans have been leaving rainbow marks\nCurious whether that happens with all brands';
+    const input = page.getByRole('textbox', { name: 'Paste your client’s message' });
+    await input.fill(text);
+    const pending = page.waitForResponse(response => new URL(response.url()).pathname === '/api/reviews' &&
+      response.request().method() === 'POST');
+    await page.getByRole('button', { name: 'Review request' }).click();
+    const response = await pending;
+    expect(response.ok()).toBeTruthy();
+    expect(await response.json()).toMatchObject({
+      outcome: 'held', source: { text }, intake: { reason: 'unrelated_ask' }, meta: { attempts: 1 },
+    });
+    await expect(page.getByRole('heading', { name: 'This looks like a separate question.' })).toBeFocused();
+    await expect(page.getByRole('tablist')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Edit request', exact: true }).click();
+    await expect(input).toHaveValue(text);
+    await expect(input).toBeFocused();
+  });
+
   test('copies a client loan as an input and keeps installation with the builder', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/app');
