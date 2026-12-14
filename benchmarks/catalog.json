@@ -24,8 +24,8 @@
     "originalProposal": "docs/02-round-1-proposal/BriefReady_Round1_Crashout.md"
   },
   "latestVerifiedRelease": {
-    "sourceCommit": "b7987d9c5f14795e2d010d71263a139359bca925",
-    "publicationCommit": "50e72f02be86242b126969b49d096ea3cff3b8a6",
+    "sourceCommit": "008899b9e33b4d9cab1dc4733ca8ee410882bd49",
+    "publicationCommit": "338a0c44a90fb44db5f89ac531f8519c005005c6",
     "releaseDay": "2026-12-14",
     "productionUrl": "https://briefready.junaidahamed.cv",
     "provider": "Adaption",

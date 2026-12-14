@@ -1,19 +1,20 @@
 {
   "date": "2026-12-14",
   "timezone": "Asia/Calcutta",
-  "applicationCommit": "b7987d9c5f14795e2d010d71263a139359bca925",
-  "previousApplicationCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
+  "applicationCommit": "008899b9e33b4d9cab1dc4733ca8ee410882bd49",
+  "previousApplicationCommit": "b7987d9c5f14795e2d010d71263a139359bca925",
   "productionUrl": "https://briefready.junaidahamed.cv",
   "active": {
     "intake": "guarded",
     "bankHolidays": true,
     "conversationalHolds": false,
     "contextualIntake": true,
+    "broadRelevance": true,
     "automaticMixedFiltering": true
   },
   "verification": {
-    "testedApplicationCommit": "b7987d9c5f14795e2d010d71263a139359bca925",
-    "unitAndApiPassed": 175,
+    "testedApplicationCommit": "008899b9e33b4d9cab1dc4733ca8ee410882bd49",
+    "unitAndApiPassed": 177,
     "controlledChromiumPassed": 45,
     "seededFaults": { "detected": 8, "scheduled": 8 },
     "hostedChecks": {
@@ -26,7 +27,7 @@
       "benchmarkPagesPassed": 8,
       "totalScheduled": 20
     },
-    "previousHostedChecks": {
+    "grantHostedChecks": {
       "applicationCommit": "8eba5fed2a86c8713ae495e78df3572c8b837612",
       "publicationCommit": "6227d005e36a1383d0effe022439a5bef48cd75d",
       "deployment": "dpl_EsvQmYaeaPQQ14r8bGAAG9EHond9",
@@ -38,7 +39,7 @@
       "totalScheduled": 21,
       "publicReceiptsVerified": 24
     },
-    "currentHostedChecks": {
+    "previousHostedChecks": {
       "applicationCommit": "b7987d9c5f14795e2d010d71263a139359bca925",
       "publicationCommit": "50e72f02be86242b126969b49d096ea3cff3b8a6",
       "deployment": "dpl_8jniRD3MP6hiR9eaJDGyZv2NpCaX",
@@ -50,6 +51,18 @@
       "totalScheduled": 21,
       "publicReceiptsVerified": 25,
       "verificationNote": "Two browser checks were rerun in isolated artifact directories after overlapping Playwright processes collided during trace cleanup."
+    },
+    "currentHostedChecks": {
+      "applicationCommit": "008899b9e33b4d9cab1dc4733ca8ee410882bd49",
+      "publicationCommit": "338a0c44a90fb44db5f89ac531f8519c005005c6",
+      "deployment": "dpl_vxGTFFE9rtvxFBeXFdHq8QtgJMwx",
+      "ci": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49235209108",
+      "applicationPassed": 13,
+      "calendarPassed": 1,
+      "benchmarkPagesPassed": 8,
+      "totalPassed": 22,
+      "totalScheduled": 22,
+      "publicReceiptsVerified": 27
     }
   },
   "evidence": {
@@ -61,6 +74,7 @@
     "grantQualification": "benchmarks/runs/2026-12-14-quality-follow-up/imperative-polarity-holdout.json",
     "questionCompletenessControls": "benchmarks/runs/2026-12-14-quality-follow-up/question-completeness-controls.json",
     "fallbackRelevanceHoldout": "benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-fallback-holdout.json",
+    "mixedRelevanceQualification": "benchmarks/runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json",
     "guardedThroughput": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-throughput-controls.json",
     "datedDeliveries": "benchmarks/runs/2026-12-14-quality-follow-up/dated-delivery-controls.json",
     "verifierControls": "benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json",
@@ -69,5 +83,5 @@
     "guardedControls": "tests/request-intake.test.ts",
     "browserControls": "e2e/live.spec.ts"
   },
-  "decision": "Release the checked question and launch-date fixes alongside the qualified contextual intake and affirmative grant handling."
+  "decision": "Enable the qualified mixed screening for guarded contextual intake. Its five changed implementation and test files match the trial source at 3d6577196ce749b09b7c68a206f7c63e21667806. Keep the checked question, launch-date and affirmative grant fixes."
 }

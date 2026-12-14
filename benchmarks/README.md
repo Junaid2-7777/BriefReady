@@ -8,8 +8,8 @@
 
 | Question | Result | Inspect |
 | --- | --- | --- |
-| Can someone complete a review signed out? | 21/21 checks passed on publication `50e72f0` from application source `b7987d9`. Twelve app checks included closed jobs, mixed review and a qualified grant. Eight scorecard checks verified 25 archived receipts. One check covered the live calendar. | [Current release receipt](runs/2026-12-14-quality-follow-up/publication.json) · [Live scenarios](../e2e/live.spec.ts) · [Scorecard checks](../e2e/benchmarks.spec.ts) |
-| Does the workflow recover from interruptions? | 175 unit and service tests and 45 controlled Chromium checks passed. The tests caught all 8 deliberately seeded faults. Coverage includes retries, stale responses and denied clipboard access. | [Current release checks](runs/2026-12-14-quality-follow-up/publication.json) · [Browser controls](../e2e/review.spec.ts) · [Faults](../scripts/mutation-test.ts) |
+| Can someone complete a review signed out? | 22/22 checks passed on publication `338a0c4` from application source `008899b`. Thirteen app checks included closed jobs, mixed review and a qualified grant. Eight scorecard checks verified 27 archived receipts. One check covered the live calendar. | [Current release receipt](runs/2026-12-14-quality-follow-up/publication.json) · [Live scenarios](../e2e/live.spec.ts) · [Scorecard checks](../e2e/benchmarks.spec.ts) |
+| Does the workflow recover from interruptions? | 177 unit and service tests and 45 controlled Chromium checks passed. The tests caught all 8 deliberately seeded faults. Coverage includes retries, stale responses and denied clipboard access. | [Current release checks](runs/2026-12-14-quality-follow-up/publication.json) · [Browser controls](../e2e/review.spec.ts) · [Faults](../scripts/mutation-test.ts) |
 | What can guarded intake recognise? | After repairs, 22/22 known examples passed. It held 12/12 standalone messages, held 0/10 genuine projects and asked a tailored question on 4/4 sparse projects. | [Original 20/22 and replay](runs/2026-12-14-request-intake/targeted-b-README.md) |
 | Did the calendar change any scope? | All 9/9 controlled comparisons preserved rendered and copied outputs. The hosted check used one date in England and Wales and made zero model calls. | [Fixtures and counts](runs/2026-12-14-bank-holidays/receipt.json) · [Hosted check](runs/2026-12-14-bank-holidays/release.json) |
 
@@ -18,6 +18,8 @@ These are application and browser checks. Unaided first-time use by freelancers 
 ## Current scorecard
 
 The released contextual intake passed **18/18** frozen gates on 14 fresh messages. It kept all **33/33** explicit requirements and raised correct standalone holds from **0/6 to 5/6** and exact safe mixed reviews from **0/4 to 2/4**. The separate closed-work panel passed **13/13** gates. The current release also includes the affirmative-grant fix, which passed **15/15** gates on a five-case panel. All four matched usable pairs retained the same scope. The candidate recovered the remaining baseline failure with one additional extraction call. [Latest follow-up](runs/2026-12-14-quality-follow-up/README.md) · [Website scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
+
+The deployed mixed-intake follow-up passed **19/19** gates on its own 11-message panel. Exact safe mixed reviews rose from **1/5 to 3/5**, and complete controls rose from **3/5 to 4/5**, with no paired loss of scope. [Sealed mixed-intake qualification](runs/2026-12-14-quality-follow-up/same-call-relevance-follow-up-holdout.json)
 
 ## Scope retention and intake follow-up
 
