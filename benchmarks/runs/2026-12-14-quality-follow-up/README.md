@@ -15,6 +15,10 @@ The owner froze the inputs, keys, schedule and gates before collecting outputs. 
 
 The controlled checks isolate these changes with public examples. The blind comparison measures the assembled review path on different cases. [Metric directions and denominators](../../METRICS.md)
 
+## Guarded production audit
+
+The guarded publication at `1706c15` passed an independent eight-message paired gate against `76f4508`. Correct typed holds rose from **0/4 to 3/4**. Both arms retained **16/17** explicit obligations and ranked a useful first question on **3/3** eligible cases. All **16/16** submissions finished with zero rate limits. The audit predates the equipment ownership and inline restriction fixes, which have their own fixed-record evidence below. [Guarded production audit](guarded-release-holdout.md)
+
 ## Fresh 40-case comparison
 
 All 80 submissions finished with zero HTTP 429 responses. The assisted candidate met the standalone hold, false-hold, evidence and latency gates. Its overall usability, retained scope, complete controls, material errors and safe mixed results kept it from replacing guarded intake. [Sealed receipt](holdout.json)
@@ -71,3 +75,7 @@ The nomination audit exposed one more class with room to improve. A direct reque
 The 20/20 verifier replay led to a harder set of controls on the pinned candidate. It found six affirmative actions such as “Send the handout without the optional appendix” being filed under Exclusions and a correctly grounded subspan losing first-question priority. The later verifier passed **15/15** checks on that set, up from **7/15**, including **6/6** qualified deliveries, up from **0/6**. It kept the permission example out of required work and preserved conditional work, hypotheticals and exclusions. The blind trial uses the earlier frozen candidate. [Later verifier controls](post-pin-controls.json)
 
 One more check revealed that the permitted optional directory still appeared under Exclusions. The final verifier files it under Context and preserves the real prohibition and affirmative instruction. The exact-category comparison rose from **2/3 to 3/3** on identical supplied records between `ec7a0cc` and `e4b8352`. [Permission and scope regression checks](../../../tests/hardening.test.ts)
+
+The public kiosk example exposed another ownership error. A client loan could appear under Builder tasks or Constraints. The follow-up checked eight supplied records with loan wording, a phase, an approval condition, completed supply, builder work, verbatim copy and a prohibition. The revised verifier passed **8/8**, up from **4/8**. All four loans now appear under Client inputs, with zero new evidence defects. [Paired ownership replay](ownership-controls.json)
+
+The guarded audit surfaced one polarity error on both arms. An inline “with no” restriction sent an affirmative delivery to Exclusions. The guarded verifier now keeps the positive delivery and the attached restriction together. A paraphrase that removes “no” falls back to the source wording. The replay rose from **4/10 to 10/10** on fresh controls. It also kept distinct prohibitions in Exclusions. [Paired inline restriction replay](inline-restriction-controls.json)

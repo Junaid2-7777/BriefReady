@@ -121,7 +121,9 @@ test('release checks, blind experiments and earlier reports keep separate measur
   await expect(page).toHaveURL(new URL(evidence.page, page.url()).href);
   const release = page.getByRole('region', { name: evidence.headline, exact: true });
   await expect(release.getByRole('heading', { level: 2 })).toBeInViewport();
-  await expect(page.getByRole('complementary', { name: 'What’s live' })).toContainText(evidence.live);
+  const live = page.getByRole('complementary', { name: 'What’s live' });
+  await expect(live).toContainText('Guarded intake, source-checked scope and an optional GOV.UK calendar check.');
+  await expect(live.getByRole('link', { name: 'Latest scorecard' })).toHaveAttribute('href', '#quality-follow-up');
   await expect(release).toContainText(evidence.signedOutDetail);
   const repo = 'https://github.com/Junaid2-7777/BriefReady';
   await expect(release.getByRole('link', { name: 'Release receipt' })).toHaveAttribute('href',
@@ -252,9 +254,12 @@ test('the human report links to the project reference and its complete benchmark
     summary: readJsonFixture(`../${qualityFollowUpStudy}/summary.json`),
     holdout: readJsonFixture(`../${qualityFollowUpStudy}/holdout.json`),
     standaloneHoldout: readJsonFixture(`../${qualityFollowUpStudy}/standalone-holdout.json`),
+    guardedHoldout: readJsonFixture(`../${qualityFollowUpStudy}/guarded-release-holdout.json`),
     intakeControls: readJsonFixture(`../${qualityFollowUpStudy}/intake-controls.json`),
     verifierControls: readJsonFixture(`../${qualityFollowUpStudy}/verifier-controls.json`),
     laterVerifierControls: readJsonFixture(`../${qualityFollowUpStudy}/post-pin-controls.json`),
+    ownershipControls: readJsonFixture(`../${qualityFollowUpStudy}/ownership-controls.json`),
+    inlineRestrictionControls: readJsonFixture(`../${qualityFollowUpStudy}/inline-restriction-controls.json`),
     publicWitnesses: readJsonFixture(`../${qualityFollowUpStudy}/public-witnesses.json`),
     publication: readJsonFixture(`../${qualityFollowUpStudy}/publication.json`),
   });
@@ -272,6 +277,12 @@ test('the human report links to the project reference and its complete benchmark
     expect(qualityValues[`${metric} · higher is better`]).toContain(comparison(quality.holdout.arms, result));
   }
   expect(qualityValues['Standalone flag trials held · higher is better']).toContain(comparison(quality.standaloneHoldout.arms, 'explicit_unrelated'));
+  expect(qualityValues['Guarded blind holds · higher is better']).toContain(comparison(quality.guardedHoldout.arms, 'explicit_unrelated'));
+  expect(qualityValues['Guarded blind scope retained · higher is better']).toContain(comparison(quality.guardedHoldout.arms, 'explicit_scope'));
+  const { baseline: priorOwnership, candidate: revisedOwnership, denom: ownershipDenom } = quality.ownershipControls.passed;
+  expect(qualityValues['Equipment ownership controls · higher is better']).toContain(`${priorOwnership}/${ownershipDenom} → ${revisedOwnership}/${ownershipDenom}`);
+  const { baseline: priorInline, candidate: revisedInline, denom: inlineDenom } = quality.inlineRestrictionControls.passed;
+  expect(qualityValues['Inline restriction controls · higher is better']).toContain(`${priorInline}/${inlineDenom} → ${revisedInline}/${inlineDenom}`);
   expect(scopeValues['Scope retained · second holdout']).toBe(comparison(semanticHoldout.arms, 'explicit_scope'));
   expect(scopeValues['Usable reviews · second holdout']).toBe(comparison(semanticHoldout.arms, 'usable'));
   expect(scopeValues['Unrelated holds · second holdout']).toBe(comparison(semanticHoldout.arms, 'explicit_unrelated'));

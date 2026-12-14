@@ -1,0 +1,13 @@
+{
+  "study": "fixed-candidate equipment ownership",
+  "baselineRevision": "1706c15065afa524f63fb06c3f153a2e0e830b3b",
+  "candidateRevision": "0c68b270860f9e9f1016c1213d763c4d818223ac",
+  "command": "node --test --test-name-pattern 'equipment loans' tests/hardening.test.ts",
+  "fixture": "tests/hardening.test.ts",
+  "method": "Replay identical source and candidate records and check the export category, exact evidence and preserved loan qualification.",
+  "passed": { "baseline": 4, "candidate": 8, "denom": 8 },
+  "clientInputs": { "baseline": 0, "candidate": 4, "denom": 4 },
+  "otherCategories": { "baseline": 4, "candidate": 4, "denom": 4 },
+  "evidenceDefects": { "baseline": 0, "candidate": 0 },
+  "providerCalls": 0
+}

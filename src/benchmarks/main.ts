@@ -87,7 +87,6 @@ function renderRelease() {
     return `https://github.com/Junaid2-7777/BriefReady/${view}/${release.evidenceCommit}/${path}`;
   };
   document.getElementById('release-evidence-heading')!.textContent = release.headline;
-  document.getElementById('release-scope')!.textContent = release.live;
   document.getElementById('signed-out-detail')!.textContent = release.signedOutDetail;
   document.querySelector<HTMLAnchorElement>('#release-ci')!.href = release.ci;
   document.querySelector<HTMLAnchorElement>('#release-receipt')!.href = sourceUrl(release.source);

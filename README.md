@@ -4,7 +4,7 @@
 
 A freelancer quoting a booking site needs to know who confirms a place, who supplies the photos and whether payments belong in the first release. BriefReady turns a client’s message into an **editable brief**, a **builder checklist** and **ranked client questions**. Each sourced item links back to the client’s wording.
 
-**[Try BriefReady without signing in](https://briefready.junaidahamed.cv/app#class-booking)** · [Judge guide](docs/final-sprint/JUDGE-GUIDE.md) · [Product PDF](docs/final-sprint/submission/README.md) · [Live benchmarks](https://briefready.junaidahamed.cv/benchmarks#release-evidence) · [Local setup](#run-locally)
+**[Try BriefReady without signing in](https://briefready.junaidahamed.cv/app#class-booking)** · [Judge guide](docs/final-sprint/JUDGE-GUIDE.md) · [Product PDF](docs/final-sprint/submission/README.md) · [Live benchmarks](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up) · [Local setup](#run-locally)
 
 ## Try one change to a brief
 
@@ -41,7 +41,11 @@ The 15 signed-out checks comprise 14 app and benchmark checks plus one live cale
 
 ## Benchmarks
 
-The [current scorecard](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up) shows the direction and interpretation of each metric. The new broad holdout raised off-topic holds from **1/12 to 11/12**. An isolated standalone flag raised holds from **1/12 to 10/12** with no paired loss of scope or usable reviews. Both experimental routes remain gated. The [verifier replay](benchmarks/runs/2026-12-14-quality-follow-up/verifier-controls.json) passed **20/20 checks, up from 7/20**. The [harder follow-up](benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json) improved from **7/15 to 15/15**.
+The guarded release passed an independent eight-case audit. Typed holds rose from **0/4 to 3/4**, with **16/17** requirements and **3/3** useful first questions on each arm. There were **0 false holds** on four reviewable requests per arm. [Blind guarded-release receipt](benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.md)
+
+The production verifier passed **20/20** fixed-candidate checks, up from **7/20**, and **15/15** harder follow-up checks, up from **7/15**. Further controls put client loans under Client inputs (**4/8 to 8/8**) and kept affirmative deliveries with inline restrictions under Builder tasks (**4/10 to 10/10**). [Verifier replay](benchmarks/runs/2026-12-14-quality-follow-up/verifier-controls.json) · [Harder follow-up](benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json) · [Ownership replay](benchmarks/runs/2026-12-14-quality-follow-up/ownership-controls.json) · [Inline restriction replay](benchmarks/runs/2026-12-14-quality-follow-up/inline-restriction-controls.json)
+
+The broad experimental path raised off-topic holds from **1/12 to 11/12**. An isolated standalone flag raised holds from **1/12 to 10/12** with no paired loss of scope or usable reviews. Both experimental routes remain gated. [Current scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
 
 On the [earlier 40-case holdout](benchmarks/runs/2026-12-14-scope-retention/README.md), the candidate put the right question first on **18/21 requests, up from 11/21**, and correctly held **8/12 unrelated inputs, up from 2/12**. It masked zero of 20 genuine project questions. Both candidates from that study were withheld under the release gates. The guarded verifier includes the targeted fixes for reported work and exact punctuation evidence. [Earlier live results](https://briefready.junaidahamed.cv/benchmarks#scope-retention)
 

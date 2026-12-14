@@ -17,7 +17,7 @@ These are application and browser checks. Unaided first-time use by freelancers 
 
 ## Current scorecard
 
-The [latest follow-up](runs/2026-12-14-quality-follow-up/README.md) includes a fresh 40-case comparison and a separate 24-case test of standalone screening. Off-topic holds improved from **1/12 to 11/12** in the broad comparison and from **1/12 to 10/12** in the isolated flag trial. The [website scorecard](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up) states which direction is better on each measure. Keep the blind results, public API witnesses and controlled results on their own denominators.
+The latest follow-up includes a 40-case comparison, a 24-case test of standalone screening and controlled verifier replays. Off-topic holds improved from **1/12 to 11/12** in the broad experiment and from **1/12 to 10/12** in the isolated flag trial. The guarded equipment ownership change passed **8/8**, up from **4/8**. [Latest follow-up](runs/2026-12-14-quality-follow-up/README.md) · [Website scorecard and metric directions](https://briefready.junaidahamed.cv/benchmarks#quality-follow-up)
 
 ## Scope retention and intake follow-up
 

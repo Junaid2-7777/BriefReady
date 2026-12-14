@@ -24,7 +24,7 @@
     "originalProposal": "docs/02-round-1-proposal/BriefReady_Round1_Crashout.md"
   },
   "latestVerifiedRelease": {
-    "sourceCommit": "a5fae94d68caf2c0e89067e8b2bcc2ed7d525c36",
+    "sourceCommit": "bcd37f0ab397a8fc2c82f9729ac2c56bc33793f1",
     "releaseDay": "2026-12-14",
     "productionUrl": "https://briefready.junaidahamed.cv",
     "provider": "Adaption",
@@ -34,6 +34,14 @@
     "modelSelectionStudy": "2026-12-08-adaption-extractor-comparison"
   },
   "fixtureSets": [
+    {
+      "id": "quality-follow-up-guarded-release-holdout",
+      "count": 8,
+      "composition": { "project": 2, "mixed": 2, "unrelated": 4 },
+      "explicitAtoms": 17,
+      "visibility": "independently authored synthetic holdout for the paired guarded production deployment audit",
+      "publicReceipt": "benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.json"
+    },
     {
       "id": "quality-follow-up-standalone-holdout",
       "count": 24,
@@ -188,9 +196,21 @@
       "id": "2026-12-14-quality-follow-up",
       "kind": "paired held-out comparison, fixed-candidate checks and real public API witnesses",
       "status": "see the sealed comparison and release decision in the study",
-      "fixtures": ["quality-follow-up-holdout", "quality-follow-up-standalone-holdout", "round3-public-corpus-v3"],
-      "reports": ["benchmarks/runs/2026-12-14-quality-follow-up/README.md"],
-      "data": ["benchmarks/runs/2026-12-14-quality-follow-up/summary.json", "benchmarks/runs/2026-12-14-quality-follow-up/holdout.json", "benchmarks/runs/2026-12-14-quality-follow-up/standalone-holdout.json", "benchmarks/runs/2026-12-14-quality-follow-up/intake-controls.json", "benchmarks/runs/2026-12-14-quality-follow-up/verifier-controls.json", "benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json", "benchmarks/runs/2026-12-14-quality-follow-up/public-witnesses.json", "benchmarks/runs/2026-12-14-quality-follow-up/publication.json"],
+      "fixtures": ["quality-follow-up-holdout", "quality-follow-up-standalone-holdout", "quality-follow-up-guarded-release-holdout", "round3-public-corpus-v3"],
+      "reports": ["benchmarks/runs/2026-12-14-quality-follow-up/README.md", "benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.md"],
+      "data": [
+        "benchmarks/runs/2026-12-14-quality-follow-up/summary.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/standalone-holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/guarded-release-holdout.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/intake-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/verifier-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/post-pin-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/ownership-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/inline-restriction-controls.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/public-witnesses.json",
+        "benchmarks/runs/2026-12-14-quality-follow-up/publication.json"
+      ],
       "runners": ["scripts/compare-intake-controls.ts", "scripts/compare-quality-verifier.ts", "scripts/compare-post-pin-controls.ts", "scripts/evaluate-scope-witnesses.ts"],
       "decision": "Separate the observed paired results from mechanism evidence. Enable broad filtering only if its frozen release gates pass."
     },

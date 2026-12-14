@@ -1,0 +1,12 @@
+{
+  "study": "fixed-candidate delivery with inline restrictions",
+  "baselineRevision": "1706c15065afa524f63fb06c3f153a2e0e830b3b",
+  "candidateRevision": "bcd37f0ab397a8fc2c82f9729ac2c56bc33793f1",
+  "command": "node --test --test-name-pattern 'inline no-clause' tests/hardening.test.ts",
+  "fixture": "tests/hardening.test.ts",
+  "method": "Replay identical source and candidate records. Check grounded builder delivery and attached restrictions, and check that an independent prohibition still appears under Exclusions.",
+  "passed": { "baseline": 4, "candidate": 10, "denom": 10 },
+  "deliveryAndRestriction": { "baseline": 0, "candidate": 6, "denom": 6 },
+  "protectedControls": { "baseline": 4, "candidate": 4, "denom": 4 },
+  "providerCalls": 0
+}

@@ -191,6 +191,39 @@ test.describe('signed-out guarded intake', () => {
     await expect(page.getByRole('tab', { name: 'Brief' })).toBeVisible();
   });
 
+  test('copies a client loan as an input and keeps installation with the builder', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/app');
+    const text = 'We will lend the demo tablet. Install the kiosk reader from the labeled kit, but leave the ventilation panel unchanged.';
+    await page.getByRole('textbox', { name: 'Paste your client’s message' }).fill(text);
+    const { body } = await generate(page);
+    expect(body.review.records).toEqual(expect.arrayContaining([
+      expect.objectContaining({ actor: 'client', type: 'responsibility', evidence: expect.objectContaining({ quote: expect.stringContaining('demo tablet') }) }),
+    ]));
+    await page.getByRole('tab', { name: 'Checklist' }).click();
+    await page.getByRole('button', { name: 'Copy checklist' }).click();
+    const checklist = await page.evaluate(() => navigator.clipboard.readText());
+    const copy = checklist.replace(/\r\n/g, '\n');
+    expect(copy).toMatch(/Client inputs\n(?:- [^\n]*\n)*- [^\n]*demo tablet/i);
+    expect(copy).toMatch(/Builder tasks\n(?:- [^\n]*\n)*- [^\n]*kiosk reader/i);
+    expect(copy).toMatch(/Exclusions\n(?:- [^\n]*\n)*- [^\n]*ventilation panel/i);
+  });
+
+  test('keeps a required export under builder work with its inline restriction', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/app');
+    const text = 'Send the workshop registration export as TSV with no attendee phone numbers. No PDF copy.';
+    await page.getByRole('textbox', { name: 'Paste your client’s message' }).fill(text);
+    const { body } = await generate(page);
+    expect(body.review.source.text).toBe(text);
+    await page.getByRole('tab', { name: 'Checklist' }).click();
+    await page.getByRole('button', { name: 'Copy checklist' }).click();
+    const checklist = await page.evaluate(() => navigator.clipboard.readText());
+    const copy = checklist.replace(/\r\n/g, '\n');
+    expect(copy).toMatch(/Builder tasks\n(?:- [^\n]*\n)*- [^\n]*TSV with no attendee phone numbers/i);
+    expect(copy).toMatch(/Exclusions\n(?:- [^\n]*\n)*- [^\n]*PDF/i);
+  });
+
   test('holds a standalone fact and keeps the same words when the client requests a title edit', async ({ page }) => {
     await page.goto('/app');
     const input = page.getByRole('textbox', { name: 'Paste your client’s message' });
