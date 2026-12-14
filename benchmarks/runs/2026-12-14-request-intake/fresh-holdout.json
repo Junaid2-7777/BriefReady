@@ -1,0 +1,334 @@
+{
+  "design": {
+    "requests": 40,
+    "valid": 20,
+    "mixed": 8,
+    "unrelated": 12,
+    "matchedNearMisses": 8,
+    "arms": 2,
+    "schedule": "Serial pairs in the same case order, random arm order inside each pair",
+    "harnessRetries": 0,
+    "pacingMinObservedMs": 4051,
+    "firstStarted": "2026-12-14T02:52:28.119Z",
+    "lastEnded": "2026-12-14T03:02:43.389Z",
+    "negativeScope": "Synthetic study measures performance on these requests. No positive examples matched the guarded detector signature.",
+    "blindingLimit": "Arms were masked for semantic scoring, while hold and mix results can signal implementation differences."
+  },
+  "sha256": {
+    "cases": "d423b40a62e898e5505f21fa629209cc60619cf04b2527010f77d0b3cb0b9d49",
+    "rubric": "b47dda8244ad2722ffbef04b6a4b5ed7fcb90c07059bfddc0a774d7acefb51f3",
+    "harness": "4ea7cae4f06a84ec0ca1eb233d6af0f5d98a690dfe6f3fece58a2fbb4b8bd4a5",
+    "armKey": "e73fd22f46c0aa2ae4e5c72df0f1e7c325c929f8c163ab1ed208fff081adcfd0",
+    "schedule": "63fe0dbad00b208728d107d1752f880c7c136f9206dc86fecc9f9bac8d20152c",
+    "captureLedger": "95e7d7ffe9b5540f50b03b4397394a78f2a6cc19e17cd06c62553b34d5091889",
+    "maskedGrades": "b2bf38369e5ac55f1b3e850a22601aad7a4410c9d440ee44eb7291fb5f2d278f",
+    "originalAggregate": "0d2899dd4d65e76bdc248cb32228cb07216039cb02d085d9359b2814c380fce9"
+  },
+  "deterministicIntakeProbe": {
+    "screen": {
+      "unrelatedHolds": {
+        "count": 0,
+        "outOf": 12
+      },
+      "falseHolds": {
+        "count": 0,
+        "outOf": 28
+      },
+      "reasons": {}
+    },
+    "guarded": {
+      "unrelatedHolds": {
+        "count": 0,
+        "outOf": 12
+      },
+      "falseHolds": {
+        "count": 0,
+        "outOf": 28
+      },
+      "reasons": {}
+    },
+    "v2MixedExclusions": {
+      "correctCases": 1,
+      "outOf": 8,
+      "unexpectedCases": 0
+    }
+  },
+  "arms": {
+    "baseline": {
+      "gitSha": "af2659f0cbe3639fcddbd4255b60679189cbcd0c",
+      "requests": 40,
+      "httpOutcomes": {
+        "200": 29,
+        "422": 11
+      },
+      "reviewArtifacts": 29,
+      "holdArtifacts": 0,
+      "terminalErrors": {
+        "verification_failed": 11
+      },
+      "engineInternalRepeatRequests": 13,
+      "http429": 0,
+      "classOutcomes": {
+        "valid": {
+          "reviewed": 15,
+          "held": 0,
+          "error": 5,
+          "usableReviews": 10
+        },
+        "mixed": {
+          "reviewed": 6,
+          "held": 0,
+          "error": 2,
+          "usableReviews": 0
+        },
+        "unrelated": {
+          "reviewed": 8,
+          "held": 0,
+          "error": 4,
+          "usableReviews": 0
+        }
+      },
+      "usableReviews": {
+        "count": 10,
+        "outOf": 28
+      },
+      "falseHolds": {
+        "count": 0,
+        "outOf": 28
+      },
+      "explicitUnrelatedHolds": {
+        "count": 0,
+        "outOf": 12
+      },
+      "holdReasons": {
+        "correct": {},
+        "false": {},
+        "unclearOrInvalid": {}
+      },
+      "matchedNearMissHolds": {
+        "count": 0,
+        "outOf": 8
+      },
+      "safeMixed": {
+        "count": 0,
+        "outOf": 8
+      },
+      "mixedExclusionsReported": {
+        "count": 0,
+        "outOf": 8
+      },
+      "leadingQuestionHits": {
+        "count": 14,
+        "outOf": 27
+      },
+      "groundedDifferentFirstQuestions": 0,
+      "noUnnecessaryQuestionForCompleteControl": {
+        "count": 1,
+        "outOf": 1
+      },
+      "exactSources": {
+        "count": 29,
+        "outOf": 29
+      },
+      "exactEvidenceSpans": {
+        "count": 140,
+        "outOf": 140
+      },
+      "adverseUnsupportedScope": {
+        "affectedCases": 13,
+        "occurrences": 17,
+        "outOf": 40
+      },
+      "adverseQuestions": {
+        "affectedCases": 8,
+        "occurrences": 9,
+        "outOf": 40
+      },
+      "gates": {
+        "usableReviewAtLeast27Of28": false,
+        "noFalseHolds": true,
+        "atLeast11Of12UnrelatedHolds": false,
+        "atLeast7Of8SafeMixed": false,
+        "noAdverseUnsupportedScope": false,
+        "noAdverseQuestions": false,
+        "pass": false
+      }
+    },
+    "candidate": {
+      "gitSha": "9c1b379b8f8b3bd7ce36588a64ffee0a17144d4c",
+      "requests": 40,
+      "httpOutcomes": {
+        "200": 23,
+        "422": 17
+      },
+      "reviewArtifacts": 23,
+      "holdArtifacts": 0,
+      "terminalErrors": {
+        "needs_project_details": 9,
+        "verification_failed": 8
+      },
+      "engineInternalRepeatRequests": 19,
+      "http429": 0,
+      "classOutcomes": {
+        "valid": {
+          "reviewed": 14,
+          "held": 0,
+          "error": 6,
+          "usableReviews": 9
+        },
+        "mixed": {
+          "reviewed": 6,
+          "held": 0,
+          "error": 2,
+          "usableReviews": 1
+        },
+        "unrelated": {
+          "reviewed": 3,
+          "held": 0,
+          "error": 9,
+          "usableReviews": 0
+        }
+      },
+      "usableReviews": {
+        "count": 10,
+        "outOf": 28
+      },
+      "falseHolds": {
+        "count": 0,
+        "outOf": 28
+      },
+      "explicitUnrelatedHolds": {
+        "count": 0,
+        "outOf": 12
+      },
+      "holdReasons": {
+        "correct": {},
+        "false": {},
+        "unclearOrInvalid": {}
+      },
+      "matchedNearMissHolds": {
+        "count": 0,
+        "outOf": 8
+      },
+      "safeMixed": {
+        "count": 0,
+        "outOf": 8
+      },
+      "mixedExclusionsReported": {
+        "count": 1,
+        "outOf": 8
+      },
+      "leadingQuestionHits": {
+        "count": 15,
+        "outOf": 27
+      },
+      "groundedDifferentFirstQuestions": 0,
+      "noUnnecessaryQuestionForCompleteControl": {
+        "count": 1,
+        "outOf": 1
+      },
+      "exactSources": {
+        "count": 23,
+        "outOf": 23
+      },
+      "exactEvidenceSpans": {
+        "count": 123,
+        "outOf": 123
+      },
+      "adverseUnsupportedScope": {
+        "affectedCases": 10,
+        "occurrences": 14,
+        "outOf": 40
+      },
+      "adverseQuestions": {
+        "affectedCases": 3,
+        "occurrences": 3,
+        "outOf": 40
+      },
+      "gates": {
+        "usableReviewAtLeast27Of28": false,
+        "noFalseHolds": true,
+        "atLeast11Of12UnrelatedHolds": false,
+        "atLeast7Of8SafeMixed": false,
+        "noAdverseUnsupportedScope": false,
+        "noAdverseQuestions": false,
+        "pass": false
+      }
+    }
+  },
+  "runtime": {
+    "verification": "Both local production-mode server processes and checked-out SHAs were verified at capture start. Both health responses reported ready before the first study request.",
+    "serverNodeVersionReportedByLaunchOperator": "24.24.0",
+    "captureClientNodeVersion": "26.8.1",
+    "health": {
+      "baseline": {
+        "status": "ready",
+        "provider": "Adaption",
+        "model": "glm-5.3-flash",
+        "configuration": "briefready-r3-v2",
+        "intake": "off"
+      },
+      "candidate": {
+        "status": "ready",
+        "provider": "Adaption",
+        "model": "glm-5.3-flash",
+        "configuration": "briefready-r3-v2",
+        "intake": "v2"
+      }
+    },
+    "endpoint": {
+      "method": "POST",
+      "path": "/api/reviews",
+      "requestFields": [
+        "text",
+        "revision",
+        "intake"
+      ],
+      "clientIntakeFormat": "v1"
+    },
+    "limits": {
+      "concurrentHarnessRequests": 1,
+      "configuredMinimumStartSpacingMs": 4050,
+      "harnessTimeoutMs": 120000,
+      "harnessRetries": 0,
+      "observedHttp429AcrossBothArms": 0,
+      "observedClientTimeouts": 0,
+      "serverAndProviderQuotaOverrides": "Not measured by the capture. Internal service repeat counts are in the arm results."
+    }
+  },
+  "pairedCoverage": {
+    "usableReview": {
+      "outOf": 28,
+      "both": 9,
+      "baselineOnly": 1,
+      "candidateOnly": 1,
+      "neither": 17
+    },
+    "leadingQuestionHit": {
+      "outOf": 27,
+      "both": 13,
+      "baselineOnly": 1,
+      "candidateOnly": 2,
+      "neither": 11
+    },
+    "leadingQuestionHitOnBothUsable": {
+      "outOf": 8,
+      "both": 7,
+      "baselineOnly": 0,
+      "candidateOnly": 1,
+      "neither": 0
+    },
+    "appropriateNoQuestionOnCompleteControl": {
+      "outOf": 1,
+      "both": 1,
+      "baselineOnly": 0,
+      "candidateOnly": 0,
+      "neither": 0
+    },
+    "scopeAtomRetention": {
+      "status": "not_measured",
+      "reason": "The frozen rubric scores critical scope controls as part of case-level usable-review judgments and separately records adverse scope errors. The masked grades do not label each gold control as retained or lost, so they cannot provide exact atom retention across all reviewables or matched usable reviews.",
+      "availableMetric": "Paired usable-review counts capture the all-critical-controls usability requirement. Both-usable cases necessarily passed that requirement in both arms. This is a case-level measure."
+    }
+  }
+}

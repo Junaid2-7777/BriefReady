@@ -4,6 +4,8 @@ This directory is the entry point for evaluation, historical results and release
 
 ## Start here
 
+The request-intake follow-up uses a fresh 40-case paired holdout for broad behavior and a separate public v3 replay for the deterministic rules. The paired candidate missed the broad gate with 0/12 correct holds and 0/8 safe mixed reviews. The study keeps targeted checks for clear standalone inputs and sparse projects separate. [Intake results and release decision](runs/2026-12-14-request-intake/README.md) · [Public v3 corpus](corpus/v3/README.md)
+
 The Round 3 record links the paired release comparison, a reproducible labelled corpus, fixed-candidate witnesses and a separate opted-in holiday lookup evaluation. Use the capability status in the public release receipt to check which behaviors were enabled. [Round 3 benchmark record](runs/2026-12-14-round3/README.md)
 
 The [project reference for AI agents](https://briefready.junaidahamed.cv/benchmarks/agent.json) opens with its purpose. `projectContext` contains the product workflow, engineering contracts, project history and an embedded library of public sources. The benchmark data follows at the existing `catalog`, `documents`, `studies` and `historicalEvidence` keys. To read one section from a saved copy, use `jq '.projectContext.navigation' agent.json`.

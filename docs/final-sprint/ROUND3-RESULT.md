@@ -18,3 +18,7 @@ Implementation started around 02:40 IST, inside the 72-hour build window. The in
 | F-09 · Packet and final entry | Packet ready | [Eight-item filing packet](submission/README.md). Junaid files the single team entry and holds the receipt. |
 
 The [known-good Round 2 deployment receipt](../../benchmarks/runs/2026-12-09-audit/release.json) remains available as a reference. [Release and rollback instructions](EVALUATION-AND-RELEASE.md#release-and-rollback-runbook)
+
+### Request intake follow-up
+
+The following 40-case paired test finished with no rate limits. Both builds reached 10/28 usable reviews and the candidate passed neither the unrelated-hold nor mixed-filtering gate. The follow-up adds a third public corpus and records narrower input guidance and sparse project checks separately. [Revised intake evidence and release decision](../../benchmarks/runs/2026-12-14-request-intake/README.md)

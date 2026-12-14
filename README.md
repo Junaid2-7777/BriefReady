@@ -16,15 +16,18 @@ From this fictional request, the builder can quote **online class booking with a
 
 Add **“Only staff can confirm a place.”** to the request and review it again. BriefReady rules out instant confirmation while keeping the class limit, photo ownership, and payment exclusion. The screenshot uses the archived fictional review. [Open the example](https://briefready.junaidahamed.cv/app#class-booking) · [Inspect the before-and-after review](docs/08-release/evidence/live-booking.json)
 
+BriefReady explains why it holds a standalone calculation or personal wish and keeps the message ready to edit. A bare project such as **“Draw a floor plan.”** opens a review with a specific question about what the work should cover.
+
 ## How a request becomes a brief
 
 ```mermaid
 flowchart TD
     accTitle: How BriefReady turns a client request into three outputs
-    accDescr: Supported short website requests and exact copy edits use local intake. Other requests use model extraction. Both routes check proposed scope against the original clauses. The checked review supplies the brief, checklist, and ranked questions.
+    accDescr: Supported off-topic input gets guidance. Supported sparse projects and exact copy edits use local review. Other requests use model extraction. Both review paths check proposed scope against the original clauses.
 
     request["Paste the client's request"]
-    request --> local["Short website requests and exact edits<br/>Local intake"]
+    request --> guidance["Recognized standalone non-project input<br/>Explain and invite revision"]
+    request --> local["Supported sparse projects and exact edits<br/>Local review"]
     request --> model["Other requests<br/>Model extraction"]
     local --> check["Check each quote in its original clause"]
     model --> check
@@ -40,6 +43,10 @@ flowchart TD
 All three outputs are ready when the review opens. Select a quoted item to see the client’s words. If you edit its wording, the outputs update together.
 
 ## Benchmarks
+
+The fresh intake comparison reached **10/28 usable reviews** on both builds, with **0/12 explicit unrelated holds** and **0/8 safe mixed reviews** each. The candidate missed the broad release gate. A separate developer-visible v3 replay covers **144 cases across 31 fields** and exactly masked **12/36** mixed asides before extraction. [Intake results and release decision](benchmarks/runs/2026-12-14-request-intake/README.md) · [Public v3 datasets](benchmarks/corpus/v3/README.md) · [Website benchmark](https://briefready.junaidahamed.cv/benchmarks#request-intake)
+
+The guarded release passed a **22/22** targeted regression, with **12/12** intended holds, **0/10** genuine projects wrongly held and **4/4** bare projects getting a purpose question. Automatic mixed filtering stays off. [Targeted checks](benchmarks/runs/2026-12-14-request-intake/targeted-b-README.md)
 
 The Round 3 evidence includes paired comparisons against the filed Round 2 release, a versioned synthetic corpus and an isolated publisher lookup pilot. Use the dated receipts to distinguish tested candidate behavior from the release configuration. [Round 3 evidence](benchmarks/runs/2026-12-14-round3/README.md) · [Open the event-and-print example](https://briefready.junaidahamed.cv/app#event-site-and-print)
 
@@ -73,14 +80,14 @@ npm ci
 npm run dev
 ```
 
-Open the [local workspace](http://127.0.0.1:5173/app). Try **“I want a good website”** or **A clear microjob** for reviews that run entirely on the local server. For model-backed examples such as class booking, copy `.env.example` to a new `.env`, set `ADAPTION_API_KEY`, and restart the server. [Environment settings](.env.example)
+Open the [local workspace](http://127.0.0.1:5173/app). Try **“Draw a floor plan.”** or **A clear microjob** for reviews that run entirely on the local server. For model-backed examples such as class booking, copy `.env.example` to a new `.env`, set `ADAPTION_API_KEY`, and restart the server. [Environment settings](.env.example)
 
 ## Technical reference
 
 <details>
 <summary><strong>How the source, scope records, and exports fit together</strong></summary>
 
-The browser snapshots the message and its revision when you select **Review request**. Short website requests and narrowly defined quoted copy edits can run without inference. For fuller requests, Adaption proposes structured records. Both paths use the same verifier and return the same checked review. [Review endpoint](src/server/api.ts) · [Website intake](src/core/website-intake.ts) · [Exact-edit intake](src/core/exact-edit-intake.ts) · [Extractor and schema](src/server/extract.ts)
+The browser snapshots the message and its revision when you select **Review request**. Guarded intake can explain why a supported standalone input needs revision. The server handles supported sparse project requests and narrowly defined quoted copy edits locally. For fuller requests, Adaption proposes structured records. Both review paths use the same checked model. [Review endpoint](src/server/api.ts) · [Guarded intake](src/core/guarded-request-intake.ts) · [Sparse projects](src/core/sparse-project-intake.ts) · [Extractor and schema](src/server/extract.ts)
 
 1. **Locate the evidence.** A checked quote has a source ID, start and end offsets, and the bounds of its enclosing clause. Offsets are half-open JavaScript UTF-16 positions. `source.text.slice(start, end)` must recover the exact quote. The enclosing words matter when “payments” occurs in “No payments at launch.” [Evidence matching](src/core/evidence.ts) · [Data types](src/core/model.ts)
 2. **Decide what the client committed to.** The verifier checks the candidate against supported language patterns for actors, quantities, conditions, exclusions, and phases. An explicit exclusion can be Confirmed. Ambiguous wording can be Unclear. A Missing decision has no quotation and explains what the answer would settle. An unusable extraction can return a retryable failure. [Verifier](src/core/verify.ts) · [Decision rules](src/core/decisions.ts)

@@ -14,6 +14,8 @@ Use this runbook to choose a benchmark, reproduce the measurements and tell the 
 | Will a tuned checkpoint meet the current extractor's standard? | Trained-extractor runner through the common review handler | Compare the incumbent, stock control and trained variant on the frozen schedule, with a separate training-layout diagnostic. |
 | Can the team claim an improvement on previously unseen work? | Newly sealed paired study following the protocol | Evaluation owners prepare and hold separate case families, run manifests, prompts and keys. Developer-visible reruns are regression evidence. |
 
+Run `npm run corpus:v3` to check or regenerate the frozen developer-visible corpus. Run `npm run eval:intake:v3 -- --check` to verify the dated preflight receipt. It checks whole-request holds and mixed-mask spans before extraction, without provider credentials. The fresh paired inputs and answer keys stay in evaluator custody. [Public corpus and design notes](corpus/v3/README.md) · [Intake study](runs/2026-12-14-request-intake/README.md)
+
 ## Environment and evidence location
 
 - Run commands from a known repository checkout. Record `git rev-parse HEAD`, runtime changes, `node --version`, `npm --version` and relevant browser, Python and deployment versions. The project pins Node `24.x` in [package.json](../package.json). Use that version for a fresh checkout. The grade aggregator uses Python 3 and the standard library.

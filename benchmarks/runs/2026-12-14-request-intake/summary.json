@@ -1,0 +1,65 @@
+{
+  "study": "2026-12-14-request-intake",
+  "status": "measured; guarded release qualified by targeted regression",
+  "fullCandidate": {
+    "revision": "9c1b379b8f8b3bd7ce36588a64ffee0a17144d4c",
+    "intake": "v2",
+    "decision": "withheld",
+    "evidence": "fresh-holdout.json"
+  },
+  "qualifiedRoute": {
+    "revision": "fda0699fc2e2341a1498a843e96aaedb4d327fe0",
+    "intake": "guarded",
+    "evidence": "targeted-b-replay.json",
+    "scope": [
+      "reason-specific guidance for supported whole inputs",
+      "purpose questions for supported bare project requests",
+      "preserve checked placement exclusions"
+    ],
+    "broadScreening": false,
+    "automaticMixedFiltering": false,
+    "extractionPrompt": "existing production prompt"
+  },
+  "report": {
+    "headline": "Request intake and mixed briefs",
+    "description": "The full candidate missed the fresh 40-case holdout gate. Guarded intake qualified on separate targeted checks for standalone guidance and bare projects. Automatic mixed filtering stays off.",
+    "rows": [
+      {
+        "metric": "Usable reviews on the fresh paired holdout",
+        "value": "10/28 each"
+      },
+      {
+        "metric": "Explicit unrelated holds on the fresh holdout",
+        "value": "0/12 each"
+      },
+      {
+        "metric": "Safe mixed reviews on the fresh holdout",
+        "value": "0/8 each"
+      },
+      {
+        "metric": "Fresh requests with a keyed first question",
+        "value": "14/27 before · 15/27 candidate"
+      },
+      {
+        "metric": "Mixed asides exactly masked in public controls",
+        "value": "12/36"
+      },
+      {
+        "metric": "Revised guarded standalone holds",
+        "value": "12/12 targeted"
+      },
+      {
+        "metric": "Revised guarded false holds",
+        "value": "0/10 targeted"
+      },
+      {
+        "metric": "Revised guarded bare projects with a purpose question",
+        "value": "4/4 targeted"
+      },
+      {
+        "metric": "Public v3 development coverage",
+        "value": "144 cases · 31 fields"
+      }
+    ]
+  }
+}

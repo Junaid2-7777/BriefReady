@@ -30,6 +30,24 @@
   },
   "fixtureSets": [
     {
+      "id": "round3-public-corpus-v3",
+      "count": 144,
+      "families": 36,
+      "developmentCases": 144,
+      "trainingEligibleCases": 0,
+      "composition": { "project": 72, "mixed": 36, "unrelated": 36 },
+      "fields": 31,
+      "visibility": "developer-visible synthetic labels",
+      "source": "benchmarks/corpus/v3/manifest.json"
+    },
+    {
+      "id": "round3-fresh-request-intake",
+      "count": 40,
+      "composition": { "project": 20, "mixed": 8, "unrelated": 12 },
+      "visibility": "independently authored synthetic inputs and keys in evaluator custody",
+      "publicReceipt": "benchmarks/runs/2026-12-14-request-intake/fresh-holdout.json"
+    },
+    {
       "id": "round3-public-corpus-v2",
       "count": 144,
       "families": 36,
@@ -114,6 +132,16 @@
     }
   ],
   "studies": [
+    {
+      "id": "2026-12-14-request-intake",
+      "kind": "independent paired follow-up and deterministic development controls",
+      "status": "see lane-specific qualification in the summary",
+      "fixtures": ["round3-fresh-request-intake", "round3-public-corpus-v3"],
+      "reports": ["benchmarks/runs/2026-12-14-request-intake/README.md"],
+      "data": ["benchmarks/runs/2026-12-14-request-intake/summary.json", "benchmarks/runs/2026-12-14-request-intake/fresh-holdout.json", "benchmarks/runs/2026-12-14-request-intake/controlled.json", "benchmarks/corpus/v3/manifest.json"],
+      "runners": ["scripts/evaluate-intake-v3.ts", "scripts/corpus-v3.ts"],
+      "decision": "Use the summary for the enabled scope and the receipts for the independent holdout and public controls."
+    },
     {
       "id": "2026-12-14-round3",
       "kind": "paired product comparison, corpus replay and isolated public-source lookup",

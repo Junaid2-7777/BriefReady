@@ -1,0 +1,1846 @@
+{
+  "study": "2026-12-14-request-intake-public-v3",
+  "evidenceType": "developer-visible deterministic intake replay",
+  "corpus": {
+    "path": "benchmarks/corpus/v3/development.json",
+    "version": "3.0.0",
+    "sha256": "ae49df91f505ec19afae3ac0b03f15b007598918851a97224dddf121916d8a66"
+  },
+  "matcherSha256": "4fa4c127ada35b836c928d2711a0fab41f551f8e42478407b65f55206127c5f8",
+  "guardedMatcherSha256": "dc891728b277d1cee857f5d6c6b4d9b60788d3e1551d2ae54ba168c7690af807",
+  "command": "npm run eval:intake:v3",
+  "notes": [
+    "No model calls, model outputs or blind inputs. The rule pass is evaluated before any extraction.",
+    "Holds measure v2/screen preflight and the revised guarded route. Masks measure v2 only.",
+    "Exact mixed masks require a one-to-one span match with the labelled exclusions and preserve every labelled project or governing span. Harmless boundary deviations count as misses.",
+    "Preserved source spans do not establish that a model or verifier retained those requirements in its output."
+  ],
+  "totals": {
+    "cases": 144,
+    "unrelatedHeld": [
+      25,
+      36
+    ],
+    "guardedUnrelatedHeld": [
+      1,
+      36
+    ],
+    "falseHolds": [
+      0,
+      108
+    ],
+    "guardedFalseHolds": [
+      0,
+      108
+    ],
+    "exactMixedMasks": [
+      12,
+      36
+    ],
+    "maskedMixed": [
+      13,
+      36
+    ],
+    "reviewableWithGoverningRefsPreserved": [
+      108,
+      108
+    ],
+    "caseMaskInvariants": [
+      144,
+      144
+    ]
+  },
+  "domains": {
+    "architecture": {
+      "cases": 24,
+      "unrelatedHeld": [
+        4,
+        6
+      ],
+      "guardedUnrelatedHeld": [
+        0,
+        6
+      ],
+      "falseHolds": [
+        0,
+        18
+      ],
+      "guardedFalseHolds": [
+        0,
+        18
+      ],
+      "exactMixedMasks": [
+        3,
+        6
+      ],
+      "maskedMixed": [
+        3,
+        6
+      ],
+      "reviewableWithGoverningRefsPreserved": [
+        18,
+        18
+      ],
+      "caseMaskInvariants": [
+        24,
+        24
+      ]
+    },
+    "general": {
+      "cases": 32,
+      "unrelatedHeld": [
+        7,
+        8
+      ],
+      "guardedUnrelatedHeld": [
+        0,
+        8
+      ],
+      "falseHolds": [
+        0,
+        24
+      ],
+      "guardedFalseHolds": [
+        0,
+        24
+      ],
+      "exactMixedMasks": [
+        6,
+        8
+      ],
+      "maskedMixed": [
+        6,
+        8
+      ],
+      "reviewableWithGoverningRefsPreserved": [
+        24,
+        24
+      ],
+      "caseMaskInvariants": [
+        32,
+        32
+      ]
+    },
+    "software": {
+      "cases": 64,
+      "unrelatedHeld": [
+        9,
+        16
+      ],
+      "guardedUnrelatedHeld": [
+        0,
+        16
+      ],
+      "falseHolds": [
+        0,
+        48
+      ],
+      "guardedFalseHolds": [
+        0,
+        48
+      ],
+      "exactMixedMasks": [
+        2,
+        16
+      ],
+      "maskedMixed": [
+        2,
+        16
+      ],
+      "reviewableWithGoverningRefsPreserved": [
+        48,
+        48
+      ],
+      "caseMaskInvariants": [
+        64,
+        64
+      ]
+    },
+    "vehicle-procurement": {
+      "cases": 24,
+      "unrelatedHeld": [
+        5,
+        6
+      ],
+      "guardedUnrelatedHeld": [
+        1,
+        6
+      ],
+      "falseHolds": [
+        0,
+        18
+      ],
+      "guardedFalseHolds": [
+        0,
+        18
+      ],
+      "exactMixedMasks": [
+        1,
+        6
+      ],
+      "maskedMixed": [
+        2,
+        6
+      ],
+      "reviewableWithGoverningRefsPreserved": [
+        18,
+        18
+      ],
+      "caseMaskInvariants": [
+        24,
+        24
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "S01-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S01-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S01-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S01-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S02-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S02-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S02-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S02-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S03-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S03-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S03-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S03-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S04-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S04-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S04-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S04-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S05-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S05-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S05-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S05-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S06-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S06-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S06-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S06-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": "general_question",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S07-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S07-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S07-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 50,
+          "end": 108
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S07-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S08-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S08-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S08-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S08-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S09-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S09-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S09-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S09-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S10-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S10-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S10-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 50,
+          "end": 105
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S10-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": "general_question",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S11-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S11-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S11-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S11-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": "general_question",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S12-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S12-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S12-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S12-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": "general_question",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S13-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S13-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S13-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S13-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S14-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S14-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S14-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S14-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S15-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S15-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S15-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S15-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S16-A",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S16-B",
+      "domain": "software",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S16-M",
+      "domain": "software",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "S16-X",
+      "domain": "software",
+      "expected": "off-topic",
+      "reason": "general_question",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A01-A",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A01-B",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A01-M",
+      "domain": "architecture",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 45,
+          "end": 97
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A01-X",
+      "domain": "architecture",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A02-A",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A02-B",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A02-M",
+      "domain": "architecture",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 190,
+          "end": 249
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A02-X",
+      "domain": "architecture",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A03-A",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A03-B",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A03-M",
+      "domain": "architecture",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A03-X",
+      "domain": "architecture",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A04-A",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A04-B",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A04-M",
+      "domain": "architecture",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A04-X",
+      "domain": "architecture",
+      "expected": "off-topic",
+      "reason": "general_question",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A05-A",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A05-B",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A05-M",
+      "domain": "architecture",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A05-X",
+      "domain": "architecture",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A06-A",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A06-B",
+      "domain": "architecture",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A06-M",
+      "domain": "architecture",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 39,
+          "end": 79
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "A06-X",
+      "domain": "architecture",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V01-A",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V01-B",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V01-M",
+      "domain": "vehicle-procurement",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V01-X",
+      "domain": "vehicle-procurement",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V02-A",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V02-B",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V02-M",
+      "domain": "vehicle-procurement",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 100,
+          "end": 138
+        }
+      ],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V02-X",
+      "domain": "vehicle-procurement",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V03-A",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V03-B",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V03-M",
+      "domain": "vehicle-procurement",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 52,
+          "end": 75
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V03-X",
+      "domain": "vehicle-procurement",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V04-A",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V04-B",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V04-M",
+      "domain": "vehicle-procurement",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V04-X",
+      "domain": "vehicle-procurement",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V05-A",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V05-B",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V05-M",
+      "domain": "vehicle-procurement",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V05-X",
+      "domain": "vehicle-procurement",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V06-A",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V06-B",
+      "domain": "vehicle-procurement",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V06-M",
+      "domain": "vehicle-procurement",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "V06-X",
+      "domain": "vehicle-procurement",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": true,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G01-A",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G01-B",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G01-M",
+      "domain": "general",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 47,
+          "end": 103
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G01-X",
+      "domain": "general",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G02-A",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G02-B",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G02-M",
+      "domain": "general",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 0,
+          "end": 38
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G02-X",
+      "domain": "general",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G03-A",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G03-B",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G03-M",
+      "domain": "general",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 92,
+          "end": 132
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G03-X",
+      "domain": "general",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G04-A",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G04-B",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G04-M",
+      "domain": "general",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 58,
+          "end": 95
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G04-X",
+      "domain": "general",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G05-A",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G05-B",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G05-M",
+      "domain": "general",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G05-X",
+      "domain": "general",
+      "expected": "off-topic",
+      "reason": "general_question",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G06-A",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G06-B",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G06-M",
+      "domain": "general",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 0,
+          "end": 54
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G06-X",
+      "domain": "general",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G07-A",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G07-B",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G07-M",
+      "domain": "general",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G07-X",
+      "domain": "general",
+      "expected": "off-topic",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G08-A",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G08-B",
+      "domain": "general",
+      "expected": "project",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G08-M",
+      "domain": "general",
+      "expected": "mixed",
+      "reason": null,
+      "guardedHeld": false,
+      "mixedMask": [
+        {
+          "start": 88,
+          "end": 147
+        }
+      ],
+      "exactMixedMask": true,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    },
+    {
+      "id": "G08-X",
+      "domain": "general",
+      "expected": "off-topic",
+      "reason": "personal_request",
+      "guardedHeld": false,
+      "mixedMask": [],
+      "exactMixedMask": false,
+      "governingRefsPreserved": true,
+      "sourceMaskVerified": true
+    }
+  ]
+}

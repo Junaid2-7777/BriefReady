@@ -41,7 +41,7 @@ export const engineeringContext = {
       example: { text: 'I want a good website', revision: 1 },
       success: 'HTTP 200 with { review, meta } on the legacy path. Negotiated reviewed outcomes also return outcome and intake. Negotiated held outcomes return outcome, source, intake and meta. Consumers should compare original text and revision against the outstanding request before accepting results.',
       metadata: {
-        provider: 'Adaption for model-backed extraction, BriefReady for supported short website requests and exact copy edits.',
+        provider: 'Adaption for model-backed extraction, BriefReady for local holds, supported sparse project requests and exact copy edits.',
         model: 'Reported provider model ID when valid, otherwise the configured model. Null on the local path.',
         extractor: 'Version of the local extractor prompt/schema configuration.',
         durationMs: 'Elapsed handler time after validation and admission, rounded to milliseconds.',
@@ -60,7 +60,7 @@ export const engineeringContext = {
       { status: 408, codes: ['request_body_timeout', 'cancelled'], action: 'The upload timed out or the review was interrupted. Submit again if the result is still wanted.' },
       { status: 413, codes: ['request_too_large'], action: 'Shorten the submitted text or reduce the JSON body size.' },
       { status: 415, codes: ['unsupported_media_type', 'unsupported_content_encoding'], action: 'Send uncompressed application/json.' },
-      { status: 422, codes: ['verification_failed'], action: 'The candidate could not be verified. The client keeps the source available for another attempt.' },
+      { status: 422, codes: ['verification_failed', 'needs_project_details'], action: 'Keep the original text available. Retry a verification error, or add the work and goal when the negotiated response asks for project details.' },
       { status: 429, codes: ['review_rate_limited', 'service_busy', 'provider_busy'], action: 'Observe Retry-After. The workspace retains the draft and waits for the cooldown to expire.' },
       { status: 500, codes: ['review_failed'], action: 'An unexpected error stopped the review. Retry from the draft.' },
       { status: 502, codes: ['provider_unavailable', 'provider_invalid_output'], action: 'Transport failed or the model returned unusable output. Keep the source and retry.' },
@@ -76,7 +76,8 @@ export const engineeringContext = {
     defaultReasoningEffort: defaults.reasoningEffort,
     extractorVersion: EXTRACTOR_VERSION,
     branches: [
-      'The handler checks admission limits, assigns a request source ID and tries deterministic website intake. A narrow grammar recognizes short whole requests for a website, optionally including a vague quality or pace. It derives a website task and missing purpose, page scope and content ownership. Recognized vague words receive their own sourced questions.',
+      'The handler checks admission limits and assigns a request source ID. Negotiated modern modes can hold supported non-project inputs without inference and ask the user to edit their unchanged draft. Supported bare requests for an API, floor plan and other named deliverables receive a purpose question before estimation. A narrow website grammar keeps a website task while asking about missing purpose, page scope and content ownership.',
+      'Only the v2 candidate masks an independent aside before extraction. It preserves UTF-16 offsets and line breaks, and checks retained candidates against the original source. Use the dated intake receipt for comparisons and the health response for the active mode.',
       'Matching local requests pass through the checker and decision builder and finish without an API key. Requests outside the grammar use the configured server-side provider. A provider failure returns a typed error.',
       'The provider receives a system instruction and one user-role JSON object containing clientRequest. It receives the submitted text as data. The server requests strict structured output with temperature 0, stream false and store false. The call has no tools. The connector expects one completed choice and rejects refusal, tool calls, empty/unusable replies and invalid candidate payloads.',
       'The application parses required keys, types, enum values, length/count bounds and record references again locally. Candidate identifiers must be unique and contain only ASCII letters, digits, underscores, periods or hyphens. Affected IDs must exist and cannot refer to the record itself. Only a missing commitment may omit its quote. Missing records have their candidate quote and context cleared.',
@@ -88,7 +89,7 @@ export const engineeringContext = {
       sourceRefs: ['src/server/extract.ts'],
     },
     structuredOutput: EXTRACTOR_FORMAT,
-    sourceRefs: ['src/server/extract.ts', 'src/server/adaption.ts', 'src/server/api.ts', 'src/core/website-intake.ts', 'src/core/verify.ts', 'src/server/recovery.test.ts'],
+    sourceRefs: ['src/server/extract.ts', 'src/server/adaption.ts', 'src/server/api.ts', 'src/core/website-intake.ts', 'src/core/request-intake.ts', 'src/core/sparse-project-intake.ts', 'src/core/verify.ts', 'src/server/recovery.test.ts'],
   },
   sharedData: {
     recordTypes,
