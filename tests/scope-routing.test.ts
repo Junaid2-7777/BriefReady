@@ -114,3 +114,34 @@ test('wholly omitted explicit exclusions and ownership survive without promoting
     ['deliverable', rows[0].quote], ['responsibility', rows[1].quote], ['exclusion', rows[2].quote],
   ]);
 });
+
+test('one-pass routing uses one provider call and drops a candidate keyed to the verified aside', async () => {
+  const job = 'Rebuild the clinic booking page.';
+  const aside = 'Which hiking boots should I buy for my holiday?';
+  const limit = 'No payment processing at launch.';
+  const text = [job, aside, limit].join(' ');
+  let combined = 0;
+  const api = createApiHandler({
+    env: { ...env, BRIEFREADY_INTAKE: 'one-pass' },
+    routeScope: async () => assert.fail('One-pass reviews must not invoke a separate relevance request'),
+    extractScope: async () => assert.fail('One-pass reviews must not invoke a separate extraction request'),
+    extractCombined: async urls => {
+      combined += 1;
+      assert.deepEqual(urls.map(({ quote }) => quote), [job, aside, limit]);
+      return { ...metadata, roles: ['work', 'aside', 'context'], records: [
+        { at: '1', focus: null, type: 'deliverable', commitment: 'required', statement: job, field: null, question: null },
+        { at: '2', focus: null, type: 'deliverable', commitment: 'required', statement: 'Buy hiking boots', field: null, question: null },
+      ] };
+    },
+  });
+  const response = await api(request(text));
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.intake.kind, 'mixed');
+  assert.equal(result.review.source.text, text);
+  const checklist = serializeOutput(derive(result.review, {}).lines, 'checklist');
+  assert.doesNotMatch(checklist, /hiking boots/);
+  assert.match(checklist, /payment processing at launch/);
+  assert.equal(result.meta.attempts, 1);
+  assert.equal(combined, 1);
+});

@@ -12,7 +12,9 @@ import { AdaptionError, ExtractionShapeError, adaptionConfig, boundedInteger, is
 import { EXTRACTOR_VERSION, extractAdaption, verificationRepairHints, type RepairReason, type VerificationRepairHint } from './extract.ts';
 import { BodyTooLargeError, readJson } from './json.ts';
 import { createReviewLimiter } from './rate-limit.ts';
-import { extractRoutedAdaption, routeAdaption, ROUTED_EXTRACTOR_VERSION } from './routed-extract.ts';
+import {
+  bindScopeRecords, extractOnePassAdaption, extractRoutedAdaption, ONE_PASS_EXTRACTOR_VERSION, routeAdaption, ROUTED_EXTRACTOR_VERSION,
+} from './routed-extract.ts';
 import { productionSecurityHeaders } from './security-headers.ts';
 
 const MAX_REQUEST_BYTES = MAX_SOURCE_LENGTH * 6 + 1_024;
@@ -96,6 +98,7 @@ export function createApiHandler({
   extract = extractAdaption,
   routeScope = routeAdaption,
   extractScope = extractRoutedAdaption,
+  extractCombined = extractOnePassAdaption,
   now = () => performance.now(),
   allowRepair = true,
 }: {
@@ -103,12 +106,13 @@ export function createApiHandler({
   extract?: typeof extractAdaption;
   routeScope?: typeof routeAdaption;
   extractScope?: typeof extractRoutedAdaption;
+  extractCombined?: typeof extractOnePassAdaption;
   now?: () => number;
   allowRepair?: boolean;
 } = {}): (request: Request, peer?: RequestPeer) => Promise<Response> {
   const config = adaptionConfig(env);
   const preference = env.BRIEFREADY_INTAKE ?? 'guarded';
-  const intakeMode: IntakeMode = preference === 'v1' || preference === 'v2' || preference === 'routed' || preference === 'screen' || preference === 'guarded' ||
+  const intakeMode: IntakeMode = preference === 'v1' || preference === 'v2' || preference === 'routed' || preference === 'one-pass' || preference === 'screen' || preference === 'guarded' ||
     preference === 'mixed' || preference === 'review' ? preference : 'off';
   const maxConcurrent = boundedInteger(env.BRIEFREADY_MAX_CONCURRENT_REVIEWS, 8, 1, 24);
   const startsPerMinute = boundedInteger(env.BRIEFREADY_MAX_REVIEWS_PER_MINUTE, 180, 1, 600);
@@ -125,7 +129,8 @@ export function createApiHandler({
         status: config.apiKey ? 'ready' : 'unconfigured',
         provider: 'Adaption',
         model: config.model,
-        configuration: intakeMode === 'routed' ? ROUTED_EXTRACTOR_VERSION : EXTRACTOR_VERSION,
+        configuration: intakeMode === 'one-pass' ? ONE_PASS_EXTRACTOR_VERSION
+          : intakeMode === 'routed' ? ROUTED_EXTRACTOR_VERSION : EXTRACTOR_VERSION,
         intake: intakeMode,
       }, config.apiKey ? 200 : 503);
     }
@@ -182,7 +187,8 @@ export function createApiHandler({
 
     active += 1;
     const source: Source = { id: randomUUID(), text: body.text, revision: body.revision, kind: 'request' };
-    const routed = mode === 'routed';
+    const onePass = mode === 'one-pass';
+    const routed = mode === 'routed' || onePass;
     const modern = routed || mode === 'v2' || mode === 'screen' || mode === 'guarded';
     const legacyIntake = mode === 'v1' || mode === 'mixed' || mode === 'review';
     const intake = mode === 'guarded' || routed ? assessGuardedRequest(source)
@@ -191,6 +197,7 @@ export function createApiHandler({
     let project = maskExcluded(source, excluded);
     let projectKind: 'project' | 'unclassified' = routed ? 'unclassified' : 'project';
     let projectUnits: Passage[] | undefined;
+    const combinedUnits = onePass ? scopePassages(source) : [];
     const deadlineAt = Math.min(requestStartedAt + REQUEST_CEILING_MS, startedAt + config.timeoutMs);
     const modelDeadline = AbortSignal.timeout(Math.max(0, Math.ceil(deadlineAt - now())));
     const signal = AbortSignal.any([request.signal, modelDeadline]);
@@ -199,7 +206,7 @@ export function createApiHandler({
     let attempts = 0;
     let firstFailure: RepairReason | undefined;
     const metadata = (): ReviewMetadata => ({
-      provider: 'Adaption', model, extractor: routed ? ROUTED_EXTRACTOR_VERSION
+      provider: 'Adaption', model, extractor: onePass ? ONE_PASS_EXTRACTOR_VERSION : routed ? ROUTED_EXTRACTOR_VERSION
         : `${EXTRACTOR_VERSION}${mode === 'v2' ? '-scope-v2' : legacyIntake ? '-intake-v1' : ''}`,
       durationMs: Math.round(now() - startedAt), sourceCodeUnits: source.text.length, usage, attempts,
       ...(firstFailure ? { firstFailure } : {}),
@@ -222,6 +229,41 @@ export function createApiHandler({
       requireAvailableTime();
       attempts += 1;
       if (repairReason) firstFailure = repairReason;
+      if (onePass && combinedUnits.length > 0 && combinedUnits.length <= 96) {
+        let proposed: Awaited<ReturnType<typeof extractOnePassAdaption>>;
+        try {
+          proposed = await extractCombined(combinedUnits, config, { signal, ...(repairReason && { repair: repairHint ?? repairReason }) });
+        } catch (error) {
+          if (error instanceof AdaptionError) recordUsage(error.usage);
+          throw error;
+        }
+        model = proposed.model;
+        recordUsage(proposed.usage);
+        requireAvailableTime();
+        const originalIds = new Set(combinedUnits.map(unit => unit.id));
+        if (proposed.records.some(({ at, commitment }) => !at ? commitment !== 'missing' : !originalIds.has(at))) {
+          throw new VerificationError('quote-not-found');
+        }
+        const routing = proposed.roles ? checkScopeRouting(source, combinedUnits, proposed.roles) : null;
+        if (routing && 'outcome' in routing) return routing;
+        excluded = routing?.excluded ?? [];
+        projectKind = routing && proposed.roles?.includes('work') && !proposed.roles.some(role => role === 'aside' || role === 'unclear')
+          ? 'project' : 'unclassified';
+        project = maskExcluded(source, excluded);
+        const retained = combinedUnits.map((unit, i) => ({ ...unit, role: proposed.roles?.[i] })).filter(unit =>
+          !excluded.some(span => span.start <= unit.start && unit.end <= span.end));
+        const retainedIds = new Set(retained.map(unit => unit.id));
+        const records = proposed.records.filter(record => !record.at || retainedIds.has(record.at));
+        let candidates;
+        try {
+          candidates = bindScopeRecords(records, retained, project.text);
+        } catch {
+          throw new VerificationError('quote-not-found');
+        }
+        const result = checkedProject(verify(project, candidates));
+        requireAvailableTime();
+        return result;
+      }
       let extracted: Awaited<ReturnType<typeof extractAdaption>>;
       try {
         extracted = routed ? await extractScope(project.text, projectUnits ?? scopePassages(project), config, {
@@ -266,7 +308,7 @@ export function createApiHandler({
         const error = new AdaptionError('not_configured');
         return failure(error.status, { code: error.code, message: error.message, retryable: true });
       }
-      if (routed) {
+      if (mode === 'routed') {
         const units = scopePassages(source);
         if (units.length > 0 && units.length <= 96) {
           requireAvailableTime();
