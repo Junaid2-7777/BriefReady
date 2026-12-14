@@ -72,6 +72,7 @@ test('locates source words when an exact candidate’s terminal punctuation was 
   for (const source of [
     'Fix the footer capitalization. The example screen shows how to change the invoice currency!',
     'Fix the footer capitalization. Support mentioned that they would normally change the invoice currency!',
+    'Fix the footer capitalization. The example screen shows:\nChange the invoice currency!',
     'Change the invoice currency only in the sandbox!',
   ]) {
     assert.throws(() => read(source, { statement: 'Change the invoice currency.', quote: 'Change the invoice currency.' }),

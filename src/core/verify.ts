@@ -66,10 +66,12 @@ export function locate(source: Source, candidate: CandidateRecord, index: Return
     // make an example or a report look like an independent assignment.
     const wording = quotation.replace(/[.!?]+$/u, '');
     if (terms(wording).size >= 2) {
-      const passageByStart = new Map(index.passages.map(passage => [passage.start, passage.end]));
+      const passageByStart = new Map(index.passages.map((passage, position) => [passage.start, { passage, position }]));
       matches = index.find(wording).filter(({ start, end }) => {
-        const passageEnd = passageByStart.get(start);
-        return passageEnd !== undefined && end <= passageEnd && /^[.!?;]*$/u.test(source.text.slice(end, passageEnd));
+        const match = passageByStart.get(start);
+        if (!match || end > match.passage.end || !/^[.!?;]*$/u.test(source.text.slice(end, match.passage.end))) return false;
+        const previous = index.passages[match.position - 1];
+        return !previous || !/[:,]$/u.test(source.text.slice(previous.start, previous.end));
       });
     }
   }
