@@ -140,15 +140,14 @@ test('assist preserves questions, conditions and literal wording that can govern
   }
 });
 
-test('an unmarked project question stays available when the extractor declines an aside', async () => {
+test('a project question stays available despite different terms or a soft discourse marker', async () => {
   const work = 'Build a password reset flow.';
-  const question = 'How long does a recovery link stay valid?';
-  const original = `${work} ${question}`;
-  for (const approvedAsides of [[], [0]]) {
+  for (const question of ['How long does a recovery link stay valid?', 'By the way, how long does a recovery link stay valid?']) {
+    const original = `${work} ${question}`;
     const api = createApiHandler({ env: { ...env, BRIEFREADY_INTAKE: 'assist' }, extract: async (text, _config, options) => {
       assert.equal(text, original);
-      assert.deepEqual(options?.possibleAsides, [question]);
-      return { model, usage: null, approvedAsides, candidates: { records: [
+      assert.deepEqual(options?.possibleAsides, []);
+      return { model, usage: null, approvedAsides: [0], candidates: { records: [
         candidate({ id: 'reset', quote: work, statement: work }),
         candidate({ id: 'lifetime', type: 'workflow', commitment: 'undecided', quote: question, statement: question,
           field: 'reset.expiry', question, affects: ['reset'] }),

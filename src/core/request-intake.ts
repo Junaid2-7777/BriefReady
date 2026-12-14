@@ -5,6 +5,8 @@ import type { Review, Source } from './model.ts';
 import { VerificationError } from './verify.ts';
 
 const aside = /^(?:(?:unrelated|off[- ]topic)(?: (?:personal|side))?(?: (?:question|ask|note|aside))?|(?:separate|personal|side|random) (?:question|ask|note|aside)|separately|by the way|btw|on (?:another|a personal|an unrelated) note|p\.?s\.?)(?:[\s:.,!–—-]+|$)/u;
+const explicitDisconnection = /^(?:(?:unrelated|off[- ]topic|random|personal)\b|on an unrelated note\b)/u;
+const generalTrivia = /^(?:(?:who|what person) (?:invented|discovered|wrote|won)\b|define\b|give me (?:an?|some) (?:joke|riddle|recipe|trivia)\b|tell me (?:a|an|some) (?:joke|riddle|fun facts?|trivia)\b)/u;
 const decoration = /^[\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u200D\s]+/u;
 const courtesy = /^(?:(?:hi|hey|hello|hiya|thanks?|thank you|good (?:morning|afternoon|evening)|goodbye|how are you|hope you(?:'re| are) well)(?: (?:team|there|everyone|so much))?[\s.,!?]+)*(?:hi|hey|hello|hiya|thanks?|thank you|good (?:morning|afternoon|evening)|goodbye|how are you|hope you(?:'re| are) well)(?: (?:team|there|everyone|so much))?[\s.,!?]*$/u;
 const action = 'add|analyse|analyze|audit|automate|build|change|configure|convert|create|deploy|design|develop|document|draw|edit|enable|fix|implement|inspect|install|integrate|inventory|launch|make|migrate|monitor|plan|prepare|print|produce|proofread|prototype|publish|record|redesign|refactor|remove|render|replace|report|research|review|rewrite|run|set up|shortlist|summari[sz]e|test|translate|update|validate|write';
@@ -118,12 +120,16 @@ export function assessRequest(source: Source, filterMixed = true, assist = false
     if (marker) return false;
     const explicit = aside.test(parts[i]) || markerAt(i - 1);
     const text = parts[i].replace(aside, '');
-    const conversational = assist && conversationalLead.test(text) && !connective.test(text) && !projectSignal(text, true);
-    if (span.quote.length > 240 || (!reasons[i] && !conversational) || reasons[i] === 'social_only') return false;
-    const personal = reasons[i] === 'personal_request' && (text.endsWith('?') || personalAsk.test(text) || assist && personalSetting.test(text));
-    const independentQuestion = assist && reasons[i] === 'general_question' && text.endsWith('?') && !connective.test(text);
-    if (!explicit && reasons[i] !== 'arithmetic_question' && !personal && !independentQuestion && !conversational) return false;
-    if (assist && (projectPointer.test(text) || quotedWording(span.quote).length > 0)) return false;
+    if (span.quote.length > 240 || reasons[i] === 'social_only') return false;
+    if (assist) {
+      const disclaimed = explicitDisconnection.test(parts[i]) || markerAt(i - 1) && explicitDisconnection.test(parts[i - 1]);
+      const independent = reasons[i] === 'arithmetic_question' || generalTrivia.test(text) ||
+        reasons[i] === 'personal_request' && (personalSetting.test(text) || personalWish.test(text)) ||
+        disclaimed && conversationalLead.test(text);
+      if (!independent || connective.test(text) || projectPointer.test(text) || projectSignal(text, true) ||
+        quotedWording(span.quote).length > 0) return false;
+    } else if (!reasons[i] || !explicit && reasons[i] !== 'arithmetic_question' &&
+      !(reasons[i] === 'personal_request' && (text.endsWith('?') || personalAsk.test(text)))) return false;
     return !couldGovern(parts[i - (markerAt(i - 1) ? 2 : 1)] ?? '', parts[i], parts[i + 1] ?? '');
   });
   const excluded: IntakeSpan[] = [];

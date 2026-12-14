@@ -11,7 +11,7 @@ import {
 } from './adaption.ts';
 
 export const EXTRACTOR_VERSION = 'briefready-r3-v2';
-export const QUALITY_EXTRACTOR_VERSION = 'briefready-r3-v5';
+export const QUALITY_EXTRACTOR_VERSION = 'briefready-r3-v6';
 
 export type RepairReason = 'verification_failed' | 'provider_invalid_output';
 
