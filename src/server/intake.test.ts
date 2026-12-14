@@ -120,7 +120,7 @@ test('a confirmed conversational hold needs both a local cue and an empty model 
 });
 
 test('guarded conversation screening does not add a second normal call or filter mixed scope', async () => {
-  const unrelated = 'What version of Java introduced records?';
+  const unrelated = 'I read about echoes yesterday. Would a tunnel make a humming sound louder?';
   const scoped = 'Prepare the release notes for our review.';
   const mixed = `${scoped} Unrelated, ${unrelated}`;
   const calls: { text: string; screen?: boolean; asides?: string[] }[] = [];
