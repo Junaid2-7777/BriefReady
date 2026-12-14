@@ -14,7 +14,7 @@ const farewell = /^(?:have (?:a (?:good|great|nice|lovely|restful|wonderful|plea
 const keyboardNoise = /^(?:[.:!? ,=_*-]*(?:qwerty(?:uiop)?|asdf(?:ghjkl)?|zxcv(?:bnm)?|jkl|hjkl|lkjhg))+[.:!? ,=_*-]*$/u;
 const consumerItem = '(?:car|vehicle|motorcycle|motorbike|bicycle|bike|scooter|van|truck|suv|hatchback|sedan|phone|smartphone|laptop|computer|tablet|camera|headphones|headset|watch|television|tv|couch|sofa|chair|desk|bed|mattress|rug|toaster|kettle|blender|microwave|fridge|refrigerator|dishwasher|washing machine|vacuum cleaner|book|guitar|piano|tent|backpack|umbrella|suitcase|cat|dog|pet|apartment|house|flat)';
 const consumerWish = new RegExp(
-  `^(?:(?:i|we) (?:wish (?:i|we) (?:had|owned)|want|need|would like)|(?:i|we)'d like) (?:to (?:buy|get|lease|rent|adopt) )?an? (?:(?:new|used|cheap|better|second[- ]hand|electric|hybrid|compact|small|reliable|family|basic|automatic|used electric) )?${consumerItem}[.?!]*$`,
+  `^(?:(?:i|we) (?:wish (?:i|we) (?:had|owned)|want|need|would like)|(?:i|we)'d like|(?:i am|i'm|we are|we're) (?:looking|shopping) for) (?:to (?:buy|get|lease|rent|adopt) )?an? (?:(?:new|used|cheap|better|second[- ]hand|electric|hybrid|compact|small|reliable|family|basic|automatic|used electric) )?${consumerItem}[.?!]*$`,
   'u',
 );
 

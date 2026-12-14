@@ -9,6 +9,15 @@ function read(source: string, change: Partial<CandidateRecord> & Pick<CandidateR
   return verify(sourceOf(source), { records: [candidate({ id: 'focus', ...change })] }).records[0];
 }
 
+test('retains the exact placement limit on an exclusion', () => {
+  const quote = 'Keep answer keys off the back cover.';
+  const record = read(quote, { statement: 'Omit all answer keys.', quote, type: 'exclusion', commitment: 'excluded' });
+  assert.equal(record.commitment, 'excluded');
+  assert.equal(record.statement, quote);
+  const task = 'Keep the toggle on the right edge.';
+  assert.equal(read(task, { statement: task, quote: task }).commitment, 'required');
+});
+
 test('preserves the requested field order when the candidate swaps it', () => {
   const source = 'Use SKU before Quantity.';
   const checked = read(source, { statement: 'Use Quantity before SKU.', quote: source });
