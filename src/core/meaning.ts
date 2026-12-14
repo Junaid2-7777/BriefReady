@@ -54,6 +54,8 @@ export function canonicalPhase(value: string): string {
 
 const uncertainty = /\b(?:(?:haven't|hasn't|have not|has not|never) (?:yet )?(?:decided|specified|chosen|picked|selected|settled|confirmed|determined|agreed)|(?:have|has) yet to (?:decide|specify|choose|pick|select|settle|confirm|determine|agree)|(?:still |currently )?(?:discussing|debating|considering|deciding|figuring out) (?:if|whether|how|when|which)|(?:not sure|not certain|uncertain|unsure|don't know|do not know|need to (?:know|decide|confirm)) (?:if|whether|how|when|which|what|who)|(?:undecided|unresolved|tbd|not yet (?:known|decided|agreed)|to be (?:confirmed|determined|decided|agreed)|to follow|up in the air|jury (?:is|'s) still out|still (?:open|unknown|unclear)|remains (?:open|unknown|unclear)|maybe|perhaps|possibly|potentially|tentatively|might|could discuss|can discuss|may go|may want|would like to (?:consider|explore)))\b/u;
 const sourceQuestion = /\?[\s"'”’)]*$/u;
+const questionLead = /^(?:(?:also|and|but|please)[\s,]+|(?:for|about|regarding) (?!context\b|background\b|reference\b|example\b|(?:my|our) (?:own )?curiosity\b)[^,;?!]{1,100},\s*|(?:one|a|another) (?:question|detail)[:,]\s*)*(?:what|which|who|whom|whose|when|where|why|how|can|could|would|should|may|will|do|does|did|is|are|was|were|has|have|must)\b[^?]*\?$/u;
+const scopeClosure = /^(?:(?:this|that|it)(?: is|'s) (?:the )?(?:(?:entire|whole|complete) (?:job|scope|request|specification)|only change)|(?:the|this) (?:brief|specification) is complete|(?:this|that) covers everything(?: (?:for|in) this (?:request|job|brief|scope))?|nothing else (?:is (?:needed|required)|changes|should change)|no (?:other|additional|further) (?:work|changes)(?: is needed| are needed| is required| are required| is in scope| are in scope)?|only this change is in scope|(?:keep|leave) (?:everything else|the rest(?: of the [\p{L}-]+){0,2}) (?:unchanged|the same|as is|as it is))[.!]*$/u;
 const directWorkRequest = /^(?:could|can|would|will) you\s+(?:please\s+)?(?:be able to\s+)?(?:add|build|create|design|deliver|develop|draft|enable|include|install|make|publish|replace|send|set up|ship|supply|translate|update|write)\b/u;
 const qualifiedDelivery = /^(?:,\s*)?(?:please\s+|(?:you|the (?:builder|designer|developer|installer))\s+(?:must|will|shall|should|need to)\s+)?(?:export|install|print|publish|send|translate)\b/u;
 const hypothetical = /\b(?:for example|for instance|as an example|such as)\b/u;
@@ -124,6 +126,14 @@ export function modality(raw: string): 'undecided' | 'conditional' | 'excluded' 
 
 export function looksLikeIllustration(raw: string): boolean {
   return hypothetical.test(normalize(raw));
+}
+
+export function isDirectClientQuestion(raw: string): boolean {
+  return questionLead.test(normalize(withoutQuotedContent(raw))) && modality(raw) === 'undecided';
+}
+
+export function isScopeClosure(raw: string): boolean {
+  return scopeClosure.test(normalize(withoutQuotedContent(raw)));
 }
 
 const numbers: Record<string, string> = {

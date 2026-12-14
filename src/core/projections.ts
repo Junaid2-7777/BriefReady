@@ -1,14 +1,12 @@
 import type { CheckedRecord, Review } from './model.ts';
 import { normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
-import { modality } from './meaning.ts';
+import { isDirectClientQuestion } from './meaning.ts';
 import { WEBSITE_PURPOSE } from './website-intake.ts';
 
 export const categories = [
   'Builder tasks', 'Constraints', 'Client inputs', 'Exclusions',
   'Dates', 'To be confirmed', 'Context', 'User notes',
 ] as const;
-
-const directQuestion = /^(?:(?:also|and|but|please)[\s,]+)*(?:what|which|who|whom|whose|when|where|why|how|can|could|would|should|may|will|do|does|did|is|are|was|were|has|have|must)\b.*\?$/u;
 
 type Category = typeof categories[number];
 
@@ -156,7 +154,7 @@ export function derive(review: Review, edits: Readonly<Record<string, Edit>>) {
       const passage = passages.find(({ start, end }) => start <= evidence.start && end >= evidence.end);
       if (!passage) continue;
       const sourceSentence = text.slice(passage.start, passage.end);
-      if (directQuestion.test(normalize(withoutQuotedContent(sourceSentence))) && modality(sourceSentence) === 'undecided') askedByClient.add(record.id);
+      if (isDirectClientQuestion(sourceSentence)) askedByClient.add(record.id);
     }
   }
   questions.sort((a, b) => Number(askedByClient.has(b.record.id)) - Number(askedByClient.has(a.record.id))

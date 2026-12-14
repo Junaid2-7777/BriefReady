@@ -1,10 +1,10 @@
 import {
   approvalTerms, buildDecision, canonicalField, confirmationSettled, fieldFor, inlineDateLabel, isCalendarDate, languageAllocationGap,
   launchMilestoneGap, missingLabel, missingMatters, referenceMaterialGap, reservationMethodGap, retainsDates, scheduleField, settledDate,
-  shortWebsitePurposeGap, staffApprovalFeedback, vagueDeadline,
+  shortWebsitePurposeGap, staffApprovalFeedback, supportsNamedDatedDelivery, vagueDeadline,
 } from './decisions.ts';
 import { enclosingSpan, indexEvidence, narrowClause, normalize, quotedWording, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
-import { actorInClause, canonicalPhase, clauseParts, guardOf, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, reportedHypotheticalAssignment, terms } from './meaning.ts';
+import { actorInClause, canonicalPhase, clauseParts, guardOf, isScopeClosure, looksLikeIllustration, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, reportedHypotheticalAssignment, terms } from './meaning.ts';
 import type { CandidateBatch, CandidateRecord, CheckedRecord, Commitment, Evidence, RecordStatus, RecordType, Review, Source } from './model.ts';
 import { sparseWebsiteIntake, WEBSITE_PURPOSE } from './website-intake.ts';
 
@@ -246,7 +246,6 @@ function approvalIsSettled(source: Source, guard: string): boolean {
 
 const explicitFutureSupply = /\b(?:will|shall|must|should|is going to|are going to)\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*|lend|loan)\b|\b(?:we|i|you)'ll\s+(?:provid\w*|suppl\w*|send\w*|upload\w*|shar\w*|giv\w*|lend|loan)\b/u;
 const completedSupply = /\b(?:i|we|the client)\s+(?:(?:has|have|already)\s+)*(?:provided|supplied|sent|uploaded|shared|given|lent|loaned)\b/u;
-const scopeClosure = /^(?:(?:this|that|it) is (?:the )?(?:(?:entire|whole|complete) (?:job|scope|request|specification)|only change)|nothing else is (?:needed|required))[.!]*$/u;
 
 function usesExistingInput(value: string): boolean {
   const text = normalize(withoutQuotedContent(value));
@@ -257,8 +256,8 @@ function usesExistingInput(value: string): boolean {
 
 function builderUsesClientAsset(clause: string): boolean {
   const text = normalize(withoutQuotedContent(clause));
-  return /^(?:please )?(?:add|build|create|design|draw|edit|make|prepare|print|produce|redesign|update)\b/u.test(text) &&
-    /\b(?:using|with|from)\b[^.;!?]*\b(?:client[- ](?:provided|supplied)|(?:provided|supplied) by (?:us|the client)|(?:we|the client) (?:will|must) (?:provide|supply|send))\b/u.test(text);
+  return affirmativeWork.test(text) &&
+    /\b(?:using|with|from)\b[^.;!?]*\b(?:client[- ](?:provided|supplied)|(?:provided|supplied) by (?:us|the client)|(?:our|the client's) (?:already )?(?:supplied|provided|existing|current)|(?:we|the client) (?:will|must) (?:provide|supply|send))\b/u.test(text);
 }
 
 function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: string | null, sourceClause: string): RecordType {
@@ -270,16 +269,18 @@ function checkedType(candidate: CandidateRecord, commitment: Commitment, actor: 
   if (actor === 'client' && /\b(?:provid\w*|suppl\w*|send|sent|writ\w*|upload\w*|shar\w*|giv\w*|prepar\w*|collect\w*|lend(?:s|ing)?|lent|loan(?:s|ed|ing)?)\b/iu.test(sourceClause) &&
     candidate.type !== 'date' && (candidate.type !== 'constraint' || explicitFutureSupply.test(normalize(mainClause(sourceClause))))) return 'responsibility';
   if (commitment === 'required' && /\b(?:only\s+(?:the )?(?:staff|system|client|builder|customer|owner|admin)\s+(?:can|may|will|must)|(?:keep|leave)\b.{0,80}\b(?:unchanged|as is|as it is)|(?:each|every) \w+\s+has\s+\d+|the entire job|the whole job)\b/iu.test(sourceClause)) return 'constraint';
-  if (actor === 'builder' && candidate.type === 'responsibility' &&
-    /\b(?:writ\w*|design|build|create|produce|install|publish|draw|compose|shoot|edit|supply|choose|pick|select|prepare|collect)\b/iu.test(sourceClause)) return 'deliverable';
+  if (actor === 'builder' && candidate.type === 'responsibility' && (builderUsesClientAsset(mainClause(sourceClause)) ||
+    /\b(?:writ\w*|design|build|create|produce|install|publish|draw|compose|shoot|edit|supply|choose|pick|select|prepare|collect)\b/iu.test(sourceClause))) return 'deliverable';
   if (candidate.type === 'exclusion') return commitment === 'undecided' ? 'feature' : 'constraint';
   return candidate.type;
 }
 
 const quantityMarker = /\b(?:up to|at most|at least|exactly|no more than|no fewer than|a maximum of|a minimum of)\s+\S/iu;
 const semanticMarker = /\b(?:only|without|except|excluding|must|not|cannot|never|after|before|per|using|existing|unchanged|entire job|this release)\b/iu;
-const affirmativeWork = /^(?:please\s+|(?:you|the (?:builder|designer|developer|installer))\s+(?:must|will|shall|should|need to)\s+)?(?:add|build|create|design|develop|draft|draw|edit|export|implement|install|make|prepare|print|produce|publish|replace|send|set up|ship|translate|update|write)\s+\S/iu;
+const affirmativeWork = /^(?:please\s+|(?:you|the (?:builder|designer|developer|installer))\s+(?:must|will|shall|should|need to)\s+)?(?:add|build|convert|create|deliver|design|develop|draft|draw|edit|export|forward|hand off|hand over|implement|install|make|prepare|print|produce|publish|redesign|replace|return|send|set up|share|ship|submit|transfer|translate|update|upload|write)\s+\S/iu;
 const deliveryDetail = /\b(?:as|for|from|in|into|through|to|via|with)\s+\S/iu;
+const directedDeliveryDetail = /\b(?:as|by|for|from|in|into|on|through|to|via|with)\s+(?!(?:it|me|us|you|them)\b)\S/iu;
+const tentativeAddition = /\b(?:optionally|(?:optional|possible|potential) (?:later )?(?:addition|extension|follow[- ]on)|(?:optional|possible|potential) (?:future|later) feature)\b/iu;
 const orderMarker = /\b(?:before|after|first|then|followed by|in (?:that|this|the specified|the given) order|respectively)\b/iu;
 const strengthWords = new Set(['always', 'never', 'automatically', 'immediately', 'unlimited', 'free', 'guarantee', 'only', 'all', 'every', 'before', 'after']);
 
@@ -327,8 +328,11 @@ function statementFor(candidate: CandidateRecord, commitment: Commitment, focuse
   const orderedSlots = numbers.size > 1 || /\b(?:replace|rename|swap|exchange|translate)\b|\bfrom\b.+\bto\b/iu.test(focused);
   const keepsExactWording = !(orderMarker.test(focused) || orderedSlots || /\bwith no\b/iu.test(focused)) ||
     normalized.replace(/[.!?]+$/u, '') === normalize(focused).replace(/[.!?]+$/u, '');
-  const includesDetails = retainSourceDetails && (candidate.type === 'deliverable' || candidate.type === 'feature') &&
-    (commitment === 'required' || commitment === 'conditional') && deliveryDetail.test(focused) && !vagueQualifier.test(focused);
+  const task = (candidate.type === 'deliverable' || candidate.type === 'feature') &&
+    (commitment === 'required' || commitment === 'conditional');
+  const directive = withoutQuotedContent(mainClause(focused));
+  const includesDetails = task && !tentativeAddition.test(directive) && (affirmativeWork.test(directive) && directedDeliveryDetail.test(directive) ||
+    supportsNamedDatedDelivery(focused, focused) || retainSourceDetails && deliveryDetail.test(focused) && !vagueQualifier.test(focused));
   const keepsSpecificity = (!semanticMarker.test(focused) && !includesDetails) ||
     (normalized === normalize(focused) || (!losesQuantity && [...sourceTerms].every((term) => statementTerms.has(term))));
   if (proposed && !addsContent && !losesQuantity && !addsNumbers && !addsForce && keepsPhase && compatibleActor &&
@@ -370,7 +374,7 @@ function verifyIndexedRecord(source: Source, candidate: CandidateRecord, index: 
   const vague = (['quality', 'date', 'constraint', 'workflow'] as RecordType[]).includes(candidate.type) &&
     (vagueAttribute.test(selectedPhrase) || (styleField && !namedDesign && vagueStylePhrase.test(selectedPhrase)));
   const sourceWording = normalize(withoutQuotedContent(focused));
-  const explicitScopeClosure = scopeClosure.test(sourceWording) ||
+  const explicitScopeClosure = isScopeClosure(focused) && signal === null ||
     (selectedPhrase === "that's all" && /,\s+that's all[.!]*$/u.test(sourceWording));
   const related = overlap(candidate.statement, focused) > 0 || Boolean(candidate.field && overlap(candidate.field, focused));
   if (!related && !explicitScopeClosure && !(candidate.commitment === 'undecided' && separableDecision(candidate, evidence, focused, guard))) {
@@ -452,6 +456,24 @@ function gap(candidate: CandidateRecord): CheckedRecord {
     actor: null, quantity: null, phase: null, guard: null, field: field === WEBSITE_PURPOSE ? field : candidate.field,
     reason, evidence: null, decision: null,
   };
+}
+
+function restoreDatedDeliveries(source: Source, records: CheckedRecord[], candidates: ReadonlyMap<string, CandidateRecord>,
+  index: ReturnType<typeof indexEvidence>): void {
+  for (const [position, record] of records.entries()) {
+    const { evidence } = record;
+    const candidate = candidates.get(record.id);
+    if (!candidate || !evidence || record.type !== 'date' || record.status !== 'confirmed' || record.commitment !== 'required') continue;
+    const sentence = enclosingSpan(source.text, evidence, index.passages);
+    const scope = narrowClause(source.text, sentence, evidence);
+    const clause = source.text.slice(scope.start, scope.end);
+    if (modality(clause) !== null || !supportsNamedDatedDelivery(clause, evidence.quote) ||
+      records.some(task => task.status === 'confirmed' && task.commitment === 'required' && task.evidence &&
+        (task.type === 'deliverable' || task.type === 'feature') && scope.start <= task.evidence.start && task.evidence.end <= scope.end)) continue;
+    const restored = verifyIndexedRecord(source, { ...candidate, type: 'deliverable', field: null, statement: clause, quote: clause,
+      context: source.text.slice(evidence.clauseStart, evidence.clauseEnd) }, index);
+    if (restored?.status === 'confirmed' && restored.commitment === 'required' && restored.type === 'deliverable') records[position] = restored;
+  }
 }
 
 const openSitePerformance = /^(?:please )?(?:make|get) (?:our|the|my) (?:existing|current) (?:web ?site|site) (faster)[.!]?$/iu;
@@ -580,6 +602,7 @@ export function verify(source: Source, candidates: CandidateBatch, { retainSourc
     const record = verifyIndexedRecord(source, candidate, index, retainSourceDetails);
     if (record && !(record.status === 'unclear' && fieldFor(candidate) === 'confirmation' && confirmationSettled(source, record.phase))) add(record);
   }
+  restoreDatedDeliveries(source, records, candidateById, index);
   for (const candidate of taskQualifierGaps(source, records, duplicateIds)) {
     const record = verifyIndexedRecord(source, candidate, index);
     if (!record) continue;

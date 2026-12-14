@@ -101,6 +101,42 @@ test('assisted reviews keep requested formats, materials and destinations in cop
   }
 });
 
+test('guarded exports retain concrete qualifiers in required tasks and conditional work', () => {
+  const cases = [
+    ['Install the reading terminal from the blue kit.', 'Install the reading terminal.', 'from the blue kit'],
+    ['Export the customer count as TSV for billing.', 'Export the customer count.', 'as TSV for billing'],
+    ['Design a simple map in SVG for the south door.', 'Design a map.', 'in SVG for the south door'],
+    ['Transfer the draft through the review portal.', 'Transfer the draft.', 'through the review portal'],
+    ['Send the permit pack to the registrar only after the owner approves.', 'Send the permit pack only after the owner approves.', 'to the registrar'],
+    ['Publish the ticket index on the members’ portal.', 'Publish the ticket index.', 'on the members’ portal'],
+  ] as const;
+  for (const [source, statement, detail] of cases) {
+    const review = verify(sourceOf(source), { records: [candidate({ id: 'task', type: 'deliverable', statement, quote: source })] });
+    const { lines } = derive(review, {});
+    for (const view of ['brief', 'checklist'] as const) assert(serializeOutput(lines, view).includes(detail), source);
+    assert(lines.some(({ category }) => category === 'Builder tasks'), source);
+    assert.equal(review.records[0].evidence?.quote, source);
+  }
+});
+
+test('building with a client-supplied asset stays builder work', () => {
+  const cases = [
+    ['Prepare an A5 handout using our supplied icon pack.', 'Builder tasks', 'builder'],
+    ['Install the entry reader from our already provided kit.', 'Builder tasks', 'builder'],
+    ['Convert the paper forms with our existing mapping sheet.', 'Builder tasks', 'builder'],
+    ['We will supply the icon pack.', 'Client inputs', 'client'],
+    ['Use our already provided icon pack.', 'Constraints', 'builder'],
+  ] as const;
+  for (const [text, category, actor] of cases) {
+    for (const type of ['deliverable', 'responsibility'] as const) {
+      const review = verify(sourceOf(text), { records: [candidate({ id: 'asset', type, statement: text, quote: text })] });
+      assert.equal(review.records[0].actor, actor, text);
+      assert.equal(derive(review, {}).lines[0]?.category, category, text);
+      assert.equal(review.records[0].evidence?.quote, text);
+    }
+  }
+});
+
 test('retains the exact placement limit on an exclusion', () => {
   const quote = 'Keep answer keys off the back cover.';
   const record = read(quote, { statement: 'Omit all answer keys.', quote, type: 'exclusion', commitment: 'excluded' });
@@ -248,6 +284,56 @@ test('a directly asked project question ranks above an inferred missing date wit
       context: adjacent, field: 'map.heading', question: 'Which map heading should we use?', affects: ['map'] }),
   ] });
   assert.deepEqual(derive(separated, {}).questions.map(item => item.record.id), ['date', 'heading']);
+});
+
+test('closed briefs and explicitly named page inventories suppress invented discovery', () => {
+  const task = 'Build a website for the arts centre.';
+  const base = candidate({ id: 'site', type: 'deliverable', statement: task, quote: task });
+  const date = candidate({ id: 'date', type: 'date', commitment: 'missing', statement: 'Target launch date', quote: null,
+    field: 'schedule.launch', question: 'When should it launch?', affects: ['site'] });
+  const pages = candidate({ id: 'pages', commitment: 'missing', statement: 'Page inventory', quote: null,
+    field: 'website.pages', question: 'Which pages should it include?', affects: ['site'] });
+  for (const closure of ['Nothing else changes.', 'No additional work is needed.', 'That covers everything for this request.', 'Only this change is in scope.']) {
+    assert.deepEqual(derive(verify(sourceOf(`${task} ${closure}`), { records: [base, date, pages] }), {}).questions, [], closure);
+  }
+  const published = 'Publish the website on Thursday.';
+  const review = verify(sourceOf(`${task} The pages are Home, Events and Donate. ${published}`), { records: [base, date, pages,
+    candidate({ id: 'publish', type: 'deliverable', statement: published, quote: published }),
+  ] });
+  assert.deepEqual(derive(review, {}).questions, []);
+  assert.deepEqual(derive(verify(sourceOf(`${task} Pages: “Home”, “Events” and “Donate”. ${published}`),
+    { records: [base, date, pages] }), {}).questions, []);
+  for (const context of [
+    'The reference design says “The brief is complete”.',
+    'For reference, in the previous project the brief is complete.',
+    'Publish the launch teaser on Thursday.',
+    'The pages are still to be confirmed.',
+    'The pages include Home and Events.',
+    'The pages are Home, Events and more to follow.',
+  ]) {
+    assert.equal(derive(verify(sourceOf(`${task} ${context}`), { records: [base, date, pages] }), {}).questions.length, 2, context);
+  }
+});
+
+test('a scoped source question ranks before inferred work and keeps its actual decision', () => {
+  const site = 'Build a website for the winter market.';
+  const map = 'Prepare the printed market map.';
+  const questions = [
+    ['For the market map, which streets should we mark as pedestrian only?', 'which streets should we mark as pedestrian only?'],
+    ['One detail: which entrances need step-free access?', 'entrances'],
+  ] as const;
+  for (const [sourceQuestion, quote] of questions) {
+    const shown = derive(verify(sourceOf(`${site} ${map} ${sourceQuestion}`), { records: [
+      candidate({ id: 'site', type: 'deliverable', statement: site, quote: site }),
+      candidate({ id: 'map', type: 'deliverable', statement: map, quote: map }),
+      candidate({ id: 'launch', type: 'date', commitment: 'missing', statement: 'Launch date', quote: null,
+        field: 'schedule.launch', question: 'When should it launch?', affects: ['site', 'map'] }),
+      candidate({ id: 'access', type: 'workflow', commitment: 'undecided', statement: sourceQuestion, quote,
+        field: 'map.access', question: 'Should the map advertise the nearby car park?', affects: ['map'] }),
+    ] }), {});
+    assert.equal(shown.questions[0]?.record.id, 'access', sourceQuestion);
+    assert.equal(shown.questions[0]?.text, sourceQuestion);
+  }
 });
 
 test('displays an explicitly optional permission as context rather than as an exclusion', () => {
@@ -462,6 +548,39 @@ test('abbreviated deadlines preserve their governing milestone and multi-date cl
   ]) {
     const checked = read(scope, { statement: quote, quote, type: 'date' });
     assert.equal(checked.statement, label);
+  }
+});
+
+test('a grounded date cannot substitute for its named delivery in either export', () => {
+  const cases = [
+    ['Deliver the print PDF to the dean by Monday.', 'by Monday'],
+    ['Hand off the press proof to the studio on Tuesday.', 'on Tuesday'],
+    ['Send the voucher sheet to the box office no later than Friday.', 'no later than Friday'],
+    ['Please submit the marked plan through the review portal by 15 December.', '15 December'],
+    ['Upload the paid invoice to the supplier portal today.', 'today'],
+  ] as const;
+  for (const [source, quote] of cases) {
+    const date = candidate({ id: 'due', type: 'date', statement: quote, quote, field: 'schedule.delivery' });
+    const alone = verify(sourceOf(source), { records: [date] });
+    assert.equal(derive(alone, {}).lines[0].category, 'Builder tasks', source);
+    assert.equal(alone.records[0].evidence?.quote, source);
+    for (const surface of ['brief', 'checklist'] as const) {
+      assert(serializeOutput(derive(alone, {}).lines, surface).includes(source), source);
+    }
+    const duplicate = verify(sourceOf(source), { records: [date, candidate({ id: 'task', type: 'deliverable', statement: source, quote: source })] });
+    assert.equal(derive(duplicate, {}).lines.filter(line => line.category === 'Builder tasks').length, 1, source);
+    assert.equal(derive(duplicate, {}).lines.filter(line => line.text === source).length, 1, source);
+  }
+  for (const [source, quote, category] of [
+    ['Publish the catalogue on Friday.', 'Friday', 'Dates'],
+    ['Previously we sent proofs on Friday.', 'Friday', 'Context'],
+    ['Do not send the proof before Friday.', 'Friday', 'Exclusions'],
+    ['Final delivery is due Friday.', 'due Friday', 'Dates'],
+    ['Send it by Monday.', 'by Monday', 'Dates'],
+    ['Send the proof by Thursday only if the chair approves.', 'Thursday', 'Dates'],
+  ] as const) {
+    const review = verify(sourceOf(source), { records: [candidate({ id: 'due', type: 'date', statement: quote, quote })] });
+    assert.equal(derive(review, {}).lines[0].category, category, source);
   }
 });
 

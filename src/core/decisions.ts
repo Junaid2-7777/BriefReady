@@ -1,12 +1,15 @@
 import { enclosingSpan, normalize, narrowClause, quoteMatches, sentences, withoutQuotedContent } from './evidence.ts';
-import { actionOf, actorInClause, canonicalActor, canonicalPhase, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
+import { actionOf, actorInClause, canonicalActor, canonicalPhase, isDirectClientQuestion, isScopeClosure, mainClause, mentionedLanguages, modality, numericValues, overlap, phaseOf, terms } from './meaning.ts';
 import type { Alternative, CandidateRecord, CheckedRecord, Decision, Evidence, Source } from './model.ts';
 import { WEBSITE_PURPOSE } from './website-intake.ts';
 
-const microjob = /\b(?:the entire job|the whole job|the complete specification|specification is complete|(?:the|this) brief is complete|nothing else is needed|only change is|no other changes|no other work|(?:keep|leave) (?:everything else|the rest(?: of the [\p{L}-]+){0,2}) (?:unchanged|the same|as is|as it is))\b/u;
+const boundedEdit = /^(?:the )?only change is\s+[^.!?]+[.!]*$/u;
+const namedPages = /^(?:(?:the|our|its|website) )?pages(?: are\s+|:\s*)[^.!?]+(?:,| and )[^.!?]+[.!]*$/u;
 const unresolvedInput = /\b(?:missing|left blank|haven't included|will send later|need to (?:choose|specify|provide)|waiting (?:on|for))\b/u;
 const inputDimension = /\b(?:quantity|owner|location|length|size|format|metric|criterion|contact|address)\b/u;
 const dateValue = /\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,4}[-/]\d{1,2}(?:[-/]\d{1,4})?|(?:mon|tues|wednes|thurs|fri|satur|sun)day|today|tomorrow|next week|end of (?:this|next) (?:week|month)|q[1-4])\b/u;
+const namedDatedDelivery = new RegExp(String.raw`^(?:please )?(?:(?:you|the (?:builder|designer|developer|installer)) (?:must|will|shall|need to) )?(?:deliver|forward|hand off|hand over|return|send|share|ship|submit|transfer|upload) (?<object>[^;?!]{2,160}?) (?<deadline>(?:(?:by|on|no later than) ${dateValue.source}|today|tomorrow))(?: at \d{1,2}(?::\d{2})?(?: [ap]m)?)?[.!;]*$`, 'u');
+const launchTiming = new RegExp(String.raw`\b(?:launch(?: date)?|rollout(?: date)?|go[- ]live|(?:publish|launch) (?:the |our |this )?(?:web ?site|site|storefront|portal|app))\s*(?::\s*|(?:(?:is(?: set for)?|will be|on|by|no later than)\s+){0,2})${dateValue.source}`, 'u');
 const websiteProject = /\b(?:build|create|design|develop|make|need|want|like|redesign)\s+(?:(?:me|us|a|an|the|our|my)\s+){0,2}(?:(?!(?:to|on|in|of|for|the|an?|our|my)\b)[\p{L}-]+\s+){0,3}(?:web ?site|site)(?=\s*(?:[.;!?]|$)|\s+(?:for|to|so|with|where|that|which|quickly|soon|asap)\b)/iu;
 const websiteProjectNote = /^(?:a |an )?(?:new )?web ?site (?:for|to|with)\b/iu;
 const websiteGoal = /\b(?:purpose|goal|objective|main aim)\s*(?:is|will be|should be|:)\s*|\b(?:web ?site|site)\b[^.;!?]{0,65}\b(?:so (?:that )?(?:people|visitors|users|customers|clients) can|to\s+(?!be ready\b|be live\b|go live\b|launch\b)\p{L})|\b(?:let|allow|enable) (?:our |the )?(?:visitors|users|customers|guests|clients)\b|\b(?:visitors|users|customers|guests|clients) (?:can|need to|should be able to|must be able to)\b/iu;
@@ -23,6 +26,13 @@ export const vagueDeadline = /\b(quickly|as soon as possible|asap|soon)[.!]?\s*$
 
 export function isCalendarDate(value: string): boolean {
   return dateValue.exec(normalize(value))?.[0] === normalize(value);
+}
+
+export function supportsNamedDatedDelivery(clause: string, dateQuote: string): boolean {
+  const delivery = namedDatedDelivery.exec(normalize(withoutQuotedContent(clause)))?.groups;
+  const date = dateValue.exec(normalize(withoutQuotedContent(dateQuote)))?.[0];
+  return !!delivery && !!date && dateValue.exec(delivery.deadline)?.[0] === date &&
+    !/^(?:it|them|this|that)(?:$| (?:to|for|through|via|with)\b)/u.test(delivery.object);
 }
 
 export function retainsDates(source: string, proposed: string): boolean {
@@ -103,9 +113,10 @@ export function missingLabel(candidate: CandidateRecord): string {
 export function settledDate(source: string, field: string): boolean {
   return sentences(source).some(({ start, end }) => {
     const clause = source.slice(start, end);
-    const text = normalize(clause);
-    if (!dateValue.test(text) || modality(clause) === 'undecided') return false;
-    if (field === 'launch date') return /\b(?:launch|rollout|go live)\b/u.test(text);
+    const text = normalize(withoutQuotedContent(clause));
+    const commitment = modality(clause);
+    if (!dateValue.test(text) || commitment === 'undecided' || commitment === 'context' || commitment === 'excluded') return false;
+    if (field === 'launch date') return launchTiming.test(text);
     if (field === 'review date') return reviewMilestone.test(text);
     if (field === 'delivery date') return /\b(?:deadline|deliver\w*|final|due|complete|need .*by|finish)\b/u.test(text) &&
       (/\b(?:delivery|final|deliver the (?:project|site|website))\b/u.test(text) || !/\b(?:proof|review|draft|wireframe|mockup)\b/u.test(text));
@@ -118,6 +129,14 @@ export function scheduleField(clause: string): string {
   return reviewMilestone.test(clause) ? 'schedule.review' : 'schedule.delivery';
 }
 
+function closesScope(source: string, passages = sentences(source)): boolean {
+  return passages.some(({ start, end }) => {
+    const passage = source.slice(start, end);
+    return (isScopeClosure(passage) || boundedEdit.test(normalize(withoutQuotedContent(passage)))) &&
+      !['context', 'conditional', 'undecided'].includes(modality(passage) ?? '');
+  });
+}
+
 export function missingMatters(candidate: CandidateRecord, source: string, records: CheckedRecord[]): boolean {
   const field = fieldFor(candidate);
   const text = normalize(withoutQuotedContent(source));
@@ -126,15 +145,17 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
     (record.status === 'unclear' || (record.status === 'confirmed' && field !== 'reference material' && field !== WEBSITE_PURPOSE)) &&
     !field.endsWith('date'))) return false;
 
+  const passages = sentences(source);
+  const closed = closesScope(source, passages);
   if (/\b(?:date|deadline)\b/u.test(field)) {
     if (settledDate(source, field) || records.some((record) => record.field !== null && canonicalField(record.field) === field &&
       (record.status === 'unclear' || record.status === 'missing' || (record.status === 'confirmed' && record.type === 'date')))) return false;
     if (/\b(?:website|web site|launch|landing page|book a (?:class|place|seat)|migration|redesign|application|storefront|ecommerce)\b/u.test(text)) {
-      return !microjob.test(text);
+      return !closed;
     }
     return false;
   }
-  if (microjob.test(text)) return false;
+  if (closed) return false;
   if (/\b(?:count|quantity)\b/u.test(field) && /^how many\b/iu.test(candidate.question)) {
     const linked = confirmed.filter((record) => candidate.affects.includes(record.id) && /^print\b/iu.test(record.statement));
     if (linked.length === 1 && overlap(candidate.question, linked[0].statement) > 0 &&
@@ -178,7 +199,12 @@ export function missingMatters(candidate: CandidateRecord, source: string, recor
       !/\b(?:i|we) (?:have )?(?:provi\w*|attached|sent|supplied|included)\b[^.]{0,40}\b(?:sheet|layout|reference|file|mockup|attachment)\b/u.test(text);
   }
   if (field === 'pages') {
-    return !/\b(?:one|two|three|four|five|single|\d+) (?:new )?pages?\b|\b(?:home|contact|about) and (?:home|contact|about)\b/u.test(text);
+    return !/\b(?:one|two|three|four|five|single|\d+) (?:new )?pages?\b|\b(?:home|contact|about) and (?:home|contact|about)\b/u.test(text) &&
+      !passages.some(({ start, end }) => {
+        const passage = source.slice(start, end);
+        return modality(passage) === null && namedPages.test(normalize(passage)) &&
+          !/\b(?:at least|and more|other pages|to be decided|more to follow)\b/u.test(normalize(withoutQuotedContent(passage)));
+      });
   }
   if (field === 'content owner') {
     return !confirmed.some((record) => record.type === 'responsibility' && record.actor !== null &&
@@ -232,7 +258,7 @@ export function launchMilestoneGap(source: string, records: CheckedRecord[], use
     (record.type === 'feature' || record.type === 'deliverable') &&
     /\b(?:build|create|develop|deliver|redesign|migrate|implement|set up|ship|roll out|add|introduce|let|enable|support)\b/iu.test(record.evidence.quote) &&
     /\b(?:site|website|portal|page|application|app|system|tool|service|workflow|flow|dashboard|signup|checkout|book\w*|reserv\w*|storefront|store)\b/iu.test(record.evidence.quote));
-  if (!hasLaunchScope || !hasLaunchWork || microjob.test(normalize(source))) return null;
+  if (!hasLaunchScope || !hasLaunchWork) return null;
   const hasUnclearMilestone = sentences(source).some(({ start, end }) => {
     const text = source.slice(start, end);
     return /\b(?:launch|go live|release)\b/iu.test(text) &&
@@ -273,7 +299,7 @@ export function referenceMaterialGap(source: Source, records: CheckedRecord[], u
 export function languageAllocationGap(source: Source, records: CheckedRecord[], usedIds: ReadonlySet<string>): CandidateRecord | null {
   if (records.some((record) => record.status === 'unclear' && /\b(?:language\w*|translation|locali[sz]ation|versions|variants)\b/iu.test(record.field ?? ''))) return null;
   const sourceText = normalize(source.text);
-  if (microjob.test(sourceText) || /\b(?:bilingual|multilingual|per language|for each language|in both languages on each)\b/u.test(sourceText)) return null;
+  if (closesScope(source.text) || /\b(?:bilingual|multilingual|per language|for each language|in both languages on each)\b/u.test(sourceText)) return null;
 
   const count = '(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty)';
   const deliverable = '(?:posters?|flyers?|cards?|pages?|signs?|brochures?|labels?|documents?|versions?|files?)';
@@ -533,5 +559,11 @@ export function buildDecision(
       (overlap(task.statement, clause || field) >= 2 || tasks.length === 1)).forEach((task) => affects.add(task.id));
   }
 
-  return { question: questionFor(candidate, field, clause, record.evidence?.quote ?? ''), affects: [...affects], ...compatibleAlternatives(candidate, field, source, records, record.phase) };
+  const evidence = record.evidence;
+  const passage = evidence && sentences(source.text).find(({ start, end }) => start <= evidence.start && end >= evidence.end);
+  const direct = passage && source.text.slice(passage.start, passage.end);
+  const question = direct && isDirectClientQuestion(direct) &&
+    !/\b(?:confirm that|agree that|surely|obviously|don't you)\b/u.test(normalize(withoutQuotedContent(direct)))
+    ? direct : questionFor(candidate, field, clause, evidence?.quote ?? '');
+  return { question, affects: [...affects], ...compatibleAlternatives(candidate, field, source, records, record.phase) };
 }
