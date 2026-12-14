@@ -1,0 +1,66 @@
+{
+  "formatVersion": 1,
+  "date": "2026-12-14",
+  "timezone": "Asia/Calcutta",
+  "publicationCommit": "7e28e9ef8b9cc0f4a7da2c62fc6525f26d391bf0",
+  "deployment": "dpl_A2tdTqD8AHxwb61rYDi4zy9XBWqX",
+  "priorDeployment": "dpl_BjWZUioqiA8TV15GyXqE8BoQsN4E",
+  "applicationSourceUnchangedSince": "4a61a685ca33e71f6c6eebd1c5053dfd54343261",
+  "active": {
+    "intake": "guarded",
+    "automaticMixedFiltering": false,
+    "bankHolidays": true
+  },
+  "publicApp": "https://briefready.junaidahamed.cv/app",
+  "releaseEvidence": "https://briefready.junaidahamed.cv/benchmarks#release-evidence",
+  "machineReadable": "https://briefready.junaidahamed.cv/benchmarks/agent.json",
+  "rubricWeights": {
+    "completeness": 25,
+    "threeImprovements": 20,
+    "reliability": 20,
+    "usability": 20,
+    "documentationAndRoadmap": 15
+  },
+  "verification": {
+    "ci": {
+      "url": "https://github.com/Junaid2-7777/BriefReady/actions/runs/49210946572",
+      "conclusion": "success"
+    },
+    "signedOutBrowser": {
+      "at": "2026-12-14T04:17:29.443Z",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "amendedBookingChecklist": true
+    },
+    "signedOutCalendar": {
+      "at": "2026-12-14T04:17:33.737Z",
+      "passed": true,
+      "scopeAndCopiesUnchanged": true,
+      "modelCalls": 0
+    },
+    "keylessFreshClone": {
+      "runtime": "Node 24.24.0",
+      "commands": [
+        "npm ci",
+        "npm run dev"
+      ],
+      "localPort": 4193,
+      "floorPlanPurposeQuestion": true,
+      "completeMicrojobBrowserCheck": true
+    },
+    "benchmarkVisualWidths": [
+      390,
+      1360
+    ]
+  },
+  "pdf": {
+    "commit": "0c511e9680d27538693e751a9226cfb68fe97b7f",
+    "url": "https://raw.githubusercontent.com/Junaid2-7777/BriefReady/0c511e9680d27538693e751a9226cfb68fe97b7f/output/pdf/BriefReady_Round3_Crashout.pdf",
+    "sha256": "bab6a87dc488034213b33e75a899b1e1f0f919bff328a36e20eb3fd313421257",
+    "pages": 5,
+    "verifiedAnnotations": 14,
+    "downloadMatched": true
+  },
+  "historicalBenchmarkReceipt": "release.json"
+}

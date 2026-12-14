@@ -12,7 +12,7 @@ Team Crashout · CodeElitePune · Junaid Ahamed
 | 4 · Reliability | Inspect the signed-out workflows, controlled tests and both blind candidate comparisons. |
 | 5 · Documentation and roadmap | Run the project from a clone, review the corpus and pilot evidence, and check the next acceptance targets. |
 
-Junaid Ahamed is the sole entrant and files one entry for Team Crashout. [Eight required filing items](../EVALUATION-AND-RELEASE.md#filing-packet-and-evidence-records) · [Repository PDF](../../../output/pdf/BriefReady_Round3_Crashout.pdf) · [Benchmark report](https://briefready.junaidahamed.cv/benchmarks#release-evidence)
+Junaid Ahamed is the sole entrant and files one entry for Team Crashout. [Eight required filing items](../EVALUATION-AND-RELEASE.md#filing-packet-and-evidence-records) · [Repository PDF](../../../output/pdf/BriefReady_Round3_Crashout.pdf) · [Publication checks](../../../benchmarks/runs/2026-12-14-routed-qualification/judge-publication.json)
 
 ## Rebuild the PDF
 
